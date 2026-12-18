@@ -1,2 +1,3 @@
 # agentic-scorecard
-Human-Above-the-Loop Repository Governance &amp; Posture Telemetry
+
+Human-Above-the-Loop Repository Governance and Posture Telemetry
