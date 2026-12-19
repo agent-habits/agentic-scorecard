@@ -146,7 +146,7 @@ class AllModesAndChannelsE2ETests(unittest.TestCase):
 
                 (repo / ".env").write_text(
                     f"REPO_SCORE_LLM_PROVIDER=openai-compatible\n"
-                    f"REPO_SCORE_OPENAI_COMPAT_URL=http://127.0.0.1:{port}/v1/chat/completions\n"
+                    f"REPO_SCORE_LLM_OPENAI_COMPAT_URL=http://127.0.0.1:{port}/v1/chat/completions\n"
                     f"REPO_SCORE_LLM_API_KEY=sk-test-e2e-mock-token\n",
                     encoding="utf-8",
                     newline="\n",
