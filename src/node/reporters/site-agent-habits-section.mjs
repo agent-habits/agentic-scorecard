@@ -1,14 +1,15 @@
 /**
  * Dedicated Agent Habits Review Section for Static Documentation Site (`docs/site/index.html`).
  *
- * Presents all 7 Agent Habits verbatim with attribution and links to https://agent-habits.github.io/,
- * plus a domain-by-domain scorecard breakdown distinguishing `INTERNAL REPO` checks from
- * `EXTERNAL / OPERATIONAL` evidence that cannot be verified from static repo files alone.
+ * Presents all 7 Agent Habits verbatim in "The Standard" editorial register style with links
+ * to https://agent-habits.github.io/, mapping each habit 1:1 to its `agent-habits` rubric domain
+ * and distinguishing `INTERNAL REPO` checks from `EXTERNAL / OPERATIONAL` evidence.
  */
 
 export const AGENT_HABITS_VERBATIM = [
   {
     number: 1,
+    roman: 'I',
     title: 'Clearly Bounded Role',
     domainId: 'habits.h1-clearly-bounded-role',
     url: 'https://agent-habits.github.io/habits/habit-1/',
@@ -17,6 +18,7 @@ export const AGENT_HABITS_VERBATIM = [
   },
   {
     number: 2,
+    roman: 'II',
     title: 'Embedded in Workflows',
     domainId: 'habits.h2-embedded-in-workflows',
     url: 'https://agent-habits.github.io/habits/habit-2/',
@@ -25,6 +27,7 @@ export const AGENT_HABITS_VERBATIM = [
   },
   {
     number: 3,
+    roman: 'III',
     title: 'Explicit Constraints',
     domainId: 'habits.h3-explicit-constraints',
     url: 'https://agent-habits.github.io/habits/habit-3/',
@@ -33,6 +36,7 @@ export const AGENT_HABITS_VERBATIM = [
   },
   {
     number: 4,
+    roman: 'IV',
     title: 'Defers Irreversibility',
     domainId: 'habits.h4-defers-irreversibility',
     url: 'https://agent-habits.github.io/habits/habit-4/',
@@ -41,6 +45,7 @@ export const AGENT_HABITS_VERBATIM = [
   },
   {
     number: 5,
+    roman: 'V',
     title: 'Optimizes for System Outcomes',
     domainId: 'habits.h5-optimizes-for-system-outcomes',
     url: 'https://agent-habits.github.io/habits/habit-5/',
@@ -49,6 +54,7 @@ export const AGENT_HABITS_VERBATIM = [
   },
   {
     number: 6,
+    roman: 'VI',
     title: 'Progress Through Structure',
     domainId: 'habits.h6-progress-through-structure',
     url: 'https://agent-habits.github.io/habits/habit-6/',
@@ -57,6 +63,7 @@ export const AGENT_HABITS_VERBATIM = [
   },
   {
     number: 7,
+    roman: 'VII',
     title: 'Visible Accountability',
     domainId: 'habits.h7-visible-accountability',
     url: 'https://agent-habits.github.io/habits/habit-7/',
@@ -65,48 +72,56 @@ export const AGENT_HABITS_VERBATIM = [
   }
 ];
 
-export function renderAgentHabitsReviewSection(report, esc) {
-  const habitDisc = (report?.disciplines || []).find((d) => d.id === 'agent-habits');
+export function renderAgentHabitsReviewSection(catalogOrReport, esc) {
+  const habitDisc = (catalogOrReport?.disciplines || []).find((d) => d.id === 'agent-habits');
   const domainMap = new Map((habitDisc?.domains || []).map((dm) => [dm.id, dm]));
-  const discScore = habitDisc ? Number(habitDisc.score || 0).toFixed(2) : '—';
 
-  const cardsHtml = AGENT_HABITS_VERBATIM.map((h) => {
+  const rowsHtml = AGENT_HABITS_VERBATIM.map((h) => {
     const dm = domainMap.get(h.domainId);
-    const dmScore = dm ? Number(dm.score || 0).toFixed(2) : '—';
     const criteria = (dm?.categories || []).flatMap((c) => c.criteria || []);
-    const criteriaItems = criteria.map((cr) => {
+    const hasExt = criteria.some((cr) => cr.evidenceSource === 'external-operational');
+    const trackLabel = hasExt ? 'EXTERNAL / OPERATIONAL' : 'INTERNAL REPO';
+    const critList = criteria.map((cr) => {
       const isExt = cr.evidenceSource === 'external-operational';
-      const badgeCls = isExt ? 'pill' : 'pill pill-blue';
-      const trackLabel = isExt ? 'EXTERNAL / OPERATIONAL' : 'INTERNAL REPO';
-      const note = cr.operationalNote ? `<div style="font-size:11.5px;color:var(--muted);margin-top:3px">${esc(cr.operationalNote)}</div>` : '';
-      return `<li style="margin-bottom:6px"><code>${esc(cr.id)}</code> &mdash; <strong>${Number(cr.score || 0).toFixed(2)}/10</strong> <span class="${badgeCls}">${trackLabel}</span><div>${esc(cr.title)}</div>${note}</li>`;
-    }).join('') || '<li style="color:var(--muted)">Enable comprehensive tier to evaluate all Habit domain criteria.</li>';
+      const badge = isExt ? '<span class="tag-mono seal">EXTERNAL / OPERATIONAL</span>' : '<span class="tag-mono">INTERNAL REPO</span>';
+      return `<li><code>${esc(cr.id)}</code> <span>${esc(cr.title)}</span> ${badge}</li>`;
+    }).join('');
 
     return `
-          <article class="card" style="margin:0;background:var(--surface-alt)">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
-              <div>
-                <span class="pill">Habit ${h.number}</span>
-                <h3 style="margin:6px 0 2px;font-size:1.02rem"><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a></h3>
+          <li>
+            <div class="register-row">
+              <span class="reg-num">${h.roman}</span>
+              <div class="reg-body">
+                <a href="${esc(h.url)}" target="_blank" rel="noopener" class="reg-title">${esc(h.title)} <span aria-hidden="true">&nearr;</span></a>
+                <span class="reg-lead">&ldquo;${esc(h.lead)}&rdquo;</span>
+                <span class="reg-blurb">${esc(h.description)}</span>
+                <details class="crit-det">
+                  <summary>Domain <code>${esc(h.domainId)}</code> &mdash; ${criteria.length} rubric criteria &darr;</summary>
+                  <ul class="crit-list">${critList || '<li>Evaluated in comprehensive and full-catalog tiers.</li>'}</ul>
+                </details>
               </div>
-              <span class="pill pill-blue">${dmScore} / 10</span>
+              <span class="reg-cat">${hasExt ? '<span class="tag-mono seal">' + trackLabel + '</span>' : '<span class="tag-mono">' + trackLabel + '</span>'}</span>
             </div>
-            <blockquote style="margin:6px 0;padding-left:10px;border-left:2px solid var(--accent);font-style:italic;color:var(--text)">${esc(h.lead)}</blockquote>
-            <p style="margin:6px 0 8px;color:var(--muted);font-size:12.5px">${esc(h.description)}</p>
-            <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px">Domain: <code>${esc(h.domainId)}</code></div>
-            <ul style="margin:0;padding-left:18px;font-size:12px">${criteriaItems}</ul>
-          </article>`;
+          </li>`;
   }).join('');
 
   return `
-      <section id="agent-habits-review" class="card" aria-labelledby="agent-habits-heading">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
-          <h2 id="agent-habits-heading" style="margin:0">5. Agent Habits Review &mdash; The Seven Habits Applied in Practice (<code>${discScore} / 10</code>)</h2>
-          <a class="pill" href="https://agent-habits.github.io/" target="_blank" rel="noopener">Attribution: Agent Habits (agent-habits.github.io) &nearr;</a>
-        </div>
-        <p style="color:var(--muted);margin-top:0">
-          Verbatim principles from <a href="https://agent-habits.github.io/" target="_blank" rel="noopener"><strong>The Seven Habits of Highly Effective Agents</strong></a>, modeled 1:1 as 7 governance domains under the <code>agent-habits</code> discipline. Static checks verify <code>INTERNAL REPO</code> guardrails directly from repository files, while <code>EXTERNAL / OPERATIONAL</code> criteria flag runtime behaviors (production incident ownership, live human-in-the-loop deferral compliance, and system throughput) that cannot be proven from static code alone without operational telemetry feeds.
-        </p>
-        <div class="grid-2">${cardsHtml}</div>
-      </section>`;
+    <section id="agent-habits-review" class="front-section" aria-labelledby="agent-habits-heading">
+      <div class="container section-grid">
+        <header class="section-head">
+          <span class="section-mark">&sect; 4</span>
+          <span class="kicker">Applied Governance Lens</span>
+          <h2 id="agent-habits-heading">The Seven Agent Habits Applied in Practice</h2>
+          <p>
+            Verbatim principles from <a href="https://agent-habits.github.io/" target="_blank" rel="noopener"><strong>Agentic Systems Habits</strong></a>, modeled 1:1 as 7 domains inside the <code>agent-habits</code> discipline.
+          </p>
+          <p style="font-size:0.88rem">
+            Static repository checks verify <code>INTERNAL REPO</code> guardrails directly from code and config. Runtime habits marked <code>EXTERNAL / OPERATIONAL</code> require operational telemetry feeds (ticket velocity, incident ownership, and live deferral logs).
+          </p>
+          <a href="https://agent-habits.github.io/" target="_blank" rel="noopener" class="btn btn-secondary">Visit Agent Habits &nearr;</a>
+        </header>
+        <ol class="register">${rowsHtml}
+        </ol>
+      </div>
+    </section>`;
 }

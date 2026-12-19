@@ -85,6 +85,12 @@ class PublicDocsAndExamplesTests(unittest.TestCase):
         self.assertNotIn("( &amp;)", site_html)
         self.assertIn("../assets/brand/agentic-scorecard-mark.svg", site_html)
         self.assertIn("../assets/badges/practices-agent-habits.svg", site_html)
+        self.assertIn("#fcfcfa", site_html)
+        self.assertIn("#8a1c2e", site_html)
+        self.assertIn("Source Serif 4", site_html)
+        self.assertNotIn("Self-Scored across", site_html)
+        for shot in ("portal-dark.png", "portal-rubrics.png", "report-tab1.png"):
+            self.assertIn(f"../assets/screenshots/{shot}", site_html)
         self.assertTrue((ROOT_DIR / "docs" / "assets" / "brand" / "agentic-scorecard-mark.svg").is_file())
         self.assertTrue((ROOT_DIR / "docs" / "assets" / "badges" / "practices-agent-habits.svg").is_file())
         for title in (
