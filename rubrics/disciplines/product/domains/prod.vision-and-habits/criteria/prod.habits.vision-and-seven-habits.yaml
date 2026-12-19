@@ -1,0 +1,51 @@
+# Criterion Definition: prod.habits.vision-and-seven-habits
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: prod.habits.vision-and-seven-habits
+title: "Founding Vision Preservation & Seven Agent Habits Operationalization"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: true
+minRequiredScore: 8.5
+evidenceSource: internal-repo
+probeId: "probe:agent-habits-alignment"
+origin: core
+sourceDoc: rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.vision-and-seven-habits.yaml
+component: agent-habits-charter
+tierEvaluation:
+  lite: "Verifies presence of `docs/VISION_AND_ORIGIN.md` and `docs/AGENT_HABITS_ALIGNMENT.md` preserving human thesis verbatim."
+  standard: "Verifies verbatim founding vision, pioneer repo origin commit citations (`reference repositories`), and complete 7-Habit self-evaluation."
+  comprehensive: "Audits depth of all 7 Habit architectural mappings, `agent-habits.github.io` badges/attribution, and Earned Autonomy linkage across docs and code."
+persona:
+  role: Agent Habits Principal Assessor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - The 7 Agent Habits
+    - Human-Above-the-Loop Thesis
+    - "Creator & Lineage Attribution"
+docsToFollow:
+  - docs/VISION_AND_ORIGIN.md
+  - docs/AGENT_HABITS_ALIGNMENT.md
+bestPractices:
+  - Record founding vision verbatim, map all 7 habits to architecture, cite pioneer origin commit/PR, and complete official self-evaluation.
+considerations:
+  - "Part of the `agent-habits` GitHub family standard (`agent-habits.github.io` / `inbarrose.com`)."
+evaluationMethods:
+  - Verify presence and depth of VISION_AND_ORIGIN.md, AGENT_HABITS_ALIGNMENT.md, and origin attribution.
+slotAnchors:
+  msp: README mentions project goals and agent usage guidelines.
+  benchmark: Dedicated governance doc explains how agents are constrained and aligned with project philosophy.
+  aaa: "Complete verbatim founding vision + `reference repositories` origin commit citation + full 7-Habit architectural mapping + verified operational feedback loop."
+  low: No documentation of project philosophy or agent governance boundaries.
+  high: "`docs/VISION_AND_ORIGIN.md` + `docs/AGENT_HABITS_ALIGNMENT.md` + `reference repositories` PR #26/#30 origin lineage."
+industryStandards:
+  - Seven Agent Habits Framework
+  - Product Vision Charter Governance
+  - Traceable Origin Provenance
+improvementPlaybook:
+  - "Step 1: Preserve founding problem statement and pioneer origin references verbatim"
+  - "Step 2: Map each of the 7 Agent Habits to concrete code/CI safeguards"
+  - "Step 3: Verify habit alignment during every self-score baseline update"

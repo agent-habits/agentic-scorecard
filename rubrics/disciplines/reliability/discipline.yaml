@@ -1,0 +1,54 @@
+# Discipline Definition: reliability
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: reliability
+title: "Reliability, Observability & Operational Safety"
+weight: 1.2
+scope: core
+origin: core
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/reliability/discipline.yaml
+persona:
+  role: "Principal Site Reliability & Governance Safety Engineer"
+  personality: Cautious, observability-driven, focused on preventing silent regressions, unmeasured execution, and security leaks.
+  expertise:
+    - Longitudinal Telemetry
+    - Regression Blocking
+    - "SRE Latency & Coverage"
+    - Safe Failure Modes
+    - Permission Boundaries
+    - Plan-Lock Persistence
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - docs/SRE_OBSERVABILITY_AND_COVERAGE.md
+bestPractices:
+  - Track score history over time and block regressions automatically.
+  - Instrument scan latency and repo coverage telemetry.
+  - Maintain strict permission, secret, and plan-lock hygiene.
+considerations:
+  - Habit 4 (Defers Irreversibility) and Habit 7 (Visible Accountability).
+evaluationMethods:
+  - "History ledger & trend analyzer verification"
+  - SRE observability scan
+  - "Security boundary & supply-chain audit"
+industryStandards:
+  - Google SRE Book (SLIs/SLOs/Error Budgets)
+  - OWASP Secrets Management
+  - OpenTelemetry Conventions
+improvementPlaybook:
+  - "Step 1: Record longitudinal runs in SQLite/history ledger to catch score regressions"
+  - "Step 2: Instrument phase latency & authored repo coverage"
+  - "Step 3: Enforce `gitleaks` & zero hardcoded secrets in CI"
+actionItemTemplates:
+  - "[P0] Enable regression blocker gate against `main` baseline"
+  - "[P1] Wire read-only live CI & secret-scanning telemetry"
+agentInstructions: Verify failure recovery, observability telemetry, secret hygiene, and regression gating with exact line/workflow citations.
+domainIds:
+  - rel.observability-and-trends
+  - rel.security-and-constraints
+  - rel.persistence-and-recovery
+  - rel.incident-and-resilience

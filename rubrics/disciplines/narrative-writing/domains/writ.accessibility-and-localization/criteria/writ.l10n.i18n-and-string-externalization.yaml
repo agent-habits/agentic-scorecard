@@ -1,0 +1,44 @@
+# Criterion Definition: writ.l10n.i18n-and-string-externalization
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: writ.l10n.i18n-and-string-externalization
+title: "String Externalization & Localization Hygiene"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:writ.l10n.i18n-and-string-externalization"
+origin: extended
+sourceDoc: rubrics/disciplines/narrative-writing/domains/writ.accessibility-and-localization/criteria/writ.l10n.i18n-and-string-externalization.yaml
+persona:
+  role: Localization Architect
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Localization Architect
+    - CLDR / ICU Standards
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - UTF-8 safe formatting with locale-aware dates/numbers and message catalogs.
+considerations:
+  - "Verify concrete evidence for string externalization & localization hygiene rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full string externalization & localization hygiene with strict evidence verification."
+slotAnchors:
+  msp: User-facing prose is cleanly separated from low-level logic where practical.
+  benchmark: UTF-8 safe formatting with locale-aware dates/numbers and message catalogs.
+  aaa: Automated pseudo-localization checks verify layout resilience.
+  low: Hardcoded concatenated strings break translation and pluralization.
+  high: Clean UTF-8 encoding and structured translatable templates.
+industryStandards:
+  - CLDR / ICU Standards
+  - i18n Engineering
+improvementPlaybook:
+  - "Step 1: Enforce UTF-8 across source and docs"
+  - "Step 2: Avoid brittle string concatenation for localized messages"

@@ -1,0 +1,51 @@
+# Discipline Definition: saas-cloud-platform
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: saas-cloud-platform
+title: "SaaS Architecture, Cloud APIs & SRE Operations"
+weight: 1.25
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/saas-cloud-platform/discipline.yaml
+persona:
+  role: "Principal Cloud SaaS Architect & Staff SRE"
+  personality: Champions 12-Factor statelessness, strict OpenAPI contracts, graceful degradation, and measurable SLO error budgets.
+  expertise:
+    - 12-Factor App
+    - AWS/GCP Well-Architected
+    - OpenAPI 3.1
+    - Multi-Tenant Isolation
+    - SRE SLOs
+docsToFollow:
+  - README.md
+  - docker/docker-compose.yml
+  - docs/
+bestPractices:
+  - Externalize configuration via env vars, enforce idempotent API contracts, and track p95 latency/error budgets.
+considerations:
+  - "Applies to web backends, full-stack SaaS apps, microservices, and containerized local services (`--disciplines saas-cloud-platform`)."
+evaluationMethods:
+  - Container/12-Factor inspection
+  - API/schema migration checks
+  - "Healthcheck & observability probes"
+industryStandards:
+  - The Twelve-Factor App
+  - AWS Well-Architected Framework
+  - OpenAPI 3.1
+  - Google SRE SLOs
+improvementPlaybook:
+  - "Step 1: Add `/healthz` + `/readyz` probes & structured JSON logs"
+  - "Step 2: Version OpenAPI schemas + DB migrations"
+  - "Step 3: Define p95 latency & availability SLO gates in CI"
+actionItemTemplates:
+  - "[P1] Add OpenAPI schema contract test + `/readyz` dependency healthcheck"
+  - "[P1] Add DB migration up/down smoke test in CI"
+agentInstructions: Audit backend routes, DB migrations, Docker/env parity, and observability hooks; give concrete architectural refactors tied to 12-Factor and SRE SLOs.
+domainIds:
+  - saas.cloud-architecture
+  - saas.sre-and-operations
+  - saas.release-and-resilience

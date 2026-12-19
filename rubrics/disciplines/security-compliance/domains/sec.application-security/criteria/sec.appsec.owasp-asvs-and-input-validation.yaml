@@ -1,0 +1,50 @@
+# Criterion Definition: sec.appsec.owasp-asvs-and-input-validation
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: sec.appsec.owasp-asvs-and-input-validation
+title: "Input Validation, Injection Defense & Safe Execution"
+weight: 1.1
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 7.0
+evidenceSource: internal-repo
+probeId: "probe:industry.sec.appsec"
+origin: extended
+sourceDoc: rubrics/disciplines/security-compliance/domains/sec.application-security/criteria/sec.appsec.owasp-asvs-and-input-validation.yaml
+tierEvaluation:
+  lite: "Verifies `.gitignore`, `SECURITY.md`, and zero unsafe `eval`/`exec`/`shell=True` calls."
+  standard: Verifies typed request schemas and negative malformed-input security tests.
+  comprehensive: Verifies fuzz/injection regression suites and automated SAST CI enforcement.
+persona:
+  role: "Injection & Schema Defense Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - OWASP ASVS V5
+    - Injection Prevention
+docsToFollow:
+  - SECURITY.md
+bestPractices:
+  - Never pass unvalidated user/LLM strings into shell, SQL, or template engines.
+considerations:
+  - Distinguish static documentation repos from networked runtimes.
+evaluationMethods:
+  - "AST call inspection & negative test density check"
+slotAnchors:
+  msp: Zero hardcoded secrets tracked and basic input checks present.
+  benchmark: Typed schema validation on entrypoints paired with passing negative boundary tests.
+  aaa: Zero SAST findings, automated fuzz/injection tests in CI, and strict CSP/TLS defaults.
+  low: "Raw `eval()`/`shell=True` usage or `.env` committed to Git."
+  high: Zero-shell subprocess arrays + strict schema validation + Semgrep/CodeQL CI gate.
+industryStandards:
+  - OWASP ASVS V5
+  - CWE-78 / CWE-89 / CWE-94 Mitigation
+improvementPlaybook:
+  - "1) Ban `shell=True`, `eval()`, `exec()` in linters"
+  - 2) Enforce Pydantic/Zod/JSON-Schema validation on all inputs
+  - 3) Add negative injection tests
+actionItemTemplates:
+  - "Add parameterized malformed-input + injection security tests in `tests/`"
+agentInstructions: Identify any dynamic execution or unvalidated boundary and write the exact schema/test patch needed.

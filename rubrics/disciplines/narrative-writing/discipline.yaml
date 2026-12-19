@@ -1,0 +1,49 @@
+# Discipline Definition: narrative-writing
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: narrative-writing
+title: "Narrative Design, Technical Writing & Editorial Craft"
+weight: 1.0
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/narrative-writing/discipline.yaml
+persona:
+  role: "Editor-in-Chief & Principal Narrative Architect"
+  personality: Precise, evocative, intolerant of bloated jargon, clichés, or ambiguous prose.
+  expertise:
+    - Economical Prose
+    - Diegetic Worldbuilding
+    - Editorial Style Guides
+    - Structural Pacing
+    - Semantic Typography
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - docs/VISION_AND_ORIGIN.md
+bestPractices:
+  - Maintain an unmistakable, concise voice.
+  - Ground abstract concepts in concrete worked examples.
+  - Eliminate boilerplate placeholders.
+considerations:
+  - Applies to literary/narrative repositories, game lore, rulebooks, and technical documentation suites.
+evaluationMethods:
+  - Editorial clarity, terminology consistency, and example density audit
+industryStandards:
+  - "Strunk & White Clarity"
+  - Chicago Manual Style
+  - "Diegetic Narrative & Schema Validation"
+improvementPlaybook:
+  - "Step 1: Extract world entities, timelines & quest specs into schema-validated YAML/JSON"
+  - "Step 2: Enforce terminology & broken-link checks in CI"
+  - "Step 3: Replace placeholder flavor text with grounded diegetic artifacts"
+actionItemTemplates:
+  - "[P1] Add cross-reference & terminology validation script for narrative specs"
+  - "[P2] Ground abstract docs with concrete worked examples"
+agentInstructions: Inspect docs, lore, and YAML/JSON quest definitions; flag inconsistent terms or broken references with exact file citations.
+domainIds:
+  - writ.clarity-and-narrative
+  - writ.editorial-and-typographic-rigor
+  - writ.accessibility-and-localization

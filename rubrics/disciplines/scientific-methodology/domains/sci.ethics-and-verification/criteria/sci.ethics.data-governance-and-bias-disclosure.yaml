@@ -1,0 +1,45 @@
+# Criterion Definition: sci.ethics.data-governance-and-bias-disclosure
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: sci.ethics.data-governance-and-bias-disclosure
+title: "Data Governance, Consent & Bias Disclosure"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:sci.ethics.data-governance-and-bias-disclosure"
+origin: extended
+sourceDoc: rubrics/disciplines/scientific-methodology/domains/sci.ethics-and-verification/criteria/sci.ethics.data-governance-and-bias-disclosure.yaml
+persona:
+  role: Data Ethics Lead
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Data Ethics Lead
+    - NIST AI RMF
+docsToFollow:
+  - SECURITY.md
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Explicit privacy scanning prevents leakage of local or personal records.
+considerations:
+  - "Verify concrete evidence for data governance, consent & bias disclosure rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full data governance, consent & bias disclosure with strict evidence verification."
+slotAnchors:
+  msp: Avoids publishing private, sensitive, or unlicensed datasets.
+  benchmark: Explicit privacy scanning prevents leakage of local or personal records.
+  aaa: Audited data cards disclose sampling bias and retention guarantees.
+  low: Private logs or unconsented user data accidentally committed to repos.
+  high: Automated fail-closed privacy scans guard exported public artifacts.
+industryStandards:
+  - NIST AI RMF
+  - Data Governance Principles
+improvementPlaybook:
+  - "Step 1: Run automated privacy/secret scanners before sharing outputs"
+  - "Step 2: Document synthetic vs real benchmark data sources clearly"

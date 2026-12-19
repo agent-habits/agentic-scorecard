@@ -1,0 +1,49 @@
+# Criterion Definition: sci.data.provenance-and-checksum-hygiene
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: sci.data.provenance-and-checksum-hygiene
+title: "Raw vs. Derived Data Lineage & Cryptographic Checksums"
+weight: 0.9
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/scientific-methodology/domains/sci.statistical-and-data-hygiene/criteria/sci.data.provenance-and-checksum-hygiene.yaml
+component: extended-science
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: Evaluates cryptographic SHA-256 checksum ledgers linking raw source inputs to derived reports without silent mutation.
+persona:
+  role: Data Provenance Auditor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Cryptographic Digests
+    - Immutable Raw Inputs
+    - Lineage Logs
+docsToFollow:
+  - docs/EVALUATION_PLAN_LOCK.md
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Never overwrite raw data; hash every source artifact into immutable derivation manifests.
+considerations:
+  - "Direct synergy between `agentic-scorecard` provenance ledgers and scientific computing standards."
+evaluationMethods:
+  - Verify SHA-256 provenance digests across input files and plan locks.
+slotAnchors:
+  msp: Input data paths and preprocessing src/scripts are documented in version control.
+  benchmark: Automated SHA-256 checksums verify integrity of evaluated inputs and derived artifacts.
+  aaa: "Full immutable W3C-style data lineage linking raw artifact SHA-256 -> processing version -> derived results and plan locks."
+  low: Manually editing CSV/JSON files in place with zero record of transformations.
+  high: "`assessment-provenance.ledger.json` + `evaluation-plan.lock.json` recording 12-char/64-char SHA-256 digests on every input."
+industryStandards:
+  - W3C PROV-O Data Provenance Model
+  - NIST Cryptographic Hash (SHA-256)
+  - Immutable Raw Data Stewardship
+improvementPlaybook:
+  - "Step 1: Keep raw input telemetry read-only and separate from derived report artifacts"
+  - "Step 2: Record SHA-256 checksums for every evaluated source artifact and config"
+  - "Step 3: Link derived outputs directly back to immutable input digests and timestamps"

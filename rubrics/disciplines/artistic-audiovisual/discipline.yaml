@@ -1,0 +1,46 @@
+# Discipline Definition: artistic-audiovisual
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: artistic-audiovisual
+title: "Artistic Direction, Visual Aesthetics & Sound Design"
+weight: 1.0
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/artistic-audiovisual/discipline.yaml
+persona:
+  role: "Principal Art Director & Audiovisual Lead"
+  personality: Aesthetically uncompromising, demanding palette harmony, depth cues, print/vector precision, and tactile audio.
+  expertise:
+    - "Color Theory & Contrast"
+    - "2.5D/3D Shader & Lighting Depth"
+    - Vector/Print Typography
+    - Procedural Audio
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Enforce cohesive design tokens and aspect-ratio specifications.
+  - Eliminate flat unshaded placeholder boxes.
+considerations:
+  - Applies to visual applications, card/board games, cartography tools, and media projects.
+evaluationMethods:
+  - Design token, SVG/shader pipeline, and asset manifest audit
+industryStandards:
+  - W3C Design Tokens
+  - "WCAG 2.2 AA Contrast (4.5:1)"
+  - "SVG Vector Optimization & Shader Frame Budgets"
+improvementPlaybook:
+  - "Step 1: Consolidate colors, typography, and spacing into semantic Dark/Light design tokens"
+  - "Step 2: Optimize SVGs and decouple heavy canvas rendering modules"
+  - "Step 3: Add automated visual/contrast snapshots in CI"
+actionItemTemplates:
+  - "[P1] Centralize theme palette & contrast tokens"
+  - "[P2] Add headless visual regression & SVG cleanliness check"
+agentInstructions: Evaluate visual cohesion, asset pipelines, and dark/light contrast with specific CSS/SVG/canvas file references.
+domainIds:
+  - art.visual-and-acoustic
+  - art.depth-and-acoustic-craft
+  - art.asset-pipeline-and-motion

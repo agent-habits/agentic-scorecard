@@ -1,0 +1,49 @@
+# Criterion Definition: mobile.resil.offline-first-and-graceful-sync
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: mobile.resil.offline-first-and-graceful-sync
+title: "Local Persistence, Optimistic State & Offline Resilience"
+weight: 0.95
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.0
+evidenceSource: internal-repo
+probeId: "probe:industry.mobile.resil"
+origin: extended
+sourceDoc: rubrics/disciplines/mobile-client-apps/domains/mobile.offline-and-platform-safety/criteria/mobile.resil.offline-first-and-graceful-sync.yaml
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Verifies PWA/local storage resilience (`manifest`, `service worker` / `IndexedDB` / `localStorage`), retry/backoff, and conflict recovery."
+persona:
+  role: Offline Resilience Assessor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Offline-First
+    - Retry/Backoff
+    - Storage Hygiene
+docsToFollow:
+  - README.md
+bestPractices:
+  - "Guard storage quota failures (`try/catch`), queue offline mutations safely, and surface clear offline indicators."
+considerations:
+  - Critical for field mobile apps and browser games alike.
+evaluationMethods:
+  - Inspect storage adapters, service workers, manifests, and failure-mode tests
+slotAnchors:
+  msp: App handles failed network/storage calls without crashing.
+  benchmark: Versioned local state persistence + explicit user-facing retry controls.
+  aaa: Offline-first PWA / queued sync with conflict resolution and chaos offline tests.
+  low: "Uncaught `JSON.parse(localStorage.getItem(...))` crashing startup on corrupt/blocked storage."
+  high: Versioned safe storage layer + offline banner + tested retry queue.
+industryStandards:
+  - W3C Web App Manifest / Service Workers
+  - Local-First Software Principles
+improvementPlaybook:
+  - 1) Wrap local storage writes with schema versioning + quota fallback
+  - 2) Add clear offline/reconnecting UI state + exponential backoff
+  - 3) Add automated offline/storage failure tests
+actionItemTemplates:
+  - Add storage schema migration + offline retry unit tests in frontend test suite
+agentInstructions: "Check local persistence & network fetches; recommend schema versioning and graceful retry handling."

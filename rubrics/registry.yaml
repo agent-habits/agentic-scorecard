@@ -1,0 +1,318 @@
+# Agentic Scorecard — Hierarchical Rubric Registry (YAML)
+# Indexes all 20 disciplines, domain paths, and tier eligibility.
+# Validate anytime with: python -m agentic_scorecard --lint-rubrics --check
+
+registryVersion: 1.2.0
+frameworkVersion: 1.0.0
+calibrationPath: rubrics/calibration.yaml
+disciplineCount: 20
+totalCriteriaCount: 149
+disciplines:
+  - id: engineering-design
+    title: "Engineering Design & Architecture"
+    weight: 1.5
+    scope: core
+    origin: core
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/engineering-design/discipline.yaml
+    domainIds:
+      - eng.solid-principles
+      - eng.contracts-and-schemas
+      - eng.domain-driven-design
+      - eng.performance-and-concurrency
+    criteriaCount: 12
+  - id: quality
+    title: "Quality, Testing & Verification"
+    weight: 1.5
+    scope: core
+    origin: core
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/quality/discipline.yaml
+    domainIds:
+      - qual.automated-testing
+      - qual.drift-and-synchronization
+      - qual.simulation-and-chaos
+      - qual.static-analysis-and-types
+    criteriaCount: 10
+  - id: reliability
+    title: "Reliability, Observability & Operational Safety"
+    weight: 1.2
+    scope: core
+    origin: core
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/reliability/discipline.yaml
+    domainIds:
+      - rel.observability-and-trends
+      - rel.security-and-constraints
+      - rel.persistence-and-recovery
+      - rel.incident-and-resilience
+    criteriaCount: 9
+  - id: user-experience
+    title: "User Experience (UX), Visualization & Developer Ergonomics (DX)"
+    weight: 1.2
+    scope: core
+    origin: core
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/user-experience/discipline.yaml
+    domainIds:
+      - ux.reporting-and-visualization
+      - ux.accessibility-and-inclusivity
+      - ux.information-architecture
+      - ux.developer-ergonomics
+    criteriaCount: 9
+  - id: product
+    title: "Product Vision, Agent Habits & Lifecycle Governance"
+    weight: 1.3
+    scope: core
+    origin: core
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/product/discipline.yaml
+    domainIds:
+      - prod.vision-and-habits
+      - prod.lifecycle-traceability
+      - prod.prioritization-and-maturity
+    criteriaCount: 7
+  - id: financial
+    title: "Financial, Token & Computational Efficiency"
+    weight: 1.0
+    scope: core
+    origin: core
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/financial/discipline.yaml
+    domainIds:
+      - fin.cost-and-tiering
+      - fin.bundle-and-storage-efficiency
+      - fin.roi-and-maintenance-cost
+    criteriaCount: 7
+  - id: customer-success
+    title: "Customer Success, Onboarding & Ecosystem Adoption"
+    weight: 1.1
+    scope: core
+    origin: core
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/customer-success/discipline.yaml
+    domainIds:
+      - cs.onboarding-and-examples
+      - cs.documentation-and-handbooks
+      - cs.adoption-and-release-channels
+    criteriaCount: 7
+  - id: ai-agent-development
+    title: "AI & Agentic Development Governance"
+    weight: 1.4
+    scope: core
+    origin: core
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/ai-agent-development/discipline.yaml
+    domainIds:
+      - ai.agent-management-and-governance
+      - ai.evals-and-orchestration
+      - ai.agent-observability-and-operations
+    criteriaCount: 8
+  - id: agent-habits
+    title: "Agentic Systems Habits & Governance (`agent-habits.github.io`)"
+    weight: 1.5
+    scope: core
+    origin: core
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/agent-habits/discipline.yaml
+    domainIds:
+      - habits.h1-clearly-bounded-role
+      - habits.h2-embedded-in-workflows
+      - habits.h3-explicit-constraints
+      - habits.h4-defers-irreversibility
+      - habits.h5-optimizes-for-system-outcomes
+      - habits.h6-progress-through-structure
+      - habits.h7-visible-accountability
+    criteriaCount: 14
+  - id: gameplay-mechanics
+    title: "Gameplay Mechanics, Balance & Spatial Design"
+    weight: 1.2
+    scope: extended
+    origin: extended
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/gameplay-mechanics/discipline.yaml
+    domainIds:
+      - game.balance-and-feel
+      - game.spatial-and-level-architecture
+      - game.progression-and-persistence
+    criteriaCount: 6
+  - id: narrative-writing
+    title: "Narrative Design, Technical Writing & Editorial Craft"
+    weight: 1.0
+    scope: extended
+    origin: extended
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/narrative-writing/discipline.yaml
+    domainIds:
+      - writ.clarity-and-narrative
+      - writ.editorial-and-typographic-rigor
+      - writ.accessibility-and-localization
+    criteriaCount: 6
+  - id: artistic-audiovisual
+    title: "Artistic Direction, Visual Aesthetics & Sound Design"
+    weight: 1.0
+    scope: extended
+    origin: extended
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/artistic-audiovisual/discipline.yaml
+    domainIds:
+      - art.visual-and-acoustic
+      - art.depth-and-acoustic-craft
+      - art.asset-pipeline-and-motion
+    criteriaCount: 6
+  - id: scientific-methodology
+    title: "Scientific Methodology, Empirical Rigor & Reproducibility"
+    weight: 1.2
+    scope: extended
+    origin: extended
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/scientific-methodology/discipline.yaml
+    domainIds:
+      - sci.reproducibility-and-empiricism
+      - sci.statistical-and-data-hygiene
+      - sci.ethics-and-verification
+    criteriaCount: 6
+  - id: academic-scholarship
+    title: "Academic Scholarship, Citations & Pedagogical Clarity"
+    weight: 1.0
+    scope: extended
+    origin: extended
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/academic-scholarship/discipline.yaml
+    domainIds:
+      - acad.rigor-and-pedagogy
+      - acad.pedagogical-and-threats
+      - acad.open-artifacts-and-replication
+    criteriaCount: 6
+  - id: security-compliance
+    title: "Security, AppSec & Supply-Chain Governance"
+    weight: 1.4
+    scope: extended
+    origin: extended
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/security-compliance/discipline.yaml
+    domainIds:
+      - sec.application-security
+      - sec.supply-chain
+      - sec.cryptography-and-privacy
+    criteriaCount: 6
+  - id: saas-cloud-platform
+    title: "SaaS Architecture, Cloud APIs & SRE Operations"
+    weight: 1.25
+    scope: extended
+    origin: extended
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/saas-cloud-platform/discipline.yaml
+    domainIds:
+      - saas.cloud-architecture
+      - saas.sre-and-operations
+      - saas.release-and-resilience
+    criteriaCount: 6
+  - id: developer-tools-sdk
+    title: "Developer Tools, CLIs, SDKs & Plugin Platforms"
+    weight: 1.2
+    scope: extended
+    origin: extended
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/developer-tools-sdk/discipline.yaml
+    domainIds:
+      - devtool.ergonomics-and-contracts
+      - devtool.docs-adoption
+      - devtool.diagnostics-and-lifecycle
+    criteriaCount: 6
+  - id: mobile-client-apps
+    title: "Mobile, PWA & Interactive Client Applications"
+    weight: 1.15
+    scope: extended
+    origin: extended
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/mobile-client-apps/discipline.yaml
+    domainIds:
+      - mobile.performance-and-battery
+      - mobile.offline-and-platform-safety
+      - mobile.ux-and-accessibility
+    criteriaCount: 6
+  - id: music-audio-engineering
+    title: "Music Production, DSP & Interactive Audio Engineering"
+    weight: 1.15
+    scope: extended
+    origin: extended
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/music-audio-engineering/discipline.yaml
+    domainIds:
+      - music.dsp-and-realtime-safety
+      - music.mixing-and-mastering
+      - music.session-and-asset-pipeline
+    criteriaCount: 6
+  - id: data-ml-engineering
+    title: "Data Pipelines, ML Systems & Evaluation Harnesses"
+    weight: 1.25
+    scope: extended
+    origin: extended
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    path: rubrics/disciplines/data-ml-engineering/discipline.yaml
+    domainIds:
+      - dataml.data-contracts-and-lineage
+      - dataml.model-evaluation-and-drift
+      - dataml.governance-and-serving-safety
+    criteriaCount: 6

@@ -1,0 +1,45 @@
+# Criterion Definition: ux.a11y.keyboard-and-aria-semantics
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: ux.a11y.keyboard-and-aria-semantics
+title: "Keyboard Navigation & Focus Management"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ux.a11y.keyboard-and-aria-semantics"
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.keyboard-and-aria-semantics.yaml
+persona:
+  role: Accessibility Specialist
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Accessibility Specialist
+    - WCAG 2.2 AA
+docsToFollow:
+  - docs/BRAND_IDENTITY.md
+  - src/portal/README.md
+bestPractices:
+  - "Clear :focus-visible indicators, Escape-to-close drawers, and ARIA landmarks."
+considerations:
+  - "Verify concrete evidence for keyboard navigation & focus management rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full keyboard navigation & focus management with strict evidence verification."
+slotAnchors:
+  msp: Interactive controls are reachable via keyboard tabbing.
+  benchmark: "Clear :focus-visible indicators, Escape-to-close drawers, and ARIA landmarks."
+  aaa: Automated axe-core audit and screen-reader testing pass with zero issues.
+  low: Mouse-only onclick divs trap keyboard users with invisible focus rings.
+  high: Semantic buttons, Escape handling, Ctrl+K palette, and visible focus outlines.
+industryStandards:
+  - WCAG 2.2 AA
+  - WAI-ARIA Authoring Practices
+improvementPlaybook:
+  - "Step 1: Use semantic button/anchor elements for all actions"
+  - "Step 2: Verify Escape dismissal and visible focus rings in E2E"

@@ -1,0 +1,45 @@
+# Criterion Definition: acad.open.versioned-citations-and-doi-hygiene
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: acad.open.versioned-citations-and-doi-hygiene
+title: "Versioned Citations & Attribution Hygiene"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:acad.open.versioned-citations-and-doi-hygiene"
+origin: extended
+sourceDoc: rubrics/disciplines/academic-scholarship/domains/acad.open-artifacts-and-replication/criteria/acad.open.versioned-citations-and-doi-hygiene.yaml
+persona:
+  role: Bibliographic Integrity Reviewer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Bibliographic Integrity Reviewer
+    - CFF Citation Standard
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - README.md
+bestPractices:
+  - Outbound links and schema versions stay accurate and properly attributed.
+considerations:
+  - "Verify concrete evidence for versioned citations & attribution hygiene rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full versioned citations & attribution hygiene with strict evidence verification."
+slotAnchors:
+  msp: Upstream frameworks and authors are credited clearly.
+  benchmark: Outbound links and schema versions stay accurate and properly attributed.
+  aaa: Automated citation metadata (CITATION.cff / DOI) validated in CI.
+  low: Unattributed borrowed ideas or dead reference links in core docs.
+  high: Clear author, ecosystem, and framework attribution with live links.
+industryStandards:
+  - CFF Citation Standard
+  - Scholarly Attribution
+improvementPlaybook:
+  - "Step 1: Maintain explicit attribution links to upstream ecosystems"
+  - "Step 2: Audit reference links automatically in unit tests"

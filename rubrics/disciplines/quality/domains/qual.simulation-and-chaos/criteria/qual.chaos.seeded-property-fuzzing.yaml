@@ -1,0 +1,48 @@
+# Criterion Definition: qual.chaos.seeded-property-fuzzing
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: qual.chaos.seeded-property-fuzzing
+title: "Seeded Property-Based Topology & Score Fuzzing"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:chaos-property-fuzz"
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.simulation-and-chaos/criteria/qual.chaos.seeded-property-fuzzing.yaml
+component: test-harness
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Verifies presence and execution of deterministic seeded PRNG property fuzz tests exercising randomized weights and scores against [1, 10] bounds and percentage invariants."
+persona:
+  role: Property-Based Fuzzing Auditor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Seeded PRNG Fuzzing
+    - Mathematical Bounds Testing
+docsToFollow:
+  - tests/python/test_repo_scoring.py
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Run 100+ randomized evaluations with pinned seeds in fast test runs.
+considerations:
+  - Must never introduce flaky non-deterministic test runs.
+evaluationMethods:
+  - Verify seeded PRNG property fuzz test coverage in Python and Node test harnesses.
+slotAnchors:
+  msp: Manual spot checks of unusual weight combinations.
+  benchmark: Seeded PRNG property fuzz test in primary Python test suite verifying bounds across 100+ random topologies.
+  aaa: Seeded property fuzz suites in both Python and Node plus monotonicity, gatekeeper-override, and mutation-testing harnesses.
+  low: Only testing one static 24-criterion dataset with uniform 1.0 weights.
+  high: "`random.Random(42)` fuzzing 100+ randomized rubric score topologies in `test_repo_scoring.py`."
+industryStandards:
+  - Hypothesis / QuickCheck Property-Based Testing
+  - Seeded Deterministic Chaos Engineering
+  - Invariant Fuzzing
+improvementPlaybook:
+  - "Step 1: Seed RNG deterministically (`seed=42`) to ensure reproducible fuzz runs"
+  - "Step 2: Generate random rubric weights, gatekeeper flags, and score matrices"
+  - "Step 3: Verify finite bounded outputs and tier invariants on 100+ topologies"

@@ -1,0 +1,61 @@
+name: Deploy Agentic Scorecard Docs Site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Refresh Static Docs Site, Stage Canonical Assets & Build On-Demand Offline ZIP
+        run: |
+          node src/node/bin/agentic-scorecard.mjs --self --strictness enterprise-strict --horizon next-step --check --min-score 6.5
+          rm -rf .repo-scoring/pages-dist
+          mkdir -p .repo-scoring/pages-dist/assets .repo-scoring/pages-dist/downloads
+          cp -R docs/site/* .repo-scoring/pages-dist/
+          cp -R docs/assets/* .repo-scoring/pages-dist/assets/
+          python -c "from pathlib import Path; p = Path('.repo-scoring/pages-dist/index.html'); p.write_text(p.read_text(encoding='utf-8').replace('../assets/', 'assets/'), encoding='utf-8')"
+          PYTHONPATH=src/python python -m agentic_scorecard --export-zip .repo-scoring/pages-dist/downloads/agentic-scorecard-offline-kit.zip
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./.repo-scoring/pages-dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

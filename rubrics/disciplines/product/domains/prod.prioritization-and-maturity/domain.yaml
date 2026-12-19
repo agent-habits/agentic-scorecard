@@ -1,0 +1,53 @@
+# Domain Definition: prod.prioritization-and-maturity
+# Groups related categories and criteriaIds under this discipline.
+
+id: prod.prioritization-and-maturity
+title: "SDLC Risk Ranking & Proposal Governance"
+weight: 0.9
+tiers:
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/product/domains/prod.prioritization-and-maturity/domain.yaml
+persona:
+  role: "Product Delivery & Risk Prioritization Director"
+  personality: Ensures high-severity security/reliability detractors always outrank low-value polish items.
+  expertise:
+    - SDLC Maturity Inference
+    - Risk-Weighted Prioritization
+    - "Proposal Triage (`AUTO_ACCEPTED` vs `HUMAN_REVIEW`)"
+docsToFollow:
+  - src/node/core/prioritization-engine.mjs
+  - src/python/agentic_scorecard/knowledge.py
+  - docs/AGENT_HABITS_ALIGNMENT.md
+bestPractices:
+  - Weight security, reliability, and gatekeeper deficits dynamically by SDLC maturity stage.
+  - Route ambiguous scope proposals for human review.
+considerations:
+  - Prevents agents from fixing easy cosmetic bugs while leaving critical architecture/security gaps untouched.
+evaluationMethods:
+  - Verify prioritization engine formulas and knowledge/proposal triage ledger
+categories:
+  - id: prod.prio.sdlc-and-proposals
+    title: "SDLC Risk Weighting & Proposal Triage Fidelity"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: core
+    persona:
+      role: "SDLC Prioritization & Scope Fidelity Judge"
+      personality: Audits mathematically that ranked next steps reflect risk, maturity, and human authority.
+      expertise:
+        - Risk-Weighted Queues
+        - Proposal Triage Governance
+    docsToFollow:
+      - src/node/core/prioritization-engine.mjs
+      - docs/KNOWLEDGE_AND_PROPOSALS_REGISTER.md
+    bestPractices:
+      - "Classify every improvement proposal cleanly as `AUTO_ACCEPTED_INLINE` or `SURFACED_FOR_HUMAN_REVIEW`."
+    considerations:
+      - Keeps humans firmly Above the Loop on strategic/scope decisions.
+    evaluationMethods:
+      - "Inspect prioritization unit tests and `reports/proposals-ledger.json`"
+    criteriaIds:
+      - prod.prio.sdlc-maturity-and-risk-ranking
+      - prod.gov.proposal-triage-and-scope-fidelity

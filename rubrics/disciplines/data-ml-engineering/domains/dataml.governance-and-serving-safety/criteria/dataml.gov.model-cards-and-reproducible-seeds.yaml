@@ -1,0 +1,51 @@
+# Criterion Definition: dataml.gov.model-cards-and-reproducible-seeds
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: dataml.gov.model-cards-and-reproducible-seeds
+title: "Model Cards, Prompt Provenance & Seed Determinism"
+weight: 0.95
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.0
+evidenceSource: internal-repo
+probeId: "probe:industry.dataml.gov"
+origin: extended
+sourceDoc: rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.gov.model-cards-and-reproducible-seeds.yaml
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits Model Cards / limitations docs, deterministic random seeds (`seed`/`temperature=0`), and SHA-256 dataset/rubric provenance."
+persona:
+  role: ML Governance Judge
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Model Cards
+    - Seed Determinism
+    - Provenance
+docsToFollow:
+  - README.md
+  - docs/
+bestPractices:
+  - Document intended use, known failure modes, datasets, and exact deterministic seeds/model versions.
+considerations:
+  - Supports responsible, auditable AI engineering.
+evaluationMethods:
+  - Model Card, seed, and provenance lock checks
+slotAnchors:
+  msp: Key models/parameters are documented in README or config.
+  benchmark: Explicit seeds and reproducible configuration templates checked into Git.
+  aaa: Versioned Model Cards, threats-to-validity, SHA-256 plan/data locks, and deterministic test suites.
+  low: Unpinned model tags with non-deterministic randomness and zero failure-mode docs.
+  high: "Pinned models, deterministic `seed=42`/`temperature=0`, SHA-256 provenance ledger, and documented limitations."
+industryStandards:
+  - Google Model Cards
+  - ACM Artifact Badging
+  - ISO/IEC 42001 AI Management
+improvementPlaybook:
+  - "1) Set `temperature=0` / explicit seeds (`random.Random(42)`)"
+  - "2) Add concise Model/System Card documenting failure modes & limits"
+  - 3) Record dataset/rubric SHA-256 hashes
+actionItemTemplates:
+  - "Add `MODEL_CARD.md` / threats-to-validity section + deterministic seed enforcement"
+agentInstructions: Verify seed determinism and model documentation; provide a structured Model Card template.

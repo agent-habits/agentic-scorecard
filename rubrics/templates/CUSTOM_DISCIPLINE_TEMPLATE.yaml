@@ -1,0 +1,68 @@
+# Custom Discipline Extension Manifest Template (YAML)
+# Copy this file into your repository (e.g., .scorecard/rubrics/<your-discipline>.manifest.yaml)
+# and pass via `--extensions <path>` or `customRubricPaths` in agentic-scorecard.config.json.
+# Validate anytime with: python -m agentic_scorecard --lint-rubrics --check
+
+manifestKind: rubric-extension
+extensionId: custom-discipline-extension
+version: 1.0.0
+description: Add custom disciplines, domains, criteria, weight overrides, or disables in YAML.
+overrideWeights: {}
+disableCriteria: []
+addDisciplines:
+  - id: custom-discipline
+    title: Custom Organization Discipline
+    weight: 1.0
+    scope: extended
+    origin: user-extension
+    tiers:
+      - standard
+      - comprehensive
+    persona:
+      role: Custom Domain Reviewer
+      personality: Evidence-driven, anti-inflationary, and constructive.
+      expertise:
+        - Domain Governance
+        - Engineering Standards
+    docsToFollow:
+      - AGENTS.md
+    domainIds: []
+    domains:
+      - id: custom.core-standards
+        title: Core Organization Standards
+        weight: 1.0
+        tiers:
+          - standard
+          - comprehensive
+        categories:
+          - id: custom.baseline-checks
+            title: Baseline Verification Checks
+            weight: 1.0
+            tiers:
+              - standard
+              - comprehensive
+            criteria:
+              - id: custom.core.baseline-contract
+                title: Baseline Contract Compliance
+                weight: 1.0
+                tiers:
+                  - standard
+                  - comprehensive
+                isGatekeeper: false
+                minRequiredScore: 5.0
+                evidenceSource: internal-repo
+                probeId: "probe:custom.core.baseline-contract"
+                docsToFollow:
+                  - AGENTS.md
+                slotAnchors:
+                  msp: Documented baseline exists with manual check.
+                  benchmark: Automated local check enforces the contract.
+                  aaa: Self-validating CI gate with full provenance.
+                  low: Missing or broken contract definition.
+                  high: Fully automated contract test running on every PR.
+                industryStandards:
+                  - Internal Engineering Policy
+                  - Automated Contract Testing
+                improvementPlaybook:
+                  - "Step 1: Document the baseline requirement in AGENTS.md"
+                  - "Step 2: Add an automated deterministic probe hook in agentic-scorecard.config.json"

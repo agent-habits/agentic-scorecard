@@ -1,0 +1,54 @@
+# Domain Definition: habits.h4-defers-irreversibility
+# Groups related categories and criteriaIds under this discipline.
+
+id: habits.h4-defers-irreversibility
+title: "Habit 4: Defers Irreversibility"
+habitNumber: 4
+habitDefinition: Agents propose, recommend, summarize, and explain, deferring irreversible actions to humans or policy-controlled systems when uncertainty or impact is high.
+habitUrl: "https://agent-habits.github.io/habits/habit-4/"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/domain.yaml
+persona:
+  role: "Habit 4 Governance & Alignment Assessor"
+  personality: Governance-first and evidence-bound against Agent Habits principles.
+  expertise:
+    - "Habit 4: Defers Irreversibility"
+    - Agent Habits Framework
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - AGENTS.md
+  - "https://agent-habits.github.io/habits/habit-4/"
+bestPractices:
+  - Agents propose, recommend, summarize, and explain, deferring irreversible actions to humans or policy-controlled systems when uncertainty or impact is high.
+considerations:
+  - Combines static repository controls with operational observability where applicable.
+evaluationMethods:
+  - "Inspect repository artifacts & operational telemetry alignment"
+categories:
+  - id: habits.cat.h4-defers-irreversibility
+    title: "Habit 4: Defers Irreversibility"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Habit 4 Category Judge
+      personality: Unsparing and constructive.
+      expertise:
+        - "Habit 4: Defers Irreversibility"
+    docsToFollow:
+      - docs/AGENT_HABITS_ALIGNMENT.md
+    bestPractices:
+      - Agents propose, recommend, summarize, and explain, deferring irreversible actions to humans or policy-controlled systems when uncertainty or impact is high.
+    considerations:
+      - Verify concrete controls, not aspirational prose.
+    evaluationMethods:
+      - "Deterministic probe & operational attestation"
+    criteriaIds:
+      - habits.gov.irreversibility-deferral-gates
+      - habits.h4.reversible-dry-run-defaults

@@ -1,0 +1,51 @@
+# Criterion Definition: music.mix.loudness-lufs-and-headroom
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: music.mix.loudness-lufs-and-headroom
+title: "Loudness Calibration, Clipping Prevention & Dynamic Balance"
+weight: 1.05
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.0
+evidenceSource: internal-repo
+probeId: "probe:industry.music.mix"
+origin: extended
+sourceDoc: rubrics/disciplines/music-audio-engineering/domains/music.mixing-and-mastering/criteria/music.mix.loudness-lufs-and-headroom.yaml
+tierEvaluation:
+  lite: Verifies audio assets/modules are organized with basic gain/mute control hooks.
+  standard: Verifies limiter/gain-staging safeguards and polyphony/voice capping.
+  comprehensive: "Audits ITU-R BS.1770 / `-14 LUFS` target documentation, `-1 dBTP` true-peak protection, and automated loudness/balance tests."
+persona:
+  role: "Mastering & Loudness Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - ITU-R BS.1770-4
+    - EBU R128
+    - Gain Staging
+docsToFollow:
+  - README.md
+bestPractices:
+  - "Place a master gain + soft-clipper/compressor before destination output and target `-14 LUFS` integrated loudness."
+considerations:
+  - Prevents ear-fatiguing distortion when overlapping voices stack.
+evaluationMethods:
+  - Inspect gain staging, compressor/limiter nodes, and audio asset inventory
+slotAnchors:
+  msp: Audio plays cleanly without harsh distortion on single playback.
+  benchmark: Master volume, mute persistence, and voice-limiting safeguards implemented.
+  aaa: "Measured `-14 LUFS` / `-1 dBTP` calibration, master bus compression/limiting, and click-free envelopes."
+  low: Unattenuated 1.0 amplitude saw oscillators clipping output when triggered rapidly.
+  high: Master compressor + smooth ADSR gain ramping + persisted mute/volume controls + voice pool cap.
+industryStandards:
+  - ITU-R BS.1770-4
+  - EBU R128 (-14 LUFS Streaming Standard)
+improvementPlaybook:
+  - "1) Route all buses through a master `GainNode` + `DynamicsCompressorNode`"
+  - 2) Cap simultaneous polyphonic voices
+  - 3) Document/verify LUFS headroom target
+actionItemTemplates:
+  - Add master limiter/gain-staging guard and voice-cap regression test
+agentInstructions: Inspect audio buses/oscillators and propose concrete gain ramping and limiter guards referencing ITU-R BS.1770.

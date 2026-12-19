@@ -1,0 +1,44 @@
+# Criterion Definition: dataml.pipe.schema-evolution-and-backfills
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: dataml.pipe.schema-evolution-and-backfills
+title: "Safe Schema Evolution & Idempotent Backfills"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:dataml.pipe.schema-evolution-and-backfills"
+origin: extended
+sourceDoc: rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/criteria/dataml.pipe.schema-evolution-and-backfills.yaml
+persona:
+  role: Data Reliability Engineer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Data Reliability Engineer
+    - Data Contracts
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Backward-compatible schema versions and idempotent backfill scripts.
+considerations:
+  - "Verify concrete evidence for safe schema evolution & idempotent backfills rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full safe schema evolution & idempotent backfills with strict evidence verification."
+slotAnchors:
+  msp: Data pipelines validate required input fields before writing.
+  benchmark: Backward-compatible schema versions and idempotent backfill scripts.
+  aaa: Automated contract tests reject breaking upstream drift in CI.
+  low: Unchecked column renames silently poison downstream analytics.
+  high: Versioned contracts with tested idempotent replay support.
+industryStandards:
+  - Data Contracts
+  - Idempotent ETL Design
+improvementPlaybook:
+  - "Step 1: Establish measurable baseline checks for safe schema evolution & idempotent backfills"
+  - "Step 2: Automate verification aligned with Data Contracts inside CI"

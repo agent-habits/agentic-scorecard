@@ -1,0 +1,49 @@
+# Criterion Definition: fin.roi.zero-bloat-maintenance-ratio
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: fin.roi.zero-bloat-maintenance-ratio
+title: "Single-Source Definition ROI & Polyglot Sync Leverage"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:fin-maintenance-roi"
+origin: core
+sourceDoc: rubrics/disciplines/financial/domains/fin.roi-and-maintenance-cost/criteria/fin.roi.zero-bloat-maintenance-ratio.yaml
+component: rubric-compiler
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Verifies single-source Markdown rubric docs drive Python and Node compilers without duplicated criterion prose across `.mjs`, `.py`, and `.json` files."
+persona:
+  role: Maintenance ROI Assessor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Single-Source Data Architecture
+    - Dry Automation
+docsToFollow:
+  - rubrics/source/RUBRIC_FORMAT_SPEC.md
+  - src/python/agentic_scorecard/rubric_compiler.py
+  - src/node/core/rubric-compiler.mjs
+bestPractices:
+  - Define rubric definitions once in Markdown and verify zero hand-edited copies in presets or builder modules.
+considerations:
+  - Honest accounting notes where dual Python/Node probes still share manual parity maintenance.
+evaluationMethods:
+  - "Inspect `rubric_compiler.py`, `rubric-compiler.mjs`, and `generate-presets.mjs` delegation."
+slotAnchors:
+  msp: Criteria are kept in structured data files rather than hardcoded across business logic.
+  benchmark: Single-source Markdown docs compile all presets across tiers automatically.
+  aaa: "100% single-source declarative definitions driving both rubrics AND data-driven probe assertions with zero dual-implementation drift."
+  low: Manually editing the same criterion description across 3 preset JSONs, 2 JS builders, and 1 Python engine.
+  high: "Editing one `.md` file under `rubrics/source/disciplines/` and regenerating all presets + locking plans deterministically."
+industryStandards:
+  - "DRY (Don't Repeat Yourself) Canonical Authoring"
+  - Single Source of Truth (SSOT)
+  - Generative Build Automation
+improvementPlaybook:
+  - "Step 1: Eliminate hand-maintained duplicate JSON rubric definitions"
+  - "Step 2: Compile tier subsets deterministically from one authoritative Markdown source"
+  - "Step 3: Assert compiler output parity on every PR validate check"

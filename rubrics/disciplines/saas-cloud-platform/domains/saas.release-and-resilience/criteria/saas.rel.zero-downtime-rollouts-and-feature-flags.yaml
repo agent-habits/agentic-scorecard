@@ -1,0 +1,45 @@
+# Criterion Definition: saas.rel.zero-downtime-rollouts-and-feature-flags
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: saas.rel.zero-downtime-rollouts-and-feature-flags
+title: "Safe Rollouts, Feature Flags & Rollback Plan"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:saas.rel.zero-downtime-rollouts-and-feature-flags"
+origin: extended
+sourceDoc: rubrics/disciplines/saas-cloud-platform/domains/saas.release-and-resilience/criteria/saas.rel.zero-downtime-rollouts-and-feature-flags.yaml
+persona:
+  role: Release Engineering Lead
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Release Engineering Lead
+    - Progressive Delivery
+docsToFollow:
+  - docs/PACKAGING_AND_DISTRIBUTION.md
+  - .github/workflows/ci.yml
+bestPractices:
+  - Opt-in config flags decouple risky behaviors from default releases.
+considerations:
+  - "Verify concrete evidence for safe rollouts, feature flags & rollback plan rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full safe rollouts, feature flags & rollback plan with strict evidence verification."
+slotAnchors:
+  msp: Changes deploy cleanly with clear rollback instructions.
+  benchmark: Opt-in config flags decouple risky behaviors from default releases.
+  aaa: Canary rollouts with automated metric-driven rollback gates.
+  low: Big-bang irreversible releases with no config toggles or rollback path.
+  high: Opt-in snapshot/feature flags and clean atomic commits enabling rollback.
+industryStandards:
+  - Progressive Delivery
+  - Twelve-Factor Config
+improvementPlaybook:
+  - "Step 1: Gate new persistence or publishing features behind opt-in config flags"
+  - "Step 2: Keep changes atomic so git revert stays clean and safe"

@@ -1,0 +1,49 @@
+# Domain Definition: sec.cryptography-and-privacy
+# Groups related categories and criteriaIds under this discipline.
+
+id: sec.cryptography-and-privacy
+title: "Cryptography, Privacy & Audit Logging"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/security-compliance/domains/sec.cryptography-and-privacy/domain.yaml
+persona:
+  role: Application Security Architect
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Cryptography, Privacy & Audit Logging"
+    - Governance Verification
+docsToFollow:
+  - SECURITY.md
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Maintain verifiable standards across cryptography, privacy & audit logging."
+considerations:
+  - Balance depth and maintainability inside sec.cryptography-and-privacy.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: sec.crypto.privacy
+    title: "Cryptography, Privacy & Audit Logging"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Application Security Architect
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Cryptography, Privacy & Audit Logging"
+    docsToFollow:
+      - SECURITY.md
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Verify every criterion in cryptography, privacy & audit logging."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - sec.crypto.modern-algorithms-and-key-management
+      - sec.priv.pii-minimization-and-audit-logging

@@ -1,0 +1,60 @@
+# Domain Definition: ux.developer-ergonomics
+# Groups related categories and criteriaIds under this discipline.
+
+id: ux.developer-ergonomics
+title: "CLI Ergonomics, Dials & Agent Prompt Tooling"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/domain.yaml
+persona:
+  role: Developer Experience (DX) Lead
+  personality: Obsessed with 1-command simplicity, transparent configuration dials, and frictionless agent integration.
+  expertise:
+    - CLI Design
+    - Agent Prompt Hydration
+    - Configuration Dials Documentation
+    - Error Recovery
+docsToFollow:
+  - README.md
+  - docs/LIGHTWEIGHT_VS_COMPREHENSIVE.md
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+bestPractices:
+  - "Provide intuitive Python (`python -m agentic_scorecard`) and Node (`repo-score`) CLI flags with clear `--help` and exit codes."
+  - Explain every configuration dial with sensible defaults.
+considerations:
+  - "DX covers both quick `lite` usage and advanced customization dials."
+evaluationMethods:
+  - Inspect src/python/agentic_scorecard/cli.py, src/node/bin/agentic-scorecard.mjs, action.yml, and docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+categories:
+  - id: ux.dx.cli-and-prompts
+    title: "CLI Ergonomics, Dials Guide & Cross-Platform Safety"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: "CLI & Agent Ergonomics Judge"
+      personality: Rewards intuitive 1-command execution, clear dials, and clean cross-OS failure recovery.
+      expertise:
+        - "Python & Node CLI Architecture"
+        - Agent Workflow Integration
+        - Configuration Discoverability
+    docsToFollow:
+      - README.md
+      - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+    bestPractices:
+      - "Support `--self`, `--target`, `--profile`, `--mode`, `--compile-rubrics`, `--lock-plan`, `--audit-plan`, `--llm-live`, `--sre-report`, and `--check`."
+    considerations:
+      - Return non-zero exit codes cleanly on gatekeeper or audit failure without cryptic stack traces.
+    evaluationMethods:
+      - "Verify Python & Node CLI capabilities, dials docs, and cross-platform src/scripts"
+    criteriaIds:
+      - ux.dx.cli-workflow-ergonomics
+      - ux.dx.config-dials-and-discoverability
+      - ux.dx.cross-platform-and-error-recovery

@@ -1,0 +1,52 @@
+# Domain Definition: habits.h7-visible-accountability
+# Groups related categories and criteriaIds under this discipline.
+
+id: habits.h7-visible-accountability
+title: "Habit 7: Visible Accountability"
+habitNumber: 7
+habitDefinition: Well-designed agentic systems make ownership clearer, recording why decisions were made, what information was used, and who ultimately owns each outcome.
+habitUrl: "https://agent-habits.github.io/habits/habit-7/"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/domain.yaml
+persona:
+  role: "Habit 7 Governance & Alignment Assessor"
+  personality: Governance-first and evidence-bound against Agent Habits principles.
+  expertise:
+    - "Habit 7: Visible Accountability"
+    - Agent Habits Framework
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - AGENTS.md
+  - "https://agent-habits.github.io/habits/habit-7/"
+bestPractices:
+  - Well-designed agentic systems make ownership clearer, recording why decisions were made, what information was used, and who ultimately owns each outcome.
+considerations:
+  - Combines internal provenance hashing with external runtime auditability.
+evaluationMethods:
+  - "Inspect repository artifacts & operational telemetry alignment"
+categories:
+  - id: habits.cat.h7-visible-accountability
+    title: "Habit 7: Visible Accountability (Repo + Operational)"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: core
+    persona:
+      role: Habit 7 Category Judge
+      personality: Unsparing and constructive.
+      expertise:
+        - "Habit 7: Visible Accountability (Repo + Operational)"
+    docsToFollow:
+      - docs/AGENT_HABITS_ALIGNMENT.md
+    bestPractices:
+      - Well-designed agentic systems make ownership clearer, recording why decisions were made, what information was used, and who ultimately owns each outcome.
+    considerations:
+      - Combines internal provenance hashing with external runtime auditability.
+    evaluationMethods:
+      - "Deterministic probe & operational attestation"
+    criteriaIds:
+      - habits.gov.visible-accountability-and-provenance
+      - habits.ops.runtime-decision-auditability

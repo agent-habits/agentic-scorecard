@@ -1,0 +1,49 @@
+# Criterion Definition: devtool.docs.diataxis-quickstart-and-recipes
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: devtool.docs.diataxis-quickstart-and-recipes
+title: "Diátaxis Structure & Runnable Cookbook Examples"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.5
+evidenceSource: internal-repo
+probeId: "probe:industry.devtool.docs"
+origin: extended
+sourceDoc: rubrics/disciplines/developer-tools-sdk/domains/devtool.docs-adoption/criteria/devtool.docs.diataxis-quickstart-and-recipes.yaml
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits README quickstart clarity, runnable `examples/`, and troubleshooting/reference separation."
+persona:
+  role: Developer Docs Judge
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Diátaxis Framework
+    - Example Verification
+docsToFollow:
+  - README.md
+  - examples/
+bestPractices:
+  - Test every quickstart snippet in CI and group docs cleanly into Tutorials, How-To, Reference, and Architecture.
+considerations:
+  - Applies to tools, SDKs, and CLIs of any language.
+evaluationMethods:
+  - "Check `README.md`, `examples/`, and `docs/` organization"
+slotAnchors:
+  msp: README explains installation and one basic command clearly.
+  benchmark: "Clear README quickstart paired with dedicated `docs/` and runnable `examples/`."
+  aaa: Complete Diátaxis separation, CI-executed example fixtures, and rich interactive docs/site/reference docs.
+  low: Single outdated README paragraph with broken flags.
+  high: "60-second Quickstart + runnable `examples/` + static reference src/portal + troubleshooting wiki."
+industryStandards:
+  - "Diátaxis Documentation Framework (Quadrants: Tutorial, How-To, Reference, Explanation)"
+  - Evidence-Based Engineering Governance
+improvementPlaybook:
+  - "1) Add 60-second Quickstart at top of `README.md`"
+  - "2) Add runnable fixture examples under `examples/`"
+  - "3) Link dedicated Reference & Troubleshooting pages"
+actionItemTemplates:
+  - "Add verified runnable quickstart & troubleshooting recipe to `README.md` and `examples/`"
+agentInstructions: Identify missing quickstart or reference gaps and draft exact Diátaxis improvements.

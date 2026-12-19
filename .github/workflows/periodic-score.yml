@@ -1,0 +1,24 @@
+name: Periodic Longitudinal Score Snapshot
+
+on:
+  schedule:
+    # Weekly Monday 06:00 UTC snapshot
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  periodic-score:
+    name: Weekly Periodic Self-Score Snapshot
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Periodic Comprehensive Self-Score
+        run: |
+          PYTHONPATH=src/python python -m agentic_scorecard --target . --mode periodic --cadence weekly --profile comprehensive --check --min-score 6.5

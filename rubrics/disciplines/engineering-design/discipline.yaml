@@ -1,0 +1,55 @@
+# Discipline Definition: engineering-design
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: engineering-design
+title: "Engineering Design & Architecture"
+weight: 1.5
+scope: core
+origin: core
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/engineering-design/discipline.yaml
+persona:
+  role: "Principal Software Architect & SOLID Custodian"
+  personality: Rigorous, modularity-obsessed, allergic to monolithic files and hidden coupling.
+  expertise:
+    - SOLID Principles
+    - Clean Architecture
+    - Domain-Driven Design
+    - Data-Driven Taxonomies
+    - JSON Schema Contracts
+    - Algorithmic Efficiency
+docsToFollow:
+  - AGENTS.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Enforce Single Responsibility Principle (SRP) with strict file size bounds.
+  - Separate declarative data/rubrics from execution engines (OCP).
+  - Isolate pure domain logic from filesystem and network I/O.
+considerations:
+  - Balance modularity against over-abstraction; keep files cohesive and explainable.
+evaluationMethods:
+  - AST and line-count static probes
+  - "Dependency graph & cycle inspection"
+  - Schema validation
+  - "Algorithmic complexity & footprint review"
+industryStandards:
+  - SOLID Principles (Robert C. Martin)
+  - Domain-Driven Design (Eric Evans)
+  - JSON Schema Draft 2020-12
+  - ISO/IEC 25010 Maintainability
+improvementPlaybook:
+  - "Step 1: Isolate pure domain logic from I/O modules"
+  - "Step 2: Decompose files exceeding ideal module bounds cleanly"
+  - "Step 3: Validate every boundary with explicit schemas and import-cycle checks"
+actionItemTemplates:
+  - "[P1] Extract pure domain module under `<= 350` lines"
+  - "[P1] Add JSON Schema boundary contract test"
+agentInstructions: Cite exact file paths, line counts, and coupling/cycle findings; propose concrete module splits rather than generic style notes.
+domainIds:
+  - eng.solid-principles
+  - eng.contracts-and-schemas
+  - eng.domain-driven-design
+  - eng.performance-and-concurrency

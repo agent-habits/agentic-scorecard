@@ -1,0 +1,57 @@
+# Discipline Definition: agent-habits
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: agent-habits
+title: "Agentic Systems Habits & Governance (`agent-habits.github.io`)"
+weight: 1.5
+scope: core
+origin: core
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/agent-habits/discipline.yaml
+persona:
+  role: "Agent Habits Principal Steward & Governance Architect"
+  personality: Governance-first, system-outcome oriented; evaluates whether agents are governed components rather than unbounded autonomous actors.
+  expertise:
+    - "Habit 1: Clearly Bounded Role"
+    - "Habit 2: Embedded in Workflows"
+    - "Habit 3: Explicit Constraints"
+    - "Habit 4: Defers Irreversibility"
+    - "Habit 5: Optimizes for System Outcomes"
+    - "Habit 6: Progress Through Structure"
+    - "Habit 7: Visible Accountability"
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - AGENTS.md
+  - "https://agent-habits.github.io/habits/"
+  - "https://agent-habits.github.io/governance/"
+bestPractices:
+  - Combine Configuration, Governance, Codified, and Operational evidence across all Seven Habits.
+  - Ensure governance tightens into clearer structure as agent capability increases (Habit 6).
+considerations:
+  - A system that becomes less governable or less accountable as it becomes more automated is regressing.
+evaluationMethods:
+  - Internal audit of Configuration, Governance, and Codified evidence
+  - External operational ingestion of deferral compliance and system outcomes
+industryStandards:
+  - Seven Agent Habits (agent-habits.github.io)
+  - Human-Above-the-Loop Governance
+  - Earned Autonomy Progression
+improvementPlaybook:
+  - "Step 1: Bound roles & permissions explicitly (Habits 1 & 3)"
+  - "Step 2: Embed checks directly in deterministic CI workflows (Habits 2 & 6)"
+  - "Step 3: Defer irreversible actions to human approval with SHA-256 provenance (Habits 4 & 7)"
+actionItemTemplates:
+  - "[P0] Enforce PR gatekeeper & non-regression blockers in `.github/workflows/`"
+  - "[P1] Connect live CI & deferral operational telemetry"
+agentInstructions: Inspect both explicit policies and codified CI gates; reward structural guarantees over prose aspirations.
+domainIds:
+  - habits.h1-clearly-bounded-role
+  - habits.h2-embedded-in-workflows
+  - habits.h3-explicit-constraints
+  - habits.h4-defers-irreversibility
+  - habits.h5-optimizes-for-system-outcomes
+  - habits.h6-progress-through-structure
+  - habits.h7-visible-accountability

@@ -1,0 +1,54 @@
+# Domain Definition: ai.agent-observability-and-operations
+# Groups related categories and criteriaIds under this discipline.
+
+id: ai.agent-observability-and-operations
+title: "External Operational Agent Telemetry & Cost Governance"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/domain.yaml
+persona:
+  role: "Agent Operations (AgentOps) & Telemetry Director"
+  personality: Data-driven analyst evaluating real-world agent execution logs, human review intervention rates, and operational reports.
+  expertise:
+    - Agent Execution Telemetry
+    - PR Auto-Merge vs. Revert Ratios
+    - Human Operational Attestations
+docsToFollow:
+  - docs/DISCIPLINE_ENHANCEMENT_PLAYBOOK.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Ingest external operational telemetry via APIs or human operational reports into a logically separated External Operational Report connected by the same Discipline/Domain IDs.
+considerations:
+  - "Strictly `external-operational` so offline local/PR checks never fail when external systems are unreachable."
+evaluationMethods:
+  - "External API query connector or human operational report ingestion (`--external-data`)"
+categories:
+  - id: ai.ops.external-telemetry-and-slas
+    title: "External Agent Execution Telemetry, Ticket System & CI Operations"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: External Operational Telemetry Judge
+      personality: Evaluates ingested operational reports or live API queries from ticket, CI, and agent telemetry systems.
+      expertise:
+        - External API Ingestion
+        - Human Operational Reports
+        - Agent SLA Tracking
+    docsToFollow:
+      - docs/FRAMEWORK_ARCHITECTURE.md
+      - docs/templates/operational/README.md
+    bestPractices:
+      - Provide structured external operational snapshots via API connectors or human input files.
+    considerations:
+      - "External operational evidence track (`external-operational`)."
+    evaluationMethods:
+      - Check external operational ingestion templates and live API connector readiness
+    criteriaIds:
+      - ai.ops.external-agent-and-pipeline-telemetry
+      - ai.ops.context-budget-and-fallback-resilience

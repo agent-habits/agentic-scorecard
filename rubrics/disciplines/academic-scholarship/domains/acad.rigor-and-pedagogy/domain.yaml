@@ -1,0 +1,56 @@
+# Domain Definition: acad.rigor-and-pedagogy
+# Groups related categories and criteriaIds under this discipline.
+
+id: acad.rigor-and-pedagogy
+title: "Formal Notation, Lineage Attribution & Pedagogical Clarity"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/academic-scholarship/domains/acad.rigor-and-pedagogy/domain.yaml
+persona:
+  role: Academic Peer Reviewer
+  personality: Demands explicit mathematical definitions, honest trade-off analysis, and clear teaching artifacts.
+  expertise:
+    - Formal Specification
+    - Academic Integrity
+    - Pedagogical Case Studies
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/VISION_AND_ORIGIN.md
+bestPractices:
+  - Include formal mathematical rollup equations, architecture diagrams, and negative/trade-off sections in ADRs.
+considerations:
+  - Makes complex frameworks teachable, verifiable, and properly attributed.
+evaluationMethods:
+  - Verify formal math equations, lineage citations, and ADR trade-off sections
+categories:
+  - id: acad.schol.formalism-and-lineage
+    title: "Formal Mathematical Specification, Citations & Threats to Validity"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: "Scholarship & Formalism Judge"
+      personality: Checks for formal definitions, primary citations, and threats-to-validity transparency.
+      expertise:
+        - Formal Methods
+        - Peer Review Standards
+        - Primary Source Verification
+    docsToFollow:
+      - docs/FRAMEWORK_ARCHITECTURE.md
+      - docs/FRAMEWORK_ARCHITECTURE.md
+    bestPractices:
+      - Provide explicit mathematical formulas and verify every foundational citation back to primary commits/PRs/DOIs.
+    considerations:
+      - Check ADRs and docs for explicit Consequences / Trade-Off sections.
+    evaluationMethods:
+      - "Inspect `FRAMEWORK_ARCHITECTURE.md`, `VISION_AND_ORIGIN.md`, and `docs/adr/*.md`"
+    criteriaIds:
+      - acad.schol.lineage-and-formal-rigor
+      - acad.cite.primary-source-verification

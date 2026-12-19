@@ -1,0 +1,31 @@
+{
+  "registrationSchemaVersion": "1.2.0",
+  "connectorId": "external-ticket-system-api",
+  "interfaceType": "rest-graphql-api",
+  "system": "github-issues-or-linear-or-jira",
+  "description": "Registers an external ticket/issue tracking system via REST or GraphQL API to score operational backlog health, ticket-to-PR traceability, and cycle time.",
+  "connection": {
+    "provider": "github-issues",
+    "endpointUrl": "https://api.github.com/repos/agent-habits/agentic-scorecard/issues",
+    "authEnvVar": "GITHUB_TOKEN",
+    "timeoutMs": 5000,
+    "offlineFallbackMode": "use-last-cached-or-skip"
+  },
+  "queryParameters": {
+    "state": "all",
+    "labels": ["governance", "rubric", "enhancement"],
+    "lookbackDays": 30
+  },
+  "criteriaMappings": [
+    {
+      "criterionId": "ai.ops.external-agent-and-pipeline-telemetry",
+      "metricExpression": "closedWithLinkedPrRatio >= 0.95 ? 10: closedWithLinkedPrRatio >= 0.80 ? 8: 5",
+      "evidenceTemplate": "External Ticket API ({provider}): {closedCount}/{totalCount} tickets closed with linked PRs and passing CI gates."
+    },
+    {
+      "criterionId": "habits.ops.system-outcomes-and-deferral-telemetry",
+      "metricExpression": "unapprovedIrreversibleActions === 0 ? 10: 3",
+      "evidenceTemplate": "Ticket & PR Escalation Audit: {deferredCount} high-impact changes properly deferred to human governor; 0 unauthorized merges."
+    }
+  ]
+}

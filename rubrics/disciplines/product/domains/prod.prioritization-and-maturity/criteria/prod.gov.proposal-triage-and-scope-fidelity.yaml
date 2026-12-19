@@ -1,0 +1,48 @@
+# Criterion Definition: prod.gov.proposal-triage-and-scope-fidelity
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: prod.gov.proposal-triage-and-scope-fidelity
+title: "Knowledge Preservation & Proposal Triage Fidelity"
+weight: 0.9
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:proposal-triage"
+origin: core
+sourceDoc: rubrics/disciplines/product/domains/prod.prioritization-and-maturity/criteria/prod.gov.proposal-triage-and-scope-fidelity.yaml
+component: knowledge-and-proposals
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Verifies structured Knowledge & Proposal Triage Ledger (`src/python/agentic_scorecard/knowledge.py`, `docs/KNOWLEDGE_AND_PROPOSALS_REGISTER.md`, `reports/proposals-ledger.json`) separating aligned fixes from human-review decisions."
+persona:
+  role: "Knowledge & Proposal Triage Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - "Proposal Triage (`AUTO_ACCEPTED_INLINE` vs `SURFACED_FOR_HUMAN_REVIEW`)"
+    - Anti-Scope-Creep
+docsToFollow:
+  - src/python/agentic_scorecard/knowledge.py
+  - docs/AGENT_HABITS_ALIGNMENT.md
+bestPractices:
+  - Record every AI/linter improvement suggestion persistently instead of letting valuable findings evaporate after a session.
+considerations:
+  - Only auto-accept proposals clearly inline with documented human directives; escalate ambiguous choices.
+evaluationMethods:
+  - "Inspect `knowledge.py`, `proposals-ledger.json`, and `test_12_knowledge_ledger_and_earned_autonomy`."
+slotAnchors:
+  msp: AI suggestions are noted briefly in PR descriptions.
+  benchmark: Persistent JSON/Markdown proposal ledger tracks open improvement items across runs.
+  aaa: "Structured Knowledge Base triaging every static/LLM finding into `AUTO_ACCEPTED_INLINE` vs `SURFACED_FOR_HUMAN_REVIEW` tied to Earned Autonomy."
+  low: LLMs silently rewrite product scope without logging or escalating proposals to the human governor.
+  high: "`docs/KNOWLEDGE_AND_PROPOSALS_REGISTER.md` + `reports/proposals-ledger.json` verified in Python unittest suite."
+industryStandards:
+  - Organizational Knowledge Management (KM)
+  - Human-in-the-Loop Proposal Triage
+  - Audit-Ready Scope Control
+improvementPlaybook:
+  - "Step 1: Capture every LLM or static audit suggestion into a structured proposals ledger"
+  - "Step 2: Triage low-risk aligned fixes automatically vs escalating architectural changes"
+  - "Step 3: Track accepted/rejected proposal resolution transparently in repo history"

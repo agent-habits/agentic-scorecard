@@ -1,0 +1,45 @@
+# Criterion Definition: devtool.docs.runnable-examples-and-changelog
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: devtool.docs.runnable-examples-and-changelog
+title: "Runnable Starter Recipes & Migration Guides"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:devtool.docs.runnable-examples-and-changelog"
+origin: extended
+sourceDoc: rubrics/disciplines/developer-tools-sdk/domains/devtool.docs-adoption/criteria/devtool.docs.runnable-examples-and-changelog.yaml
+persona:
+  role: Developer Experience Architect
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Developer Experience Architect
+    - Diataxis Framework
+docsToFollow:
+  - examples/README.md
+  - docs/wiki/05-Version-Schemas-and-Migration-Guide.md
+bestPractices:
+  - Multiple runnable recipes plus schema version migration guide exist.
+considerations:
+  - "Verify concrete evidence for runnable starter recipes & migration guides rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full runnable starter recipes & migration guides with strict evidence verification."
+slotAnchors:
+  msp: Starter example demonstrates core invocation clearly.
+  benchmark: Multiple runnable recipes plus schema version migration guide exist.
+  aaa: CI executes every documented recipe automatically across platforms.
+  low: Outdated copy-paste examples fail on current CLI or API versions.
+  high: Tested starter examples for minimal, full, and custom extension workflows.
+industryStandards:
+  - Diataxis Framework
+  - API Ergonomics
+improvementPlaybook:
+  - "Step 1: Keep runnable starter examples under examples/"
+  - "Step 2: Validate example configs against schemas in tests"

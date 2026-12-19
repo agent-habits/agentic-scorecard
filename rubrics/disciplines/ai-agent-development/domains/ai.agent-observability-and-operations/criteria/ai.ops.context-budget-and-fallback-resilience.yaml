@@ -1,0 +1,46 @@
+# Criterion Definition: ai.ops.context-budget-and-fallback-resilience
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: ai.ops.context-budget-and-fallback-resilience
+title: "Context Budgeting & Model Fallback Resilience"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: external-operational
+probeId: "probe:ai.ops.context-budget-and-fallback-resilience"
+origin: core
+sourceDoc: rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/criteria/ai.ops.context-budget-and-fallback-resilience.yaml
+persona:
+  role: AI Platform SRE
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - AI Platform SRE
+    - OWASP LLM Top 10
+docsToFollow:
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+  - docs/templates/operational/README.md
+bestPractices:
+  - Chunked scanning tracks dropped lines (0 drops) with graceful offline fallback.
+considerations:
+  - "Verify concrete evidence for context budgeting & model fallback resilience rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full context budgeting & model fallback resilience with strict evidence verification."
+slotAnchors:
+  msp: Model calls batch inputs instead of dumping unbounded repos into prompts.
+  benchmark: Chunked scanning tracks dropped lines (0 drops) with graceful offline fallback.
+  aaa: Dynamic VRAM-aware model routing with automated retry, cache reuse, and SLA telemetry.
+  low: Oversized prompts truncate files silently with zero error reporting.
+  high: Chunked full-content coverage with SHA-256 cache reuse and fallback telemetry.
+industryStandards:
+  - OWASP LLM Top 10
+  - Production LLM Ops
+improvementPlaybook:
+  - "Step 1: Chunk large files cleanly with overlap rather than truncating"
+  - "Step 2: Log chunk counts, cache hits, and dropped-line verdicts"
+operationalNote: "Operational runtime behavior: live token latency, retry rate, and fallback frequency require external inference telemetry."

@@ -1,0 +1,49 @@
+# Domain Definition: devtool.diagnostics-and-lifecycle
+# Groups related categories and criteriaIds under this discipline.
+
+id: devtool.diagnostics-and-lifecycle
+title: "Diagnostics, Errors & Deprecation Lifecycle"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/developer-tools-sdk/domains/devtool.diagnostics-and-lifecycle/domain.yaml
+persona:
+  role: SDK Maintainer Lead
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Diagnostics, Errors & Deprecation Lifecycle"
+    - Governance Verification
+docsToFollow:
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+  - docs/wiki/05-Version-Schemas-and-Migration-Guide.md
+bestPractices:
+  - "Maintain verifiable standards across diagnostics, errors & deprecation lifecycle."
+considerations:
+  - Balance depth and maintainability inside devtool.diagnostics-and-lifecycle.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: devtool.diag.lifecycle
+    title: "Diagnostics, Errors & Deprecation Lifecycle"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: SDK Maintainer Lead
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Diagnostics, Errors & Deprecation Lifecycle"
+    docsToFollow:
+      - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+      - docs/wiki/05-Version-Schemas-and-Migration-Guide.md
+    bestPractices:
+      - "Verify every criterion in diagnostics, errors & deprecation lifecycle."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - devtool.diag.actionable-errors-and-debug-traces
+      - devtool.life.deprecation-and-migration-guides

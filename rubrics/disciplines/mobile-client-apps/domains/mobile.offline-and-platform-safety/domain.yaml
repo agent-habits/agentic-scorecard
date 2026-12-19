@@ -1,0 +1,47 @@
+# Domain Definition: mobile.offline-and-platform-safety
+# Groups related categories and criteriaIds under this discipline.
+
+id: mobile.offline-and-platform-safety
+title: "Offline Resilience & Secure Storage"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/mobile-client-apps/domains/mobile.offline-and-platform-safety/domain.yaml
+persona:
+  role: Mobile Security Engineer
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Offline Resilience & Secure Storage"
+    - Governance Verification
+docsToFollow:
+  - SECURITY.md
+bestPractices:
+  - "Maintain verifiable standards across offline resilience & secure storage."
+considerations:
+  - Balance depth and maintainability inside mobile.offline-and-platform-safety.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: mobile.resil.safety
+    title: "Offline Resilience & Secure Storage"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Mobile Security Engineer
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Offline Resilience & Secure Storage"
+    docsToFollow:
+      - SECURITY.md
+    bestPractices:
+      - "Verify every criterion in offline resilience & secure storage."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - mobile.resil.offline-first-and-graceful-sync
+      - mobile.sec.permissions-and-secure-storage

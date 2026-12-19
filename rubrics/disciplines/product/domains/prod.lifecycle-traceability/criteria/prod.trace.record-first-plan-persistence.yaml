@@ -1,0 +1,50 @@
+# Criterion Definition: prod.trace.record-first-plan-persistence
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: prod.trace.record-first-plan-persistence
+title: "Record-First Session Resilience & Stored Plan Artifacts"
+weight: 0.9
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:record-first-plans"
+origin: core
+sourceDoc: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.record-first-plan-persistence.yaml
+component: session-resilience
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies `docs/FRAMEWORK_ARCHITECTURE.md` stored plans exist and `AGENTS.md` enforces record-first before operating."
+  comprehensive: "Audits complete 1-to-1 coverage of stored `PLAN-XX` markdown files against `PROMPT-XX` entries, commit-first protocol, and evaluation plan-locks."
+persona:
+  role: "Continuity & Session Resilience Auditor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Record-First Protocol
+    - Stored Execution Plans
+    - Crash Recovery
+docsToFollow:
+  - AGENTS.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Write instructions, ADRs, and plans to repo Markdown and commit before writing implementation code.
+considerations:
+  - Protects complex multi-hour engineering work against context truncation or network drops.
+evaluationMethods:
+  - "Inspect `docs/FRAMEWORK_ARCHITECTURE.md` completeness and structural discipline tests."
+slotAnchors:
+  msp: High-level design notes saved before large changes.
+  benchmark: "Stored `docs/FRAMEWORK_ARCHITECTURE.md` files paired with ADRs for each initiative."
+  aaa: "Strict record-first protocol enforced across `AGENTS.md`, `docs/FRAMEWORK_ARCHITECTURE.md`, git commit checkpoints, and SHA-verified evaluation plan-locks."
+  low: Multi-file refactors started directly in code with plans trapped only inside ephemeral chat history.
+  high: "Verbatim prompt + ADR + `PLAN-XX` committed to git prior to writing implementation code."
+industryStandards:
+  - Record-First Engineering Discipline
+  - Crash-Resilient State Persistence
+  - Auditable AI Session Hand-Offs
+improvementPlaybook:
+  - "Step 1: Persist verbatim prompts and active plans in git-tracked files before editing code"
+  - "Step 2: Record intermediate checkpoints on multi-step backlogs"
+  - "Step 3: Keep living plans compact and prune completed ones after landing commits"

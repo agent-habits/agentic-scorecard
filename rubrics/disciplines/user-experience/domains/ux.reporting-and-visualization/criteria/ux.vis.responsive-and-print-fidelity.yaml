@@ -1,0 +1,45 @@
+# Criterion Definition: ux.vis.responsive-and-print-fidelity
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: ux.vis.responsive-and-print-fidelity
+title: "Responsive Layout & Print/PDF Report Fidelity"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ux.vis.responsive-and-print-fidelity"
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.responsive-and-print-fidelity.yaml
+persona:
+  role: UI/UX Design Engineer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - UI/UX Design Engineer
+    - Responsive Web Design
+docsToFollow:
+  - docs/BRAND_IDENTITY.md
+  - src/portal/README.md
+bestPractices:
+  - Zero horizontal overflow on desktop and mobile viewports plus print stylesheet.
+considerations:
+  - "Verify concrete evidence for responsive layout & print/pdf report fidelity rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full responsive layout & print/pdf report fidelity with strict evidence verification."
+slotAnchors:
+  msp: Reports render cleanly on standard desktop widths without severe clipping.
+  benchmark: Zero horizontal overflow on desktop and mobile viewports plus print stylesheet.
+  aaa: Automated headless browser viewport checks and PDF export fidelity audits.
+  low: Broken tables overflow viewport and print views lose content.
+  high: "Verified 1440px desktop and 390px mobile zero-overflow with @media print CSS."
+industryStandards:
+  - Responsive Web Design
+  - Print Stylesheet Accessibility
+improvementPlaybook:
+  - "Step 1: Add responsive overflow tests at 390px and 1440px"
+  - "Step 2: Verify @media print expands collapsible sections"

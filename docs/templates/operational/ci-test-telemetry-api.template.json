@@ -1,0 +1,26 @@
+{
+  "registrationSchemaVersion": "1.2.0",
+  "connectorId": "external-ci-and-test-telemetry-api",
+  "interfaceType": "ci-telemetry-api",
+  "system": "github-actions-or-playwright-cloud-or-testrail",
+  "description": "Registers an external CI/CD or test management system to evaluate longitudinal build reliability, flake rates, and E2E pass percentages.",
+  "connection": {
+    "provider": "github-actions",
+    "endpointUrl": "https://api.github.com/repos/agent-habits/agentic-scorecard/actions/runs",
+    "authEnvVar": "GITHUB_TOKEN",
+    "timeoutMs": 5000,
+    "offlineFallbackMode": "use-last-cached-or-skip"
+  },
+  "slaThresholds": {
+    "minPassRatePercent": 98.0,
+    "maxFlakeRatePercent": 0.5,
+    "maxMeanDurationSeconds": 120
+  },
+  "criteriaMappings": [
+    {
+      "criterionId": "ai.ops.external-agent-and-pipeline-telemetry",
+      "metricExpression": "passRatePercent >= 98 && flakeRatePercent <= 0.5 ? 10: 7",
+      "evidenceTemplate": "External CI Telemetry ({provider}): {passRatePercent}% pass rate, {flakeRatePercent}% flake rate across last {runsAnalyzed} workflow runs."
+    }
+  ]
+}

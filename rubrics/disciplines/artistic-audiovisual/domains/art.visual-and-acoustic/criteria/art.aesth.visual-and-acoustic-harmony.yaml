@@ -1,0 +1,50 @@
+# Criterion Definition: art.aesth.visual-and-acoustic-harmony
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: art.aesth.visual-and-acoustic-harmony
+title: "Visual Palette Harmony, Design Tokens & Asset Spec Integrity"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.visual-and-acoustic-harmony.yaml
+component: extended-art
+tierEvaluation:
+  lite: "Verifies cohesive visual assets (`docs/assets/logo.svg`, badge SVGs) and legible color styling exist cleanly."
+  standard: Verifies semantic design tokens across dashboards/sites and crisp vector aspect-ratio integrity.
+  comprehensive: Audits full multi-mode palette contrast, zero-broken-asset guarantees, vector print bleed specs, and aesthetic polish.
+persona:
+  role: "Principal Art & Visual Critic"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Color Harmony
+    - Vector Aesthetics
+    - Design Tokens
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Enforce unified CSS custom properties, vector SVG precision, and crisp visual hierarchy.
+considerations:
+  - "Selectable via `--disciplines artistic-audiovisual`."
+evaluationMethods:
+  - Verify design token architecture and visual presentation artifacts.
+slotAnchors:
+  msp: Consistent color palette and legible typography with zero missing image assets.
+  benchmark: Unified CSS design tokens, crisp vector graphics, and responsive visual polish.
+  aaa: Masterwork visual hierarchy, dynamic lighting/shader depth, 300-DPI vector/print fidelity, and pitch-randomized audio cues.
+  low: Garish unstyled HTML elements with clashing neon colors and broken asset links.
+  high: Cohesive CSS tokens, crisp SVG logo/badges, and bespoke cartographic/card mockups.
+industryStandards:
+  - W3C Design Tokens Format
+  - Dieter Rams Ten Principles of Good Design
+  - "SVG Vector Geometry & Asset Hygiene"
+improvementPlaybook:
+  - "Step 1: Centralize colors, spacing, and typography inside semantic CSS custom properties"
+  - "Step 2: Replace raster placeholders with crisp vector SVGs and clean aspect locks"
+  - "Step 3: Verify consistent dark/light theme hierarchy across every UI surface"

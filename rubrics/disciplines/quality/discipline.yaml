@@ -1,0 +1,53 @@
+# Discipline Definition: quality
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: quality
+title: "Quality, Testing & Verification"
+weight: 1.5
+scope: core
+origin: core
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/quality/discipline.yaml
+persona:
+  role: "VP of Quality Engineering & Verification Systems"
+  personality: Skeptical of untested claims; demands fast, deterministic, automated proof across positive, negative, and chaotic inputs.
+  expertise:
+    - Zero-Flake Test Harnesses
+    - Drift Detection
+    - Mathematical Invariant Testing
+    - Seeded Chaos Fuzzing
+    - Static AST Analysis
+docsToFollow:
+  - AGENTS.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Every core module must have dedicated unit and negative test coverage.
+  - Automated drift checks must verify version, preset, and plan-lock synchronization.
+  - Static analyzers and AST complexity linters must run deterministically in CI.
+considerations:
+  - Tests must run fast (< 3 seconds) so agents and developers run them before every commit.
+evaluationMethods:
+  - "Automated Python & Node test suite execution"
+  - "Drift & plan-lock validator execution"
+  - "AST complexity & cycle analyzer inspection"
+industryStandards:
+  - ISTQB Test Pyramid
+  - IEEE 829 / Testing Standards
+  - Hypothesis Property-Based Testing
+  - McCabe Cyclomatic Complexity
+improvementPlaybook:
+  - "Step 1: Cover every core invariant with fast deterministic unit tests"
+  - "Step 2: Add negative boundary & seeded fuzz tests"
+  - "Step 3: Enforce drift/lint gates on every PR"
+actionItemTemplates:
+  - "[P0] Add seeded property/fuzz assertions in `tests/`"
+  - "[P1] Fail CI on lint/AST/drift regressions"
+agentInstructions: Identify untested failure paths, missing negative assertions, or slow/flaky steps and propose concrete test cases.
+domainIds:
+  - qual.automated-testing
+  - qual.drift-and-synchronization
+  - qual.simulation-and-chaos
+  - qual.static-analysis-and-types

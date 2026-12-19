@@ -1,0 +1,50 @@
+# Criterion Definition: ai.gov.human-led-prompt-traceability
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: ai.gov.human-led-prompt-traceability
+title: "Human-Led Verbatim Prompt Ledger & Decision Traceability (`PROMPT -> ADR -> PM`)"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ai-human-prompt-traceability"
+origin: core
+sourceDoc: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.human-led-prompt-traceability.yaml
+component: prompt-ledger-traceability
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies `VISION_AND_ORIGIN.md`, `FRAMEWORK_ARCHITECTURE.md`, and `VISION_AND_ORIGIN.md` stay synchronized."
+  comprehensive: Audits unbroken CI-verified tracing from verbatim human prompts through every ADR, Initiative, Epic, Story, Task, and stored Execution Plan.
+persona:
+  role: Human-Above-the-Loop Traceability Steward
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Human-Led Governance
+    - Prompt Ledgers
+    - "ADR & PM Lineage"
+docsToFollow:
+  - docs/VISION_AND_ORIGIN.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Record every human instruction verbatim and trace it to ADRs, Initiatives, Epics, Stories, and Tasks.
+considerations:
+  - Prevents unrequested agent drift and preserves complete decision accountability (Habit 7).
+evaluationMethods:
+  - "Verify `VISION_AND_ORIGIN.md`, `FRAMEWORK_ARCHITECTURE.md`, and `structural-discipline.test.mjs`."
+slotAnchors:
+  msp: Human requirements are summarized in README or issue descriptions.
+  benchmark: ADRs and backlog items document major architectural choices cleanly.
+  aaa: "Verbatim `VISION_AND_ORIGIN.md` tracing every human prompt to ADRs, PM hierarchy, stored plans, and git pre-commit hook verification."
+  low: Agents invent features autonomously with zero record of what the human governor actually asked for.
+  high: "`docs/VISION_AND_ORIGIN.md` + `docs/FRAMEWORK_ARCHITECTURE.md` verified by CI structural-discipline tests."
+industryStandards:
+  - Intent-to-Code Traceability
+  - Human-Above-the-Loop Audit Trails
+  - Git-Preserved Governance Ledgers
+improvementPlaybook:
+  - "Step 1: Capture every human directive verbatim before translating into engineering plans"
+  - "Step 2: Cross-link prompts -> ADRs -> backlog epics cleanly"
+  - "Step 3: Verify traceability integrity via structural tests and clean shard pruning"

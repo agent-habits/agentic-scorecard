@@ -1,0 +1,44 @@
+# Criterion Definition: game.prog.onboarding-and-difficulty-curve
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: game.prog.onboarding-and-difficulty-curve
+title: "Onboarding Clarity & Difficulty Curve Pacing"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:game.prog.onboarding-and-difficulty-curve"
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.prog.onboarding-and-difficulty-curve.yaml
+persona:
+  role: Game Experience Designer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Game Experience Designer
+    - Flow Theory
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Structured difficulty curve balances challenge, skill ramp, and recovery.
+considerations:
+  - "Verify concrete evidence for onboarding clarity & difficulty curve pacing rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full onboarding clarity & difficulty curve pacing with strict evidence verification."
+slotAnchors:
+  msp: Core rules are introduced progressively rather than all at once.
+  benchmark: Structured difficulty curve balances challenge, skill ramp, and recovery.
+  aaa: Telemetry-calibrated progression keeps frustration and boredom minimal.
+  low: Difficulty spikes abruptly without introducing mechanics safely.
+  high: Gradual safe-space onboarding followed by fair escalating challenges.
+industryStandards:
+  - Flow Theory
+  - Progressive Disclosure
+improvementPlaybook:
+  - "Step 1: Document intended mechanic introduction order"
+  - "Step 2: Validate difficulty curve via automated or human playtests"

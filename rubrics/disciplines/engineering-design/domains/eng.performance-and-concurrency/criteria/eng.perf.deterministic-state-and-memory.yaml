@@ -1,0 +1,49 @@
+# Criterion Definition: eng.perf.deterministic-state-and-memory
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: eng.perf.deterministic-state-and-memory
+title: "Bounded Payloads, Memory Discipline & Repeatability"
+weight: 0.9
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:perf-memory-determinism"
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.performance-and-concurrency/criteria/eng.perf.deterministic-state-and-memory.yaml
+component: history-and-state
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: Verifies deduplicated history snapshots, capped byte sizes on batch/report payloads, and zero timestamp noise inside deterministic digest calculations.
+persona:
+  role: "Determinism & Memory Discipline Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - History Deduplication
+    - Bounded Buffers
+    - Cryptographic Reproducibility
+docsToFollow:
+  - src/node/core/trend-analyzer.mjs
+  - src/python/agentic_scorecard/rubric_compiler.py
+bestPractices:
+  - Deduplicate identical consecutive snapshots and cap file chunk reads during LLM batch planning.
+considerations:
+  - Deterministic hashes must ignore wall-clock timestamps when auditing plan locks.
+evaluationMethods:
+  - Verify deduplication logic and max-byte/char caps on file scanners and ledgers.
+slotAnchors:
+  msp: Tool does not crash with out-of-memory errors on normal repositories.
+  benchmark: History ledgers deduplicate unchanged runs and binary/vendor directories are skipped.
+  aaa: Explicit per-file and per-batch byte ceilings, ignored-dir pruning, deduplicated trend ledgers, and bit-deterministic plan-lock digests.
+  low: "Reading `node_modules` binaries into memory or appending duplicate 1MB history entries on every run."
+  high: "`IGNORED_DIRS` pruning, bounded `max_batch_chars`, and deterministic `sha256` source manifests."
+industryStandards:
+  - "Deterministic Concurrency & Memory Bounds"
+  - Bounded Stream Processing
+  - Content-Addressable Hashing
+improvementPlaybook:
+  - "Step 1: Exclude build/vendor directories early during traversal"
+  - "Step 2: Cap chunk sizes and batch payloads with explicit byte ceilings"
+  - "Step 3: Sort all directory walks and keys deterministically before hashing"

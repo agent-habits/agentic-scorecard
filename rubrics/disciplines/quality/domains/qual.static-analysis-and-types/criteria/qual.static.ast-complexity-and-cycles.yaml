@@ -1,0 +1,49 @@
+# Criterion Definition: qual.static.ast-complexity-and-cycles
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: qual.static.ast-complexity-and-cycles
+title: "Native AST Cyclomatic Complexity & Import-Cycle Hygiene"
+weight: 0.9
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ast-complexity-and-cycles"
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.static-analysis-and-types/criteria/qual.static.ast-complexity-and-cycles.yaml
+component: structural-ast-linter
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Runs pure-Python `ast.walk` McCabe cyclomatic complexity and module dependency cycle detection across `src/python/agentic_scorecard/`, penalizing overly branchy functions (> 20 complexity) honestly."
+persona:
+  role: "AST Complexity & Architecture Graph Auditor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - McCabe Cyclomatic Complexity
+    - Directed Acyclic Module Graphs
+    - AST Static Analysis
+docsToFollow:
+  - src/python/agentic_scorecard/structural_linter.py
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Maintain 0 circular imports across internal modules and refactor functions exceeding complexity 20.
+considerations:
+  - Surface empirical high-complexity hotspots rather than raising limits artificially.
+evaluationMethods:
+  - "Run `analyze_python_complexity_and_cycles()` and inspect cycle and complexity findings."
+slotAnchors:
+  msp: "Syntax-valid AST with zero dynamic `eval()`/`exec()` or bare `except:` blocks."
+  benchmark: Zero circular module imports and automated AST cyclomatic complexity reporting in CI.
+  aaa: "Zero module import cycles AND 100% of Python and JS/TS functions bounded at <= 20 McCabe cyclomatic complexity with ESM graph parity."
+  low: Tangled circular imports and 200-branch monolith functions undetected by line-count checks.
+  high: Zero Python module import cycles + per-function AST complexity metrics identifying refactoring targets cleanly.
+industryStandards:
+  - McCabe Cyclomatic Complexity Thresholds
+  - Martin Acyclic Dependencies Principle (ADP)
+  - Native AST Control-Flow Inspection
+improvementPlaybook:
+  - "Step 1: Build directed module import graph via `ast.parse` and assert 0 cycles"
+  - "Step 2: Measure branch count per function and flag hotspots > complexity 15"
+  - "Step 3: Refactor high-complexity hubs into cohesive helper functions"

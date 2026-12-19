@@ -1,0 +1,46 @@
+# Criterion Definition: cs.docs.cli-and-api-reference-accuracy
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: cs.docs.cli-and-api-reference-accuracy
+title: "CLI & API Reference Accuracy"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:cs.docs.cli-and-api-reference-accuracy"
+origin: core
+sourceDoc: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.cli-and-api-reference-accuracy.yaml
+persona:
+  role: Developer Education Lead
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Developer Education Lead
+    - Diataxis Framework
+docsToFollow:
+  - README.md
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+bestPractices:
+  - CLI flags, config options, and package status accurately match repository code.
+considerations:
+  - "Verify concrete evidence for cli & api reference accuracy rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Audits baseline cli & api reference accuracy."
+  comprehensive: "Audits full cli & api reference accuracy with strict evidence verification."
+slotAnchors:
+  msp: README quickstart commands run cleanly without broken file paths.
+  benchmark: CLI flags, config options, and package status accurately match repository code.
+  aaa: Automated doc-command smoke tests execute README snippets in CI.
+  low: Docs advertise nonexistent script paths or unpublished install commands.
+  high: Every documented command matches live CLI flags and clearly labels Coming Soon items.
+industryStandards:
+  - Diataxis Framework
+  - Executable Documentation
+improvementPlaybook:
+  - "Step 1: Audit README and site snippets against actual CLI entrypoints"
+  - "Step 2: Mark unpublished package registries explicitly as Coming Soon"

@@ -1,0 +1,53 @@
+# Domain Definition: sci.reproducibility-and-empiricism
+# Groups related categories and criteriaIds under this discipline.
+
+id: sci.reproducibility-and-empiricism
+title: "Deterministic Reproducibility & Falsifiable Empiricism"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/scientific-methodology/domains/sci.reproducibility-and-empiricism/domain.yaml
+persona:
+  role: Empirical Reproducibility Auditor
+  personality: Rejects unrepeatable benchmarks and cherry-picked anecdotal runs.
+  expertise:
+    - Artifact Evaluation
+    - Monte Carlo Convergence
+    - Seeded Determinism
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Record exact parameters, seeds, and environment versions in every generated report.
+considerations:
+  - "Ensure evaluation probes are 100% deterministic across repeated runs."
+evaluationMethods:
+  - Verify deterministic report generation and invariant assertions
+categories:
+  - id: sci.repro.deterministic-artifacts
+    title: "1-Command Artifact Reproducibility & Empirical Grounding"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: Scientific Artifact Evaluator
+      personality: Verifies that running the experiment script yields bit-identical or statistically invariant results.
+      expertise:
+        - Deterministic Pipelines
+        - Empirical Measurement
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - Separate ground-truth empirical measurements from subjective interpretation.
+    considerations:
+      - Enforce Adversarial Meta-Scoring to falsify weak claims.
+    evaluationMethods:
+      - Verify deterministic probe execution and adversarial falsification checks
+    criteriaIds:
+      - sci.repro.empirical-reproducibility
+      - sci.repro.environment-pinning-and-seed-control

@@ -1,0 +1,51 @@
+# Criterion Definition: eng.solid.srp.file-cohesion
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: eng.solid.srp.file-cohesion
+title: "File Cohesion & Single Responsibility Bounds"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: true
+minRequiredScore: 8.0
+evidenceSource: internal-repo
+probeId: "probe:srp-file-bounds"
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
+component: core-engine-and-presets
+tierEvaluation:
+  lite: Fast physical line-count scan confirming zero source files exceed 600 lines and core modules stay concise.
+  standard: Physical line-count scan plus scoped module ceiling check (<= 320 core / <= 350 general) across python/, src/, and bin/.
+  comprehensive: Full module cohesion audit combining line ceilings, pure-Python AST function cyclomatic complexity, and module import-cycle checks.
+persona:
+  role: "SRP & File Size Inspector"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Single Responsibility Principle
+    - Code Cohesion
+    - Cyclomatic Complexity
+docsToFollow:
+  - AGENTS.md
+  - agentic-scorecard.config.json
+bestPractices:
+  - Target <= 320 lines for core engines and <= 350 lines repo-wide; hard ceiling 600 lines.
+considerations:
+  - Exclude vendored/ignored directories and generated JSON presets from executable line ceilings.
+evaluationMethods:
+  - Deterministic line count and AST complexity scan across all executable source files.
+slotAnchors:
+  msp: All executable source files are under 600 lines with clear module boundaries and zero multi-thousand-line monoliths.
+  benchmark: "90%+ of source files are under 350 lines with cohesive, single-purpose exports and documented module scopes."
+  aaa: "100% of executable source files in python/, src/, and bin/ obey scoped line ceilings (<= 320 core / <= 350 general), zero import cycles, and bounded AST cyclomatic complexity across all functions."
+  low: A 1,800-line monolithic engine file mixing UI, storage, probes, and math.
+  high: Modular src/python/agentic_scorecard/ and src/node/core/ files cleanly decomposed by responsibility with automated structural lint enforcement.
+industryStandards:
+  - Robert C. Martin Clean Architecture (SRP)
+  - POSIX Single-Concern Module Sizing
+  - "PEP 8 & ES Module Modularity"
+improvementPlaybook:
+  - "Step 1: Audit files > 320 lines using structural AST line counters"
+  - "Step 2: Extract distinct parsing/transport/rendering concerns into focused modules"
+  - "Step 3: Enforce strict PR line ceilings via automated lint checks"

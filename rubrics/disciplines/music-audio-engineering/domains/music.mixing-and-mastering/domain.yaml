@@ -1,0 +1,47 @@
+# Domain Definition: music.mixing-and-mastering
+# Groups related categories and criteriaIds under this discipline.
+
+id: music.mixing-and-mastering
+title: "Loudness, Headroom & Translation"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/music-audio-engineering/domains/music.mixing-and-mastering/domain.yaml
+persona:
+  role: Mastering Engineer
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Loudness, Headroom & Translation"
+    - Governance Verification
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Maintain verifiable standards across loudness, headroom & translation."
+considerations:
+  - Balance depth and maintainability inside music.mixing-and-mastering.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: music.mix.mastering
+    title: "Loudness, Headroom & Translation"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Mastering Engineer
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Loudness, Headroom & Translation"
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Verify every criterion in loudness, headroom & translation."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - music.mix.loudness-lufs-and-headroom
+      - music.mix.phase-coherence-and-mono-compatibility

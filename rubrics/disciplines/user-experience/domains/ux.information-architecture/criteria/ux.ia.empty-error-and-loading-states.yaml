@@ -1,0 +1,45 @@
+# Criterion Definition: ux.ia.empty-error-and-loading-states
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: ux.ia.empty-error-and-loading-states
+title: "Clear Empty, Error & Loading States"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ux.ia.empty-error-and-loading-states"
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.empty-error-and-loading-states.yaml
+persona:
+  role: Product UX Designer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Product UX Designer
+    - Nielsen Usability Heuristics
+docsToFollow:
+  - src/portal/README.md
+  - docs/BRAND_IDENTITY.md
+bestPractices:
+  - Contextual empty-state guidance, inline error toasts, and loading feedback.
+considerations:
+  - "Verify concrete evidence for clear empty, error & loading states rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full clear empty, error & loading states with strict evidence verification."
+slotAnchors:
+  msp: Empty tables or failed API fetches display readable fallback text.
+  benchmark: Contextual empty-state guidance, inline error toasts, and loading feedback.
+  aaa: Every async panel handles timeout, offline, retry, and empty data seamlessly.
+  low: Blank white panels or uncaught TypeErrors on missing filter matches.
+  high: Zero-exception filtering with clear empty/error states and retry affordances.
+industryStandards:
+  - Nielsen Usability Heuristics
+  - Defensive UI Design
+improvementPlaybook:
+  - "Step 1: Render helpful empty-state messaging when result lists are empty"
+  - "Step 2: Catch fetch errors into user-visible toast alerts"

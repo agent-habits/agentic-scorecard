@@ -1,0 +1,54 @@
+# Domain Definition: habits.h3-explicit-constraints
+# Groups related categories and criteriaIds under this discipline.
+
+id: habits.h3-explicit-constraints
+title: "Habit 3: Explicit Constraints"
+habitNumber: 3
+habitDefinition: Effective agents operate under clearly defined permissions, limitations, and escalation paths built directly into the interface rather than left implicit.
+habitUrl: "https://agent-habits.github.io/habits/habit-3/"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/domain.yaml
+persona:
+  role: "Habit 3 Governance & Alignment Assessor"
+  personality: Governance-first and evidence-bound against Agent Habits principles.
+  expertise:
+    - "Habit 3: Explicit Constraints"
+    - Agent Habits Framework
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - AGENTS.md
+  - "https://agent-habits.github.io/habits/habit-3/"
+bestPractices:
+  - Effective agents operate under clearly defined permissions, limitations, and escalation paths built directly into the interface rather than left implicit.
+considerations:
+  - Combines static repository controls with operational observability where applicable.
+evaluationMethods:
+  - "Inspect repository artifacts & operational telemetry alignment"
+categories:
+  - id: habits.cat.h3-explicit-constraints
+    title: "Habit 3: Explicit Constraints"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Habit 3 Category Judge
+      personality: Unsparing and constructive.
+      expertise:
+        - "Habit 3: Explicit Constraints"
+    docsToFollow:
+      - docs/AGENT_HABITS_ALIGNMENT.md
+    bestPractices:
+      - Effective agents operate under clearly defined permissions, limitations, and escalation paths built directly into the interface rather than left implicit.
+    considerations:
+      - Verify concrete controls, not aspirational prose.
+    evaluationMethods:
+      - "Deterministic probe & operational attestation"
+    criteriaIds:
+      - habits.h3.explicit-permission-boundaries
+      - habits.h3.escalation-path-enforcement

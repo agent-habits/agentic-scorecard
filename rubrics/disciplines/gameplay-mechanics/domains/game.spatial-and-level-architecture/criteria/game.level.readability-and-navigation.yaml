@@ -1,0 +1,44 @@
+# Criterion Definition: game.level.readability-and-navigation
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: game.level.readability-and-navigation
+title: "Spatial Readability, Sightlines & Signposting"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:game.level.readability-and-navigation"
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.readability-and-navigation.yaml
+persona:
+  role: Level Design Director
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Level Design Director
+    - Level Design Principles
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Consistent visual affordances, sightlines, and safe onboarding teaching spaces.
+considerations:
+  - "Verify concrete evidence for spatial readability, sightlines & signposting rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full spatial readability, sightlines & signposting with strict evidence verification."
+slotAnchors:
+  msp: Players can distinguish playable paths from hazards and goals.
+  benchmark: Consistent visual affordances, sightlines, and safe onboarding teaching spaces.
+  aaa: Playtest telemetry confirms zero navigation dead-ends or unintended skips.
+  low: Confusing clutter hides exits and causes frustrating blind guesses.
+  high: Clear figure-ground separation and diegetic spatial affordances.
+industryStandards:
+  - Level Design Principles
+  - MDA Framework
+improvementPlaybook:
+  - "Step 1: Audit contrast between interactive surfaces and backgrounds"
+  - "Step 2: Test first-time player navigation without verbal hints"

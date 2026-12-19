@@ -1,0 +1,51 @@
+# Criterion Definition: ai.eval.adversarial-anti-inflation-calibration
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: ai.eval.adversarial-anti-inflation-calibration
+title: "Adversarial Meta-Scoring & Anti-Inflation Calibration Engine"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ai-adversarial-calibration"
+origin: core
+sourceDoc: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.eval.adversarial-anti-inflation-calibration.yaml
+component: adversarial-auditor
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies `adversarial-auditor` rejects unsubstantiated high claims (`evidence == []` or omitted detractors/nextSteps below `9.5`)."
+  comprehensive: "Audits dual-layer anti-inflation calibration: deterministic score caps + live Adversarial Prosecutor cross-examination (`gemma4:latest` challenging `llama3.2:latest` in `live_pipeline.py`)."
+persona:
+  role: Adversarial Calibration Auditor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Anti-Inflation Rubrics
+    - Evidence Verification
+    - Score Capping Rules
+docsToFollow:
+  - src/node/core/adversarial-auditor.mjs
+  - src/python/agentic_scorecard/engine.py
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Require verifiable file paths/metrics plus explicit detractors and nextSteps for every non-perfect criterion.
+considerations:
+  - "Prevents optimistic LLM sycophancy (\"everything is 9.8/10!\")."
+evaluationMethods:
+  - "Inspect `auditCriterionEvaluation` / `audit_criterion_evaluation` and live prosecutor verdicts."
+slotAnchors:
+  msp: Rubric defines 1-to-10 score anchors in documentation.
+  benchmark: Deterministic adversarial auditor flags omitted detractors and caps unverified claims automatically.
+  aaa: Multi-layer anti-inflation calibration combining empirical probes, deterministic evidence auditor, and multi-model Adversarial Prosecutor challenges backed by golden calibration datasets.
+  low: LLM judge assigns 9.8/10 with zero evidence citations and zero detractors.
+  high: "Dual-layer cross-examination where `gemma4` challenges `llama3.2` inflated claims and deterministic auditor caps ungrounded scores."
+industryStandards:
+  - "LLM-as-a-Judge Debiasing & Calibration (Zheng et al.)"
+  - Adversarial Constitutional Cross-Examination
+  - Anti-Inflation Hard Caps
+improvementPlaybook:
+  - "Step 1: Require explicit file paths and line/metric citations on every LLM judgment"
+  - "Step 2: Penalize unsupported claims automatically via deterministic adversarial checks"
+  - "Step 3: Run a skeptical prosecutor pass challenging overly generous primary scores"

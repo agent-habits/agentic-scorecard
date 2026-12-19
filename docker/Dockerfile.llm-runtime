@@ -1,0 +1,7 @@
+FROM ollama/ollama:latest
+
+COPY docker/llm-entrypoint.sh /usr/local/bin/llm-entrypoint.sh
+RUN chmod +x /usr/local/bin/llm-entrypoint.sh
+
+EXPOSE 11434
+ENTRYPOINT ["/usr/local/bin/llm-entrypoint.sh"]

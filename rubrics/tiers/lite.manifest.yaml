@@ -1,0 +1,31 @@
+# Tier Manifest: lite
+# Auto-generated from rubrics/disciplines/**/*.yaml — run --compile-rubrics to refresh.
+
+id: agent-habits-lite
+name: Agent Habits Lite Governance Rubric
+profile: lite
+schemaVersion: 1.2.0
+version: 1.0.0
+rubricFingerprint: f1e64ff4058794b32c9d580c8ead3087d610407d0eb82e03774a644be17b8b52
+disciplineIds:
+  - engineering-design
+  - quality
+  - reliability
+  - user-experience
+  - product
+  - financial
+  - customer-success
+  - ai-agent-development
+  - agent-habits
+disciplineCount: 9
+criteriaCount: 9
+criteriaPaths:
+  - rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
+  - rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.suite-completeness.yaml
+  - rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.boundary-and-secret-hygiene.yaml
+  - rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cli-workflow-ergonomics.yaml
+  - rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.vision-and-seven-habits.yaml
+  - rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.lightweight-profile-availability.yaml
+  - rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.pioneer-case-studies.yaml
+  - rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.agent-instructions-and-skills.yaml
+  - rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.cfg.bounded-role-and-explicit-constraints.yaml

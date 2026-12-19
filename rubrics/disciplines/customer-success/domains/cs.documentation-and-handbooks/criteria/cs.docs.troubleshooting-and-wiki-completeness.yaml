@@ -1,0 +1,51 @@
+# Criterion Definition: cs.docs.troubleshooting-and-wiki-completeness
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: cs.docs.troubleshooting-and-wiki-completeness
+title: "Multi-Page Wiki Suite, Static Site Portal & Download Bundles"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:cs-wiki-and-portal"
+origin: core
+sourceDoc: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.troubleshooting-and-wiki-completeness.yaml
+component: docs-and-site
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies `docs/wiki/` guide suite, `docs/site/index.html`, and downloadable instruction bundles in `docs/site/downloads/`."
+  comprehensive: Audits wiki breadth, troubleshooting coverage, synchronized Agent Habits badges, and live src/portal/artifact freshness.
+persona:
+  role: Adopter Documentation Assessor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Wiki Suites
+    - Static Portals
+    - Bundle Distribution
+docsToFollow:
+  - docs/wiki/Home.md
+  - docs/site/index.html
+  - docs/PACKAGING_AND_DISTRIBUTION.md
+bestPractices:
+  - Ship standalone wiki pages covering architecture, onboarding, packaging, and downloadable instruction bundles.
+considerations:
+  - Keep static src/portal HTML generated directly from live score data rather than hand-edited numbers.
+evaluationMethods:
+  - "Check `docs/wiki/`, `docs/site/index.html`, and `docs/site/downloads/`."
+slotAnchors:
+  msp: Basic usage notes in root README.
+  benchmark: Dedicated multi-page wiki guides plus static adoption src/portal with downloadable bundles.
+  aaa: Complete searchable wiki, live-synced static portal, downloadable installer bundles, and interactive troubleshooting playbooks.
+  low: Single outdated README paragraph referencing renamed CLI flags.
+  high: "`docs/wiki/*` + `docs/site/index.html` + `docs/site/downloads/AGENTIC_SCORECARD_INSTRUCTIONS_BUNDLE.md`."
+industryStandards:
+  - Diátaxis Documentation Framework (Tutorials, How-To, Reference, Explanation)
+  - Self-Service Knowledge Bases
+  - Offline Portal Portability
+improvementPlaybook:
+  - "Step 1: Organize docs into progressive wiki pages covering onboarding, architecture, and troubleshooting"
+  - "Step 2: Synchronize static docs/site src/portal links and downloadable instruction bundles"
+  - "Step 3: Audit internal doc links automatically to guarantee zero 404/broken anchors"

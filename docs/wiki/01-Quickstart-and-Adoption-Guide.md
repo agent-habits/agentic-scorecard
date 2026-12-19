@@ -1,0 +1,82 @@
+# 01 — Quickstart & External Project Adoption Guide
+
+`Agentic Scorecard` is built to run inside any repository in under 60 seconds with **zero external PyPI or npm runtime dependencies**.
+
+> **Registry Availability:** PyPI (`pip install agentic-scorecard`) and npm (`npx @agent-habits/agentic-scorecard`) registry packages are **Coming Soon**. Today, run directly from a repository clone, `pip install -e .`, or the Offline Markdown `.zip` Kit.
+
+---
+
+## 1. Five Ways to Bring `Agentic Scorecard` Into Your Project
+
+### Method A: Web Command Center & Scan Manager (`--serve-portal`)
+
+Launch the interactive local portal to register workspaces, switch dark/light themes, check Ollama connectivity, inspect rubrics/diffs, and trigger static or live LLM scans from your browser:
+
+```bash
+PYTHONPATH=src/python python -m agentic_scorecard --serve-portal . --port 8765
+```
+
+### Method B: Direct Python or Node CLI Scan
+
+```bash
+# 1. Python primary engine ($0 static scan or live BYO-LLM scan)
+PYTHONPATH=src/python python -m agentic_scorecard --target /path/to/your-repo --profile standard --static-only
+PYTHONPATH=src/python python -m agentic_scorecard --target /path/to/your-repo --profile comprehensive --llm-live
+
+# 2. Companion Node.js CLI
+node src/node/bin/agentic-scorecard.mjs --target . --profile lite --no-write
+node src/node/bin/agentic-scorecard.mjs --target . --profile comprehensive
+```
+
+### Method C: Self-Provisioned Docker Compose (`bundled-llm` or `byo-host`)
+
+Deploy `scoring-service` (mounts target repo `:ro`), SQLite WAL `scoring-db`, and optional containerized Hugging Face GGUF / Ollama runtime (`llm-runtime`):
+
+```powershell
+.\src\scripts\deploy_local_stack.ps1 -Target /path/to/your-repo -Mode bundled-llm
+```
+
+```bash
+./src/scripts/deploy_local_stack.sh --target /path/to/your-repo --mode byo-host
+```
+
+See [`docker/README.md`](../../docker/README.md) and [`.env.example`](../../.env.example) for LM Studio, OpenAI-compatible, Anthropic, and Gemini BYO presets.
+
+### Method D: Drop-In Root `agentic-scorecard.config.json` & Subdirectory `.repo-score.json`
+
+Add an `agentic-scorecard.config.json` at your repo root to tune strictness, horizon, custom extensions, and module scopes:
+
+```json
+{
+  "schemaVersion": "1.2.0",
+  "customConfigVersion": "1.0.0",
+  "extends": "standard",
+  "projectName": "my-production-app",
+  "minimumPassScore": 7.5,
+  "ownerDocsToFollow": ["AGENTS.md", "docs/ARCHITECTURE.md"],
+  "moduleScopes": [
+    {
+      "id": "src/node/core",
+      "path": "src/node/core",
+      "ownerRole": "Core Domain Architect",
+      "maxFileLines": 320,
+      "customInstructions": "Core domain logic must remain pure and <= 320 lines."
+    }
+  ]
+}
+```
+
+### Method E: Drop-In Agent Plugin & GitHub Actions PR Gate
+
+Install `.agents/skills/agentic-scorecard/SKILL.md`, `.agents/rules/`, and `.env.example` into any repo in one command:
+
+```bash
+PYTHONPATH=src/python python -m agentic_scorecard --install-plugin /path/to/your-repo
+```
+
+And gate Pull Requests in `.github/workflows/agentic-scorecard.yml`:
+
+```yaml
+- name: Run Agentic Scorecard PR Protection Gate
+  run: node src/node/bin/agentic-scorecard.mjs --target . --mode pr-diff --check --min-score 6.5
+```

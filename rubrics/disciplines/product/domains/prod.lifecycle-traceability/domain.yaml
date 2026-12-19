@@ -1,0 +1,56 @@
+# Domain Definition: prod.lifecycle-traceability
+# Groups related categories and criteriaIds under this discipline.
+
+id: prod.lifecycle-traceability
+title: "ADR, Prompt Ledger & Backlog Traceability"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/product/domains/prod.lifecycle-traceability/domain.yaml
+persona:
+  role: "Engineering Program & Traceability Director"
+  personality: Methodical, ensuring every decision, plan, and task is immortalized and cross-linked before execution.
+  expertise:
+    - Architecture Decision Records (ADRs)
+    - Record-First Resilience
+    - Agile Backlog Management
+docsToFollow:
+  - src/portal/ROADMAP.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Maintain numbered ADRs in docs/adr/, stored plans in docs/FRAMEWORK_ARCHITECTURE.md, and tracked BL-XX items in src/portal/ROADMAP.md.
+considerations:
+  - Guarantees zero lost context if an LLM session restarts mid-task.
+evaluationMethods:
+  - Scan docs/adr/, docs/FRAMEWORK_ARCHITECTURE.md, docs/FRAMEWORK_ARCHITECTURE.md, and src/portal/ROADMAP.md
+categories:
+  - id: prod.trace.adrs-and-backlog
+    title: "ADRs, Backlog & Record-First Execution Plans"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Traceability Auditor
+      personality: "Verifies unbroken Prompt -> ADR -> Initiative -> Epic -> Story -> Task -> Plan lineage."
+      expertise:
+        - ADR Authoring
+        - Requirement Traceability
+        - Stored Execution Plans
+    docsToFollow:
+      - src/portal/ROADMAP.md
+      - docs/FRAMEWORK_ARCHITECTURE.md
+      - docs/FRAMEWORK_ARCHITECTURE.md
+    bestPractices:
+      - Commit governance records and stored plans to Git before editing implementation code.
+    considerations:
+      - Link backlog items directly to ADRs and prompts.
+    evaluationMethods:
+      - "Verify docs/adr/*.md, docs/FRAMEWORK_ARCHITECTURE.md*.md, docs/FRAMEWORK_ARCHITECTURE.md, and src/portal/ROADMAP.md"
+    criteriaIds:
+      - prod.trace.adr-and-backlog-completeness
+      - prod.trace.record-first-plan-persistence
+      - prod.trace.release-notes-and-changelog-hygiene

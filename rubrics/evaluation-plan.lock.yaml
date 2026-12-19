@@ -1,0 +1,1454 @@
+# Auditable Evaluation Plan Lock (YAML)
+# Verified via: python -m agentic_scorecard --audit-plan rubrics/evaluation-plan.lock.yaml
+
+lockId: agentic-scorecard-evaluation-plan-lock
+tier: comprehensive
+evidenceTrack: internal
+rubricFingerprint: f067eeb9d9a241b60af77f07de8b6bcf8c0ac613e6119d613cd71200e1476fc9
+includedCount: 77
+excludedCount: 6
+includedCriteria:
+  - id: eng.solid.srp.file-cohesion
+    disciplineId: engineering-design
+    domainId: eng.solid-principles
+    categoryId: eng.solid.srp-and-ocp
+    probeId: "probe:srp-file-bounds"
+    evidenceSource: internal-repo
+    isGatekeeper: true
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    activeTierEvaluation: Full module cohesion audit combining line ceilings, pure-Python AST function cyclomatic complexity, and module import-cycle checks.
+  - id: eng.solid.ocp.declarative-extensibility
+    disciplineId: engineering-design
+    domainId: eng.solid-principles
+    categoryId: eng.solid.srp-and-ocp
+    probeId: "probe:ocp-extensibility"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Verifies single-source Markdown rubric compilation, explicit tier subsets, schema validation, and user extension attachment hooks without editing engine code.
+  - id: eng.solid.lsp-isp-dip.interface-decoupling
+    disciplineId: engineering-design
+    domainId: eng.solid-principles
+    categoryId: eng.solid.srp-and-ocp
+    probeId: "probe:interface-decoupling"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: Audits interface segregation across probes, orchestrators, reporters, and pluggable LLM/storage adapters so high-level policy never imports concrete HTTP transport or terminal I/O details directly.
+  - id: eng.org.repo-organization-and-hygiene
+    disciplineId: engineering-design
+    domainId: eng.solid-principles
+    categoryId: eng.solid.srp-and-ocp
+    probeId: "probe:repo-organization"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits root directory count, zero duplicate instruction roots, zero stray scratch files, `.editorconfig`/`.markdownlint.json` configuration, and 0 Markdown lint violations across public docs."
+  - id: eng.schemas.contract-integrity
+    disciplineId: engineering-design
+    domainId: eng.contracts-and-schemas
+    categoryId: eng.schemas.validation-and-purity
+    probeId: "probe:schema-contracts"
+    evidenceSource: internal-repo
+    isGatekeeper: true
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Verifies formal Draft 2020-12 JSON schemas cover tiers, tierEvaluation, customComponents, and pass both positive preset checks and negative rejection fixtures.
+  - id: eng.schemas.zero-dependency-purity
+    disciplineId: engineering-design
+    domainId: eng.contracts-and-schemas
+    categoryId: eng.schemas.validation-and-purity
+    probeId: "probe:dependency-hygiene"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits both manifests and source imports to confirm 100% Python 3.9+ stdlib and Node.js >= 18 ESM purity plus lockfile/SBOM supply-chain hygiene."
+  - id: eng.schemas.fail-safe-error-contracts
+    disciplineId: engineering-design
+    domainId: eng.contracts-and-schemas
+    categoryId: eng.schemas.validation-and-purity
+    probeId: "probe:eng.schemas.fail-safe-error-contracts"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full fail-safe validation & typed error contracts with strict evidence verification."
+  - id: eng.ddd.bounded-contexts-and-language
+    disciplineId: engineering-design
+    domainId: eng.domain-driven-design
+    categoryId: eng.ddd.context-and-purity
+    probeId: "probe:ddd-ubiquitous-language"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits terminology parity across `rubrics/source/`, `src/python/agentic_scorecard/`, `src/node/core/`, schemas, and reports, flagging any drifted field names or legacy aliases."
+  - id: eng.ddd.pure-core-vs-io-isolation
+    disciplineId: engineering-design
+    domainId: eng.domain-driven-design
+    categoryId: eng.ddd.context-and-purity
+    probeId: "probe:ddd-core-isolation"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Verifies that pure scoring math (`engine.py`, `rollup-engine.mjs`) executes deterministically in-memory on dictionaries/objects without performing filesystem walks or HTTP calls."
+  - id: eng.ddd.modularity-and-layering
+    disciplineId: engineering-design
+    domainId: eng.domain-driven-design
+    categoryId: eng.ddd.context-and-purity
+    probeId: "probe:eng.ddd.modularity-and-layering"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full explicit module layering & acyclic dependencies with strict evidence verification."
+  - id: eng.perf.complexity-and-latency-budgets
+    disciplineId: engineering-design
+    domainId: eng.performance-and-concurrency
+    categoryId: eng.perf.latency-and-memory
+    probeId: "probe:perf-latency-budgets"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Evaluates single-pass traversal efficiency, bounded LLM context batching, and verified sub-second static execution telemetry (`--sre-report`)."
+  - id: eng.perf.deterministic-state-and-memory
+    disciplineId: engineering-design
+    domainId: eng.performance-and-concurrency
+    categoryId: eng.perf.latency-and-memory
+    probeId: "probe:perf-memory-determinism"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: Verifies deduplicated history snapshots, capped byte sizes on batch/report payloads, and zero timestamp noise inside deterministic digest calculations.
+  - id: qual.testing.suite-completeness
+    disciplineId: quality
+    domainId: qual.automated-testing
+    categoryId: qual.testing.unit-and-integration
+    probeId: "probe:automated-tests"
+    evidenceSource: internal-repo
+    isGatekeeper: true
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    activeTierEvaluation: Audits polyglot suite completeness, seeded chaos/fuzz testing coverage, negative test cases, and cross-runtime compiler parity.
+  - id: qual.testing.rollup-math-invariants
+    disciplineId: quality
+    domainId: qual.automated-testing
+    categoryId: qual.testing.unit-and-integration
+    probeId: "probe:math-invariants"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Verifies dedicated rollup math suites plus seeded randomized invariant checks across penalties, ceilings, and 4-level aggregation in both Python and Node.
+  - id: qual.testing.negative-and-boundary-density
+    disciplineId: quality
+    domainId: qual.automated-testing
+    categoryId: qual.testing.unit-and-integration
+    probeId: "probe:negative-test-density"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Quantifies adversarial/negative assertions across schema validation, secret rejection, plan-lock tampering, gatekeeper blocking, and trend degradation failures.
+  - id: qual.testing.e2e-and-integration-coverage
+    disciplineId: quality
+    domainId: qual.automated-testing
+    categoryId: qual.testing.unit-and-integration
+    probeId: "probe:qual.testing.e2e-and-integration-coverage"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits full end-to-end & integration test coverage with strict evidence verification."
+  - id: qual.drift.version-and-artifact-sync
+    disciplineId: quality
+    domainId: qual.drift-and-synchronization
+    categoryId: qual.drift.automated-checks
+    probeId: "probe:drift-validation"
+    evidenceSource: internal-repo
+    isGatekeeper: true
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Verifies 4-way version parity, Python/Node compiled preset parity against single-source Markdown docs, and plan-lock drift status.
+  - id: qual.drift.docs-and-link-integrity
+    disciplineId: quality
+    domainId: qual.drift-and-synchronization
+    categoryId: qual.drift.automated-checks
+    probeId: "probe:qual.drift.docs-and-link-integrity"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits full documentation & relative link integrity with strict evidence verification."
+  - id: qual.chaos.seeded-property-fuzzing
+    disciplineId: quality
+    domainId: qual.simulation-and-chaos
+    categoryId: qual.chaos.fuzz-and-regressions
+    probeId: "probe:chaos-property-fuzz"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Verifies presence and execution of deterministic seeded PRNG property fuzz tests exercising randomized weights and scores against [1, 10] bounds and percentage invariants."
+  - id: qual.chaos.regression-and-tier-differentiation
+    disciplineId: quality
+    domainId: qual.simulation-and-chaos
+    categoryId: qual.chaos.fuzz-and-regressions
+    probeId: "probe:tier-regression"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Verifies automated regression tests asserting `lite` < `standard` < `comprehensive` criterion counts and distinct composite scores across tiers."
+  - id: qual.static.analyzer-adoption-and-outcomes
+    disciplineId: quality
+    domainId: qual.static-analysis-and-types
+    categoryId: qual.static.tooling-and-ast
+    probeId: "probe:static-code-analyzers"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Evaluates internal static analyzers plus external ecosystem linter/typechecker strictness (`ruff`, `mypy`, `eslint`, `tsc --noEmit`) recorded in `.repo-scoring/reports/static-analysis.report.json`."
+  - id: qual.static.ast-complexity-and-cycles
+    disciplineId: quality
+    domainId: qual.static-analysis-and-types
+    categoryId: qual.static.tooling-and-ast
+    probeId: "probe:ast-complexity-and-cycles"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Runs pure-Python `ast.walk` McCabe cyclomatic complexity and module dependency cycle detection across `src/python/agentic_scorecard/`, penalizing overly branchy functions (> 20 complexity) honestly."
+  - id: rel.obs.longitudinal-trend-tracking
+    disciplineId: reliability
+    domainId: rel.observability-and-trends
+    categoryId: rel.obs.trend-ledger
+    probeId: "probe:trend-tracking"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Verifies longitudinal history ledger, negative delta blocker, AND scheduled periodic CI snapshots (`.github/workflows/periodic-score.yml`)."
+  - id: rel.obs.actionable-diagnostics
+    disciplineId: reliability
+    domainId: rel.observability-and-trends
+    categoryId: rel.obs.trend-ledger
+    probeId: "probe:actionable-diagnostics"
+    evidenceSource: internal-repo
+    isGatekeeper: true
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Verifies structured evidence, severity-ranked detractors, and delta-quantified nextSteps across JSON, Markdown, HTML, and Assessment Provenance Ledger (`sha256` per inspected file)."
+  - id: rel.obs.sre-latency-and-coverage-telemetry
+    disciplineId: reliability
+    domainId: rel.observability-and-trends
+    categoryId: rel.obs.trend-ledger
+    probeId: "probe:sre-telemetry"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Verifies SRE phase latency telemetry (`fileDiscovery`, `probes`, `staticAnalyzers`, `astLint`, `rollup`), live vs. static timing separation (`docs/LIVE_OLLAMA_SCORING_REPORT.md`), and >= 85% repo file coverage."
+  - id: rel.sec.boundary-and-secret-hygiene
+    disciplineId: reliability
+    domainId: rel.security-and-constraints
+    categoryId: rel.sec.safe-probes
+    probeId: "probe:security-hygiene"
+    evidenceSource: internal-repo
+    isGatekeeper: true
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits pure-Python AST ban on `eval()`/`exec()`/`except:`, read-only target scanning, `.env` secret isolation, and explicit AGENTS.md permission boundaries."
+  - id: rel.sec.supply-chain-and-secret-scanning
+    disciplineId: reliability
+    domainId: rel.security-and-constraints
+    categoryId: rel.sec.safe-probes
+    probeId: "probe:sec-supply-chain"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Inspects `.github/workflows/` and repo manifests for dedicated secret scanning (`gitleaks`/`trufflehog`), SAST (`bandit`/`semgrep`), Dependabot, and signed provenance SBOMs."
+  - id: rel.persist.schema-migration-and-plan-locks
+    disciplineId: reliability
+    domainId: rel.persistence-and-recovery
+    categoryId: rel.persist.migration-and-locks
+    probeId: "probe:persist-plan-locks"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Verifies versioned schema migration (`version-migration-engine.mjs`) AND SHA-256 evaluation plan locking (`rubrics/evaluation-plan.lock.yaml` via `--lock-plan` / `--audit-plan`)."
+  - id: rel.persist.backup-and-idempotent-recovery
+    disciplineId: reliability
+    domainId: rel.persistence-and-recovery
+    categoryId: rel.persist.migration-and-locks
+    probeId: "probe:rel.persist.backup-and-idempotent-recovery"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits full idempotent storage & safe recovery with strict evidence verification."
+  - id: rel.resil.graceful-degradation-and-timeouts
+    disciplineId: reliability
+    domainId: rel.incident-and-resilience
+    categoryId: rel.ops.ci-and-incident-telemetry
+    probeId: "probe:rel.resil.graceful-degradation-and-timeouts"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full bounded timeouts & graceful degradation with strict evidence verification."
+  - id: ux.vis.interactive-governance-dashboard
+    disciplineId: user-experience
+    domainId: ux.reporting-and-visualization
+    categoryId: ux.vis.dashboards-and-registers
+    probeId: "probe:ux-reporting"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Evaluates multi-modal report clarity across Markdown registers, standalone HTML dashboards, static adoption src/portal (`docs/site/index.html`), and interactive filtering/trend charts."
+  - id: ux.vis.responsive-and-print-fidelity
+    disciplineId: user-experience
+    domainId: ux.reporting-and-visualization
+    categoryId: ux.vis.dashboards-and-registers
+    probeId: "probe:ux.vis.responsive-and-print-fidelity"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full responsive layout & print/pdf report fidelity with strict evidence verification."
+  - id: ux.a11y.wcag-semantics-and-contrast
+    disciplineId: user-experience
+    domainId: ux.accessibility-and-inclusivity
+    categoryId: ux.a11y.wcag-and-semantics
+    probeId: "probe:ux-accessibility"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Audits WCAG semantics across HTML dashboard and docs/site src/portal plus automated contrast/axe-core headless verification readiness.
+  - id: ux.a11y.keyboard-and-aria-semantics
+    disciplineId: user-experience
+    domainId: ux.accessibility-and-inclusivity
+    categoryId: ux.a11y.wcag-and-semantics
+    probeId: "probe:ux.a11y.keyboard-and-aria-semantics"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full keyboard navigation & focus management with strict evidence verification."
+  - id: ux.ia.progressive-disclosure-and-evidence-clarity
+    disciplineId: user-experience
+    domainId: ux.information-architecture
+    categoryId: ux.ia.disclosure-and-clarity
+    probeId: "probe:ux-information-arch"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Evaluates L1 summary -> top detractors/nextSteps -> L2/L3/L4 collapsible drilldowns across Markdown, HTML, and live Ollama reports."
+  - id: ux.ia.empty-error-and-loading-states
+    disciplineId: user-experience
+    domainId: ux.information-architecture
+    categoryId: ux.ia.disclosure-and-clarity
+    probeId: "probe:ux.ia.empty-error-and-loading-states"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full clear empty, error & loading states with strict evidence verification."
+  - id: ux.dx.cli-workflow-ergonomics
+    disciplineId: user-experience
+    domainId: ux.developer-ergonomics
+    categoryId: ux.dx.cli-and-prompts
+    probeId: "probe:cli-ergonomics"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Evaluates CLI completeness (`--compile-rubrics`, `--lock-plan`, `--audit-plan`, `--sre-report`, `--llm-live`, `--plugin-score`) plus CI `action.yml` PR-comment automation readiness."
+  - id: ux.dx.config-dials-and-discoverability
+    disciplineId: user-experience
+    domainId: ux.developer-ergonomics
+    categoryId: ux.dx.cli-and-prompts
+    probeId: "probe:ux-config-dials"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits alignment between documented dials (`DEFAULT_ORCHESTRATION_KNOBS`, `agentic-scorecard.config.json`, `.env.example`) and actual CLI/runtime parameters."
+  - id: ux.dx.cross-platform-and-error-recovery
+    disciplineId: user-experience
+    domainId: ux.developer-ergonomics
+    categoryId: ux.dx.cli-and-prompts
+    probeId: "probe:ux-cross-platform"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Evaluates Windows PowerShell + POSIX (`pathlib`/`node:path` normalization, forward-slash report paths, `.ps1` + `.sh` installers) and human-readable remediation messages on CLI failures."
+  - id: prod.habits.vision-and-seven-habits
+    disciplineId: product
+    domainId: prod.vision-and-habits
+    categoryId: prod.habits.seven-habits-embodiment
+    probeId: "probe:agent-habits-alignment"
+    evidenceSource: internal-repo
+    isGatekeeper: true
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits depth of all 7 Habit architectural mappings, `agent-habits.github.io` badges/attribution, and Earned Autonomy linkage across docs and code."
+  - id: prod.habits.self-scoring-dogfooding
+    disciplineId: product
+    domainId: prod.vision-and-habits
+    categoryId: prod.habits.seven-habits-embodiment
+    probeId: "probe:self-dogfooding"
+    evidenceSource: internal-repo
+    isGatekeeper: true
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Verifies automated self-scoring across Python and Node suites at honest non-inflated MVP gates (`>= 7.50`), HTML dashboards, and live Ollama evaluation reports."
+  - id: prod.trace.adr-and-backlog-completeness
+    disciplineId: product
+    domainId: prod.lifecycle-traceability
+    categoryId: prod.trace.adrs-and-backlog
+    probeId: "probe:adr-and-backlog"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits unbroken traceability across `docs/VISION_AND_ORIGIN.md`, `docs/FRAMEWORK_ARCHITECTURE.md`, `src/portal/ROADMAP.md`, and structural CI verification."
+  - id: prod.trace.record-first-plan-persistence
+    disciplineId: product
+    domainId: prod.lifecycle-traceability
+    categoryId: prod.trace.adrs-and-backlog
+    probeId: "probe:record-first-plans"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits complete 1-to-1 coverage of stored `PLAN-XX` markdown files against `PROMPT-XX` entries, commit-first protocol, and evaluation plan-locks."
+  - id: prod.trace.release-notes-and-changelog-hygiene
+    disciplineId: product
+    domainId: prod.lifecycle-traceability
+    categoryId: prod.trace.adrs-and-backlog
+    probeId: "probe:prod.trace.release-notes-and-changelog-hygiene"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full release readiness & versioned change hygiene with strict evidence verification."
+  - id: prod.prio.sdlc-maturity-and-risk-ranking
+    disciplineId: product
+    domainId: prod.prioritization-and-maturity
+    categoryId: prod.prio.sdlc-and-proposals
+    probeId: "probe:sdlc-prioritization"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Verifies both Python (`engine.py`) and Node (`prioritization-engine.mjs`) compute maturity inference and risk-weighted `priorityIndex` rankings (`Horizon 2` vs `Horizon 3`)."
+  - id: prod.gov.proposal-triage-and-scope-fidelity
+    disciplineId: product
+    domainId: prod.prioritization-and-maturity
+    categoryId: prod.prio.sdlc-and-proposals
+    probeId: "probe:proposal-triage"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Verifies structured Knowledge & Proposal Triage Ledger (`src/python/agentic_scorecard/knowledge.py`, `docs/KNOWLEDGE_AND_PROPOSALS_REGISTER.md`, `reports/proposals-ledger.json`) separating aligned fixes from human-review decisions."
+  - id: fin.econ.lightweight-profile-availability
+    disciplineId: financial
+    domainId: fin.cost-and-tiering
+    categoryId: fin.econ.lightweight-and-fast
+    probeId: "probe:tiered-profiles"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    activeTierEvaluation: Audits 5-gear sliding-scale transitions, single-source Markdown compilation into tier subsets, and CI token-cost budget controls.
+  - id: fin.econ.llm-token-budget-and-batching
+    disciplineId: financial
+    domainId: fin.cost-and-tiering
+    categoryId: fin.econ.lightweight-and-fast
+    probeId: "probe:fin-llm-batching"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits multi-provider batch orchestration (`ollama-local`, `openai-compatible`, `anthropic`, `gemini`), fallback static gating before LLM spend, and live token/latency recording."
+  - id: fin.econ.ci-compute-and-fast-feedback
+    disciplineId: financial
+    domainId: fin.cost-and-tiering
+    categoryId: fin.econ.lightweight-and-fast
+    probeId: "probe:fin-ci-compute"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Inspects `.github/workflows/ci.yml` and `periodic-score.yml` for fail-fast job ordering (lint & unit tests first in < 15s) and avoiding redundant heavy steps."
+  - id: fin.econ.artifact-and-bundle-footprint
+    disciplineId: financial
+    domainId: fin.bundle-and-storage-efficiency
+    categoryId: fin.storage.payload-hygiene
+    probeId: "probe:footprint-efficiency"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits tiered JSON byte-size budgets in `structural_linter.py`, compressed single-source presets, and zero binary artifact bloat."
+  - id: fin.econ.binary-asset-and-cache-hygiene
+    disciplineId: financial
+    domainId: fin.bundle-and-storage-efficiency
+    categoryId: fin.storage.payload-hygiene
+    probeId: "probe:fin.econ.binary-asset-and-cache-hygiene"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full binary asset & ephemeral cache hygiene with strict evidence verification."
+  - id: fin.roi.zero-bloat-maintenance-ratio
+    disciplineId: financial
+    domainId: fin.roi-and-maintenance-cost
+    categoryId: fin.roi.single-source-leverage
+    probeId: "probe:fin-maintenance-roi"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Verifies single-source Markdown rubric docs drive Python and Node compilers without duplicated criterion prose across `.mjs`, `.py`, and `.json` files."
+  - id: fin.roi.dependency-and-dead-code-control
+    disciplineId: financial
+    domainId: fin.roi-and-maintenance-cost
+    categoryId: fin.roi.single-source-leverage
+    probeId: "probe:fin.roi.dependency-and-dead-code-control"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full dependency minimalism & dead-code control with strict evidence verification."
+  - id: cs.examples.pioneer-case-studies
+    disciplineId: customer-success
+    domainId: cs.onboarding-and-examples
+    categoryId: cs.examples.reference-packs
+    probeId: "probe:onboarding-examples"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    activeTierEvaluation: Audits quickstart clarity, pioneer lineage attribution, custom-extension examples, and benchmark freshness in CI.
+  - id: cs.examples.community-and-ci-templates
+    disciplineId: customer-success
+    domainId: cs.onboarding-and-examples
+    categoryId: cs.examples.reference-packs
+    probeId: "probe:community-governance"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Evaluates community contribution workflows alongside public registry publication readiness.
+  - id: cs.docs.troubleshooting-and-wiki-completeness
+    disciplineId: customer-success
+    domainId: cs.documentation-and-handbooks
+    categoryId: cs.docs.wiki-and-portals
+    probeId: "probe:cs-wiki-and-portal"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Audits wiki breadth, troubleshooting coverage, synchronized Agent Habits badges, and live src/portal/artifact freshness.
+  - id: cs.docs.cli-and-api-reference-accuracy
+    disciplineId: customer-success
+    domainId: cs.documentation-and-handbooks
+    categoryId: cs.docs.wiki-and-portals
+    probeId: "probe:cs.docs.cli-and-api-reference-accuracy"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits full cli & api reference accuracy with strict evidence verification."
+  - id: cs.adopt.polyglot-packaging-and-plugin-kit
+    disciplineId: customer-success
+    domainId: cs.adoption-and-release-channels
+    categoryId: cs.adopt.packaging-and-extensions
+    probeId: "probe:cs-polyglot-plugin"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Verifies drop-in plugin installation tests (`install_plugin_to_repo`), CLI bundle export, and external-repo Ollama plugin scoring readiness."
+  - id: cs.adopt.extensible-user-rubric-hooks
+    disciplineId: customer-success
+    domainId: cs.adoption-and-release-channels
+    categoryId: cs.adopt.packaging-and-extensions
+    probeId: "probe:cs-user-extensions"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Verifies Markdown extension attachment directives (`parentDisciplineId`, `parentDomainId`, `parentCategoryId`), `customComponents`, custom probe hooks (`custom_hooks`/`customHooks`), and `examples/custom-rubric-extension/`."
+  - id: ai.gov.agent-instructions-and-skills
+    disciplineId: ai-agent-development
+    domainId: ai.agent-management-and-governance
+    categoryId: ai.gov.instructions-skills-and-traceability
+    probeId: "probe:ai-agent-instructions-and-skills"
+    evidenceSource: internal-repo
+    isGatekeeper: true
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits complete agent customization ecosystem (`AGENTS.md`, skills, rules, `agents/*.md`, portable bundles, and `plugin.json` bundling)."
+  - id: ai.gov.human-led-prompt-traceability
+    disciplineId: ai-agent-development
+    domainId: ai.agent-management-and-governance
+    categoryId: ai.gov.instructions-skills-and-traceability
+    probeId: "probe:ai-human-prompt-traceability"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Audits unbroken CI-verified tracing from verbatim human prompts through every ADR, Initiative, Epic, Story, Task, and stored Execution Plan.
+  - id: ai.gov.knowledge-base-and-earned-autonomy
+    disciplineId: ai-agent-development
+    domainId: ai.agent-management-and-governance
+    categoryId: ai.gov.instructions-skills-and-traceability
+    probeId: "probe:ai-knowledge-autonomy"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Verifies structured Knowledge & Proposal Triage Ledger (`knowledge.py`, `docs/KNOWLEDGE_AND_PROPOSALS_REGISTER.md`) computing Earned Agent Autonomy tier strictly from verified repo health without inflation."
+  - id: ai.eval.adversarial-anti-inflation-calibration
+    disciplineId: ai-agent-development
+    domainId: ai.evals-and-orchestration
+    categoryId: ai.eval.calibration-and-orchestration
+    probeId: "probe:ai-adversarial-calibration"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits dual-layer anti-inflation calibration: deterministic score caps + live Adversarial Prosecutor cross-examination (`gemma4:latest` challenging `llama3.2:latest` in `live_pipeline.py`)."
+  - id: ai.orch.provider-agnostic-batched-execution
+    disciplineId: ai-agent-development
+    domainId: ai.evals-and-orchestration
+    categoryId: ai.eval.calibration-and-orchestration
+    probeId: "probe:ai-batch-orchestrator"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits live batched pipeline execution (`--llm-live --write-report`), static + live hybrid score blending, per-batch latency telemetry, and unified report generation (`LIVE_OLLAMA_SCORING_REPORT.md`)."
+  - id: ai.orch.multi-agent-debate-readiness
+    disciplineId: ai-agent-development
+    domainId: ai.evals-and-orchestration
+    categoryId: ai.eval.calibration-and-orchestration
+    probeId: "probe:ai-multi-agent-debate"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Checks whether an automated 3-agent debate loop (Proposer Chair -> Adversarial Prosecutor -> Chief Arbiter synthesizing disputed criteria) is implemented beyond 2-pass batch review."
+  - id: habits.cfg.bounded-role-and-explicit-constraints
+    disciplineId: agent-habits
+    domainId: habits.h1-clearly-bounded-role
+    categoryId: habits.cat.h1-bounded-role
+    probeId: "probe:agent-habits-config-and-governance"
+    evidenceSource: internal-repo
+    isGatekeeper: true
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits full Configuration + Governance alignment across `AGENTS.md`, `rules/AGENTS.md`, `agentic-scorecard.config.json`, scoped `.repo-score.json`, and custom user constraint hooks."
+  - id: habits.h1.blast-radius-isolation
+    disciplineId: agent-habits
+    domainId: habits.h1-clearly-bounded-role
+    categoryId: habits.cat.h1-bounded-role
+    probeId: "probe:habits.h1.blast-radius-isolation"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits full habit 1 blast-radius isolation & read-only defaults with strict evidence verification."
+  - id: habits.code.workflow-embedded-and-structured-progress
+    disciplineId: agent-habits
+    domainId: habits.h2-embedded-in-workflows
+    categoryId: habits.cat.h2-embedded-workflows
+    probeId: "probe:agent-habits-codified"
+    evidenceSource: internal-repo
+    isGatekeeper: true
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Audits multi-dimensional collateral impact matrix (Habit 5), compiled single-source rubrics, plan-lock workflow hooks, and PR CI enforcement.
+  - id: habits.h2.ci-workflow-signal-integration
+    disciplineId: agent-habits
+    domainId: habits.h2-embedded-in-workflows
+    categoryId: habits.cat.h2-embedded-workflows
+    probeId: "probe:habits.h2.ci-workflow-signal-integration"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits full habit 2 ci pipeline & structured signal integration with strict evidence verification."
+  - id: habits.h3.explicit-permission-boundaries
+    disciplineId: agent-habits
+    domainId: habits.h3-explicit-constraints
+    categoryId: habits.cat.h3-explicit-constraints
+    probeId: "probe:agent-habits-config-and-governance"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Audits strict enforcement of permission boundaries, zero bypass paths, and read-only repo probes.
+  - id: habits.h3.escalation-path-enforcement
+    disciplineId: agent-habits
+    domainId: habits.h3-explicit-constraints
+    categoryId: habits.cat.h3-explicit-constraints
+    probeId: "probe:habits.h3.escalation-path-enforcement"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full habit 3 escalation path & policy enforcement with strict evidence verification."
+  - id: habits.gov.irreversibility-deferral-gates
+    disciplineId: agent-habits
+    domainId: habits.h4-defers-irreversibility
+    categoryId: habits.cat.h4-defers-irreversibility
+    probeId: "probe:habit4-deferral"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Audits gatekeeper blocking in `engine.py`/`rollup-engine.mjs`, `trend-analyzer.mjs` regression blockers, and `SURFACED_FOR_HUMAN_REVIEW` escalation in `knowledge.py`."
+  - id: habits.h4.reversible-dry-run-defaults
+    disciplineId: agent-habits
+    domainId: habits.h4-defers-irreversibility
+    categoryId: habits.cat.h4-defers-irreversibility
+    probeId: "probe:habits.h4.reversible-dry-run-defaults"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full habit 4 dry-run defaults & reversible proposals with strict evidence verification."
+  - id: habits.h5.system-health-and-handoff-clarity
+    disciplineId: agent-habits
+    domainId: habits.h5-optimizes-for-system-outcomes
+    categoryId: habits.cat.h5-system-outcomes
+    probeId: "probe:habits.h5.system-health-and-handoff-clarity"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full habit 5 system health & cross-team handoff clarity with strict evidence verification."
+  - id: habits.gov.progress-through-structure-escalation
+    disciplineId: agent-habits
+    domainId: habits.h6-progress-through-structure
+    categoryId: habits.cat.h6-progress-structure
+    probeId: "probe:habit6-structure"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Verifies expanding criteria/capabilities produces *stricter* formal structure (single-source Markdown grammar, JSON schemas, AST structural linter, plan-locks) rather than ad-hoc prompts."
+  - id: habits.h6.schema-enforced-playbooks
+    disciplineId: agent-habits
+    domainId: habits.h6-progress-through-structure
+    categoryId: habits.cat.h6-progress-structure
+    probeId: "probe:habits.h6.schema-enforced-playbooks"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits full habit 6 schema-enforced playbooks & format linting with strict evidence verification."
+  - id: habits.gov.visible-accountability-and-provenance
+    disciplineId: agent-habits
+    domainId: habits.h7-visible-accountability
+    categoryId: habits.cat.h7-visible-accountability
+    probeId: "probe:habit7-accountability"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits complete evidence attribution across `assessment-provenance.ledger.json` (SHA-256 per file), `evaluation-plan.lock.json`, `VISION_AND_ORIGIN.md`, and `KNOWLEDGE_AND_PROPOSALS_REGISTER.md`."
+excludedByTierOrScopeIds:
+  - rel.ops.external-ci-stability-and-slas
+  - cs.ops.external-adoption-and-issue-velocity
+  - ai.ops.external-agent-and-pipeline-telemetry
+  - ai.ops.context-budget-and-fallback-resilience
+  - habits.ops.system-outcomes-and-deferral-telemetry
+  - habits.ops.runtime-decision-auditability
+sourceManifest:
+  - path: rubrics/registry.yaml
+    sha256: 2e044475b592e38d0b2b63da8ffe4da289036858df28a940e39d90d143fa9539
+    bytes: 8986
+    origin: core
+  - path: rubrics/calibration.yaml
+    sha256: 2d8afb3be59c911b71a41a7d727a7eaf292b9ab5026571e18db0bc2f89f3c621
+    bytes: 1932
+    origin: core
+  - path: rubrics/tiers/full-catalog.manifest.yaml
+    sha256: 0b5b18032f32feb49c78e7844992ca8abfe1853c45906dca5c1cbbcae8f0de37
+    bytes: 20722
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
+    sha256: 54888b16e3fb3743bb4ca2925e0e344e110fcac80c97aa5e6258e1bdbd1db9e3
+    bytes: 2705
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.yaml
+    sha256: 01980e3228ce2446b02333801bf0bad1c57f82404fbf25edc5a771fffc463372
+    bytes: 2701
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.lsp-isp-dip.interface-decoupling.yaml
+    sha256: 56ab0fe8795b83398cc9a162c54b005eb8a26f13b75cfde8809efc4ea639f961
+    bytes: 2698
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.org.repo-organization-and-hygiene.yaml
+    sha256: c284066dbb88f57d5d297298bc1bf1c53b93dbc815c2e4a789ea86e769700ced
+    bytes: 3016
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.contract-integrity.yaml
+    sha256: e3b71977cedde5a1e7e9298b537ec86d0ae9ac6e1b63be4f36543c3f42861f8e
+    bytes: 2433
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-dependency-purity.yaml
+    sha256: 790443b4cd58895e3ac565e6613780d5d9f3218c4ce2eaeb276c1bb737deeff5
+    bytes: 2465
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.fail-safe-error-contracts.yaml
+    sha256: 13fb3984abc8713075aa5fc130e9705f423cf11f3e9b845645016cf92a22c115
+    bytes: 1982
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.bounded-contexts-and-language.yaml
+    sha256: 68dfbb12de39c3eb256886459ca738a8313c9d16987c61f495fc343ab8e3a2d6
+    bytes: 2674
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.pure-core-vs-io-isolation.yaml
+    sha256: a90fd607bcdd885f0ed0a80d2d18760fda830ebdb4a2517fdaacdf551a267658
+    bytes: 2468
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.modularity-and-layering.yaml
+    sha256: 839cac990bb9ba93acd8cd4f9312046504a438fbcdc4be14fcf0ff41f0d74182
+    bytes: 1915
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.performance-and-concurrency/criteria/eng.perf.complexity-and-latency-budgets.yaml
+    sha256: 307bc216e29afd8556160f61a678d8bffdf4fc02e7af5547ccc121173ee99be4
+    bytes: 2495
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.performance-and-concurrency/criteria/eng.perf.deterministic-state-and-memory.yaml
+    sha256: 422a83e19bc61a67148e72f5c901bca5772b1472cf656ac53b1075f6f349e5a3
+    bytes: 2454
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.suite-completeness.yaml
+    sha256: f79000fc85f74e0f825f250f950e3d7598a8216fd734534443204968172d5af1
+    bytes: 2476
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.rollup-math-invariants.yaml
+    sha256: 81326445474b04d638559048609375a6203d868b37a4e9b48ff0504b0bbda586
+    bytes: 2476
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.negative-and-boundary-density.yaml
+    sha256: 85830bd401991eb7f2cbe40a2703fa1c0d7dceb5159bc24173ab10b94b3890c5
+    bytes: 2629
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.e2e-and-integration-coverage.yaml
+    sha256: 1d344e4faf54c19f8f06e8acda1d0f7e103fc379d0f5c35a8f8bdabaf5d84b53
+    bytes: 1960
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.version-and-artifact-sync.yaml
+    sha256: 8ccb52a34c898b33c3a767d43f5c19981ee9fd0ed81531574f9eb0f376c352b3
+    bytes: 2454
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.docs-and-link-integrity.yaml
+    sha256: 165e057c58b3522c5a7ea64dad30f0027f2e4b394f40a113efa07d123ecb7136
+    bytes: 1918
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.simulation-and-chaos/criteria/qual.chaos.seeded-property-fuzzing.yaml
+    sha256: 4f4f2afac9f34775212ecb2e9b758b61186efe964a3a81d5fe62229b4ab26126
+    bytes: 2316
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.simulation-and-chaos/criteria/qual.chaos.regression-and-tier-differentiation.yaml
+    sha256: e1a5c5e9e2b64b10fc1b003f4f35c443d50baf0a719421b73d366e4c39e7402e
+    bytes: 2475
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.static-analysis-and-types/criteria/qual.static.analyzer-adoption-and-outcomes.yaml
+    sha256: 3f4bcd1bad7a36ca2fdff30a40e9d07b63e569aaf8716d7cb85d8fcce23bbc72
+    bytes: 2689
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.static-analysis-and-types/criteria/qual.static.ast-complexity-and-cycles.yaml
+    sha256: ccf126c511d61ed9748189b8f377485c7a0c1f11e3c51d6dc22975304f8f15ea
+    bytes: 2578
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.longitudinal-trend-tracking.yaml
+    sha256: 8f52ea47d90e2f7bf11b2ac58ba169b8a6e096db9e5fc4d33221ffe9e6ff775a
+    bytes: 2504
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.actionable-diagnostics.yaml
+    sha256: a50a262d49252c7f0ffba44f0ab4fcac1e516b15e307c0b0a992e3a36d57a66a
+    bytes: 2576
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.sre-latency-and-coverage-telemetry.yaml
+    sha256: 72f542938fe857190058059d5654f25077601d6794f1cca05d082a3c2af4a31a
+    bytes: 2725
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.boundary-and-secret-hygiene.yaml
+    sha256: 5fb405aaccbb58da424d46ce9c569d21f0dd4e0684dca398b27540d0527b6521
+    bytes: 2730
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.supply-chain-and-secret-scanning.yaml
+    sha256: d95d4bf5638fe24435285116912ac4f651b3427da3cba9d5c1575d39386de600
+    bytes: 2382
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.schema-migration-and-plan-locks.yaml
+    sha256: d360b0057933e3fe84e0a17f98b5a3dc2f8c36c034c878d718ef6a9296d4bca8
+    bytes: 2562
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.backup-and-idempotent-recovery.yaml
+    sha256: cd5aeb4a4ab808227da2d4832995fa420873b1e5acc9615b2f567df19f327a20
+    bytes: 1950
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.ops.external-ci-stability-and-slas.yaml
+    sha256: 1bd72393a3de2eac436c9279bb29d495394e18a0450ec29c1857aa110b1ca458
+    bytes: 2648
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.resil.graceful-degradation-and-timeouts.yaml
+    sha256: 15a2e56f16f00e99a7193c9efb49d75e660ded849900b041b84b21aedb2475b1
+    bytes: 2005
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.interactive-governance-dashboard.yaml
+    sha256: 9c9fae70e67f38a572142593d2830b872ffe7fc3e7a01cda634fab84811a503b
+    bytes: 2781
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.responsive-and-print-fidelity.yaml
+    sha256: 269d073e2ea1bbe63f7cabd92c8764780c6cbe198ca9d78a73caeb26e6ab1e94
+    bytes: 1971
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.wcag-semantics-and-contrast.yaml
+    sha256: 874614e0249a68e11e219b9c0b4360e0d62c22302790990c228c27cac1b0ad21
+    bytes: 2723
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.keyboard-and-aria-semantics.yaml
+    sha256: e34ed51392d1eddb33ea8f7072baef10d2f0e7c7a1b42bc8e6e54e25098c7d8f
+    bytes: 1930
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.progressive-disclosure-and-evidence-clarity.yaml
+    sha256: 673c9eee832272c97ca3ed037e4625c509da24ce99a95d06e59bbac646ba9edf
+    bytes: 2577
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.empty-error-and-loading-states.yaml
+    sha256: a98b5f759cf98009ae49e1bfe1624a2412c1067243bcebcd28697c46d6d26259
+    bytes: 1945
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cli-workflow-ergonomics.yaml
+    sha256: 1eef7278f2dc3a35816c8257b598fd4189e70c75d6e9ef9196f5109dd86682bc
+    bytes: 2683
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.config-dials-and-discoverability.yaml
+    sha256: 30047893227a4c6406bedbe268ea83f0b021fe3dcf0b1981a3e95cd7e6745f74
+    bytes: 2692
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cross-platform-and-error-recovery.yaml
+    sha256: 482bfd0f5f5286fa8c9e6d3e44182a884c87725bef608c04819e7fa59a3bfcbb
+    bytes: 2531
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.vision-and-seven-habits.yaml
+    sha256: 259281ecb8e3c5cb33676b1862497aef5db1b7861093257df7bab9000e080dbe
+    bytes: 2752
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.self-scoring-dogfooding.yaml
+    sha256: 0200a9b85b62486c22ca57b7cadbe368957428e4c0d05153271cec012efb8d02
+    bytes: 2611
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.adr-and-backlog-completeness.yaml
+    sha256: 333ce10f91ee29e76bcce6a2bee6e51b411c2d0b44b46650f928a91640f6ba24
+    bytes: 2397
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.record-first-plan-persistence.yaml
+    sha256: 64b2245301b7e07e25f1b6a915dd4728fa682dd6d20a7bafc992c8c529f68c7b
+    bytes: 2542
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.release-notes-and-changelog-hygiene.yaml
+    sha256: ce9f48d6370d252f32621dda316defc59c09f7172f2dece96039fbe088c56cd6
+    bytes: 1942
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.prioritization-and-maturity/criteria/prod.prio.sdlc-maturity-and-risk-ranking.yaml
+    sha256: 99ae0810a6e68260fbce3790f10fec87f4309ab7513d8263cae8475149a91784
+    bytes: 2510
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.prioritization-and-maturity/criteria/prod.gov.proposal-triage-and-scope-fidelity.yaml
+    sha256: abfe74c2e1a1bec518362b8f1860c0f23e958031ae5f5fb9a6d1bb44bbe8df39
+    bytes: 2665
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.lightweight-profile-availability.yaml
+    sha256: 30175d85bc3dcd8fab6855f1b606e3649e4b33c620a479b8bd14c8364ccbf8a1
+    bytes: 2640
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.llm-token-budget-and-batching.yaml
+    sha256: d0b9328f463da7336b67b0318a44de7a20cda8173a74f9c3ea1007266919b963
+    bytes: 2734
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.ci-compute-and-fast-feedback.yaml
+    sha256: 9353333924ac0b3f89905cf992514eab9e0fda7d355a9c4a5742f3e8bf981960
+    bytes: 2391
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.bundle-and-storage-efficiency/criteria/fin.econ.artifact-and-bundle-footprint.yaml
+    sha256: b51b7fdfe87a3d722ca62af9d44a0c1ab204dd213cc04797a53e1972993fa0b0
+    bytes: 2524
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.bundle-and-storage-efficiency/criteria/fin.econ.binary-asset-and-cache-hygiene.yaml
+    sha256: 4de4adc9ef7fe0fa91d88a2407254564b6504820655afc3c141ebfa780d31681
+    bytes: 1973
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.roi-and-maintenance-cost/criteria/fin.roi.zero-bloat-maintenance-ratio.yaml
+    sha256: fbb1bef6a1fafc75c530db4125fb32407a219f4878e9965befdce6da3dcad27b
+    bytes: 2527
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.roi-and-maintenance-cost/criteria/fin.roi.dependency-and-dead-code-control.yaml
+    sha256: 10f97fad859652b4dafe3e51d61a8854dd25fd5540157837686d4388951d60b3
+    bytes: 1979
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.pioneer-case-studies.yaml
+    sha256: 700ec1a690faba55bb40f496eff684d636db6b8ac2e6729ff15b53ae752d66c5
+    bytes: 2571
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.community-and-ci-templates.yaml
+    sha256: 296539784c9e0afd8fefde205e20469a576d61b9c5ba26df1518efd561db6adf
+    bytes: 2522
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.troubleshooting-and-wiki-completeness.yaml
+    sha256: 2c4b52d99447fe62eebef272a8f13d3b484d6b94bb93482ead54606ef992063b
+    bytes: 2583
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.cli-and-api-reference-accuracy.yaml
+    sha256: 44975f957cc2329e468bfee3aa70e87a76c850293d7b21ae6f010bf82189cb89
+    bytes: 1999
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.polyglot-packaging-and-plugin-kit.yaml
+    sha256: a14fa5d206e1051d37ad0b0c8f9ff3c866fe51d33e9fdf14c2c35e91b416484f
+    bytes: 2607
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.extensible-user-rubric-hooks.yaml
+    sha256: 68f0b2e47138cfa16882d21f963272df6f7ff8addd742147373a7a148d35aced
+    bytes: 2756
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.ops.external-adoption-and-issue-velocity.yaml
+    sha256: 7f6253de0f9550ea94eb7044e07ff6d4a4ff4d65a9eb3eb19dce21d501afeb36
+    bytes: 2623
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.agent-instructions-and-skills.yaml
+    sha256: b8c91d180bd2f5eb4f277b474250f30da235332494ee8e92c8384b90e83cad82
+    bytes: 2869
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.human-led-prompt-traceability.yaml
+    sha256: 4441ff21cb2c31429619db3c99526df266839372a73854b3fd9a451f1a9430ae
+    bytes: 2586
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.knowledge-base-and-earned-autonomy.yaml
+    sha256: 3770fdcd4eec51da6fdea6ca417f2f30a5c27f880c70dfc8f35e84415fbcb7a6
+    bytes: 2632
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.eval.adversarial-anti-inflation-calibration.yaml
+    sha256: b08ac8fe8bb9ba98e2c787ce5f4304434ee87a7045d681c470fe01b78aeac16e
+    bytes: 2814
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.provider-agnostic-batched-execution.yaml
+    sha256: 866dd494906238afe977e6c203e98757250fe46a56e695000f48d6d52c2c8b8f
+    bytes: 2793
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.multi-agent-debate-readiness.yaml
+    sha256: 53ef76cfaef490a570b23b7728eb3e9a7f074c0e9107694d0770373da978f389
+    bytes: 2565
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/criteria/ai.ops.external-agent-and-pipeline-telemetry.yaml
+    sha256: a439befc59aea03f78739e3b0bfbf4adec8eceb393427e42209734affcb27ca9
+    bytes: 2951
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/criteria/ai.ops.context-budget-and-fallback-resilience.yaml
+    sha256: 9668a2501a5a93c2c1403aadd093cd3f4fcd1b333675c9dd7c01fdfc97445887
+    bytes: 2215
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.cfg.bounded-role-and-explicit-constraints.yaml
+    sha256: 6fc2abbc46d53b45799a4ae2b1c5ef2a65256f9947e22dda06d19b87f3ba4ef3
+    bytes: 2924
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.h1.blast-radius-isolation.yaml
+    sha256: a9009a2eb460e44668ebd2fec933f032316877ee013765e6917c162cb02d67b8
+    bytes: 2057
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/criteria/habits.code.workflow-embedded-and-structured-progress.yaml
+    sha256: 55c8816f7ebf1316b805af38780cc1887c68a66ab20b8861f0c559cab135340c
+    bytes: 2701
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/criteria/habits.h2.ci-workflow-signal-integration.yaml
+    sha256: 158e93d271790685770b246a6b676a773e58b352e8267578f513eb62acca156c
+    bytes: 2055
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.explicit-permission-boundaries.yaml
+    sha256: f7fccdb04a32465801300590d7a908f9061bdd4bf96599618c0621f6e67bb381
+    bytes: 2813
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.escalation-path-enforcement.yaml
+    sha256: 6c9cb95a654161a89831d7ac4a0a06e171faa8ac0b15c089d7055473eb81949d
+    bytes: 1976
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.gov.irreversibility-deferral-gates.yaml
+    sha256: 55066ef7f11db4547e6c4204c80c69b4cb59ae712bc1850b981398c6fa177fef
+    bytes: 2673
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.h4.reversible-dry-run-defaults.yaml
+    sha256: 58f4afc09a459538eab356965ee7a3c16f65a1f99f62903f3b836371ba5af3d3
+    bytes: 2039
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.ops.system-outcomes-and-deferral-telemetry.yaml
+    sha256: 8f740a47d59218d12bddb5fb917adea57626fc42eede17d717c84b405114dad5
+    bytes: 2975
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.h5.system-health-and-handoff-clarity.yaml
+    sha256: 35d164e29946da7ccb0f527f32ddff2024dd833d266ddfa735163b99f87f7cef
+    bytes: 2032
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.gov.progress-through-structure-escalation.yaml
+    sha256: 8b1c5efc9ca425eb811aa86fdb4ea01798d8b2a5c36368c0afadaea6d468ff91
+    bytes: 2700
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.h6.schema-enforced-playbooks.yaml
+    sha256: afd574b7e3d18b0375f83785ba6f57b5f152f2bf0683955026297bf7004ed258
+    bytes: 1983
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.gov.visible-accountability-and-provenance.yaml
+    sha256: 8e7f7d5eaa3fd93f41133c94d44284e94c3d379e523c70d6a25448e90ab1927f
+    bytes: 2616
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.ops.runtime-decision-auditability.yaml
+    sha256: 3202e161c18f7a21efbab63d335deefbed918de2abc1d2102239430a008bcde9
+    bytes: 2855
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.sys.balance-and-agency.yaml
+    sha256: e7804207f8a51fe2beccc33488852e8da76981465d9b2c362f80f328b385743f
+    bytes: 2539
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.feel.tactile-juice-and-audio-feedback.yaml
+    sha256: 1551232856f3707d19ad26052aefaf75eefa4ed807afb996d1d324c04c1ca734
+    bytes: 2414
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.kishotenketsu-and-zero-bypass.yaml
+    sha256: ca033d1e08ded632933c011b7597bb12368c25e82fad604b7d872e292e9a6484
+    bytes: 2522
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.readability-and-navigation.yaml
+    sha256: 91cd56a6815602ce79d287ff0c0ac6df5ad033c6c04a4bb9f7185d60cc4e9b32
+    bytes: 1959
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.save.deterministic-state-and-recovery.yaml
+    sha256: 03f61d65d5123838b3a64a7c3c69539ce193b914d7febf8846bf89017a3b36e5
+    bytes: 1939
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.prog.onboarding-and-difficulty-curve.yaml
+    sha256: 569feda8445d1a9f9044ca2978a7a39e5354ae9e338b9ecd6b2fa1fc2fd6629f
+    bytes: 1939
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.craft.prose-and-narrative-cohesion.yaml
+    sha256: e06beebab0f2ac980ec61cad22c8458d93706360e6b86b1df8f1f7dff3934f65
+    bytes: 2535
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.world.diegetic-lore-and-consistency.yaml
+    sha256: 656eef10cd35c8a46d8e8111ad640651cc94a9a3229b782efd1c2b27ce537710
+    bytes: 2379
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/criteria/writ.edit.typographic-and-terminology-rigor.yaml
+    sha256: 6cb071379e7a766c7a12104b791935538f0ef165fd6c98c9236c74b87ed94b95
+    bytes: 2339
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/criteria/writ.edit.style-guide-and-glossary-consistency.yaml
+    sha256: 65ff12963e48fc874fb0c42e9ff93f4936d42a43ea314eaf54b0d78026d31e36
+    bytes: 1995
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.accessibility-and-localization/criteria/writ.l10n.i18n-and-string-externalization.yaml
+    sha256: 01311a00aec051c9ac33692ab84987ebf320bd58d058a16eccd0c7b7fa054ac1
+    bytes: 1942
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.accessibility-and-localization/criteria/writ.a11y.reading-level-and-inclusive-tone.yaml
+    sha256: 94d639cd218d015bdbc1cb16bd31c7e9969c9d92a64efc3ef948b6822df3c17e
+    bytes: 1977
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.visual-and-acoustic-harmony.yaml
+    sha256: 9c77d038aaf9c3897b22186acde72e498ee4c97847f9892859b6fe5bea7305fb
+    bytes: 2476
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.typography-and-color-contrast.yaml
+    sha256: 7a22fb6244846ccec7efbf04136ab130bcb4df18c0ed39fa8da9c6cc1d9776e8
+    bytes: 1954
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.depth-and-acoustic-craft/criteria/art.depth.lighting-and-shader-craft.yaml
+    sha256: a5e675dc8b325aff62db1dced5096df6866aed37f0923e49f5c518f795cc7afb
+    bytes: 2403
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.depth-and-acoustic-craft/criteria/art.audio.procedural-soundscape-hygiene.yaml
+    sha256: f2e0f2641307915cb27d85aebeba4cb70a847ab920f813977eb570fdd7e946e8
+    bytes: 2407
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.asset-pipeline-and-motion/criteria/art.pipe.asset-budget-and-optimization.yaml
+    sha256: afbf997261c8189352eea760244b998049cb28029bdce77bf7cf7bf8fca3eca8
+    bytes: 1915
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.asset-pipeline-and-motion/criteria/art.motion.animation-clarity-and-reduced-motion.yaml
+    sha256: 95baff8a406040d59e47817c3d0c5d875ef56b966c9adb1dabf8321578fe2e7d
+    bytes: 1950
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.reproducibility-and-empiricism/criteria/sci.repro.empirical-reproducibility.yaml
+    sha256: 50fc4992de49396eddec8dac782800b7866aaa78e0bb023be24e06555b0d41b8
+    bytes: 2507
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.reproducibility-and-empiricism/criteria/sci.repro.environment-pinning-and-seed-control.yaml
+    sha256: a9232f04f1a6008cd97b30d3cf4961eda048dd373d5c9c34bc98824e8b41abe2
+    bytes: 2026
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.statistical-and-data-hygiene/criteria/sci.stat.hypothesis-and-ablation-rigor.yaml
+    sha256: 155d4ab3624eba35cf329b2e563c03efb8e252e6505ce87592748dd889c38505
+    bytes: 2539
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.statistical-and-data-hygiene/criteria/sci.data.provenance-and-checksum-hygiene.yaml
+    sha256: 22ca0c54a66750dd001ad703e92e91a5c44091e644277fd223099d3ccfc938f5
+    bytes: 2442
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.ethics-and-verification/criteria/sci.peer.independent-verification-and-limitations.yaml
+    sha256: 32e35156e46f8b6305f489954296e4dda9177121e185a3426de6ea024550f0c3
+    bytes: 1981
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.ethics-and-verification/criteria/sci.ethics.data-governance-and-bias-disclosure.yaml
+    sha256: 90193379f26cab9715b7d1c5eed6ec47027f802535460b79207cf2dad1e6a6e1
+    bytes: 1966
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.rigor-and-pedagogy/criteria/acad.schol.lineage-and-formal-rigor.yaml
+    sha256: d23a33cc4a4296b44af8085d5056f10d62b389863b2a6467dd7f0b4c3ca695b0
+    bytes: 2680
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.rigor-and-pedagogy/criteria/acad.cite.primary-source-verification.yaml
+    sha256: e46361ba5c5d0b2781027165160da186bf85ec2b3ff43d4d0a0b84d1caf307ac
+    bytes: 2557
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.pedagogical-and-threats/criteria/acad.ped.diagrams-and-threats-to-validity.yaml
+    sha256: 1dd5cf50de1bb1cebc558b95e3e23e6e2bcce73497740745efd18448080a4681
+    bytes: 2478
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.pedagogical-and-threats/criteria/acad.ped.worked-examples-and-notation-clarity.yaml
+    sha256: 0b4a4ab20de6420ac34d8787b64c92bd50ce9e6bd560f078673e24422d6cf31c
+    bytes: 1990
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.open-artifacts-and-replication/criteria/acad.open.replication-package-and-licensing.yaml
+    sha256: bea2eb37acf6a72bfed0ad92926d0daea15ec66eb861fa361d273c7df772b8be
+    bytes: 1968
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.open-artifacts-and-replication/criteria/acad.open.versioned-citations-and-doi-hygiene.yaml
+    sha256: fc4140294e0c35f84af2030e3f8f1fa3273584f1629c094775458bd57338d6f7
+    bytes: 1979
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.application-security/criteria/sec.appsec.owasp-asvs-and-input-validation.yaml
+    sha256: e839f504c78372e75a63b629978d4402c2848d79c6cd2c9da81a6ac955e552c9
+    bytes: 2296
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.application-security/criteria/sec.authz.least-privilege-and-policy-gates.yaml
+    sha256: c9d0492f209224ad0cd0d969bd6c81e5119675eb492ae2ffeb4a69a69adbd3e3
+    bytes: 2264
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.supply-chain/criteria/sec.supply.slsa-sbom-and-secret-hygiene.yaml
+    sha256: 3f8d05a73e92cea7fcbd4031865527612e2374c2ccb1fbe4dfd905eab074cb2f
+    bytes: 2203
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.supply-chain/criteria/sec.supply.dependency-pinning-and-vuln-triage.yaml
+    sha256: 57dd233a9976fd229cea651499816b12970620626bd323fb1f94c6af13e8a325
+    bytes: 1947
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.cryptography-and-privacy/criteria/sec.crypto.modern-algorithms-and-key-management.yaml
+    sha256: 075444209eb0122422d9807301e8a7c6df58389244fdcf1f431c99b683392cec
+    bytes: 1945
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.cryptography-and-privacy/criteria/sec.priv.pii-minimization-and-audit-logging.yaml
+    sha256: b1d8c3ee0d274dcd6f002f5ddcba3cc060596023904cf76a177f3918817e8fd5
+    bytes: 1985
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.cloud-architecture/criteria/saas.arch.tenant-isolation-and-statelessness.yaml
+    sha256: 53962b3fc802d4ea16cdf3080e1b0fb2db5a1dfa65cc989e79f2e9ed939aee6e
+    bytes: 2504
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.cloud-architecture/criteria/saas.api.contract-versioning-and-idempotency.yaml
+    sha256: 3f22e633bae9dac35113832539de718021e7ad25802edec85b45155caac764a1
+    bytes: 2208
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.sre-and-operations/criteria/saas.ops.slo-error-budgets-and-finops.yaml
+    sha256: 2c2ae9cdabb8fcd9327b1058e418585d4c6404312a177fca7ff9e88518b3e2db
+    bytes: 2301
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.sre-and-operations/criteria/saas.ops.runbooks-and-alert-hygiene.yaml
+    sha256: bbfe50aa047a343570b34d95a0c10be9a511be9de8b072257976d5f232c2fbaa
+    bytes: 2052
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.release-and-resilience/criteria/saas.rel.zero-downtime-rollouts-and-feature-flags.yaml
+    sha256: 8ecfe8e8e4881ae1b3e9c08d9d45b923219c38cfb63940f367bd9718f714553d
+    bytes: 2010
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.release-and-resilience/criteria/saas.resil.multi-az-failover-and-rate-limiting.yaml
+    sha256: 30c59132e29c223cad96ba7253a04d25bfc9b1298c9291f055dd96c02e150a83
+    bytes: 2013
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.ergonomics-and-contracts/criteria/devtool.cli.ergonomics-help-and-exit-codes.yaml
+    sha256: 60976b6ecbb98053d16d3ed079aa17158e06d2a5e49a6c4c28796ac9cddea089
+    bytes: 2457
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.ergonomics-and-contracts/criteria/devtool.sdk.semver-and-plugin-extensibility.yaml
+    sha256: 6ea091d0d86e5bfaa2d30baeaccb591433092bb1fec835a4b8bf32f5c8a0c816
+    bytes: 2381
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.docs-adoption/criteria/devtool.docs.diataxis-quickstart-and-recipes.yaml
+    sha256: 9f6a3bf56cdb6c6f06bbeec0493887e67d518394d09b51e8ad92accba6366efb
+    bytes: 2327
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.docs-adoption/criteria/devtool.docs.runnable-examples-and-changelog.yaml
+    sha256: fb042f8e978f2f85c61a8a550fbf042bd2d6ba2df2ffa17bd9cb212e6f44654d
+    bytes: 1966
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.diagnostics-and-lifecycle/criteria/devtool.diag.actionable-errors-and-debug-traces.yaml
+    sha256: 3cba3f9384eceb17c2218e49fe2549e2b4f69d110c96fcd48530aa41113c87a4
+    bytes: 1969
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.diagnostics-and-lifecycle/criteria/devtool.life.deprecation-and-migration-guides.yaml
+    sha256: e53e024aeeb1af323eaff0577b57a102a1cb1af68467337f5dadd81c5803d6cc
+    bytes: 1982
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.performance-and-battery/criteria/mobile.perf.core-web-vitals-and-memory.yaml
+    sha256: 30d90676f4c3043aca703d43021cd82b1da435ad503bf2e89230ecffa13da670
+    bytes: 2242
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.performance-and-battery/criteria/mobile.perf.battery-and-cold-start-budget.yaml
+    sha256: 16e295f95db258f0dfa53f2258b9eb6ed68f9c9821121273e50fd864b09420bb
+    bytes: 1922
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.offline-and-platform-safety/criteria/mobile.resil.offline-first-and-graceful-sync.yaml
+    sha256: f303ed519b8dd25771f30ff3d9a6e2d6de25b805b06b397ad7e54d807e6ff01d
+    bytes: 2337
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.offline-and-platform-safety/criteria/mobile.sec.permissions-and-secure-storage.yaml
+    sha256: bf502d0ae478ca8297abc494651f51460de2a97920d658cba41b245f7ad2e93a
+    bytes: 1922
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.ux-and-accessibility/criteria/mobile.ux.responsive-touch-and-hig-parity.yaml
+    sha256: cb7529f45470d6d18ec507abca5e39363c8a7ed7f6bdd05ef8ac2dd25e88fd35
+    bytes: 2458
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.ux-and-accessibility/criteria/mobile.a11y.dynamic-type-and-screen-reader.yaml
+    sha256: 89502e13088fb15263ef34107d07ce6558579b3fa3b0762f9a6a5c4d3ac33aa3
+    bytes: 1988
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.dsp-and-realtime-safety/criteria/music.dsp.realtime-audio-safety-and-latency.yaml
+    sha256: 93534b2325061c1d8dfd6a5444ab0d12d731b4be1b2d66ecab1a21214af20044
+    bytes: 2397
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.dsp-and-realtime-safety/criteria/music.dsp.denormal-and-sample-rate-resilience.yaml
+    sha256: 79f152055931b8f7e8e3a21729b3f86f0a7e022275bab59f259173e9327a4c81
+    bytes: 2003
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.mixing-and-mastering/criteria/music.mix.loudness-lufs-and-headroom.yaml
+    sha256: 6f710a11ace5ca6e8be0eadb090ee311860351b420ed961453dd86c89135379f
+    bytes: 2427
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.mixing-and-mastering/criteria/music.mix.phase-coherence-and-mono-compatibility.yaml
+    sha256: 116f052c68d3180f1592d7611d4031cb62d8caa4deefb613358b8dd0069d824b
+    bytes: 1926
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.session-and-asset-pipeline/criteria/music.prod.stem-organization-and-reproducibility.yaml
+    sha256: 814774a001705a076c03be27d04919e40adff6431d0eeee2ad7481f9f36624ba
+    bytes: 2383
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.session-and-asset-pipeline/criteria/music.prod.sample-licensing-and-metadata-tags.yaml
+    sha256: 5e1713c516aac8cf00f5085a7dda8dc67a3bd2b96906cb51ec94a1d756132bba
+    bytes: 1974
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/criteria/dataml.pipe.data-contracts-and-lineage.yaml
+    sha256: 45788080c128247762cd3a362db2237ef1c7cce6270b05a6919a89f67586a1fb
+    bytes: 2411
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/criteria/dataml.pipe.schema-evolution-and-backfills.yaml
+    sha256: b13c744f1d2ab31e8d3baa1f8d5f57521dcebda2c213a3434668726e54ad572b
+    bytes: 1958
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.golden-eval-harness-and-drift.yaml
+    sha256: e294a70ff4f668385fb23614cfaf8bcb1e20252f79c9153c1ea64d58130594a2
+    bytes: 2343
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.slice-fairness-and-calibration.yaml
+    sha256: 2a1a7a3ffd5d4cb058dd17bf37db937454b1a57e28ada31f9681bf26ff6cd017
+    bytes: 1939
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.gov.model-cards-and-reproducible-seeds.yaml
+    sha256: 8413b708d0ec7a42eb7c3512e99bffa366f3d8859342dbca2d0f7102447742a9
+    bytes: 2306
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.serve.latency-slas-and-shadow-rollouts.yaml
+    sha256: 0860a00bffcddd0731e81c08f7e0921dd4f9d6a62ca8991e4eb5e5bbf0e6f9c5
+    bytes: 1979
+    origin: core
+customExtensionsApplied: []
+customComponents: []
+scopeFilter:
+  disciplines: []
+  domains: []

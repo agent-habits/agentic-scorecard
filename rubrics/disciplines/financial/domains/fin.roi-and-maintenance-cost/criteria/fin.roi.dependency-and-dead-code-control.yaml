@@ -1,0 +1,45 @@
+# Criterion Definition: fin.roi.dependency-and-dead-code-control
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: fin.roi.dependency-and-dead-code-control
+title: "Dependency Minimalism & Dead-Code Control"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:fin.roi.dependency-and-dead-code-control"
+origin: core
+sourceDoc: rubrics/disciplines/financial/domains/fin.roi-and-maintenance-cost/criteria/fin.roi.dependency-and-dead-code-control.yaml
+persona:
+  role: Principal Maintenance Engineer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Principal Maintenance Engineer
+    - Supply-Chain Minimalism
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - CONTRIBUTING.md
+bestPractices:
+  - Minimal or zero runtime dependencies keeping upgrade/CVE burden near zero.
+considerations:
+  - "Verify concrete evidence for dependency minimalism & dead-code control rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full dependency minimalism & dead-code control with strict evidence verification."
+slotAnchors:
+  msp: Runtime dependencies are documented and actively used.
+  benchmark: Minimal or zero runtime dependencies keeping upgrade/CVE burden near zero.
+  aaa: Automated unused-code, unused-export, and dependency-audit gates in CI.
+  low: Dozens of stale packages and orphaned dead scripts increase maintenance cost.
+  high: Zero third-party runtime dependencies across both Python and Node engines.
+industryStandards:
+  - Supply-Chain Minimalism
+  - Software Maintainability ROI
+improvementPlaybook:
+  - "Step 1: Audit runtime dependencies regularly for stdlib replacements"
+  - "Step 2: Prune unused files and legacy artifacts promptly"

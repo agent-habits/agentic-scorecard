@@ -1,0 +1,51 @@
+# Criterion Definition: saas.arch.tenant-isolation-and-statelessness
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: saas.arch.tenant-isolation-and-statelessness
+title: "12-Factor Parity, Container Hygiene & Isolation Boundaries"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.5
+evidenceSource: internal-repo
+probeId: "probe:industry.saas.arch"
+origin: extended
+sourceDoc: rubrics/disciplines/saas-cloud-platform/domains/saas.cloud-architecture/criteria/saas.arch.tenant-isolation-and-statelessness.yaml
+tierEvaluation:
+  lite: "Verifies `.env.example` config externalization and reproducible startup (`Dockerfile`/`docker-compose.yml`)."
+  standard: "Verifies healthchecks, `.dockerignore` build hygiene, and scoped data boundaries."
+  comprehensive: Audits stateless worker readiness, zero local disk lock-in, and multi-tenant isolation tests.
+persona:
+  role: 12-Factor Architecture Judge
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - 12-Factor App
+    - Container Parity
+docsToFollow:
+  - docker/docker-compose.yml
+  - .env.example
+bestPractices:
+  - "Keep secrets out of images via `.dockerignore` + env vars and define explicit healthchecks."
+considerations:
+  - "Essential for portable SaaS & on-prem deployments."
+evaluationMethods:
+  - "Inspect `.env.example`, `.dockerignore`, `Dockerfile`, `docker-compose.yml`"
+slotAnchors:
+  msp: App starts reproducibly via env config without hardcoded hosts or passwords.
+  benchmark: "Containerized dev/prod parity with `.env.example`, `.dockerignore`, and DB migrations."
+  aaa: Non-root hardened containers, graceful SIGTERM shutdown, and proven multi-tenant isolation tests.
+  low: Hardcoded localhost DB credentials and 2GB node_modules copied into Docker builds.
+  high: "Multi-stage non-root Dockerfile + `.dockerignore` + Alembic/Prisma migrations + tenant isolation tests."
+industryStandards:
+  - 12-Factor App (Factors I–IV, VI, IX)
+  - CIS Docker Benchmark
+improvementPlaybook:
+  - "1) Add `.dockerignore` + `.env.example`"
+  - "2) Add non-root `USER` and `HEALTHCHECK` to `Dockerfile`"
+  - 3) Externalize uploads/state to DB/object storage
+actionItemTemplates:
+  - "Add `HEALTHCHECK` + non-root `USER` in `Dockerfile` and tenant isolation integration test"
+agentInstructions: "Check container configs and state handling; provide exact `Dockerfile`/config improvements."

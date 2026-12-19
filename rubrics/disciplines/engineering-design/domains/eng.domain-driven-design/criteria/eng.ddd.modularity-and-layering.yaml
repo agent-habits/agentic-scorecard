@@ -1,0 +1,44 @@
+# Criterion Definition: eng.ddd.modularity-and-layering
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: eng.ddd.modularity-and-layering
+title: "Explicit Module Layering & Acyclic Dependencies"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:eng.ddd.modularity-and-layering"
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.modularity-and-layering.yaml
+persona:
+  role: Software Architecture Reviewer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Software Architecture Reviewer
+    - Clean Architecture
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Automated AST cycle checks enforce strict downward layering across core packages.
+considerations:
+  - "Verify concrete evidence for explicit module layering & acyclic dependencies rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full explicit module layering & acyclic dependencies with strict evidence verification."
+slotAnchors:
+  msp: Modules follow clear directory boundaries with zero circular imports.
+  benchmark: Automated AST cycle checks enforce strict downward layering across core packages.
+  aaa: Architecture boundaries verified by static import-contract tests on every PR.
+  low: Circular imports and tangled god-modules across layers.
+  high: Zero import cycles verified continuously in structural CI.
+industryStandards:
+  - Clean Architecture
+  - Acyclic Dependencies Principle
+improvementPlaybook:
+  - "Step 1: Map module import graph via AST analyzer"
+  - "Step 2: Break cycles by extracting pure shared contracts"

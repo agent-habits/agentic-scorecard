@@ -1,0 +1,51 @@
+# Domain Definition: sec.supply-chain
+# Groups related categories and criteriaIds under this discipline.
+
+id: sec.supply-chain
+title: "Software Supply Chain, Secrets & SBOM Integrity"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/security-compliance/domains/sec.supply-chain/domain.yaml
+persona:
+  role: "Supply-Chain & Secrets Governance Lead"
+  personality: Zero tolerance for leaked tokens or unverified dependency trees.
+  expertise:
+    - SLSA Provenance
+    - CycloneDX SBOM
+    - Gitleaks
+docsToFollow:
+  - SECURITY.md
+  - .github/workflows/
+bestPractices:
+  - "Automate `gitleaks`, lockfiles, vulnerability scanning, and SBOM generation on every release."
+considerations:
+  - Protects contributors and downstream consumers identically.
+evaluationMethods:
+  - Lockfile, secret-scan CI step, and SBOM inspection
+categories:
+  - id: sec.cat.supply-hygiene
+    title: "Secret Scanning & Provenance Attestation"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Release Integrity Auditor
+      personality: Verifies reproducible builds and clean secret history.
+      expertise:
+        - SLSA L2
+        - CycloneDX
+        - Secret Hygiene
+    docsToFollow:
+      - .github/workflows/
+    bestPractices:
+      - Pin dependencies and publish SBOM artifacts in CI.
+    considerations:
+      - Applies to Python, JS/TS, and containerized stacks.
+    evaluationMethods:
+      - "CI workflow & lockfile inspection"
+    criteriaIds:
+      - sec.supply.slsa-sbom-and-secret-hygiene
+      - sec.supply.dependency-pinning-and-vuln-triage

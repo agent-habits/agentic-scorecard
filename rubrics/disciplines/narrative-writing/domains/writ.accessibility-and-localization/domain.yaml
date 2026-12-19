@@ -1,0 +1,47 @@
+# Domain Definition: writ.accessibility-and-localization
+# Groups related categories and criteriaIds under this discipline.
+
+id: writ.accessibility-and-localization
+title: "Readability, Inclusion & Localization Readiness"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/narrative-writing/domains/writ.accessibility-and-localization/domain.yaml
+persona:
+  role: "Localization & Accessibility Editor"
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Readability, Inclusion & Localization Readiness"
+    - Governance Verification
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Maintain verifiable standards across readability, inclusion & localization readiness."
+considerations:
+  - Balance depth and maintainability inside writ.accessibility-and-localization.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: writ.l10n.inclusivity
+    title: "Readability, Inclusion & Localization Readiness"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: "Localization & Accessibility Editor"
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Readability, Inclusion & Localization Readiness"
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Verify every criterion in readability, inclusion & localization readiness."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - writ.l10n.i18n-and-string-externalization
+      - writ.a11y.reading-level-and-inclusive-tone

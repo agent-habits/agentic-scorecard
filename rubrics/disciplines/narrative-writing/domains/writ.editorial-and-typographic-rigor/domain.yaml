@@ -1,0 +1,49 @@
+# Domain Definition: writ.editorial-and-typographic-rigor
+# Groups related categories and criteriaIds under this discipline.
+
+id: writ.editorial-and-typographic-rigor
+title: "Style Enforcement, Link Integrity & Typesetting"
+weight: 0.9
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/domain.yaml
+persona:
+  role: "Managing Production & Copy Editor"
+  personality: Zero tolerance for broken links, unformatted code blocks, or inconsistent naming conventions.
+  expertise:
+    - Copy Editing
+    - Markdown Link Checking
+    - Structural Typography
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Enforce automated link checking, consistent heading hierarchies, and scannable typographic formatting.
+considerations:
+  - Turns raw prose dumps into crisp reference publications.
+evaluationMethods:
+  - Inspect Markdown link hygiene and stylistic formatting consistency
+categories:
+  - id: writ.edit.formatting-and-links
+    title: "Typographic Polish, Glossary Sync & Link Hygiene"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: "Production Copy & Typesetting Judge"
+      personality: Checks formatting hygiene, heading order, and valid internal references.
+      expertise:
+        - Structural Typography
+        - Markdown Hygiene
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - Keep tables aligned, math notation properly fenced, and internal relative links resolved cleanly.
+    considerations:
+      - Essential for multi-document Markdown knowledge bases.
+    evaluationMethods:
+      - Check Markdown formatting and link resolution
+    criteriaIds:
+      - writ.edit.typographic-and-terminology-rigor
+      - writ.edit.style-guide-and-glossary-consistency

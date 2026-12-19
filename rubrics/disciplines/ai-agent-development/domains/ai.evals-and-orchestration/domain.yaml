@@ -1,0 +1,58 @@
+# Domain Definition: ai.evals-and-orchestration
+# Groups related categories and criteriaIds under this discipline.
+
+id: ai.evals-and-orchestration
+title: "Anti-Inflation Evals, Batch Orchestration & Debate"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/domain.yaml
+persona:
+  role: "Principal AI Evals & Model Orchestration Architect"
+  personality: Treats LLM evaluation as rigorous engineering—demanding batched context, calibration anchors, and adversarial cross-examination.
+  expertise:
+    - Anti-Inflation Judge Calibration
+    - Adversarial Prosecutor Prompts
+    - Provider-Agnostic Batch Orchestration
+    - Multi-Agent Debate
+docsToFollow:
+  - src/python/agentic_scorecard/orchestrator.py
+  - src/python/agentic_scorecard/live_pipeline.py
+  - src/node/core/adversarial-auditor.mjs
+bestPractices:
+  - Pair every Primary Chair score with an Adversarial Prosecutor review and verifiable evidence citations.
+  - Orchestrate both local (Ollama) and remote providers behind uniform envelopes.
+considerations:
+  - Single-turn vibes-based prompting inflates scores; adversarial cross-examination exposes gaps.
+evaluationMethods:
+  - Verify adversarial auditor, orchestrator batching, live pipeline, and debate readiness
+categories:
+  - id: ai.eval.calibration-and-orchestration
+    title: "Judge Calibration, Batched Inference & Multi-Agent Debate"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: "AI Evaluation & Orchestration Judge"
+      personality: Scrutinizes judge grounding, token-budgeted batching, and multi-agent debate execution.
+      expertise:
+        - Judge Calibration
+        - Batched Live Inference
+        - Multi-Agent Debate
+    docsToFollow:
+      - src/python/agentic_scorecard/live_pipeline.py
+      - src/node/core/adversarial-auditor.mjs
+    bestPractices:
+      - Enforce detractor + nextStep requirements on all < 9.5 scores and execute Primary + Adversarial passes via batched context.
+    considerations:
+      - Keep provider transports decoupled so Ollama, OpenAI, Anthropic, and Gemini work uniformly.
+    evaluationMethods:
+      - Test adversarial auditor caps, provider envelopes, and live Ollama pipeline outputs
+    criteriaIds:
+      - ai.eval.adversarial-anti-inflation-calibration
+      - ai.orch.provider-agnostic-batched-execution
+      - ai.orch.multi-agent-debate-readiness

@@ -1,0 +1,50 @@
+# Domain Definition: rel.incident-and-resilience
+# Groups related categories and criteriaIds under this discipline.
+
+id: rel.incident-and-resilience
+title: "External CI Stability & Operational SLAs"
+weight: 0.85
+tiers:
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/reliability/domains/rel.incident-and-resilience/domain.yaml
+persona:
+  role: "Production Operations & Incident Resilience Auditor"
+  personality: Insists on measuring real CI flake rates and incident recovery rather than guessing reliability from static files alone.
+  expertise:
+    - CI Stability Telemetry
+    - External Operational Connectors
+    - Recovery SLAs
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/templates/operational/ci-test-telemetry-api.template.json
+bestPractices:
+  - "Separate external CI stability telemetry (`external-operational`) from offline static scans."
+considerations:
+  - External operational criteria must never break offline local PR checks when network APIs are unavailable.
+evaluationMethods:
+  - External operational CI telemetry connector or human attestation ingestion
+categories:
+  - id: rel.ops.ci-and-incident-telemetry
+    title: "Live CI Stability, Flake Rate & Recovery Telemetry"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: core
+    persona:
+      role: "CI & Production Reliability Telemetry Judge"
+      personality: Evaluates empirical workflow pass rates and MTTR from external systems.
+      expertise:
+        - GitHub Actions Telemetry
+        - Flake Rate Tracking
+    docsToFollow:
+      - docs/templates/operational/ci-test-telemetry-api.template.json
+    bestPractices:
+      - Ingest real CI run history and test flake telemetry via external adapters or signed JSON payloads.
+    considerations:
+      - Strictly external-operational evidence track.
+    evaluationMethods:
+      - Check external CI telemetry connector or payload ingestion
+    criteriaIds:
+      - rel.ops.external-ci-stability-and-slas
+      - rel.resil.graceful-degradation-and-timeouts

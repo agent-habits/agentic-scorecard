@@ -1,0 +1,45 @@
+# Criterion Definition: habits.h4.reversible-dry-run-defaults
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: habits.h4.reversible-dry-run-defaults
+title: "Habit 4 Dry-Run Defaults & Reversible Proposals"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:habits.h4.reversible-dry-run-defaults"
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.h4.reversible-dry-run-defaults.yaml
+persona:
+  role: Agent Habits Assessor
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Agent Habits Assessor
+    - Agent Habits Habit 4
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - "Sync plans, PR gates, and mirror scripts default to dry-run requiring explicit `--apply`."
+considerations:
+  - "Verify concrete evidence for habit 4 dry-run defaults & reversible proposals rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full habit 4 dry-run defaults & reversible proposals with strict evidence verification."
+slotAnchors:
+  msp: Destructive or external-sync commands offer preview or dry-run output.
+  benchmark: "Sync plans, PR gates, and mirror scripts default to dry-run requiring explicit `--apply`."
+  aaa: Signed human sign-off required before any irreversible state mutation.
+  low: Scripts immediately overwrite repositories or push remote changes with no preview.
+  high: Default dry-run previews and atomic reversible changes across tools.
+industryStandards:
+  - Agent Habits Habit 4
+  - Human-Above-the-Loop Safety
+improvementPlaybook:
+  - "Step 1: Default mutation scripts to --dry-run preview mode"
+  - "Step 2: Require explicit --apply flag and human review for irreversible ops"

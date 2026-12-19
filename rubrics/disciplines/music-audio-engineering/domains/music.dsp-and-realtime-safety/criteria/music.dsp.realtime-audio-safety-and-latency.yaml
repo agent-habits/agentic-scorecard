@@ -1,0 +1,50 @@
+# Criterion Definition: music.dsp.realtime-audio-safety-and-latency
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: music.dsp.realtime-audio-safety-and-latency
+title: "Glitch-Free DSP Lifecycle, Gesture Unlock & Mute Ergonomics"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.0
+evidenceSource: internal-repo
+probeId: "probe:industry.music.dsp"
+origin: extended
+sourceDoc: rubrics/disciplines/music-audio-engineering/domains/music.dsp-and-realtime-safety/criteria/music.dsp.realtime-audio-safety-and-latency.yaml
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Verifies clean AudioContext unlock/resume and non-blocking mute/toggle controls.
+  comprehensive: Audits click-free node disposal, zero allocation on DSP threads, pitch randomization/ear-fatigue prevention, and latency budgets.
+persona:
+  role: Real-Time Audio Systems Judge
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Web Audio API
+    - Lock-Free DSP
+    - Audio Ergonomics
+docsToFollow:
+  - README.md
+bestPractices:
+  - "Resume `AudioContext` strictly on user gesture, debounce rapid triggers, and disconnect completed nodes cleanly."
+considerations:
+  - Eliminates browser autoplay console errors and memory leaks during long sessions.
+evaluationMethods:
+  - Scan audio engine lifecycle, mute persistence, and unit tests
+slotAnchors:
+  msp: Audio starts reliably after user interaction with mute toggle.
+  benchmark: Clean node cleanup, persisted user mute/gain, and debounced rapid SFX triggers.
+  aaa: Zero-dropout DSP buffer discipline, pitch-varied adaptive layers, and automated audio unit tests.
+  low: Auto-playing blocking audio that throws browser errors and leaks oscillator nodes on every click.
+  high: Gesture-unlocked Web Audio engine + pitch jitter + clean node teardown + persisted mute toggle.
+industryStandards:
+  - AES Real-Time Audio Guidelines
+  - W3C Web Audio API Spec
+improvementPlaybook:
+  - "1) Lazy-init/resume `AudioContext` on first user gesture"
+  - "2) Disconnect/GC nodes cleanly via `onended`"
+  - "3) Add subtle +/-5% pitch jitter to repeated SFX"
+actionItemTemplates:
+  - Add AudioContext resume safety + audio mute/volume persistence unit tests
+agentInstructions: Inspect audio lifecycle creation/cleanup and suggest concrete memory/autoplay fixes.

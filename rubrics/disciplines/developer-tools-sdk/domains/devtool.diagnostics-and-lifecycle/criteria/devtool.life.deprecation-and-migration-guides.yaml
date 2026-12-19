@@ -1,0 +1,44 @@
+# Criterion Definition: devtool.life.deprecation-and-migration-guides
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: devtool.life.deprecation-and-migration-guides
+title: "Schema Deprecation & Migration Guides"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:devtool.life.deprecation-and-migration-guides"
+origin: extended
+sourceDoc: rubrics/disciplines/developer-tools-sdk/domains/devtool.diagnostics-and-lifecycle/criteria/devtool.life.deprecation-and-migration-guides.yaml
+persona:
+  role: API Lifecycle Architect
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - API Lifecycle Architect
+    - Semantic Versioning
+docsToFollow:
+  - docs/wiki/05-Version-Schemas-and-Migration-Guide.md
+bestPractices:
+  - Versioned schemas include automated migration helpers and compatibility notes.
+considerations:
+  - "Verify concrete evidence for schema deprecation & migration guides rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full schema deprecation & migration guides with strict evidence verification."
+slotAnchors:
+  msp: Breaking format changes are documented for users.
+  benchmark: Versioned schemas include automated migration helpers and compatibility notes.
+  aaa: Deprecation warnings include sunset versions and automated codemods.
+  low: Silent breaking renames strand downstream configs without warning.
+  high: Documented migration guide plus cross-version overlap comparison support.
+industryStandards:
+  - Semantic Versioning
+  - API Evolution Best Practices
+improvementPlaybook:
+  - "Step 1: Version configs and rubrics explicitly"
+  - "Step 2: Document schema upgrades in docs/wiki/05-Version-Schemas-and-Migration-Guide.md"

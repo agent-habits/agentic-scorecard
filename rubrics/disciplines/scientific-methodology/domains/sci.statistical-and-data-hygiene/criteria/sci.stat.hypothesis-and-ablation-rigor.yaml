@@ -1,0 +1,49 @@
+# Criterion Definition: sci.stat.hypothesis-and-ablation-rigor
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: sci.stat.hypothesis-and-ablation-rigor
+title: "Explicit Baselines, Ablations & Multi-Condition Comparisons"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/scientific-methodology/domains/sci.statistical-and-data-hygiene/criteria/sci.stat.hypothesis-and-ablation-rigor.yaml
+component: extended-science
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies baseline vs. treatment comparisons (e.g., `lite` vs `standard` vs `comprehensive`, static vs live LLM) with honest reporting of failures."
+  comprehensive: Audits variance/latency reporting, statistical sensitivity across tiers, and pre-registered success/failure thresholds.
+persona:
+  role: Empirical Ablation Assessor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Baseline Comparisons
+    - Sensitivity Analysis
+    - Honest Failure Reporting
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Always compare proposed improvements against a deterministic baseline and report negative deltas transparently.
+considerations:
+  - Extended scientific criterion.
+evaluationMethods:
+  - Check comparative tier tables, regression runs, and live vs. static deltas.
+slotAnchors:
+  msp: Experiments document methodology, baseline metrics, and observed outputs clearly.
+  benchmark: Multi-tier ablations and negative controls verify that configuration changes produce measurable effects.
+  aaa: Rigorous multi-seed statistical confidence intervals, pre-registered thresholds, and honest negative-result publication.
+  low: Reporting one favorable cherry-picked run without baseline comparison or variance bounds.
+  high: Side-by-side comparison of static probes vs live Ollama models showing exact calibration deltas and failures.
+industryStandards:
+  - Controlled Ablation Methodology
+  - CONSORT / Transparent Negative-Result Reporting
+  - Baseline Calibration Benchmarks
+improvementPlaybook:
+  - "Step 1: Measure every candidate enhancement against an untouched baseline condition"
+  - "Step 2: Record negative regressions and variance transparently alongside improvements"
+  - "Step 3: Include ablation comparisons cleanly across tiers and model providers"

@@ -1,0 +1,54 @@
+# Criterion Definition: cs.adopt.polyglot-packaging-and-plugin-kit
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: cs.adopt.polyglot-packaging-and-plugin-kit
+title: "Polyglot Packaging (`pyproject`, `npm`, `action.yml`, `plugin.json`)"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:cs-polyglot-plugin"
+origin: core
+sourceDoc: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.polyglot-packaging-and-plugin-kit.yaml
+component: polyglot-packaging
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies `pyproject.toml`, `package.json`, `action.yml`, and `plugin.json` manifests exist and pass parity checks."
+  comprehensive: "Verifies drop-in plugin installation tests (`install_plugin_to_repo`), CLI bundle export, and external-repo Ollama plugin scoring readiness."
+persona:
+  role: Polyglot Distribution Engineer
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Python Packaging
+    - npm ESM
+    - GitHub Composite Actions
+    - Agent Plugins
+docsToFollow:
+  - pyproject.toml
+  - package.json
+  - action.yml
+  - plugin.json
+  - docs/PACKAGING_AND_DISTRIBUTION.md
+bestPractices:
+  - Ship synchronized Python, Node, GitHub Action, and Agent Plugin manifests plus isolated install tests.
+considerations:
+  - Automated test verifies temporary target repo installation cleanly without side effects.
+evaluationMethods:
+  - Inspect packaging manifests and run plugin installation tests.
+slotAnchors:
+  msp: Tool installs locally from source repository.
+  benchmark: "Valid Python `pyproject.toml`, `npm`, `action.yml`, and `plugin.json` manifests tested in temp directories."
+  aaa: Tested polyglot packages + drop-in plugin installer + live published packages on PyPI, npm, and Homebrew/Scoop.
+  low: Unpackaged src/scripts requiring manual PYTHONPATH hacks and copying files by hand.
+  high: "`pyproject.toml` + `package.json` + `plugin.json` + `action.yml` + `install_plugin_to_repo` verified in tests."
+industryStandards:
+  - Python PEP 621 Packaging
+  - npm Package Exports
+  - "GitHub Composite Actions & Agent Plugin Manifests"
+improvementPlaybook:
+  - "Step 1: Keep Python, npm, Composite Action, and Agent Plugin manifests synchronized to one canonical version"
+  - "Step 2: Support idempotent 1-command plugin installation into external repos"
+  - "Step 3: Test clean isolated installation inside temporary target directories in CI"

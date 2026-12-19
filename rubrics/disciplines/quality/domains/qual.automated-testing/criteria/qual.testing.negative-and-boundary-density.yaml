@@ -1,0 +1,50 @@
+# Criterion Definition: qual.testing.negative-and-boundary-density
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: qual.testing.negative-and-boundary-density
+title: "Negative Failure Modes, Error Paths & Boundary Assertion Density"
+weight: 0.9
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:negative-test-density"
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.negative-and-boundary-density.yaml
+component: test-harness
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Inspects test suites for explicit rejection tests (invalid schemas, hardcoded API secrets, missing files, regression blockers).
+  comprehensive: Quantifies adversarial/negative assertions across schema validation, secret rejection, plan-lock tampering, gatekeeper blocking, and trend degradation failures.
+persona:
+  role: "Adversarial & Negative Test Auditor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Boundary Value Testing
+    - Fault Injection
+    - Contract Rejection Verification
+docsToFollow:
+  - tests/node/schema-validator.test.mjs
+  - tests/node/trend-analyzer.test.mjs
+bestPractices:
+  - Test every failure path, malformed input, missing secret guard, and blocked gatekeeper alongside happy paths.
+considerations:
+  - Happy-path-only tests hide silent pass-through bugs in governance gates.
+evaluationMethods:
+  - Scan test suite assertions for explicit failure/rejection/tamper test cases.
+slotAnchors:
+  msp: Primary functions return expected error codes or exceptions on invalid input.
+  benchmark: Dedicated tests assert rejection of invalid schemas, failed gatekeepers, and degraded scores.
+  aaa: High assertion density covering malformed schemas, hardcoded credentials, tampered plan-locks, missing parent attachment IDs, and extreme weight boundaries.
+  low: Tests only run on the happy-path repo root and never assert that broken inputs fail.
+  high: Explicit negative assertions in schema-validator, dotenv, adversarial-auditor, trend-analyzer, and plan-lock suites.
+industryStandards:
+  - OWASP Negative Testing Guidelines
+  - Boundary Value Analysis (BVA)
+  - Fault-Injection Testing
+improvementPlaybook:
+  - "Step 1: Enumerate error paths for malformed schemas, missing files, and leaked credentials"
+  - "Step 2: Assert explicit structured exceptions/exit codes on invalid inputs"
+  - "Step 3: Block score inflation when ungrounded evidence or cycles are injected"

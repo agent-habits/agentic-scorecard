@@ -1,0 +1,45 @@
+# Criterion Definition: acad.open.replication-package-and-licensing
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: acad.open.replication-package-and-licensing
+title: "Open License & Self-Contained Replication Package"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:acad.open.replication-package-and-licensing"
+origin: extended
+sourceDoc: rubrics/disciplines/academic-scholarship/domains/acad.open-artifacts-and-replication/criteria/acad.open.replication-package-and-licensing.yaml
+persona:
+  role: Artifact Evaluation Chair
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Artifact Evaluation Chair
+    - OSI Open Source Licensing
+docsToFollow:
+  - LICENSE
+  - README.md
+bestPractices:
+  - Self-contained runnable scripts and examples require minimal setup.
+considerations:
+  - "Verify concrete evidence for open license & self-contained replication package rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full open license & self-contained replication package with strict evidence verification."
+slotAnchors:
+  msp: Repository includes a clear open-source license and usage guide.
+  benchmark: Self-contained runnable scripts and examples require minimal setup.
+  aaa: Archival immutable release package with checksums and reproducible builds.
+  low: Missing license or broken scripts prevent independent replication.
+  high: MIT licensed zero-dependency codebase with reproducible test harness.
+industryStandards:
+  - OSI Open Source Licensing
+  - ACM Badging
+improvementPlaybook:
+  - "Step 1: Include explicit LICENSE and contributor metadata"
+  - "Step 2: Provide zero-setup commands reproducing all reported scores"

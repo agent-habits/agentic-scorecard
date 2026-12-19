@@ -1,0 +1,51 @@
+# Domain Definition: game.spatial-and-level-architecture
+# Groups related categories and criteriaIds under this discipline.
+
+id: game.spatial-and-level-architecture
+title: "Level Pacing, Spatial Design & Anti-Bypass Integrity"
+weight: 0.95
+tiers:
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/domain.yaml
+persona:
+  role: "Principal Level Design & World Pacing Lead"
+  personality: Rejects empty maze corridors and sequence-breaking skips.
+  expertise:
+    - Kishōtenketsu Pacing
+    - Zero-Bypass Gating
+    - "Sightlines & Loopback Shortcuts"
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Structure encounters around Setup -> Development -> Twist -> Resolution (`Kishōtenketsu`) and validate par paths via graph search."
+considerations:
+  - "Directly preserves lessons from `reference repositories` level-editor rubrics."
+evaluationMethods:
+  - Level JSON schema validation and BFS optimal-path par audits
+categories:
+  - id: game.level.pacing-and-solvability
+    title: "Kishōtenketsu Arcs, Zero-Bypass Gating & Par Calibration"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: Level Architecture Critic
+      personality: Checks mathematical par calibration and puzzle bypass invariants.
+      expertise:
+        - BFS Optimal Par Calibration
+        - Lock-and-Key Integrity
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Ensure locked gates cannot be bypassed and calibrate par steps (`~1.15x BFS_optimal`)."
+    considerations:
+      - Supports procedural, authored, and user-modded levels identically.
+    evaluationMethods:
+      - Verify solvability solvers and par calibration checks
+    criteriaIds:
+      - game.level.kishotenketsu-and-zero-bypass
+      - game.level.readability-and-navigation

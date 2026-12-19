@@ -1,0 +1,45 @@
+# Criterion Definition: writ.a11y.reading-level-and-inclusive-tone
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: writ.a11y.reading-level-and-inclusive-tone
+title: "Plain-Language Clarity & Inclusive Tone"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:writ.a11y.reading-level-and-inclusive-tone"
+origin: extended
+sourceDoc: rubrics/disciplines/narrative-writing/domains/writ.accessibility-and-localization/criteria/writ.a11y.reading-level-and-inclusive-tone.yaml
+persona:
+  role: Plain-Language Editor
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Plain-Language Editor
+    - Plain Language Guidelines
+docsToFollow:
+  - CODE_OF_CONDUCT.md
+  - docs/BRAND_IDENTITY.md
+bestPractices:
+  - Consistent respectful tone aligned with Code of Conduct and audience needs.
+considerations:
+  - "Verify concrete evidence for plain-language clarity & inclusive tone rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full plain-language clarity & inclusive tone with strict evidence verification."
+slotAnchors:
+  msp: Documentation avoids unnecessary jargon and keeps sentences readable.
+  benchmark: Consistent respectful tone aligned with Code of Conduct and audience needs.
+  aaa: Readability checks and inclusive-language linting pass in CI.
+  low: Opaque acronym soup alienates newcomers and obscures instructions.
+  high: Clear, concise, jargon-free documentation accessible to diverse readers.
+industryStandards:
+  - Plain Language Guidelines
+  - Inclusive Terminology
+improvementPlaybook:
+  - "Step 1: Replace internal jargon with plain user-facing descriptions"
+  - "Step 2: Maintain clear onboarding summaries at the top of key docs"

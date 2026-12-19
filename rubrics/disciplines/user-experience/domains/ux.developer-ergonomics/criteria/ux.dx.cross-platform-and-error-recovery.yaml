@@ -1,0 +1,49 @@
+# Criterion Definition: ux.dx.cross-platform-and-error-recovery
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: ux.dx.cross-platform-and-error-recovery
+title: "Cross-Platform Portability & Actionable Error Recovery"
+weight: 0.85
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ux-cross-platform"
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cross-platform-and-error-recovery.yaml
+component: cli-ergonomics
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Evaluates Windows PowerShell + POSIX (`pathlib`/`node:path` normalization, forward-slash report paths, `.ps1` + `.sh` installers) and human-readable remediation messages on CLI failures."
+persona:
+  role: Cross-Platform DX Inspector
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Windows/POSIX Path Normalization
+    - Installer Parity
+    - Clear Error Copy
+docsToFollow:
+  - docs/PACKAGING_AND_DISTRIBUTION.md
+  - src/python/agentic_scorecard/probes.py
+bestPractices:
+  - "Normalize backslashes cleanly, avoid bash-only subprocess assumptions in core Python/Node code, and ship both `.sh` and `.ps1` installers."
+considerations:
+  - Repo runs smoothly across Windows developer workstations and Linux GitHub Actions runners.
+evaluationMethods:
+  - Verify path normalization and multi-shell installer bundle scripts.
+slotAnchors:
+  msp: Works cleanly on primary developer OS.
+  benchmark: "Path-normalized Python/Node code plus both `.sh` and `.ps1` installers tested on Windows and Linux CI."
+  aaa: Verified Windows, macOS, and Linux CI matrix parity with self-healing remediation hints on every error path.
+  low: "Hardcoded `/tmp/` bash shell calls crashing with cryptic errors on Windows."
+  high: "Pure `pathlib.Path` / `node:path` + `install-agentic-scorecard.{sh,ps1}` + actionable error messages on missing Ollama or gate failures."
+industryStandards:
+  - Cross-Platform POSIX + Windows PowerShell Parity
+  - Actionable Error Message Design
+  - Resilient Graceful Degradation
+improvementPlaybook:
+  - "Step 1: Normalize all file paths with `pathlib.Path` / `node:path` and UTF-8 encoding"
+  - "Step 2: Test CLI and installers cleanly on Linux, macOS, and Windows PowerShell 5.1"
+  - "Step 3: Emit specific remediation commands whenever local LLM or config paths fail"

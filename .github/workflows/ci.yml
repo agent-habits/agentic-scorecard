@@ -1,0 +1,101 @@
+name: Agentic Scorecard Governance, PR Validation & CI Gate
+
+on:
+  push:
+    branches: [main, "feat/**", "fix/**", "docs/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pr-structural-and-lint-gate:
+    name: PR-to-Main Python Structure, Size & AST Lint Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Pure-Python Structure, File-Size & AST Linter
+        run: |
+          PYTHONPATH=src/python python -m agentic_scorecard --lint-structure --check | tee lint_summary.json
+          echo "### Python Structural, Size & AST Lint Gate: PASS" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run Native Python Unit & Structural Verification Suite
+        run: PYTHONPATH=src/python python -m unittest discover -s tests/python -v
+
+      - name: Run Full End-to-End (E2E) Modes & Channels Suite
+        run: PYTHONPATH=src/python python -m unittest discover -s tests/e2e -v
+
+      - name: Enforce Rubric YAML Lint & Evaluation Plan-Lock Zero Drift
+        run: |
+          PYTHONPATH=src/python python -m agentic_scorecard --lint-rubrics --check
+          PYTHONPATH=src/python python -m agentic_scorecard --audit-plan rubrics/evaluation-plan.lock.yaml
+
+      - name: Enforce PR-Diff 4-Level Scoring Gate (>= 6.50/10 Enterprise-Strict MVP)
+        run: PYTHONPATH=src/python python -m agentic_scorecard --target . --mode pr-diff --profile comprehensive --strictness enterprise-strict --check --min-score 6.5
+
+      - name: Secret Hygiene Scan (Gitleaks)
+        if: github.event_name == 'pull_request' && env.GITLEAKS_ENABLE == 'true'
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  verify-and-self-score:
+    name: Polyglot Tests, Drift Audit, S-Tier Self-Score & Downloadable Artifacts
+    needs: [pr-structural-and-lint-gate]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python Primary Package
+        run: |
+          pip install -e .
+          agentic-scorecard --version
+
+      - name: Run Automated Unit, Structural & Polyglot Package Test Suites
+        run: npm test
+
+      - name: Verify Self-Scoring Governance Gate (>= 6.50/10 Enterprise-Strict) & Build Instruction Bundles
+        run: |
+          node src/node/bin/agentic-scorecard.mjs --self --strictness enterprise-strict --horizon next-step --check --min-score 6.5
+          PYTHONPATH=src/python python -m agentic_scorecard --export-zip .repo-scoring/exports/agentic-scorecard-offline-kit.zip
+
+      - name: Run Cross-Artifact Drift & 4-Way Version Sync Audit
+        run: npm run validate:drift
+
+      - name: Upload Downloadable Agent Instruction Set Bundle Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentic-scorecard-instruction-set-bundle
+          path: |
+            docs/site/downloads/AGENTIC_SCORECARD_INSTRUCTIONS_BUNDLE.md
+            docs/site/downloads/agentic-scorecard-instructions-bundle.json
+            .repo-scoring/exports/agentic-scorecard-offline-kit.zip
+            docs/site/downloads/install-agentic-scorecard.sh
+            docs/site/downloads/install-agentic-scorecard.ps1
+            .agents/skills/agentic-scorecard/SKILL.md
+            .agents/rules/agentic-scorecard-governance.md
+            docs/templates/
+
+      - name: Upload Static Documentation Site & Governance Score Reports Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentic-scorecard-governance-site-and-reports
+          path: |
+            docs/site/
+            .repo-scoring/reports/

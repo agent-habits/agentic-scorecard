@@ -1,0 +1,45 @@
+# Criterion Definition: prod.trace.release-notes-and-changelog-hygiene
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: prod.trace.release-notes-and-changelog-hygiene
+title: "Release Readiness & Versioned Change Hygiene"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:prod.trace.release-notes-and-changelog-hygiene"
+origin: core
+sourceDoc: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.release-notes-and-changelog-hygiene.yaml
+persona:
+  role: Product Release Manager
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Product Release Manager
+    - Semantic Versioning 2.0.0
+docsToFollow:
+  - CONTRIBUTING.md
+  - README.md
+bestPractices:
+  - Automated drift checks verify version parity across Python, Node, and docs.
+considerations:
+  - "Verify concrete evidence for release readiness & versioned change hygiene rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full release readiness & versioned change hygiene with strict evidence verification."
+slotAnchors:
+  msp: Semantic version numbers match across primary manifests.
+  benchmark: Automated drift checks verify version parity across Python, Node, and docs.
+  aaa: Automated tagged release pipeline generates attested changelogs and packages.
+  low: Mismatched versions across manifests confuse adopters and break upgrades.
+  high: 4-way automated version synchronization enforced on every CI build.
+industryStandards:
+  - Semantic Versioning 2.0.0
+  - Keep a Changelog
+improvementPlaybook:
+  - "Step 1: Run automated version-sync checks in CI"
+  - "Step 2: Document breaking changes with migration notes"

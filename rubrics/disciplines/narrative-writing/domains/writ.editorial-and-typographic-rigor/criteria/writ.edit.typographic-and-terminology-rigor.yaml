@@ -1,0 +1,48 @@
+# Criterion Definition: writ.edit.typographic-and-terminology-rigor
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: writ.edit.typographic-and-terminology-rigor
+title: "Structural Typography, Clean Callouts & Canonical Glossary Sync"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/criteria/writ.edit.typographic-and-terminology-rigor.yaml
+component: extended-writing
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: Audits structured Markdown formatting, callout tables, glossary synchronization, and zero broken cross-references.
+persona:
+  role: "Copy & Typography Inspector"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Editorial Typesetting
+    - Canonical Glossaries
+    - Link Hygiene
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Format dense specifications cleanly with tables, anchor headings, and verified cross-file links.
+considerations:
+  - Extended criterion ready for automated Markdown link/prose CI checks.
+evaluationMethods:
+  - Inspect Markdown corpus hygiene and cross-reference density.
+slotAnchors:
+  msp: Valid Markdown syntax with clean headings and readable code spans.
+  benchmark: Consistent callouts, aligned tables, and working relative links across docs.
+  aaa: "Automated CI prose/terminology linter + link checker + print-grade typographic hierarchy across 100% of pages."
+  low: Broken Markdown tables, unclosed fences, and 404 relative file links.
+  high: Clean scannable specifications parsed deterministically into downstream JSON packs.
+industryStandards:
+  - CommonMark / GitHub Flavored Markdown Spec
+  - Robert Bringhurst Elements of Typographic Style
+  - Automated Link Integrity (lychee/markdownlint)
+improvementPlaybook:
+  - "Step 1: Enforce consistent heading levels, table widths, and KaTeX/code fencing"
+  - "Step 2: Synchronize canonical glossary terms across all documentation headers"
+  - "Step 3: Validate every internal relative link and file citation automatically in CI"

@@ -1,0 +1,52 @@
+# Criterion Definition: habits.h3.explicit-permission-boundaries
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: habits.h3.explicit-permission-boundaries
+title: "Habit 3 Explicit Constraints & Permission Boundaries"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.0
+evidenceSource: internal-repo
+probeId: "probe:agent-habits-config-and-governance"
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.explicit-permission-boundaries.yaml
+component: agent-habits-config
+operationalNote: Static rules define declared constraints; runtime tool sandboxing must still be verified operationally.
+tierEvaluation:
+  lite: Anchored under bounded-role check in lite tier.
+  standard: Verifies explicit forbidden actions, read-only mounts, and scoped limits in .agents/rules/ and config.
+  comprehensive: Audits strict enforcement of permission boundaries, zero bypass paths, and read-only repo probes.
+persona:
+  role: "Habits 1 & 3 Configuration & Governance Assessor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Bounded Role Personas
+    - Permission Boundaries
+    - Governance Configuration
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - AGENTS.md
+  - agentic-scorecard.config.json
+bestPractices:
+  - Declare bounded roles, explicit constraints, deferral rules, and completed Agent Habits Self-Evaluation.
+considerations:
+  - Evaluates Configuration + Governance evidence inside the repository.
+evaluationMethods:
+  - "Check `docs/AGENT_HABITS_ALIGNMENT.md`, `AGENTS.md`, `.agents/rules/`, and `agentic-scorecard.config.json`."
+slotAnchors:
+  msp: Basic agent instructions state what the agent should and should not do.
+  benchmark: Explicit permission boundaries, scoped rules, and a completed Agent Habits Self-Evaluation are present.
+  aaa: "Full Configuration mastery: 4-level bounded Chair Personas (Habit 1), explicit read-only & non-bypass constraints (Habit 3), scoped rules, and custom user governance hooks."
+  low: Unbounded autonomous agent prompt with implicit permissions and no escalation rules.
+  high: "`docs/AGENT_HABITS_ALIGNMENT.md` + `.agents/rules/agentic-scorecard-governance.md` + `agentic-scorecard.config.json`."
+industryStandards:
+  - "Agent Habits 1 & 3 (Explicit Constraints & Bounded Roles)"
+  - Least-Privilege Agent Configs
+  - Declarative Rule Scoping
+improvementPlaybook:
+  - "Step 1: Declare explicit repository scope, forbidden mutations, and escalation triggers in rules"
+  - "Step 2: Complete a structured Agent Habits self-evaluation checked into docs"
+  - "Step 3: Keep role boundaries synchronized between human agreements and agent config files"

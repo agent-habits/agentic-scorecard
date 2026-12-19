@@ -1,0 +1,21 @@
+{
+  "name": "agentic-scorecard",
+  "displayName": "Agent Habits — Agentic Scorecard Governance Plugin",
+  "version": "1.0.0",
+  "description": "4-level hierarchical repository governance and scoring plugin (Disciplines -> Domains -> Categories -> Criteria) with static code analyzers, provenance ledgers, and local Ollama / OpenAI-compatible AI Chair evaluation.",
+  "logo": "docs/assets/logo.svg",
+  "author": {
+    "name": "Inbar Rose",
+    "url": "https://inbarrose.com"
+  },
+  "homepage": "https://agent-habits.github.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agent-habits/agentic-scorecard.git"
+  },
+  "suggestedPrompts": [
+    "Score this repository using the Agentic Scorecard plugin and my local Ollama server",
+    "Run a fast static-only Agentic Scorecard check on my current changes and list the top detractors",
+    "Generate prioritized next-step improvement proposals for this repository across all 9 disciplines"
+  ]
+}

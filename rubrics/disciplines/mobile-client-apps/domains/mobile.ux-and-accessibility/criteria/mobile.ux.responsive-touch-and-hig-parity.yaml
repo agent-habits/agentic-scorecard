@@ -1,0 +1,52 @@
+# Criterion Definition: mobile.ux.responsive-touch-and-hig-parity
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: mobile.ux.responsive-touch-and-hig-parity
+title: "Responsive Viewport, Touch Targets & Platform HIG Parity"
+weight: 1.05
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.5
+evidenceSource: internal-repo
+probeId: "probe:industry.mobile.ux"
+origin: extended
+sourceDoc: rubrics/disciplines/mobile-client-apps/domains/mobile.ux-and-accessibility/criteria/mobile.ux.responsive-touch-and-hig-parity.yaml
+tierEvaluation:
+  lite: Verifies responsive viewport setup and core interactive layout structure.
+  standard: Verifies accessible touch targets, loading/empty/error states, and modular UI components.
+  comprehensive: Audits full mobile/desktop breakpoint tests, gesture/keyboard parity, and HIG/MD3 adherence.
+persona:
+  role: Mobile Ergonomics Judge
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Apple HIG
+    - Material 3
+    - WCAG Touch Targets
+docsToFollow:
+  - README.md
+bestPractices:
+  - "Enforce minimum `44x44px` interactive targets and clear empty/loading/error UI states."
+considerations:
+  - Prevents cramped desktop-only buttons on phones/tablets.
+evaluationMethods:
+  - Scan viewport meta, responsive CSS/TSX components, and UI tests
+slotAnchors:
+  msp: Client renders legibly on mobile and desktop without horizontal overflow.
+  benchmark: Consistent design system tokens, explicit loading/error states, and responsive breakpoints tested.
+  aaa: Full HIG/MD3 adherence, automated mobile + desktop E2E visual tests, and zero inaccessible touch controls.
+  low: "Fixed `1200px` desktop layout with unreadable tiny buttons and silent white-screen crashes."
+  high: "Modular responsive UI components + Dark/Light tokens + Playwright mobile & accessibility test suite."
+industryStandards:
+  - Apple Human Interface Guidelines
+  - Material Design 3
+  - WCAG 2.2 (2.5.8 Target Size)
+improvementPlaybook:
+  - "1) Enforce `min-height: 44px` / safe-area insets on touch controls"
+  - 2) Split giant page components into reusable UI primitives
+  - 3) Add mobile viewport CI checks
+actionItemTemplates:
+  - "Add `375x812` mobile viewport E2E test + error/loading state component assertions"
+agentInstructions: Identify oversized UI pages or missing mobile/error states and provide modular component split steps.

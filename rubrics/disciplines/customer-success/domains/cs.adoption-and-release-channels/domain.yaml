@@ -1,0 +1,80 @@
+# Domain Definition: cs.adoption-and-release-channels
+# Groups related categories and criteriaIds under this discipline.
+
+id: cs.adoption-and-release-channels
+title: "Packaging, Plugin Bundles & Extensibility Hooks"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/domain.yaml
+persona:
+  role: "Ecosystem Packaging & Extensibility Architect"
+  personality: "Ensures any external repository can drop in `agentic-scorecard` as a plugin and extend the rubric cleanly."
+  expertise:
+    - "Python & npm Packaging"
+    - "Agent Plugins (`plugin.json`)"
+    - "User Rubric & Component Hooks"
+docsToFollow:
+  - pyproject.toml
+  - package.json
+  - plugin.json
+  - rubrics/source/RUBRIC_FORMAT_SPEC.md
+bestPractices:
+  - Package Python PEP 621, npm, GitHub Action, and Agent Plugin manifests cleanly.
+  - Provide first-class user extension hooks for custom components and criteria.
+considerations:
+  - Adopters must never fork the core repo just to add domain criteria or component scopes.
+evaluationMethods:
+  - Verify plugin installer, polyglot packaging, and custom extension hooks
+categories:
+  - id: cs.adopt.packaging-and-extensions
+    title: "Drop-In Plugin Kit & User Extensibility Hooks"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: "Ecosystem & Extensibility Judge"
+      personality: Rewards zero-fork extensibility and smooth drop-in installation across repositories.
+      expertise:
+        - Plugin Distribution
+        - "Custom Disciplines & Component Hooks"
+    docsToFollow:
+      - plugin.json
+      - src/python/agentic_scorecard/plugin.py
+      - examples/custom-rubric-extension/README.md
+    bestPractices:
+      - "Support 1-command plugin installation (`--install-plugin`) and user Markdown/config extensions (`--extensions`, `customComponents`)."
+    considerations:
+      - Include worked custom extension examples tested end-to-end.
+    evaluationMethods:
+      - Test drop-in plugin installation and user rubric extension compilation
+    criteriaIds:
+      - cs.adopt.polyglot-packaging-and-plugin-kit
+      - cs.adopt.extensible-user-rubric-hooks
+  - id: cs.ops.adoption-telemetry
+    title: "External Adopter Feedback & Issue Velocity"
+    weight: 0.85
+    tiers:
+      - comprehensive
+    origin: core
+    persona:
+      role: "Developer Community & Adoption Telemetry Lead"
+      personality: Evaluates real-world issue triage velocity and external repo adoption signals.
+      expertise:
+        - Issue Triage Velocity
+        - External Adoption Metrics
+    docsToFollow:
+      - docs/templates/operational/ticket-system-api.template.json
+      - docs/FRAMEWORK_ARCHITECTURE.md
+    bestPractices:
+      - "Track external issue/PR velocity via logically separated `external-operational` connectors."
+    considerations:
+      - "Strictly `external-operational` evidence track."
+    evaluationMethods:
+      - Check external ticket/community telemetry adapters
+    criteriaIds:
+      - cs.ops.external-adoption-and-issue-velocity

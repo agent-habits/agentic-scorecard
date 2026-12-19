@@ -1,0 +1,52 @@
+# Discipline Definition: user-experience
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: user-experience
+title: "User Experience (UX), Visualization & Developer Ergonomics (DX)"
+weight: 1.2
+scope: core
+origin: core
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/user-experience/discipline.yaml
+persona:
+  role: "Principal UX/DX Director & Information Architect"
+  personality: Human-centric, clarity-obsessed, committed to accessible visual dashboards and 1-command CLI ergonomics.
+  expertise:
+    - Information Architecture
+    - Accessible Dashboards (WCAG 2.2)
+    - CLI Ergonomics
+    - Progressive Disclosure
+    - Configuration Dials Clarity
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/LIGHTWEIGHT_VS_COMPREHENSIVE.md
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+bestPractices:
+  - Provide machine-readable JSON, GitHub-native Markdown registers, and accessible HTML dashboards.
+  - Support intuitive 1-command CLI flags with helpful error recovery and documented dials.
+considerations:
+  - Human-Above-the-Loop governors need instant visual comprehension of 4-level rollups and active detractors.
+evaluationMethods:
+  - "HTML dashboard & Markdown register inspection"
+  - "WCAG ARIA & contrast check"
+  - "CLI & config dial discoverability audit"
+industryStandards:
+  - WCAG 2.2 Level AA
+  - clig.dev CLI Ergonomics
+  - Google Material 3 / Accessible Dark-Light Contrast
+improvementPlaybook:
+  - "Step 1: Ensure semantic landmarks, `:focus-visible`, Dark/Light themes, and `@media print` in all HTML UIs"
+  - "Step 2: Provide live filter/search + SVG visuals"
+  - "Step 3: Keep CLI dials discoverable with safe defaults"
+actionItemTemplates:
+  - "[P1] Run `ui_auditor` checks (`>= 9.0/10`) across local server & static docs/site"
+  - "[P2] Add keyboard navigation & filter controls"
+agentInstructions: "Audit real HTML/CLI UX from a first-time user's standpoint and suggest concrete accessibility and navigation upgrades."
+domainIds:
+  - ux.reporting-and-visualization
+  - ux.accessibility-and-inclusivity
+  - ux.information-architecture
+  - ux.developer-ergonomics

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+.env
+.env.local
+.env.*.local
+tmp-ci-artifact/
+.DS_Store
+Thumbs.db
+*.log
+tmp/
+.tmp/
+.repo-scoring/
+coverage/

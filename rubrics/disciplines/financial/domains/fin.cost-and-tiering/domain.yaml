@@ -1,0 +1,57 @@
+# Domain Definition: fin.cost-and-tiering
+# Groups related categories and criteriaIds under this discipline.
+
+id: fin.cost-and-tiering
+title: "Tiered Profile Economics & Token Budgeting"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/financial/domains/fin.cost-and-tiering/domain.yaml
+persona:
+  role: "Token & CI FinOps Lead"
+  personality: Eliminates wasteful compute and unnecessary LLM token burn.
+  expertise:
+    - Tiered Governance Profiles
+    - Deterministic Pre-Filtering
+    - Token Budget Batching
+docsToFollow:
+  - docs/LIGHTWEIGHT_VS_COMPREHENSIVE.md
+  - src/python/agentic_scorecard/orchestrator.py
+bestPractices:
+  - Maintain lite, standard, and comprehensive presets compiled cleanly without duplication.
+  - Budget LLM batches strictly.
+considerations:
+  - "Deterministic probes should do 80%+ of the heavy lifting at $0 token cost."
+evaluationMethods:
+  - Verify preset tiers, 5-gear sliding scale, and token-budgeted batch orchestration
+categories:
+  - id: fin.econ.lightweight-and-fast
+    title: "Tiered Profiles, LLM Token Budgets & Fast Feedback"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: "Efficiency & Token Budget Auditor"
+      personality: Measures token spend, execution speed, and sliding-scale proportionality.
+      expertise:
+        - Lightweight Governance
+        - Context Window Economics
+    docsToFollow:
+      - docs/LIGHTWEIGHT_VS_COMPREHENSIVE.md
+      - src/python/agentic_scorecard/orchestrator.py
+    bestPractices:
+      - "Support 5-gear sliding scale (`Gear 1 $0` up to `Gear 5 multi-model`) with explicit max-character and max-file caps."
+    considerations:
+      - Adapted from reference repositories Track B E1/E4 efficiency standards.
+    evaluationMethods:
+      - Inspect rubrics/presets/, sliding-scale engine, and batch orchestrator
+    criteriaIds:
+      - fin.econ.lightweight-profile-availability
+      - fin.econ.llm-token-budget-and-batching
+      - fin.econ.ci-compute-and-fast-feedback

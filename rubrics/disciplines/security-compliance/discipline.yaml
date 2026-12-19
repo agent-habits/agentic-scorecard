@@ -1,0 +1,53 @@
+# Discipline Definition: security-compliance
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: security-compliance
+title: "Security, AppSec & Supply-Chain Governance"
+weight: 1.4
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/security-compliance/discipline.yaml
+persona:
+  role: "Principal Application Security & Zero-Trust Architect"
+  personality: Threat-model obsessed, assumes breach by default, demands verifiable policy gates over README promises.
+  expertise:
+    - OWASP ASVS L2
+    - NIST SSDF (SP 800-218)
+    - SLSA L2 Supply Chain
+    - CycloneDX SBOM
+    - OPA/Rego Policy Gates
+docsToFollow:
+  - SECURITY.md
+  - .github/workflows/
+  - docs/
+bestPractices:
+  - Enforce least-privilege RBAC and input schema validation at every boundary.
+  - Automate secret scanning, SAST, dependency audits, and signed SBOM artifacts in CI.
+considerations:
+  - "Applicable across SaaS backends, guardrails, APIs, CLI tools, and AI agent sandboxes (`--disciplines security-compliance`)."
+evaluationMethods:
+  - "Static AST injection & unsafe call scans"
+  - Rego/AuthZ policy boundary checks
+  - "CI secret-scanning & SBOM verification"
+industryStandards:
+  - OWASP ASVS v4.0 Level 2
+  - NIST SSDF SP 800-218
+  - SLSA Level 2
+  - CWE/SANS Top 25
+  - SOC2 CC6
+improvementPlaybook:
+  - "Step 1: Add root `SECURITY.md` + strict `.gitignore` secret protection"
+  - "Step 2: Enable `gitleaks`, Trivy/pip-audit/npm-audit, and CycloneDX SBOM in CI"
+  - "Step 3: Add negative AuthZ bypass & injection tests in `tests/`"
+actionItemTemplates:
+  - "[P0] Add `gitleaks` & CycloneDX SBOM workflow job"
+  - "[P1] Add explicit negative permission/RBAC denial tests per sensitive route"
+agentInstructions: Inspect entrypoints, auth middleware, subprocess/shell calls, and CI workflows; cite exact files/lines and supply concrete remediation steps tied to OWASP ASVS.
+domainIds:
+  - sec.application-security
+  - sec.supply-chain
+  - sec.cryptography-and-privacy

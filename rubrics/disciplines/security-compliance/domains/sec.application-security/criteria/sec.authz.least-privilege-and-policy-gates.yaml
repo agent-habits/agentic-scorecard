@@ -1,0 +1,50 @@
+# Criterion Definition: sec.authz.least-privilege-and-policy-gates
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: sec.authz.least-privilege-and-policy-gates
+title: "Least-Privilege Authorization & Guardrail Policy Tests"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.5
+evidenceSource: internal-repo
+probeId: "probe:industry.sec.authz"
+origin: extended
+sourceDoc: rubrics/disciplines/security-compliance/domains/sec.application-security/criteria/sec.authz.least-privilege-and-policy-gates.yaml
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies policy/auth definitions (`policy`, `auth`, `.rego`) and deny-path tests."
+  comprehensive: Audits default-deny isolation, cross-tenant authorization boundaries, and Rego/unit policy suites.
+persona:
+  role: Zero-Trust Authorization Assessor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - OWASP ASVS V4
+    - OPA/Rego
+    - Tenant Isolation
+docsToFollow:
+  - SECURITY.md
+bestPractices:
+  - Deny by default and assert authorization failures explicitly in automated tests.
+considerations:
+  - Critical for SaaS APIs and agent guardrails.
+evaluationMethods:
+  - "Policy module & negative AuthZ test verification"
+slotAnchors:
+  msp: Basic authentication or policy module exists on core routes.
+  benchmark: Explicit deny-by-default checks backed by automated allow/deny tests.
+  aaa: "Declarative policy-as-code (OPA/Cedar/RBAC) with 100% route authorization test coverage."
+  low: Admin endpoints callable without token or role assertions.
+  high: "Declarative `.rego` / RBAC policy tests verifying every privileged and cross-tenant boundary."
+industryStandards:
+  - OWASP ASVS V4 Access Control
+  - NIST Zero Trust SP 800-207
+improvementPlaybook:
+  - 1) Centralize AuthZ policy decision helper
+  - 2) Enforce deny-by-default middleware
+  - "3) Add cross-tenant & role-escalation unit tests"
+actionItemTemplates:
+  - "Add deny-by-default authorization regression tests covering unauthenticated & cross-tenant access"
+agentInstructions: Trace routes/tools and ensure every privileged action checks explicit scoped permissions before mutation.

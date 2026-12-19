@@ -1,0 +1,51 @@
+# Criterion Definition: fin.econ.llm-token-budget-and-batching
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: fin.econ.llm-token-budget-and-batching
+title: "LLM Context Token Budgeting, Batching & Local Endpoint Economics"
+weight: 0.95
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:fin-llm-batching"
+origin: core
+sourceDoc: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.llm-token-budget-and-batching.yaml
+component: llm-orchestrator
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies `plan_llm_context_batches` enforces `max_batch_chars`, `max_files_per_batch`, and local Ollama ($0 API spend) support."
+  comprehensive: "Audits multi-provider batch orchestration (`ollama-local`, `openai-compatible`, `anthropic`, `gemini`), fallback static gating before LLM spend, and live token/latency recording."
+persona:
+  role: LLM Token Economics Engineer
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Context Window Budgeting
+    - File Batching
+    - Zero-Cost Local Ollama Support
+docsToFollow:
+  - src/python/agentic_scorecard/orchestrator.py
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+  - .env.example
+bestPractices:
+  - Never dump an entire repository blindly into an LLM prompt; group files deterministically under strict char/file budgets and support free local Ollama endpoints.
+considerations:
+  - Prevents runaway token bills and context overflow crashes on real repositories.
+evaluationMethods:
+  - "Inspect `orchestrator.py`, `llm.py`, and batch unit tests."
+slotAnchors:
+  msp: Basic environment config lets users choose an LLM model name.
+  benchmark: Deterministic file/directory batch planner with explicit char and file limits plus local Ollama execution.
+  aaa: Hard per-run token/dollar circuit breakers, deterministic chunked batching across local/remote providers, and per-batch cost telemetry.
+  low: Stuffing 500KB of raw repository text into a cloud API call on every save with zero limits.
+  high: "`plan_llm_context_batches(max_batch_chars=12000, max_files_per_batch=6)` pairing static pre-filtering with local Ollama execution."
+industryStandards:
+  - FinOps LLM Token Governance
+  - Adaptive Context Chunking
+  - Local-First Inference Economics
+improvementPlaybook:
+  - "Step 1: Pre-filter and deduplicate candidate files deterministically before prompt assembly"
+  - "Step 2: Enforce `max_batch_chars` and chunk large modules cleanly without blind truncation"
+  - "Step 3: Support free local Ollama/llama.cpp runtimes alongside optional remote APIs"

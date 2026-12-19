@@ -1,0 +1,51 @@
+# Criterion Definition: acad.schol.lineage-and-formal-rigor
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: acad.schol.lineage-and-formal-rigor
+title: "Formal Mathematical Formulation, Lineage Attribution & Trade-Off Transparency"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/academic-scholarship/domains/acad.rigor-and-pedagogy/criteria/acad.schol.lineage-and-formal-rigor.yaml
+component: extended-academic
+tierEvaluation:
+  lite: Verifies primary creator attribution, foundational origin references, and documented formulas exist.
+  standard: Verifies formal mathematical specifications alongside documented trade-offs and limitations in ADRs.
+  comprehensive: Audits LaTeX mathematical formulations, verbatim origin commit/PR citations, worked examples, and Threats-to-Validity honesty.
+persona:
+  role: Principal Academic Peer Reviewer
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Formal Notation
+    - Citation Integrity
+    - Threats to Validity
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/VISION_AND_ORIGIN.md
+bestPractices:
+  - Define all rollup and prioritization formulas mathematically, cite pioneer lineage, and document trade-offs.
+considerations:
+  - "Selectable via `--disciplines academic-scholarship`."
+evaluationMethods:
+  - "Verify formal formulas in `FRAMEWORK_ARCHITECTURE.md` and trade-offs in `docs/adr/`."
+slotAnchors:
+  msp: Core concepts and references are explained clearly in documentation.
+  benchmark: Formal equations, architecture diagrams, and verified primary reference links are provided.
+  aaa: Complete LaTeX mathematical specifications, primary commit/DOI lineage attribution, and honest Threats-to-Validity analysis across all ADRs.
+  low: Hand-wavy claims with no mathematical definition and zero attribution to prior art.
+  high: "Formal weighted rollup & SDLC priority formulas + `reference repositories` founding design lineage + documented architecture decisions with trade-offs."
+industryStandards:
+  - Mathematical Specification Rigor
+  - IEEE / ACM Peer-Review Attribution
+  - "Trade-Off & Limitation Transparency"
+improvementPlaybook:
+  - "Step 1: Write explicit closed-form equations for all weighted averages, penalties, and rankings"
+  - "Step 2: Trace conceptual lineage cleanly to primary commits, PRs, and cited literature"
+  - "Step 3: Pair every architectural decision with honest downsides and alternative paths"

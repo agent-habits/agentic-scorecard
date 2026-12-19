@@ -1,0 +1,52 @@
+# Criterion Definition: devtool.sdk.semver-and-plugin-extensibility
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: devtool.sdk.semver-and-plugin-extensibility
+title: "Public API Stability, SemVer & Plugin Extensibility"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.5
+evidenceSource: internal-repo
+probeId: "probe:industry.devtool.sdk"
+origin: extended
+sourceDoc: rubrics/disciplines/developer-tools-sdk/domains/devtool.ergonomics-and-contracts/criteria/devtool.sdk.semver-and-plugin-extensibility.yaml
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies packaged metadata (`pyproject.toml`/`package.json`), explicit exports, and `CHANGELOG.md`."
+  comprehensive: Audits version-sync automation, deprecation clarity, and documented user plugin/hook APIs.
+persona:
+  role: "SDK & Extension Architecture Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - SemVer 2.0
+    - Plugin Contracts
+docsToFollow:
+  - pyproject.toml
+  - package.json
+  - README.md
+bestPractices:
+  - Declare public exports explicitly and allow users to extend behavior via declarative hooks without forking core code.
+considerations:
+  - Vital for reusable developer tools.
+evaluationMethods:
+  - "Manifest, exports (`__all__`/`exports`), and extension hook check"
+slotAnchors:
+  msp: Clean package manifest with explicit version and entrypoints.
+  benchmark: "Synchronized manifests, `CHANGELOG.md`, and documented extension hooks."
+  aaa: CI-enforced SemVer/version drift guard, typed SDK exports, and verified user extension test harness.
+  low: Mismatched versions across files and internal private helpers imported randomly.
+  high: "Strict PEP 621 + npm `exports` + automated `validate-drift` + documented extension hooks."
+industryStandards:
+  - SemVer 2.0.0
+  - PEP 621 / Node Package Exports
+  - Keep a Changelog 1.1
+improvementPlaybook:
+  - "1) Expose explicit `__all__` / `package.json` `exports`"
+  - "2) Maintain `CHANGELOG.md` + CI version-parity check"
+  - 3) Document extension/hook interface + starter stub
+actionItemTemplates:
+  - "Add version-parity script and extension hook example in `examples/`"
+agentInstructions: Check manifest parity and propose concrete extension/hook documentation or SemVer checks.

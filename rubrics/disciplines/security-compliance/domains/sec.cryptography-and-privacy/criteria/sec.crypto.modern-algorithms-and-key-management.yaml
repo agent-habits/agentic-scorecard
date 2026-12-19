@@ -1,0 +1,45 @@
+# Criterion Definition: sec.crypto.modern-algorithms-and-key-management
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: sec.crypto.modern-algorithms-and-key-management
+title: "Modern Hashing & Safe Secret Management"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:sec.crypto.modern-algorithms-and-key-management"
+origin: extended
+sourceDoc: rubrics/disciplines/security-compliance/domains/sec.cryptography-and-privacy/criteria/sec.crypto.modern-algorithms-and-key-management.yaml
+persona:
+  role: Cryptography Reviewer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Cryptography Reviewer
+    - OWASP Cryptographic Storage
+docsToFollow:
+  - SECURITY.md
+  - .env.example
+bestPractices:
+  - "SHA-256 integrity digests and git-ignored `.env` secret templates."
+considerations:
+  - "Verify concrete evidence for modern hashing & safe secret management rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full modern hashing & safe secret management with strict evidence verification."
+slotAnchors:
+  msp: No hardcoded credentials or weak hashes in production paths.
+  benchmark: "SHA-256 integrity digests and git-ignored `.env` secret templates."
+  aaa: Automated secret scanning, rotation docs, and signed attestations in CI.
+  low: Plaintext API keys committed to source or MD5 used for integrity.
+  high: "SHA-256 digests everywhere, `.env` git-ignored, zero hardcoded secrets."
+industryStandards:
+  - OWASP Cryptographic Storage
+  - NIST SP 800-57
+improvementPlaybook:
+  - "Step 1: Use SHA-256 for manifests, caches, and locks"
+  - "Step 2: Keep secrets strictly in git-ignored environment variables"

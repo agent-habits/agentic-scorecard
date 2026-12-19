@@ -1,0 +1,53 @@
+# Domain Definition: rel.persistence-and-recovery
+# Groups related categories and criteriaIds under this discipline.
+
+id: rel.persistence-and-recovery
+title: "Schema Migration, Snapshots & Plan-Locks"
+weight: 0.9
+tiers:
+  - comprehensive
+  - standard
+origin: core
+sourceDoc: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/domain.yaml
+persona:
+  role: "Persistence & Auditability Architect"
+  personality: Ensures configurations and evaluation plans are version-pinned, migratable, and cryptographically reproducible.
+  expertise:
+    - Schema Migration
+    - Evaluation Plan-Locking
+    - Fingerprint Drift Detection
+docsToFollow:
+  - src/node/core/version-migration-engine.mjs
+  - rubrics/source/RUBRIC_FORMAT_SPEC.md
+bestPractices:
+  - "Support forward schema migration (`--migrate`) and freeze auditable plan-locks (`--lock-plan` / `--audit-plan`) before scoring."
+considerations:
+  - Prevents silent baseline invalidation when rubrics or user configs evolve across versions.
+evaluationMethods:
+  - Verify version-migration-engine and plan-lock audit round-trips
+categories:
+  - id: rel.persist.migration-and-locks
+    title: "Schema Migration & Auditable Plan-Locks"
+    weight: 1.0
+    tiers:
+      - comprehensive
+      - standard
+    origin: core
+    persona:
+      role: "State Integrity & Plan-Lock Auditor"
+      personality: Verifies every scoring run can prove which exact rubric docs and rules produced it.
+      expertise:
+        - Forward Schema Migration
+        - Cryptographic Plan Locking
+    docsToFollow:
+      - src/node/core/version-migration-engine.mjs
+      - src/python/agentic_scorecard/rubric_compiler.py
+    bestPractices:
+      - Embed version provenance on reports and provide 1-command plan-lock + drift verification.
+    considerations:
+      - Lock files must cover both core Markdown sources and user extension overrides.
+    evaluationMethods:
+      - "Test `--migrate` and `--lock-plan` / `--audit-plan` determinism"
+    criteriaIds:
+      - rel.persist.schema-migration-and-plan-locks
+      - rel.persist.backup-and-idempotent-recovery

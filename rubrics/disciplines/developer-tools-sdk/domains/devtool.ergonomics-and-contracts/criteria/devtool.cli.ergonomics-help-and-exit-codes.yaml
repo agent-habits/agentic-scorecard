@@ -1,0 +1,50 @@
+# Criterion Definition: devtool.cli.ergonomics-help-and-exit-codes
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: devtool.cli.ergonomics-help-and-exit-codes
+title: "CLI Ergonomics, Actionable Errors & Machine Output"
+weight: 1.1
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 7.0
+evidenceSource: internal-repo
+probeId: "probe:industry.devtool.cli"
+origin: extended
+sourceDoc: rubrics/disciplines/developer-tools-sdk/domains/devtool.ergonomics-and-contracts/criteria/devtool.cli.ergonomics-help-and-exit-codes.yaml
+tierEvaluation:
+  lite: "Verifies CLI entrypoint (`bin/` / `cli.py`), `--help`/`--version`, and README usage examples."
+  standard: Verifies structured JSON output mode, explicit exit codes, and CLI tests.
+  comprehensive: "Audits cross-platform POSIX/PowerShell compatibility, `--check` fail gates, and zero-interactive automation support."
+persona:
+  role: CLI Ergonomics Judge
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - clig.dev
+    - Automation DX
+docsToFollow:
+  - README.md
+bestPractices:
+  - "Support `--json`, `--check`, and `--version`, never prompt unexpectedly on non-TTY pipes."
+considerations:
+  - Essential for CI pipelines and AI agents invoking tools directly.
+evaluationMethods:
+  - Inspect CLI parser, exit codes, and integration tests
+slotAnchors:
+  msp: CLI runs cleanly from README instructions with basic usage help.
+  benchmark: "Consistent flags, `--version`, structured output, and automated CLI smoke tests."
+  aaa: "Complete `clig.dev` compliance with JSON output, actionable error recovery hints, cross-OS scripts, and full CLI test matrix."
+  low: "Cryptic tracebacks with exit code 0 on failure and no `--help` output."
+  high: "Full argparse/commander CLI + `--check` exit codes + JSON output + `ps1`/`sh` cross-OS wrappers."
+industryStandards:
+  - Command Line Interface Guidelines (clig.dev)
+  - POSIX Stdout/Stderr Discipline
+improvementPlaybook:
+  - "1) Support explicit exit codes (`0` pass, non-zero fail)"
+  - "2) Emit clean JSON on `--json` or stdout"
+  - 3) Write subprocess CLI tests covering valid and invalid flags
+actionItemTemplates:
+  - "Add CLI `--help`, `--version`, and invalid-argument exit-code test cases"
+agentInstructions: Verify every flag has help text, clean defaults, and actionable error messages when inputs are missing.

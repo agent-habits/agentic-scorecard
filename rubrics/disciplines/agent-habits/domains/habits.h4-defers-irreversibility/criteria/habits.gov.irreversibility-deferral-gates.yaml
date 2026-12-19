@@ -1,0 +1,51 @@
+# Criterion Definition: habits.gov.irreversibility-deferral-gates
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: habits.gov.irreversibility-deferral-gates
+title: "Habit 4 Deferral of Irreversible Actions & Escalation Gates"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:habit4-deferral"
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.gov.irreversibility-deferral-gates.yaml
+component: deferral-and-triage
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies non-zero exit codes on `--check` gatekeeper/regression failures and explicit PR review deferral rules."
+  comprehensive: "Audits gatekeeper blocking in `engine.py`/`rollup-engine.mjs`, `trend-analyzer.mjs` regression blockers, and `SURFACED_FOR_HUMAN_REVIEW` escalation in `knowledge.py`."
+persona:
+  role: Habit 4 Deferral Gate Assessor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - "Habit 4: Defers Irreversibility"
+    - PR Review Escalation
+    - Regression Blocking
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - src/python/agentic_scorecard/knowledge.py
+  - src/node/core/trend-analyzer.mjs
+bestPractices:
+  - Gate irreversible merges/publishes on non-bypassable checks and route non-trivial design choices to human approval.
+considerations:
+  - Agents never silently merge broken gates or override human authority.
+evaluationMethods:
+  - Inspect gatekeeper failure tests, trend regression blocking tests, and proposal triage states.
+slotAnchors:
+  msp: CI exits non-zero when tests fail before merge.
+  benchmark: Deterministic gatekeepers, regression blockers, and human review escalations defer risky merges cleanly.
+  aaa: Complete Habit 4 enforcement across PR-diff gatekeepers, trend regression blockers, plan-lock drift halts, and interactive approval workflows.
+  low: Auto-pushing straight to main and bypassing failing gates or swallowing exceptions.
+  high: "`isGatekeeper` blocking + `SURFACED_FOR_HUMAN_REVIEW` triage + `--check` non-zero CI exits."
+industryStandards:
+  - Agent Habit 4 (Defer Irreversible Actions)
+  - Human-in-the-Loop Escalation Gates
+  - Non-Bypassable Release Checkpoints
+improvementPlaybook:
+  - "Step 1: Identify irreversible actions (deploy, force-push, publish, auto-merge) and enforce hard gates"
+  - "Step 2: Route ambiguous architectural or scope changes explicitly to human review"
+  - "Step 3: Verify blocked gates trigger crisp non-zero exit codes in CI and CLI"

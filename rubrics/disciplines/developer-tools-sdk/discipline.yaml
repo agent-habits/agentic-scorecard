@@ -1,0 +1,51 @@
+# Discipline Definition: developer-tools-sdk
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: developer-tools-sdk
+title: "Developer Tools, CLIs, SDKs & Plugin Platforms"
+weight: 1.2
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/developer-tools-sdk/discipline.yaml
+persona:
+  role: "Principal Developer Experience & SDK Architect"
+  personality: "Obsessed with clean `--help`, predictable exit codes, pipeable JSON output, SemVer stability, and zero-friction onboarding."
+  expertise:
+    - Command Line Interface Guidelines (clig.dev)
+    - SemVer 2.0
+    - Diátaxis Docs
+    - Plugin Extension APIs
+docsToFollow:
+  - README.md
+  - pyproject.toml
+  - package.json
+bestPractices:
+  - "Separate machine-readable `--json` stdout from human stderr diagnostics, use semantic exit codes, and document breaking changes rigorously."
+considerations:
+  - "Ideal for CLIs, libraries, linters, compilers, MCP tools, and agent toolkits (`--disciplines developer-tools-sdk`)."
+evaluationMethods:
+  - CLI flag/exit-code audit
+  - "Package manifest & SemVer check"
+  - Diátaxis examples/docs inspection
+industryStandards:
+  - clig.dev (Command Line Interface Guidelines)
+  - SemVer 2.0.0
+  - Keep a Changelog 1.1
+  - Diátaxis Framework
+  - POSIX Exit Conventions
+improvementPlaybook:
+  - "Step 1: Ensure clear `--help`, `--version`, deterministic exit codes, and pipe-friendly output"
+  - "Step 2: Synchronize `pyproject.toml`/`package.json`/`CHANGELOG.md` versions in CI"
+  - "Step 3: Publish runnable quickstart examples & extension hooks"
+actionItemTemplates:
+  - "[P1] Add CLI integration test asserting `--help`, `--version`, and non-zero failure exit codes"
+  - "[P1] Add automated version-sync check across manifests and CHANGELOG"
+agentInstructions: Evaluate CLI ergonomics, public API signatures, examples, and SemVer stability; output concrete DX upgrades with exact file targets.
+domainIds:
+  - devtool.ergonomics-and-contracts
+  - devtool.docs-adoption
+  - devtool.diagnostics-and-lifecycle

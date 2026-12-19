@@ -1,0 +1,55 @@
+# Domain Definition: game.balance-and-feel
+# Groups related categories and criteriaIds under this discipline.
+
+id: game.balance-and-feel
+title: "Mathematical Balance, Pacing & Tactile Game Feel"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/domain.yaml
+persona:
+  role: "Lead Gameplay Systems & Balance Designer"
+  personality: Demands mathematical proof of fairness and visceral sensory delight.
+  expertise:
+    - Balance Budgets (9.0 ES)
+    - Decision Friction
+    - "Kinetic & Acoustic Feedback"
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Eliminate trivial single-path chores.
+  - Enforce mathematical component budgets and chaos fuzzing invariants.
+considerations:
+  - "Drawn from `reference repositories` and `reference repositories` rubrics."
+evaluationMethods:
+  - "Balance linter & solver verification"
+categories:
+  - id: game.sys.mechanics-and-balance
+    title: "Systemic Rigor, Balance Contracts & Decision Agency"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: "Game Systems & Balance Judge"
+      personality: Rewards emergent synergy, calibrated par targets, and zero deadlocks.
+      expertise:
+        - Solvability Solvers
+        - Chaos Fuzzing
+        - Tactile Juice
+    docsToFollow:
+      - examples/game-and-interactive-app/README.md
+    bestPractices:
+      - Provide automated balance/solvability tests and rich multi-input parity.
+    considerations:
+      - Evaluate both mechanical depth and player ergonomics.
+    evaluationMethods:
+      - Check game examples, solver/balance tests, and multi-input guidelines
+    criteriaIds:
+      - game.sys.balance-and-agency
+      - game.feel.tactile-juice-and-audio-feedback

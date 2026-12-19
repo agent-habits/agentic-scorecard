@@ -1,0 +1,49 @@
+# Criterion Definition: game.feel.tactile-juice-and-audio-feedback
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: game.feel.tactile-juice-and-audio-feedback
+title: "Tactile Game Feel, Responsive Animation & Multi-Input Parity"
+weight: 0.9
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.feel.tactile-juice-and-audio-feedback.yaml
+component: extended-gameplay
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: Evaluates tactile kinetic responsiveness, micro-animation polish, input buffering/coyote time, and desktop/touch/controller parity.
+persona:
+  role: "Game Feel & Interaction Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Tactile Juice
+    - Input Buffering
+    - Cross-Input Parity
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - Respond smoothly to every player input with crisp visual/haptic/audio anticipation and follow-through.
+considerations:
+  - Prevents sterile silent box-pushing UX in interactive titles.
+evaluationMethods:
+  - Inspect game input handlers, animation easing, and multi-input tests.
+slotAnchors:
+  msp: Game accepts basic keyboard or pointer controls reliably.
+  benchmark: Smooth movement feedback paired with consistent touch and keyboard bindings.
+  aaa: "Frame-responsive input buffering, kinetic overshoot/juice, adaptive audio stingers, and >= 44px mobile parity."
+  low: Instant jarring sprite teleports with zero visual/audio feedback or broken touch targets.
+  high: Smooth eased state transitions + pitch-varied Web Audio cues + multi-device controls.
+industryStandards:
+  - Jan Willem Nijman Game Feel Principles
+  - "Input Latency & Coyote-Time Ergonomics"
+  - W3C Gamepad/Touch/Keyboard Parity
+improvementPlaybook:
+  - "Step 1: Instrument input-to-response frame timing and add responsive visual anticipation/follow-through"
+  - "Step 2: Support seamless switching across keyboard, pointer, touch, and gamepad bindings"
+  - "Step 3: Pair interactive events with subtle normalized procedural or sample audio cues"

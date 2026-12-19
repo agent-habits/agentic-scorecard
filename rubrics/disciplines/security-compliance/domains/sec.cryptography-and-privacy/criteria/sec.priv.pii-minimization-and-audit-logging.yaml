@@ -1,0 +1,45 @@
+# Criterion Definition: sec.priv.pii-minimization-and-audit-logging
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: sec.priv.pii-minimization-and-audit-logging
+title: "PII Minimization & Non-Sensitive Audit Logs"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:sec.priv.pii-minimization-and-audit-logging"
+origin: extended
+sourceDoc: rubrics/disciplines/security-compliance/domains/sec.cryptography-and-privacy/criteria/sec.priv.pii-minimization-and-audit-logging.yaml
+persona:
+  role: Privacy Engineering Lead
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Privacy Engineering Lead
+    - GDPR Data Minimization
+docsToFollow:
+  - SECURITY.md
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Local workstation paths scrubbed from exported public artifacts.
+considerations:
+  - "Verify concrete evidence for pii minimization & non-sensitive audit logs rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full pii minimization & non-sensitive audit logs with strict evidence verification."
+slotAnchors:
+  msp: Logs and reports avoid dumping raw environment secrets or PII.
+  benchmark: Local workstation paths scrubbed from exported public artifacts.
+  aaa: Automated PII classifiers and retention policies govern stored telemetry.
+  low: Full local paths, tokens, or personal payloads embedded in public reports.
+  high: Privacy-checked exports with clean relative paths and zero secret leaks.
+industryStandards:
+  - GDPR Data Minimization
+  - OWASP Logging Cheat Sheet
+improvementPlaybook:
+  - "Step 1: Normalize file paths to repository-relative POSIX paths"
+  - "Step 2: Block secrets and local paths in export privacy scanners"

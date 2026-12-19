@@ -1,0 +1,50 @@
+# Criterion Definition: rel.persist.schema-migration-and-plan-locks
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: rel.persist.schema-migration-and-plan-locks
+title: "Backward-Compatible Schema Migration & Auditable Plan-Locks"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:persist-plan-locks"
+origin: core
+sourceDoc: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.schema-migration-and-plan-locks.yaml
+component: compiler-and-migration
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Verifies versioned schema migration (`version-migration-engine.mjs`) AND SHA-256 evaluation plan locking (`rubrics/evaluation-plan.lock.yaml` via `--lock-plan` / `--audit-plan`)."
+persona:
+  role: "Migration & Plan-Lock Integrity Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Schema Versioning
+    - Plan-Lock SHA Auditing
+    - Cross-Version Comparability
+docsToFollow:
+  - src/node/core/version-migration-engine.mjs
+  - src/python/agentic_scorecard/rubric_compiler.py
+  - rubrics/evaluation-plan.lock.yaml
+bestPractices:
+  - Hash every source rubric doc and extension file into an auditable lock before scoring and migrate legacy configs safely.
+considerations:
+  - Guarantees reproducible audits months after an evaluation ran.
+evaluationMethods:
+  - Verify migration tests and plan-lock generation/audit round-trips.
+slotAnchors:
+  msp: Config files carry a manual version string.
+  benchmark: Version fingerprinting and legacy migration engine are tested across schema versions.
+  aaa: Backward-compatible migration engine plus cryptographic SHA-256 plan-locking and automated drift verification covering all source docs and user extensions.
+  low: Breaking schema change silently crashes old user configs with no provenance fingerprint or lock.
+  high: "`migrateRubricPack()` + `evaluation-plan.lock.json` audited via `repo-score --audit-plan`."
+industryStandards:
+  - Flyway / Alembic Forward Schema Migration
+  - Hash-Verified Immutable Run Locks
+  - Schema SemVer Compatibility
+improvementPlaybook:
+  - "Step 1: Tag every rubric pack and report with explicit `schemaVersion` & `rubricVersion`"
+  - "Step 2: Provide idempotent `--migrate` transforms for legacy reports"
+  - "Step 3: Lock compiled rubric fingerprints before live scoring and audit before finalizing"

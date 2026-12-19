@@ -1,0 +1,50 @@
+# Criterion Definition: qual.testing.rollup-math-invariants
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: qual.testing.rollup-math-invariants
+title: "Mathematical Rollup, Ceiling & Gatekeeper Invariant Verification"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:math-invariants"
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.rollup-math-invariants.yaml
+component: core-engine
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies dedicated unit tests cover weighted averages, [1, 10] clamping, and gatekeeper blocking."
+  comprehensive: Verifies dedicated rollup math suites plus seeded randomized invariant checks across penalties, ceilings, and 4-level aggregation in both Python and Node.
+persona:
+  role: Mathematical Verification Specialist
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Weighted Average Proofs
+    - Boundary Value Analysis
+    - Gatekeeper Precedence
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - tests/node/rollup-engine.test.mjs
+bestPractices:
+  - "Verify weighted averages, [1, 10] clamping, ceiling caps, penalty deductions, and gatekeeper blocking."
+considerations:
+  - Test both passing and failing gatekeeper scenarios across extreme weight ratios.
+evaluationMethods:
+  - Inspect rollup-engine.test.mjs and test_repo_scoring.py assertions.
+slotAnchors:
+  msp: Rollup averages are calculated accurately for standard inputs.
+  benchmark: Weighted rollup and tier classification are tested across boundary scores.
+  aaa: Full mathematical invariant suite verifying weighted 4-level rollups, monotonicity, hard ceilings, penalties, and gatekeeper overrides across 100+ randomized topologies.
+  low: Untested ad-hoc averaging prone to NaN or floating-point drift.
+  high: Deterministic round2() weighted averages verified by rollup-engine.test.mjs and Python property tests.
+industryStandards:
+  - IEEE 754 Determinism
+  - Property-Based Invariant Proofs
+  - Mathematical Boundary Verification
+improvementPlaybook:
+  - "Step 1: Assert weighted average monotonicity across [1.0, 10.0] bounds"
+  - "Step 2: Test hard ceiling caps, penalty deductions, and failing gatekeeper propagation"
+  - "Step 3: Cross-check Python and Node outputs to +/- 0.01 precision"

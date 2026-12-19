@@ -1,0 +1,49 @@
+# Domain Definition: art.asset-pipeline-and-motion
+# Groups related categories and criteriaIds under this discipline.
+
+id: art.asset-pipeline-and-motion
+title: "Asset Optimization & Motion Accessibility"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/artistic-audiovisual/domains/art.asset-pipeline-and-motion/domain.yaml
+persona:
+  role: Technical Art Director
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Asset Optimization & Motion Accessibility"
+    - Governance Verification
+docsToFollow:
+  - docs/assets/README.md
+  - docs/BRAND_IDENTITY.md
+bestPractices:
+  - "Maintain verifiable standards across asset optimization & motion accessibility."
+considerations:
+  - Balance depth and maintainability inside art.asset-pipeline-and-motion.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: art.pipe.optimization-and-motion
+    title: "Asset Optimization & Motion Accessibility"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Technical Art Director
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Asset Optimization & Motion Accessibility"
+    docsToFollow:
+      - docs/assets/README.md
+      - docs/BRAND_IDENTITY.md
+    bestPractices:
+      - "Verify every criterion in asset optimization & motion accessibility."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - art.pipe.asset-budget-and-optimization
+      - art.motion.animation-clarity-and-reduced-motion

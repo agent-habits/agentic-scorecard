@@ -1,0 +1,49 @@
+# Criterion Definition: eng.schemas.contract-integrity
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: eng.schemas.contract-integrity
+title: "Formal Schema Definition & Automated Contract Validation"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: true
+minRequiredScore: 8.0
+evidenceSource: internal-repo
+probeId: "probe:schema-contracts"
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.contract-integrity.yaml
+component: schema-contracts
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Verifies presence of rubric-pack and score-report JSON schemas and automated preset validation.
+  comprehensive: Verifies formal Draft 2020-12 JSON schemas cover tiers, tierEvaluation, customComponents, and pass both positive preset checks and negative rejection fixtures.
+persona:
+  role: Data Contract Auditor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - JSON Schema
+    - Runtime Contract Assertions
+docsToFollow:
+  - rubrics/schema/rubric-pack.schema.json
+  - rubrics/schema/score-report.schema.json
+bestPractices:
+  - Maintain JSON schemas for both Rubric Packs and Score Reports and validate on every run.
+considerations:
+  - Ensure clear, actionable error messages with node paths on schema failure.
+evaluationMethods:
+  - Run validateRubricPack() across all preset and example packs.
+slotAnchors:
+  msp: Basic schema validation exists for primary configuration files.
+  benchmark: Formal JSON schemas exist for inputs and outputs and are checked in unit tests.
+  aaa: "Complete JSON schemas for Rubric Packs, Score Reports, and Plan Locks with 100% preset validation, live `$id` registry hosting, and negative schema-fuzz coverage."
+  low: Unvalidated JSON files parsed with raw JSON.parse() and silent undefined errors.
+  high: "rubrics/schema/*.schema.json paired with src/node/core/schema-validator.mjs verifying all 10 rubric slots and tier contracts."
+industryStandards:
+  - JSON Schema Draft 2020-12
+  - Design-by-Contract (DbC)
+  - Consumer-Driven Contract Testing
+improvementPlaybook:
+  - "Step 1: Version formal JSON schemas for every rubric pack and report envelope"
+  - "Step 2: Validate every producer and consumer boundary deterministically"
+  - "Step 3: Fail CI immediately on unvalidated schema mutations"

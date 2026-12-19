@@ -1,0 +1,51 @@
+# Criterion Definition: cs.examples.community-and-ci-templates
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: cs.examples.community-and-ci-templates
+title: "Community Contribution Channels, Issue Templates & Public Release Readiness"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:community-governance"
+origin: core
+sourceDoc: rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.community-and-ci-templates.yaml
+component: community-and-release
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies `CONTRIBUTING.md`, MIT `LICENSE`, `.github/ISSUE_TEMPLATE/*`, and PR CI workflow (`.github/workflows/ci.yml`)."
+  comprehensive: Evaluates community contribution workflows alongside public registry publication readiness.
+persona:
+  role: "Open-Source Community & CI Director"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - GitHub Actions CI
+    - Structured Issue Forms
+    - Open-Source Release Publishing
+docsToFollow:
+  - CONTRIBUTING.md
+  - LICENSE
+  - .github/workflows/ci.yml
+bestPractices:
+  - "Provide CONTRIBUTING.md, LICENSE, structured `.github/ISSUE_TEMPLATE/` forms, `.github/workflows/ci.yml`, and release automation."
+considerations:
+  - Local packaging without live PyPI/npm publishing keeps MVP below AAA honestly.
+evaluationMethods:
+  - "Check CONTRIBUTING.md, LICENSE, `.github/ISSUE_TEMPLATE/`, `.github/workflows/ci.yml`, and release workflows."
+slotAnchors:
+  msp: LICENSE and basic README exist.
+  benchmark: CONTRIBUTING.md, structured issue templates, and PR CI workflow are active.
+  aaa: Full open-source governance suite plus automated PyPI + npm OIDC trusted-publisher release workflow and live published packages.
+  low: Missing license, no contribution guide, and no automated CI pipeline.
+  high: "`CONTRIBUTING.md` + `LICENSE` + `.github/ISSUE_TEMPLATE/*` + `.github/workflows/ci.yml` + `release-publish.yml`."
+industryStandards:
+  - GitHub Open Source Community Standards
+  - Contributor Covenant / Security Policy
+  - "Structured Issue & PR Forms"
+improvementPlaybook:
+  - "Step 1: Maintain clear LICENSE, CODE_OF_CONDUCT, SECURITY, and CONTRIBUTING guides at repo root"
+  - "Step 2: Provide YAML issue forms and PR checklists aligned with repo gates"
+  - "Step 3: Automate clean version tagging and release checks via CI"

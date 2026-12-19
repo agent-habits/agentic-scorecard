@@ -1,0 +1,45 @@
+# Criterion Definition: eng.schemas.fail-safe-error-contracts
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: eng.schemas.fail-safe-error-contracts
+title: "Fail-Safe Validation & Typed Error Contracts"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:eng.schemas.fail-safe-error-contracts"
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.fail-safe-error-contracts.yaml
+persona:
+  role: API Contract Engineer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - API Contract Engineer
+    - Fail-Closed Design
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - rubrics/schema/rubric-pack.schema.json
+bestPractices:
+  - Uniform error schemas and strict boundary validation cover CLI, API, and loaders.
+considerations:
+  - "Verify concrete evidence for fail-safe validation & typed error contracts rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full fail-safe validation & typed error contracts with strict evidence verification."
+slotAnchors:
+  msp: Invalid payloads fail explicitly with descriptive error messages.
+  benchmark: Uniform error schemas and strict boundary validation cover CLI, API, and loaders.
+  aaa: Property-tested fail-closed boundary validation with zero silent swallowing.
+  low: Bare except blocks silently hide malformed inputs or state corruption.
+  high: Structured, actionable validation errors enforced at every I/O boundary.
+industryStandards:
+  - Fail-Closed Design
+  - JSON Schema Draft 2020-12
+improvementPlaybook:
+  - "Step 1: Ban bare except clauses in AST linter"
+  - "Step 2: Return structured validation errors with remediation hints"

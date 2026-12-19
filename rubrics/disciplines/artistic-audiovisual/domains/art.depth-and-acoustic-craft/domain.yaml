@@ -1,0 +1,51 @@
+# Domain Definition: art.depth-and-acoustic-craft
+# Groups related categories and criteriaIds under this discipline.
+
+id: art.depth-and-acoustic-craft
+title: "Lighting, Surface Depth & Procedural Audio"
+weight: 0.9
+tiers:
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/artistic-audiovisual/domains/art.depth-and-acoustic-craft/domain.yaml
+persona:
+  role: "Technical Art & Audio Director"
+  personality: Demands atmospheric depth and pleasant ear-fatigue-free soundscapes.
+  expertise:
+    - "Shader & Lighting Depth"
+    - Procedural Web Audio
+    - Acoustic Mixing
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Layer subtle shadows/gradients/depth cues and randomize procedural audio pitch cleanly to prevent listener fatigue.
+considerations:
+  - Separates static flat mocks from rich tactile artistry.
+evaluationMethods:
+  - Inspect CSS depth layers, canvas/shader code, and Web Audio synthesis modules
+categories:
+  - id: art.craft.lighting-and-sound
+    title: "Atmospheric Depth & Acoustic Polish"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: "Shader & Soundscape Assessor"
+      personality: Scrutinizes visual surface depth and acoustic ergonomics.
+      expertise:
+        - "Surface Shaders & Depth Cues"
+        - Procedural Audio Hygiene
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - Use subtle tonal elevation, particle restraint, and pitch-jittered audio with global mute toggles.
+    considerations:
+      - Applicable across interactive UIs, games, and audio-enabled apps.
+    evaluationMethods:
+      - Inspect visual styling elevation and procedural audio safeguards
+    criteriaIds:
+      - art.depth.lighting-and-shader-craft
+      - art.audio.procedural-soundscape-hygiene

@@ -1,0 +1,52 @@
+# Discipline Definition: mobile-client-apps
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: mobile-client-apps
+title: "Mobile, PWA & Interactive Client Applications"
+weight: 1.15
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/mobile-client-apps/discipline.yaml
+persona:
+  role: "Principal Mobile & Client Platform Architect"
+  personality: "Obsessed with 60fps interactions, offline resilience, >= 44px touch targets, Core Web Vitals, and accessible responsive layouts."
+  expertise:
+    - Apple Human Interface Guidelines
+    - Material Design 3
+    - Core Web Vitals
+    - Offline-First Sync
+    - WCAG 2.2 Touch Parity
+docsToFollow:
+  - README.md
+  - src/portal/README.md
+  - docs/
+bestPractices:
+  - Guarantee responsive breakpoints, keyboard + touch parity, strict bundle/memory budgets, and resilient offline/retry state handling.
+considerations:
+  - "Applicable when evaluating PWAs, React Native/Expo/Capacitor apps, iOS/Android clients, or responsive web apps (`--disciplines mobile-client-apps`)."
+evaluationMethods:
+  - "Responsive viewport & manifest inspection"
+  - Touch/A11y CSS/component audit
+  - Offline/storage/retry handling checks
+industryStandards:
+  - Apple HIG
+  - Material Design 3
+  - Google Core Web Vitals (LCP/INP/CLS)
+  - W3C PWA Spec
+  - WCAG 2.2 Target Size (2.5.8)
+improvementPlaybook:
+  - "Step 1: Verify responsive viewport, dark/light contrast, and >= 44px touch targets"
+  - "Step 2: Add bundle-size / Core Web Vitals checks in CI"
+  - "Step 3: Add optimistic UI + offline queue/cache fallback"
+actionItemTemplates:
+  - "[P1] Add responsive viewport/mobile Playwright E2E smoke test"
+  - "[P2] Add explicit web manifest / offline fallback + retry boundary tests"
+agentInstructions: Audit client components for oversized view monoliths, missing error/loading/offline states, and mobile touch ergonomics; propose exact modular refactors.
+domainIds:
+  - mobile.performance-and-battery
+  - mobile.offline-and-platform-safety
+  - mobile.ux-and-accessibility

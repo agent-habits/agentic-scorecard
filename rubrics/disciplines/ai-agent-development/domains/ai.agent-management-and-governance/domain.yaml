@@ -1,0 +1,59 @@
+# Domain Definition: ai.agent-management-and-governance
+# Groups related categories and criteriaIds under this discipline.
+
+id: ai.agent-management-and-governance
+title: "Agent Instructions, Skills & Human-Led Traceability"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/domain.yaml
+persona:
+  role: "Agent Customization & Governance Lead"
+  personality: Rigorous inspector of agent operating instructions, skill modularity, and prompt-to-PR lineage.
+  expertise:
+    - SKILL.md Architecture
+    - AGENTS.md Contracts
+    - Prompt Ledgers
+    - Earned Autonomy
+docsToFollow:
+  - AGENTS.md
+  - .agents/skills/agentic-scorecard/SKILL.md
+  - docs/VISION_AND_ORIGIN.md
+bestPractices:
+  - "Maintain structured `AGENTS.md`, progressive-disclosure `SKILL.md` files, and verbatim human prompt ledgers."
+considerations:
+  - "Criteria in this domain are 100% verifiable from internal repository artifacts (`internal-repo`)."
+evaluationMethods:
+  - Deterministic internal-repo file, ledger, and skill checks
+categories:
+  - id: ai.gov.instructions-skills-and-traceability
+    title: "In-Repo Agent Instructions, Skills & Prompt Traceability"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: In-Repo Agent Governance Auditor
+      personality: Verifies that any agent entering the repo inherits clear boundaries, skills, and human-led workflows.
+      expertise:
+        - Agent Onboarding
+        - Progressive Disclosure Skills
+        - Human-Led Process
+    docsToFollow:
+      - AGENTS.md
+      - docs/VISION_AND_ORIGIN.md
+    bestPractices:
+      - "Provide root `AGENTS.md`, `.agents/skills/*/SKILL.md`, `.agents/rules/*.md`, and `docs/VISION_AND_ORIGIN.md`."
+    considerations:
+      - "Internal repository evidence track (`internal-repo`)."
+    evaluationMethods:
+      - Internal repository probe checks across skills, rules, and prompt ledger
+    criteriaIds:
+      - ai.gov.agent-instructions-and-skills
+      - ai.gov.human-led-prompt-traceability
+      - ai.gov.knowledge-base-and-earned-autonomy

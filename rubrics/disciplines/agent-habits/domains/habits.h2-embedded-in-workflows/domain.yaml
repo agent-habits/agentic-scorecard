@@ -1,0 +1,54 @@
+# Domain Definition: habits.h2-embedded-in-workflows
+# Groups related categories and criteriaIds under this discipline.
+
+id: habits.h2-embedded-in-workflows
+title: "Habit 2: Embedded in Workflows"
+habitNumber: 2
+habitDefinition: Agents create the most value when they operate inside existing workflows rather than above or outside them, translating unstructured input into structured signals for downstream automation and humans.
+habitUrl: "https://agent-habits.github.io/habits/habit-2/"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/domain.yaml
+persona:
+  role: "Habit 2 Governance & Alignment Assessor"
+  personality: Governance-first and evidence-bound against Agent Habits principles.
+  expertise:
+    - "Habit 2: Embedded in Workflows"
+    - Agent Habits Framework
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - AGENTS.md
+  - "https://agent-habits.github.io/habits/habit-2/"
+bestPractices:
+  - Agents create the most value when they operate inside existing workflows rather than above or outside them, translating unstructured input into structured signals for downstream automation and humans.
+considerations:
+  - Combines static repository controls with operational observability where applicable.
+evaluationMethods:
+  - "Inspect repository artifacts & operational telemetry alignment"
+categories:
+  - id: habits.cat.h2-embedded-workflows
+    title: "Habit 2: Embedded in Workflows"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Habit 2 Category Judge
+      personality: Unsparing and constructive.
+      expertise:
+        - "Habit 2: Embedded in Workflows"
+    docsToFollow:
+      - docs/AGENT_HABITS_ALIGNMENT.md
+    bestPractices:
+      - Agents create the most value when they operate inside existing workflows rather than above or outside them, translating unstructured input into structured signals for downstream automation and humans.
+    considerations:
+      - Verify concrete controls, not aspirational prose.
+    evaluationMethods:
+      - "Deterministic probe & operational attestation"
+    criteriaIds:
+      - habits.code.workflow-embedded-and-structured-progress
+      - habits.h2.ci-workflow-signal-integration

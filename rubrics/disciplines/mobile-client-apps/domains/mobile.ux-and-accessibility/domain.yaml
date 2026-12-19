@@ -1,0 +1,47 @@
+# Domain Definition: mobile.ux-and-accessibility
+# Groups related categories and criteriaIds under this discipline.
+
+id: mobile.ux-and-accessibility
+title: "Touch Ergonomics & Mobile Accessibility"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/mobile-client-apps/domains/mobile.ux-and-accessibility/domain.yaml
+persona:
+  role: Mobile UX Specialist
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Touch Ergonomics & Mobile Accessibility"
+    - Governance Verification
+docsToFollow:
+  - docs/BRAND_IDENTITY.md
+bestPractices:
+  - "Maintain verifiable standards across touch ergonomics & mobile accessibility."
+considerations:
+  - Balance depth and maintainability inside mobile.ux-and-accessibility.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: mobile.ux.a11y
+    title: "Touch Ergonomics & Mobile Accessibility"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Mobile UX Specialist
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Touch Ergonomics & Mobile Accessibility"
+    docsToFollow:
+      - docs/BRAND_IDENTITY.md
+    bestPractices:
+      - "Verify every criterion in touch ergonomics & mobile accessibility."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - mobile.ux.responsive-touch-and-hig-parity
+      - mobile.a11y.dynamic-type-and-screen-reader

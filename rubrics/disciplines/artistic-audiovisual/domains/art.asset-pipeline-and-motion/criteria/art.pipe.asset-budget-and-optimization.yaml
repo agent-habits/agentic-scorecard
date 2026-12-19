@@ -1,0 +1,44 @@
+# Criterion Definition: art.pipe.asset-budget-and-optimization
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: art.pipe.asset-budget-and-optimization
+title: "Asset Budget, Vector Reuse & Optimization"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:art.pipe.asset-budget-and-optimization"
+origin: extended
+sourceDoc: rubrics/disciplines/artistic-audiovisual/domains/art.asset-pipeline-and-motion/criteria/art.pipe.asset-budget-and-optimization.yaml
+persona:
+  role: Technical Artist
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Technical Artist
+    - Web Performance Budgets
+docsToFollow:
+  - docs/assets/README.md
+bestPractices:
+  - Canonical SVG/optimized PNG pipeline with zero duplicate tracked copies.
+considerations:
+  - "Verify concrete evidence for asset budget, vector reuse & optimization rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full asset budget, vector reuse & optimization with strict evidence verification."
+slotAnchors:
+  msp: Media assets are reasonably sized and free of obvious duplicates.
+  benchmark: Canonical SVG/optimized PNG pipeline with zero duplicate tracked copies.
+  aaa: Automated CI asset budget checks compress and verify every visual file.
+  low: Bloated uncompressed binaries duplicated across multiple directories.
+  high: Lightweight canonical SVGs and compact optimized screenshots.
+industryStandards:
+  - Web Performance Budgets
+  - Asset Pipeline Hygiene
+improvementPlaybook:
+  - "Step 1: Deduplicate repeated icons into one canonical asset folder"
+  - "Step 2: Prefer crisp scalable SVGs over oversized raster images"

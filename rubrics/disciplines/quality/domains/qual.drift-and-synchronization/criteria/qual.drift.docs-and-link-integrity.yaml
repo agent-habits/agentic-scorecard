@@ -1,0 +1,46 @@
+# Criterion Definition: qual.drift.docs-and-link-integrity
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: qual.drift.docs-and-link-integrity
+title: "Documentation & Relative Link Integrity"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:qual.drift.docs-and-link-integrity"
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.docs-and-link-integrity.yaml
+persona:
+  role: Documentation QA Lead
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Documentation QA Lead
+    - Docs-as-Code
+docsToFollow:
+  - README.md
+  - docs/wiki/Home.md
+bestPractices:
+  - Automated tests verify zero broken relative Markdown links across docs and wiki.
+considerations:
+  - "Verify concrete evidence for documentation & relative link integrity rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Audits baseline documentation & relative link integrity."
+  comprehensive: "Audits full documentation & relative link integrity with strict evidence verification."
+slotAnchors:
+  msp: Primary README and navigation links resolve cleanly.
+  benchmark: Automated tests verify zero broken relative Markdown links across docs and wiki.
+  aaa: Full link, anchor, and code-snippet verification runs continuously in CI.
+  low: Multiple broken relative links pointing to renamed or deleted files.
+  high: Zero broken links verified across every Markdown file on every commit.
+industryStandards:
+  - Docs-as-Code
+  - Automated Link Verification
+improvementPlaybook:
+  - "Step 1: Add relative Markdown link scanner to unit tests"
+  - "Step 2: Fix stale links immediately during refactors"

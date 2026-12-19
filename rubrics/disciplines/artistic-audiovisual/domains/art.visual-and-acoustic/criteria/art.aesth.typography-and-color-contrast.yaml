@@ -1,0 +1,44 @@
+# Criterion Definition: art.aesth.typography-and-color-contrast
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: art.aesth.typography-and-color-contrast
+title: "Typography Hierarchy & Color Contrast Craft"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:art.aesth.typography-and-color-contrast"
+origin: extended
+sourceDoc: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.typography-and-color-contrast.yaml
+persona:
+  role: "Art & Visual Systems Director"
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - "Art & Visual Systems Director"
+    - WCAG 2.2 Contrast
+docsToFollow:
+  - docs/BRAND_IDENTITY.md
+bestPractices:
+  - Intentional design tokens, tabular numerals, and WCAG AA contrast ratios.
+considerations:
+  - "Verify concrete evidence for typography hierarchy & color contrast craft rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full typography hierarchy & color contrast craft with strict evidence verification."
+slotAnchors:
+  msp: Text remains legible against primary dark and light backgrounds.
+  benchmark: Intentional design tokens, tabular numerals, and WCAG AA contrast ratios.
+  aaa: Automated contrast and visual-regression snapshots pass across themes.
+  low: Low-contrast text, clashing neon defaults, and inconsistent type scales.
+  high: Cohesive token-driven dark/light visual system with sharp typography.
+industryStandards:
+  - WCAG 2.2 Contrast
+  - Design Token Architecture
+improvementPlaybook:
+  - "Step 1: Centralize palette and typography tokens in CSS variables"
+  - "Step 2: Verify >= 4.5:1 contrast across both dark and light themes"

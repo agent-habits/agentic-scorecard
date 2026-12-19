@@ -1,0 +1,53 @@
+# Domain Definition: writ.clarity-and-narrative
+# Groups related categories and criteriaIds under this discipline.
+
+id: writ.clarity-and-narrative
+title: "Prose Clarity, Voice Consistency & Diegetic Depth"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/domain.yaml
+persona:
+  role: "Senior Literary & Technical Editor"
+  personality: Champions lucid structure, active voice, and memorable worldbuilding.
+  expertise:
+    - Editorial Precision
+    - Narrative Cohesion
+    - Active Economical Prose
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Avoid generic filler text; every paragraph must advance understanding or narrative immersion.
+considerations:
+  - Preserve canonical terminology across all chapters and artifacts.
+evaluationMethods:
+  - "Documentation & narrative corpus inspection"
+categories:
+  - id: writ.craft.editorial-rigor
+    title: "Editorial Rigor, Voice & Worldbuilding Coherence"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: Editorial Quality Judge
+      personality: Scrutinizes readability, structural flow, and narrative authenticity.
+      expertise:
+        - "Technical & Creative Editing"
+        - Information Flow
+    docsToFollow:
+      - docs/VISION_AND_ORIGIN.md
+    bestPractices:
+      - Pair every thesis with structured tables, diagrams, or diegetic examples.
+    considerations:
+      - Check for broken links, placeholder lorem ipsum, or tone drift.
+    evaluationMethods:
+      - Verify markdown prose quality and cross-document terminology
+    criteriaIds:
+      - writ.craft.prose-and-narrative-cohesion
+      - writ.world.diegetic-lore-and-consistency

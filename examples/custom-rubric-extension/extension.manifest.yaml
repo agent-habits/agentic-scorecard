@@ -1,0 +1,40 @@
+# Example Rubric Extension Manifest (YAML)
+# Demonstrates adding custom domain checks without editing core rubric files.
+# Pass with: python -m agentic_scorecard --extensions examples/custom-rubric-extension/extension.manifest.yaml
+
+manifestKind: rubric-extension
+extensionId: example-compliance-addon
+version: 1.0.0
+description: Adds a lightweight release-readiness criterion and demonstrates weight override hooks.
+
+overrideWeights: {}
+disableCriteria: []
+
+addCriteria:
+  - targetDisciplineId: engineering-design
+    targetDomainId: eng.contracts-and-schemas
+    targetCategoryId: eng.schemas.validation-and-purity
+    criterion:
+      id: eng.ext.custom-manifest-check
+      title: Custom Extension Manifest Verification
+      weight: 0.5
+      tiers:
+        - comprehensive
+      isGatekeeper: false
+      minRequiredScore: 5.0
+      evidenceSource: internal-repo
+      probeId: probe:custom.manifest-check
+      docsToFollow:
+        - README.md
+      slotAnchors:
+        msp: Extension manifest exists and parses cleanly.
+        benchmark: Extension manifest passes automated schema validation.
+        aaa: All extension manifests validated with SHA-256 plan locks in CI.
+        low: Missing or malformed extension manifest.
+        high: Validated YAML extension manifest locked in CI.
+      industryStandards:
+        - Declarative Policy-as-Code
+        - Schema-Validated Extensions
+      improvementPlaybook:
+        - "Step 1: Define extension rules in a commented .manifest.yaml file"
+        - "Step 2: Run --lint-rubrics --check before committing"

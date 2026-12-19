@@ -1,0 +1,50 @@
+# Criterion Definition: dataml.eval.golden-eval-harness-and-drift
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: dataml.eval.golden-eval-harness-and-drift
+title: "Golden Evaluation Harness, Metric Regression & Calibration"
+weight: 1.1
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.5
+evidenceSource: internal-repo
+probeId: "probe:industry.dataml.eval"
+origin: extended
+sourceDoc: rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.golden-eval-harness-and-drift.yaml
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Verifies repeatable evaluation src/scripts/tests measuring model/pipeline accuracy or quality.
+  comprehensive: Audits multi-tier calibration benchmarks, drift tracking in SQLite/JSON history, and CI regression thresholds.
+persona:
+  role: ML Evaluation Judge
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Eval Harnesses
+    - Calibration
+    - Drift Detection
+docsToFollow:
+  - README.md
+bestPractices:
+  - Run golden eval benchmarks before shipping prompt, rubric, or model changes.
+considerations:
+  - Prevents invisible quality regressions across model swaps.
+evaluationMethods:
+  - "Eval suite & longitudinal history verification"
+slotAnchors:
+  msp: Manual or basic smoke script tests sample predictions/outputs cleanly.
+  benchmark: Automated eval suite asserts baseline accuracy/rubric differentiation cleanly.
+  aaa: Golden eval matrix + cross-model adversarial calibration + CI regression blocker wired to SQLite/history.
+  low: "Updating prompts or weights in production with \"looks good to me\" manual testing."
+  high: Deterministic golden fixture suite + multi-tier calibration regression + longitudinal history DB.
+industryStandards:
+  - NIST AI RMF (Measure)
+  - HELM / Harness Eval Principles
+improvementPlaybook:
+  - "1) Create deterministic golden benchmark fixtures in `tests/` or `examples/`"
+  - 2) Track eval scores over time in SQLite/JSON
+  - 3) Enforce min-score delta gate in CI
+actionItemTemplates:
+  - Add golden benchmark regression test comparing candidate outputs against baseline metrics
+agentInstructions: Inspect eval src/scripts and propose concrete benchmark datasets, assertions, and baseline tracking.

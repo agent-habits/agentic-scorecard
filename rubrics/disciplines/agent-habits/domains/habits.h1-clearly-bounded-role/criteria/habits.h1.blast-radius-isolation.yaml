@@ -1,0 +1,46 @@
+# Criterion Definition: habits.h1.blast-radius-isolation
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: habits.h1.blast-radius-isolation
+title: "Habit 1 Blast-Radius Isolation & Read-Only Defaults"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:habits.h1.blast-radius-isolation"
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.h1.blast-radius-isolation.yaml
+persona:
+  role: Agent Habits Assessor
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Agent Habits Assessor
+    - Agent Habits Habit 1
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - AGENTS.md
+bestPractices:
+  - "Read-only probes and isolated git-ignored `.repo-scoring/` workspaces bound writes."
+considerations:
+  - "Verify concrete evidence for habit 1 blast-radius isolation & read-only defaults rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Audits baseline habit 1 blast-radius isolation & read-only defaults."
+  comprehensive: "Audits full habit 1 blast-radius isolation & read-only defaults with strict evidence verification."
+slotAnchors:
+  msp: Assessment tools avoid mutating analyzed target repositories by default.
+  benchmark: "Read-only probes and isolated git-ignored `.repo-scoring/` workspaces bound writes."
+  aaa: "Containerized read-only target mounts (`:ro`) enforced structurally by runtime."
+  low: Agent scripts write freely across arbitrary host or target repository paths.
+  high: Strict read-only inspection defaults with isolated workspace storage.
+industryStandards:
+  - Agent Habits Habit 1
+  - Principle of Least Privilege
+improvementPlaybook:
+  - "Step 1: Keep static probes read-only on target repositories"
+  - "Step 2: Store runtime state inside a dedicated git-ignored workspace"

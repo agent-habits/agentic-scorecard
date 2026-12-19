@@ -1,0 +1,50 @@
+# Criterion Definition: eng.ddd.bounded-contexts-and-language
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: eng.ddd.bounded-contexts-and-language
+title: "Ubiquitous Language & Cross-Runtime Naming Alignment"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ddd-ubiquitous-language"
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.bounded-contexts-and-language.yaml
+component: framework-terminology
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies canonical 4-level terminology (`discipline`, `domain`, `category`, `criterion`) and JSON keys align across Python, Node, and architecture docs."
+  comprehensive: "Audits terminology parity across `rubrics/source/`, `src/python/agentic_scorecard/`, `src/node/core/`, schemas, and reports, flagging any drifted field names or legacy aliases."
+persona:
+  role: Ubiquitous Language Custodian
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Bounded Contexts
+    - Semantic Schema Alignment
+    - Polyglot API Design
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - rubrics/schema/rubric-pack.schema.json
+bestPractices:
+  - Use identical domain nouns and camelCase JSON payload keys across Python and JavaScript outputs.
+considerations:
+  - "Eliminate synonym sprawl where one module calls a node a \"dimension\" and another calls it a \"pillar\"."
+evaluationMethods:
+  - Compare emitted report schemas and core architecture terminology.
+slotAnchors:
+  msp: Primary domain concepts are named clearly in README and code.
+  benchmark: Consistent 4-level hierarchy naming across Python and Node modules.
+  aaa: Unbroken ubiquitous language across source Markdown docs, schemas, Python engine, Node companion, CLI outputs, and UI dashboards with automated drift checks.
+  low: "Mixed terms (\"pillar\", \"metric\", \"check\", \"rule\") referring ambiguously to the same hierarchy level across modules."
+  high: "Identical `discipline -> domain -> category -> criterion` keys across schemas, Markdown specs, Python dicts, and JS objects."
+industryStandards:
+  - Eric Evans Domain-Driven Design (Ubiquitous Language)
+  - Bounded Context Mapping
+  - Cross-Runtime Vocabulary Parity
+improvementPlaybook:
+  - "Step 1: Freeze canonical hierarchy nouns in shared glossary & schemas"
+  - "Step 2: Align snake_case/camelCase boundary mappers across Python and Node"
+  - "Step 3: Add drift assertions verifying identical output keys across runtimes"

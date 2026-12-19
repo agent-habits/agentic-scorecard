@@ -1,0 +1,55 @@
+# Domain Definition: eng.domain-driven-design
+# Groups related categories and criteriaIds under this discipline.
+
+id: eng.domain-driven-design
+title: "Bounded Contexts & Domain Purity"
+weight: 0.9
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/domain.yaml
+persona:
+  role: Domain-Driven Design Architect
+  personality: Champions crystal-clear ubiquitous language and clean separation between domain rules and adapters.
+  expertise:
+    - Bounded Contexts
+    - Ubiquitous Language
+    - Pure Domain Core vs. Infrastructure
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Define canonical terminology (`Discipline`, `Domain`, `Category`, `Criterion`, `Gatekeeper`, `Tier`) consistently across code and docs."
+  - Keep domain rollup pure from infrastructure side effects.
+considerations:
+  - Domain boundaries prevent leakage between static probes, LLM HTTP clients, and reporting templates.
+evaluationMethods:
+  - Terminology glossary alignment
+  - Domain vs. adapter boundary inspection
+categories:
+  - id: eng.ddd.context-and-purity
+    title: "Ubiquitous Language & Pure Core Isolation"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: "DDD Context & Purity Assessor"
+      personality: Scrutinizes naming consistency and separation of pure business math from I/O.
+      expertise:
+        - Ubiquitous Language
+        - Functional Core Imperative Shell
+    docsToFollow:
+      - docs/FRAMEWORK_ARCHITECTURE.md
+    bestPractices:
+      - Enforce shared vocabulary across Python and Node engines and isolate pure computation.
+    considerations:
+      - Helps both humans and AI agents reason accurately across files.
+    evaluationMethods:
+      - Cross-check core terminology and pure module side-effect freedom
+    criteriaIds:
+      - eng.ddd.bounded-contexts-and-language
+      - eng.ddd.pure-core-vs-io-isolation
+      - eng.ddd.modularity-and-layering

@@ -1,0 +1,49 @@
+# Criterion Definition: eng.perf.complexity-and-latency-budgets
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: eng.perf.complexity-and-latency-budgets
+title: "Algorithmic Complexity & Sub-Second Static Latency Budgets"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:perf-latency-budgets"
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.performance-and-concurrency/criteria/eng.perf.complexity-and-latency-budgets.yaml
+component: sre-observability
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Evaluates single-pass traversal efficiency, bounded LLM context batching, and verified sub-second static execution telemetry (`--sre-report`)."
+persona:
+  role: "Performance & Complexity Assessor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Big-O Traversal Efficiency
+    - Latency Telemetry
+    - Bounded Context Batching
+docsToFollow:
+  - src/python/agentic_scorecard/sre_observability.py
+  - src/python/agentic_scorecard/orchestrator.py
+bestPractices:
+  - "Measure per-phase wall-clock latency (`ms/file`) and cap file reads to relevant source/config paths."
+considerations:
+  - Avoid redundant directory walks across probes, linters, and SRE telemetry.
+evaluationMethods:
+  - Check presence and measured latency of SRE telemetry and bounded batch planner.
+slotAnchors:
+  msp: CLI completes within a few seconds on small repositories without hanging.
+  benchmark: Sub-second static scan across 100+ files with instrumented phase timing output.
+  aaa: Instrumented single-pass pipeline running at < 2 ms/file with enforced CI latency regression budgets across benchmark fixtures.
+  low: Repeatedly spawning subprocesses per file causing 30-second static runs on small repos.
+  high: "Pure Python in-memory `os.walk` + `ast.parse` achieving ~1.1 ms/file with full phase breakdown in `.repo-scoring/reports/sre-observability.report.json`."
+industryStandards:
+  - Google RAIL / CLI Latency Budgets
+  - Single-Pass $O(N)$ AST Traversal
+  - Continuous Micro-Benchmarking
+improvementPlaybook:
+  - "Step 1: Eliminate redundant directory walks and quadratic re-reads across probes"
+  - "Step 2: Instrument wall-clock timings per phase (`ms/file`)"
+  - "Step 3: Track scan latency budgets against regressions in SRE reports"

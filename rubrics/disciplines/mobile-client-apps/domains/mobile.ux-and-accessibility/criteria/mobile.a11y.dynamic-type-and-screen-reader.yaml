@@ -1,0 +1,44 @@
+# Criterion Definition: mobile.a11y.dynamic-type-and-screen-reader
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: mobile.a11y.dynamic-type-and-screen-reader
+title: "Dynamic Type, Contrast & Screen-Reader Parity"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:mobile.a11y.dynamic-type-and-screen-reader"
+origin: extended
+sourceDoc: rubrics/disciplines/mobile-client-apps/domains/mobile.ux-and-accessibility/criteria/mobile.a11y.dynamic-type-and-screen-reader.yaml
+persona:
+  role: Mobile Accessibility Lead
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Mobile Accessibility Lead
+    - WCAG Mobile Accessibility
+docsToFollow:
+  - docs/BRAND_IDENTITY.md
+bestPractices:
+  - Scales cleanly with system font settings and VoiceOver/TalkBack labels.
+considerations:
+  - "Verify concrete evidence for dynamic type, contrast & screen-reader parity rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full dynamic type, contrast & screen-reader parity with strict evidence verification."
+slotAnchors:
+  msp: Primary controls provide readable labels and touch targets.
+  benchmark: Scales cleanly with system font settings and VoiceOver/TalkBack labels.
+  aaa: Automated accessibility scanner passes with zero critical findings.
+  low: Truncated fixed-pixel labels and unlabeled icon buttons.
+  high: "Accessible labels, fluid font scaling, and >= 44px touch targets."
+industryStandards:
+  - WCAG Mobile Accessibility
+  - "Apple HIG & Material 3"
+improvementPlaybook:
+  - "Step 1: Establish measurable baseline checks for dynamic type, contrast & screen-reader parity"
+  - "Step 2: Automate verification aligned with WCAG Mobile Accessibility inside CI"

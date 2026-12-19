@@ -1,0 +1,44 @@
+# Criterion Definition: devtool.diag.actionable-errors-and-debug-traces
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: devtool.diag.actionable-errors-and-debug-traces
+title: "Actionable Error Messages & Exit Codes"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:devtool.diag.actionable-errors-and-debug-traces"
+origin: extended
+sourceDoc: rubrics/disciplines/developer-tools-sdk/domains/devtool.diagnostics-and-lifecycle/criteria/devtool.diag.actionable-errors-and-debug-traces.yaml
+persona:
+  role: CLI UX Specialist
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - CLI UX Specialist
+    - CLI Guidelines (clig.dev)
+docsToFollow:
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+bestPractices:
+  - Diagnostics identify the offending file, rule, and concrete next step.
+considerations:
+  - "Verify concrete evidence for actionable error messages & exit codes rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full actionable error messages & exit codes with strict evidence verification."
+slotAnchors:
+  msp: Failures return non-zero exit codes with readable stderr text.
+  benchmark: Diagnostics identify the offending file, rule, and concrete next step.
+  aaa: Structured JSON diagnostic mode integrates cleanly with IDEs and CI.
+  low: Cryptic stack traces with exit code 0 mask failed checks.
+  high: Clean non-zero exit codes plus structured JSON diagnostics for every linter.
+industryStandards:
+  - CLI Guidelines (clig.dev)
+  - Developer Experience
+improvementPlaybook:
+  - "Step 1: Emit exact file paths and rule IDs in every violation"
+  - "Step 2: Ensure --check flags return non-zero exit code on failure"

@@ -1,0 +1,44 @@
+# Criterion Definition: saas.resil.multi-az-failover-and-rate-limiting
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: saas.resil.multi-az-failover-and-rate-limiting
+title: "Rate Limiting, Bounded Queues & Failover"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:saas.resil.multi-az-failover-and-rate-limiting"
+origin: extended
+sourceDoc: rubrics/disciplines/saas-cloud-platform/domains/saas.release-and-resilience/criteria/saas.resil.multi-az-failover-and-rate-limiting.yaml
+persona:
+  role: Distributed Systems Engineer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Distributed Systems Engineer
+    - AWS Well-Architected Reliability
+docsToFollow:
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+bestPractices:
+  - Bounded LRU caches, batch limits, and graceful error handling protect resources.
+considerations:
+  - "Verify concrete evidence for rate limiting, bounded queues & failover rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full rate limiting, bounded queues & failover with strict evidence verification."
+slotAnchors:
+  msp: Batch operations bound concurrency and payload sizes.
+  benchmark: Bounded LRU caches, batch limits, and graceful error handling protect resources.
+  aaa: Multi-region failover, load shedding, and rate limiting tested under load.
+  low: Unbounded memory growth or infinite fan-out crashes runtime services.
+  high: LRU-bounded memory caches and configurable batch/concurrency ceilings.
+industryStandards:
+  - AWS Well-Architected Reliability
+  - Bounded Resource Design
+improvementPlaybook:
+  - "Step 1: Bound in-memory caches with explicit LRU limits"
+  - "Step 2: Expose batch size and timeout configuration dials"

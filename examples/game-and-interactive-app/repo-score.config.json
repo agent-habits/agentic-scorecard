@@ -1,0 +1,22 @@
+{
+  "extends": "standard",
+  "projectName": "interactive-game-governance",
+  "minimumPassScore": 8.0,
+  "gatekeepers": [
+    "eng.solid.srp.file-cohesion",
+    "qual.testing.suite-completeness",
+    "qual.drift.version-and-artifact-sync"
+  ],
+  "customPenalties": [
+    {
+      "id": "static-violation-penalty",
+      "reason": "Introducing a non-static runtime server dependency on a GitHub Pages app",
+      "points": 3.0
+    },
+    {
+      "id": "colorblind-gating-penalty",
+      "reason": "Interactive entity relying solely on hue without geometric glyph distinction",
+      "points": 1.0
+    }
+  ]
+}

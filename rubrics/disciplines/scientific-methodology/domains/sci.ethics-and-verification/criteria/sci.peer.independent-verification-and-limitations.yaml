@@ -1,0 +1,44 @@
+# Criterion Definition: sci.peer.independent-verification-and-limitations
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: sci.peer.independent-verification-and-limitations
+title: "Limitations Disclosure & Verification Protocol"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:sci.peer.independent-verification-and-limitations"
+origin: extended
+sourceDoc: rubrics/disciplines/scientific-methodology/domains/sci.ethics-and-verification/criteria/sci.peer.independent-verification-and-limitations.yaml
+persona:
+  role: Peer Review Chair
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Peer Review Chair
+    - Open Science Standards
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Separates observed facts from unverified operational claims explicitly.
+considerations:
+  - "Verify concrete evidence for limitations disclosure & verification protocol rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full limitations disclosure & verification protocol with strict evidence verification."
+slotAnchors:
+  msp: Methodology documents known assumptions and limitations honestly.
+  benchmark: Separates observed facts from unverified operational claims explicitly.
+  aaa: Independent replication protocol reproduces conclusions without author help.
+  low: Overclaimed results omit caveats, edge cases, or failure boundaries.
+  high: Transparent assumptions, confidence caveats, and explicit evidence tracks.
+industryStandards:
+  - Open Science Standards
+  - Peer-Review Rigor
+improvementPlaybook:
+  - "Step 1: Flag what static checks cannot prove operationally"
+  - "Step 2: Publish clear reproduction steps alongside findings"

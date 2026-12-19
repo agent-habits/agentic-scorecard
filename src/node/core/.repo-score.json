@@ -1,0 +1,6 @@
+{
+  "moduleId": "src/node/core",
+  "ownerRole": "Core Rollup, Adversarial & Prioritization Engine Architect",
+  "maxFileLines": 320,
+  "customInstructions": "All core modules in src/node/core/ must be pure deterministic ESM functions under 320 lines with zero side-effect file writes."
+}

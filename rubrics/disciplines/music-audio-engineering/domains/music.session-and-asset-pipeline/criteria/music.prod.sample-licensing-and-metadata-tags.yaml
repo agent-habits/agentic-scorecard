@@ -1,0 +1,45 @@
+# Criterion Definition: music.prod.sample-licensing-and-metadata-tags
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: music.prod.sample-licensing-and-metadata-tags
+title: "Sample Licensing & Metadata Tagging"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:music.prod.sample-licensing-and-metadata-tags"
+origin: extended
+sourceDoc: rubrics/disciplines/music-audio-engineering/domains/music.session-and-asset-pipeline/criteria/music.prod.sample-licensing-and-metadata-tags.yaml
+persona:
+  role: Audio Rights Coordinator
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Audio Rights Coordinator
+    - Audio Metadata Standards
+docsToFollow:
+  - LICENSE
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Consistent BPM, key, LUFS, and license metadata tracked per asset.
+considerations:
+  - "Verify concrete evidence for sample licensing & metadata tagging rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full sample licensing & metadata tagging with strict evidence verification."
+slotAnchors:
+  msp: Third-party audio assets document source and license rights.
+  benchmark: Consistent BPM, key, LUFS, and license metadata tracked per asset.
+  aaa: Automated manifest check verifies clear provenance for every stem.
+  low: Unlicensed mystery samples mixed into shippable builds.
+  high: Complete rights ledger and clean metadata across audio assets.
+industryStandards:
+  - Audio Metadata Standards
+  - IP Attribution Hygiene
+improvementPlaybook:
+  - "Step 1: Establish measurable baseline checks for sample licensing & metadata tagging"
+  - "Step 2: Automate verification aligned with Audio Metadata Standards inside CI"

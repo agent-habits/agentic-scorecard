@@ -1,0 +1,54 @@
+# Domain Definition: habits.h5-optimizes-for-system-outcomes
+# Groups related categories and criteriaIds under this discipline.
+
+id: habits.h5-optimizes-for-system-outcomes
+title: "Habit 5: Optimizes for System Outcomes"
+habitNumber: 5
+habitDefinition: Effective agents are evaluated on system-level reliability, cognitive load, and safe handoffs rather than isolated task speed.
+habitUrl: "https://agent-habits.github.io/habits/habit-5/"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/domain.yaml
+persona:
+  role: "Habit 5 Governance & Alignment Assessor"
+  personality: Governance-first and evidence-bound against Agent Habits principles.
+  expertise:
+    - "Habit 5: Optimizes for System Outcomes"
+    - Agent Habits Framework
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - AGENTS.md
+  - "https://agent-habits.github.io/habits/habit-5/"
+bestPractices:
+  - Effective agents are evaluated on system-level reliability, cognitive load, and safe handoffs rather than isolated task speed.
+considerations:
+  - "Operational track: requires live runtime outcome & deferral telemetry."
+evaluationMethods:
+  - "Inspect repository artifacts & operational telemetry alignment"
+categories:
+  - id: habits.cat.h5-system-outcomes
+    title: "Habit 5: Optimizes for System Outcomes (Operational)"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Habit 5 Category Judge
+      personality: Unsparing and constructive.
+      expertise:
+        - "Habit 5: Optimizes for System Outcomes (Operational)"
+    docsToFollow:
+      - docs/AGENT_HABITS_ALIGNMENT.md
+    bestPractices:
+      - Effective agents are evaluated on system-level reliability, cognitive load, and safe handoffs rather than isolated task speed.
+    considerations:
+      - "Operational track: requires live runtime outcome & deferral telemetry."
+    evaluationMethods:
+      - "Deterministic probe & operational attestation"
+    criteriaIds:
+      - habits.ops.system-outcomes-and-deferral-telemetry
+      - habits.h5.system-health-and-handoff-clarity

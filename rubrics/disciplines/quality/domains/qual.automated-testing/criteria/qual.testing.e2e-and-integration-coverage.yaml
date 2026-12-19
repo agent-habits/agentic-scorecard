@@ -1,0 +1,46 @@
+# Criterion Definition: qual.testing.e2e-and-integration-coverage
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: qual.testing.e2e-and-integration-coverage
+title: "End-to-End & Integration Test Coverage"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:qual.testing.e2e-and-integration-coverage"
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.e2e-and-integration-coverage.yaml
+persona:
+  role: QA Automation Architect
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - QA Automation Architect
+    - Testing Pyramid
+docsToFollow:
+  - CONTRIBUTING.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Multi-mode E2E tests cover CLI, HTTP APIs, mock endpoints, and packaging.
+considerations:
+  - "Verify concrete evidence for end-to-end & integration test coverage rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Audits baseline end-to-end & integration test coverage."
+  comprehensive: "Audits full end-to-end & integration test coverage with strict evidence verification."
+slotAnchors:
+  msp: At least one end-to-end smoke test covers the primary user workflow.
+  benchmark: Multi-mode E2E tests cover CLI, HTTP APIs, mock endpoints, and packaging.
+  aaa: Cross-OS E2E matrix with headless browser verification runs on every PR.
+  low: Only isolated unit mocks exist with zero end-to-end execution checks.
+  high: Automated E2E suite verifying every tier, runtime mode, and UI flow.
+industryStandards:
+  - Testing Pyramid
+  - "Contract & Integration Testing"
+improvementPlaybook:
+  - "Step 1: Add tests/e2e/ covering real CLI and HTTP endpoints"
+  - "Step 2: Gate PRs on E2E pass status in CI"

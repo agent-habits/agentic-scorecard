@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-scorecard"
+version = "1.0.0"
+description = "A 4-level hierarchical governance and scoring framework (Disciplines -> Domains -> Categories -> Criteria) for Human-Above-the-Loop agentic development."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "Inbar Rose", email = "inbar@inbarrose.com" }
+]
+keywords = [
+  "agent-habits",
+  "agentic-scorecard",
+  "repo-scoring",
+  "governance",
+  "rubric",
+  "agentic-coding",
+  "human-above-the-loop",
+  "quality-gates"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://agent-habits.github.io"
+Creator = "https://inbarrose.com"
+Repository = "https://github.com/agent-habits/agentic-scorecard.git"
+Documentation = "https://github.com/agent-habits/agentic-scorecard/tree/main/docs"
+Issues = "https://github.com/agent-habits/agentic-scorecard/issues"
+
+[project.scripts]
+agentic-scorecard = "agentic_scorecard.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src/python"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src/python"]

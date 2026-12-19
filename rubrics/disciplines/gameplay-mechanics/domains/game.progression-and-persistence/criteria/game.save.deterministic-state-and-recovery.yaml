@@ -1,0 +1,44 @@
+# Criterion Definition: game.save.deterministic-state-and-recovery
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: game.save.deterministic-state-and-recovery
+title: "Deterministic Save State & Corruption Recovery"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:game.save.deterministic-state-and-recovery"
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.save.deterministic-state-and-recovery.yaml
+persona:
+  role: Game Persistence Engineer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Game Persistence Engineer
+    - Game State Persistence
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Versioned save schemas handle migrations and corrupted-save fallback safely.
+considerations:
+  - "Verify concrete evidence for deterministic save state & corruption recovery rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full deterministic save state & corruption recovery with strict evidence verification."
+slotAnchors:
+  msp: Save files serialize deterministically and load cleanly.
+  benchmark: Versioned save schemas handle migrations and corrupted-save fallback safely.
+  aaa: Automated fuzz tests validate save/load integrity across version upgrades.
+  low: Unversioned fragile save blobs crash on minor schema updates.
+  high: Schema-versioned deterministic serialization with tested rollback.
+industryStandards:
+  - Game State Persistence
+  - Schema Versioning
+improvementPlaybook:
+  - "Step 1: Version save payloads explicitly"
+  - "Step 2: Add round-trip and corrupt-input recovery tests"

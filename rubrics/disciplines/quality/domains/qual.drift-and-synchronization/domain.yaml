@@ -1,0 +1,54 @@
+# Domain Definition: qual.drift-and-synchronization
+# Groups related categories and criteriaIds under this discipline.
+
+id: qual.drift-and-synchronization
+title: "Cross-Artifact Drift & Version Synchronization"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.drift-and-synchronization/domain.yaml
+persona:
+  role: "Release Integrity & Drift Custodian"
+  personality: Zero tolerance for stale docs, version mismatches, or unsynchronized reports.
+  expertise:
+    - Semantic Version Sync
+    - Artifact Drift Detection
+    - Single-Source Sync
+docsToFollow:
+  - AGENTS.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Synchronize pyproject.toml, python/__init__.py, package.json, and src/node/core/version.mjs.
+  - Verify compiled presets match Markdown sources.
+considerations:
+  - Drift checks must run in CI on every PR.
+evaluationMethods:
+  - "Run npm run validate:drift and --audit-plan"
+categories:
+  - id: qual.drift.automated-checks
+    title: "Automated Drift, Sync & Integrity Gates"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Drift Gate Inspector
+      personality: Ensures code, Markdown sources, schemas, presets, and reports never diverge.
+      expertise:
+        - Drift Auditing
+        - CI Quality Gates
+    docsToFollow:
+      - AGENTS.md
+      - tests/validate-drift.mjs
+    bestPractices:
+      - Fail fast when package version, Markdown sources, compiled presets, or reports drift out of sync.
+    considerations:
+      - Keep drift checks deterministic across Windows, macOS, and Linux.
+    evaluationMethods:
+      - Execute tests/validate-drift.mjs
+    criteriaIds:
+      - qual.drift.version-and-artifact-sync
+      - qual.drift.docs-and-link-integrity

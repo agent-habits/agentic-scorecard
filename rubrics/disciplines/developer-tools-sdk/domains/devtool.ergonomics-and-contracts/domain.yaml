@@ -1,0 +1,54 @@
+# Domain Definition: devtool.ergonomics-and-contracts
+# Groups related categories and criteriaIds under this discipline.
+
+id: devtool.ergonomics-and-contracts
+title: "CLI Craft, SemVer & Developer Documentation"
+weight: 1.05
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/developer-tools-sdk/domains/devtool.ergonomics-and-contracts/domain.yaml
+persona:
+  role: "CLI & SDK Craft Lead"
+  personality: Tests every command as a skeptical first-time user running headless automation.
+  expertise:
+    - clig.dev
+    - Public SDK Exports
+    - Error Recovery Hints
+docsToFollow:
+  - README.md
+bestPractices:
+  - Fail fast with actionable error messages and document stable public symbols clearly.
+considerations:
+  - Supports Python, Node, Go, Rust, and polyglot toolkits.
+evaluationMethods:
+  - Inspect CLI parser, package entrypoints, examples, and CHANGELOG
+categories:
+  - id: devtool.cat.cli-sdk-diataxis
+    title: "Ergonomics, Extensibility & Documentation Hierarchy"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: Developer Platform Judge
+      personality: Demands 60-second time-to-first-success and zero undocumented flags.
+      expertise:
+        - CLI Ergonomics
+        - Plugin Hooks
+        - Diátaxis
+    docsToFollow:
+      - README.md
+    bestPractices:
+      - Maintain Tutorials, How-To Guides, Reference, and Explanation cleanly.
+    considerations:
+      - Measures both human DX and AI-agent invocation clarity.
+    evaluationMethods:
+      - Check CLI, packaging manifests, tests, and docs/examples
+    criteriaIds:
+      - devtool.cli.ergonomics-help-and-exit-codes
+      - devtool.sdk.semver-and-plugin-extensibility

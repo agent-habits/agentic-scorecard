@@ -1,0 +1,50 @@
+# Criterion Definition: ai.gov.knowledge-base-and-earned-autonomy
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: ai.gov.knowledge-base-and-earned-autonomy
+title: "Persistent Knowledge Base & Earned Autonomy Calibration"
+weight: 0.9
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ai-knowledge-autonomy"
+origin: core
+sourceDoc: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.knowledge-base-and-earned-autonomy.yaml
+component: knowledge-and-autonomy
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Verifies structured Knowledge & Proposal Triage Ledger (`knowledge.py`, `docs/KNOWLEDGE_AND_PROPOSALS_REGISTER.md`) computing Earned Agent Autonomy tier strictly from verified repo health without inflation."
+persona:
+  role: "Earned Autonomy & Knowledge Architect"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Earned Autonomy (Agent Habits)
+    - Persistent Agentic Memory
+    - Empirical Trust Calibration
+docsToFollow:
+  - src/python/agentic_scorecard/knowledge.py
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Ground agent autonomy levels strictly in empirical composite score, AST lint pass, and collaborative compliance.
+considerations:
+  - Lower calibrated scores must cleanly downgrade Earned Autonomy rather than granting unearned trust.
+evaluationMethods:
+  - "Inspect `knowledge.py` and `test_12_knowledge_ledger_and_earned_autonomy`."
+slotAnchors:
+  msp: Human reviews all agent changes manually via PRs.
+  benchmark: Earned Autonomy level is computed deterministically from verified test, lint, and governance scores.
+  aaa: Full structured Knowledge Base + Earned Autonomy state machine driving CI permissions dynamically with audit trails.
+  low: Granting blind auto-merge autonomy regardless of repo health or broken tests.
+  high: "`compute_earned_autonomy_profile` calibrating `LEVEL_3_GUIDED_BUILDER` vs `LEVEL_4_TRUSTED_STEWARD` from verified scores."
+industryStandards:
+  - Agent Habits Earned Autonomy Model
+  - Evidence-Gated Privilege Escalation
+  - Persistent Structured Knowledge Bases
+improvementPlaybook:
+  - "Step 1: Anchor autonomy grants to verified composite scores and lint gate pass history"
+  - "Step 2: Automatically downgrade permissions when regressions or gate failures occur"
+  - "Step 3: Persist architectural learnings inside versioned repo knowledge bases"

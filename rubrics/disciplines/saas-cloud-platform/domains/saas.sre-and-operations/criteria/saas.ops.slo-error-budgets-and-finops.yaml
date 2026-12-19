@@ -1,0 +1,50 @@
+# Criterion Definition: saas.ops.slo-error-budgets-and-finops
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: saas.ops.slo-error-budgets-and-finops
+title: "Structured Telemetry, Backpressure & Cost Controls"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.0
+evidenceSource: internal-repo
+probeId: "probe:industry.saas.ops"
+origin: extended
+sourceDoc: rubrics/disciplines/saas-cloud-platform/domains/saas.sre-and-operations/criteria/saas.ops.slo-error-budgets-and-finops.yaml
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: Audits structured logging/tracing, rate-limiting/timeouts, and cloud/LLM cost guardrails.
+persona:
+  role: "SaaS SRE & FinOps Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - OpenTelemetry
+    - Error Budgets
+    - Cost Guardrails
+docsToFollow:
+  - docs/templates/operational/observability-and-finops-api.template.json
+bestPractices:
+  - Require timeouts + circuit breakers on all outbound calls and track cost per tenant/request.
+considerations:
+  - Prevents runaway retries and opaque production outages.
+evaluationMethods:
+  - Scan logging, timeout, rate-limit, and cost telemetry hooks
+slotAnchors:
+  msp: Application logs errors cleanly and bounds basic outbound timeouts.
+  benchmark: Structured logging/error handlers with configurable timeouts and quotas.
+  aaa: Full OpenTelemetry traces/metrics, documented SLO error-budget alerts, and automated cost caps.
+  low: Print-statement debugging, infinite blocking HTTP calls, zero rate limits.
+  high: JSON structured logger + request IDs + per-tenant quota/LLM spend limits tested in CI.
+industryStandards:
+  - Google SRE Workbook (SLOs)
+  - OpenTelemetry Semantic Conventions
+  - FinOps Framework
+improvementPlaybook:
+  - "1) Emit structured JSON logs with `request_id`"
+  - 2) Enforce timeouts + rate limits on external APIs
+  - "3) Expose `/metrics` or OpenTelemetry exporter"
+actionItemTemplates:
+  - Add structured correlation-ID logging and outbound HTTP timeout/circuit-breaker assertions
+agentInstructions: Pinpoint logging or outbound HTTP calls lacking timeouts/correlation IDs and provide concrete fixes.

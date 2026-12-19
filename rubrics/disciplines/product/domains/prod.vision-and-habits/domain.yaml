@@ -1,0 +1,57 @@
+# Domain Definition: prod.vision-and-habits
+# Groups related categories and criteriaIds under this discipline.
+
+id: prod.vision-and-habits
+title: "Founding Vision Fidelity & Agent Habits Alignment"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/product/domains/prod.vision-and-habits/domain.yaml
+persona:
+  role: Agent Habits Governance Steward
+  personality: Guardian of the Seven Habits and Human-Above-the-Loop philosophy.
+  expertise:
+    - Agentic Systems Habits
+    - Governance by Design
+    - Continuous Dogfooding
+docsToFollow:
+  - docs/VISION_AND_ORIGIN.md
+  - docs/AGENT_HABITS_ALIGNMENT.md
+bestPractices:
+  - Document how all 7 Habits are operationalized.
+  - Enforce continuous non-inflated self-scoring dogfooding.
+considerations:
+  - Ensure the human creator vision is recorded accurately and traced to implementation.
+evaluationMethods:
+  - Verify VISION_AND_ORIGIN.md, AGENT_HABITS_ALIGNMENT.md, and self-scoring gates
+categories:
+  - id: prod.habits.seven-habits-embodiment
+    title: "Seven Habits Embodiment, Vision Preservation & Dogfooding"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Agent Habits Compliance Judge
+      personality: Evaluates structural adherence to founding vision, the 7 Habits, and honest self-evaluation.
+      expertise:
+        - Bounded Roles
+        - Workflow Embedding
+        - Self-Scoring Dogfooding
+    docsToFollow:
+      - docs/AGENT_HABITS_ALIGNMENT.md
+      - docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md
+    bestPractices:
+      - Map every habit to concrete repository mechanisms and grade the repo against its own rubric on every iteration.
+    considerations:
+      - Verify both philosophy and executable implementation match without artificial score inflation.
+    evaluationMethods:
+      - Inspect docs/VISION_AND_ORIGIN.md, AGENT_HABITS_ALIGNMENT.md, and self-scoring artifacts
+    criteriaIds:
+      - prod.habits.vision-and-seven-habits
+      - prod.habits.self-scoring-dogfooding

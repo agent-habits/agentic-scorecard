@@ -1,0 +1,54 @@
+# Domain Definition: art.visual-and-acoustic
+# Groups related categories and criteriaIds under this discipline.
+
+id: art.visual-and-acoustic
+title: "Visual Cohesion, Color Tokens & Asset Specs"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/domain.yaml
+persona:
+  role: "Creative Art & Visual Systems Director"
+  personality: Evaluates visual hierarchy, palette balance, and anti-sterility charm.
+  expertise:
+    - Design Tokens
+    - "Vector Cartography & Card Layout"
+    - Asset Manifests
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Use structured graphic schemas with deterministic fallbacks and high-contrast readability.
+considerations:
+  - "Derived from `reference repositories` Chair 3, `reference repositories` PhysicalCardMockup, and `reference repositories` Cartouche exporter."
+evaluationMethods:
+  - Visual asset schema and stylesheet token verification
+categories:
+  - id: art.aesth.cohesion-and-polish
+    title: "Palette Harmony, Depth & Asset Pipeline Integrity"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: Visual Fidelity Judge
+      personality: Penalizes clashing palettes, flat decals, and missing aspect-ratio geometry.
+      expertise:
+        - Visual Polish
+        - Asset Manifests
+        - Print/Screen Fidelity
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - Maintain semantic CSS tokens, high-DPI vector exports, and crisp SVG iconography.
+    considerations:
+      - Ensure clarity across both dark and high-contrast modes.
+    evaluationMethods:
+      - Check visual tokens, SVGs, and asset manifest specs
+    criteriaIds:
+      - art.aesth.visual-and-acoustic-harmony
+      - art.aesth.typography-and-color-contrast

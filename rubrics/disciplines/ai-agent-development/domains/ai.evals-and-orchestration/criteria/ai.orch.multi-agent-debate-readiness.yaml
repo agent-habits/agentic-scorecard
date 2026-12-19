@@ -1,0 +1,50 @@
+# Criterion Definition: ai.orch.multi-agent-debate-readiness
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: ai.orch.multi-agent-debate-readiness
+title: Multi-Agent Automated Debate Orchestrator
+weight: 0.85
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ai-multi-agent-debate"
+origin: core
+sourceDoc: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.multi-agent-debate-readiness.yaml
+component: multi-agent-debate
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Checks whether an automated 3-agent debate loop (Proposer Chair -> Adversarial Prosecutor -> Chief Arbiter synthesizing disputed criteria) is implemented beyond 2-pass batch review."
+persona:
+  role: Multi-Agent Debate Designer
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Structured Agent Debate
+    - Chief Arbiter Synthesis
+    - Dispute Transcripts
+docsToFollow:
+  - src/portal/ROADMAP.md
+  - src/python/agentic_scorecard/live_pipeline.py
+  - src/node/core/adversarial-auditor.mjs
+bestPractices:
+  - Separate Proposer, Adversarial Prosecutor, and Chief Arbiter roles with persistent debate transcripts on challenged scores.
+considerations:
+  - "` remains only partially realized until the dedicated Chief Arbiter synthesis stage is implemented; score strictly without inflation."
+evaluationMethods:
+  - Inspect debate orchestrator implementation vs. backlog status.
+slotAnchors:
+  msp: "Single-turn adversarial prompt export (`--adversarial-prompt`)."
+  benchmark: "2-model Proposer + Adversarial Prosecutor review running per batch (`live_pipeline.py`)."
+  aaa: "Complete automated 3-agent debate runner (Proposer -> Prosecutor -> Chief Arbiter) emitting auditable resolution transcripts."
+  low: Single LLM prompt acting as both author and sole unchallenged judge.
+  high: "Dedicated `debate.py` orchestrating 3 distinct roles with Chief Arbiter tie-breaking on disputed criteria."
+industryStandards:
+  - "Multi-Agent Debate & Society of Mind Evaluation"
+  - Adversarial Role Separation
+  - Auditable Adjudication Transcripts
+improvementPlaybook:
+  - "Step 1: Configure distinct proposer, adversarial prosecutor, and chief arbiter personas"
+  - "Step 2: Trigger multi-round debate selectively on disputed or low-confidence criteria"
+  - "Step 3: Persist full debate transcripts linked from the evidence ledger"

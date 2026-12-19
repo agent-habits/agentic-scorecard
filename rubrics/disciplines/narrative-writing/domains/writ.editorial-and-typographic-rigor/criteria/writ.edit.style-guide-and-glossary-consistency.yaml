@@ -1,0 +1,45 @@
+# Criterion Definition: writ.edit.style-guide-and-glossary-consistency
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: writ.edit.style-guide-and-glossary-consistency
+title: "Style Guide, Voice & Glossary Consistency"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:writ.edit.style-guide-and-glossary-consistency"
+origin: extended
+sourceDoc: rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/criteria/writ.edit.style-guide-and-glossary-consistency.yaml
+persona:
+  role: Managing Editor
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Managing Editor
+    - Microsoft Writing Style Guide
+docsToFollow:
+  - docs/BRAND_IDENTITY.md
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Consistent naming, tone, and editorial lint rules enforced across docs.
+considerations:
+  - "Verify concrete evidence for style guide, voice & glossary consistency rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full style guide, voice & glossary consistency with strict evidence verification."
+slotAnchors:
+  msp: Core product terminology is spelled consistently in primary docs.
+  benchmark: Consistent naming, tone, and editorial lint rules enforced across docs.
+  aaa: Automated terminology linter validates glossary adherence on every PR.
+  low: Conflicting product names and inconsistent voice across pages.
+  high: Unified terminology and brand voice enforced across docs, UI, and CLI.
+industryStandards:
+  - Microsoft Writing Style Guide
+  - Terminology Governance
+improvementPlaybook:
+  - "Step 1: Define canonical terms in brand/docs guides"
+  - "Step 2: Add automated checks blocking stale or conflicting terminology"

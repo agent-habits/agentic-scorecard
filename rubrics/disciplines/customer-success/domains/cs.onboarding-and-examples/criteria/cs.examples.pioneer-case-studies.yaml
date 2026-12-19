@@ -1,0 +1,50 @@
+# Criterion Definition: cs.examples.pioneer-case-studies
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: cs.examples.pioneer-case-studies
+title: "Real-World Reference Examples & 60-Second Quickstart Onboarding"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:onboarding-examples"
+origin: core
+sourceDoc: rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.pioneer-case-studies.yaml
+component: onboarding-and-examples
+tierEvaluation:
+  lite: "Verifies README quickstart and multiple starter example configurations exist under `examples/`."
+  standard: "Verifies 3+ domain example packs (`lightweight-starter`, `game-and-interactive-app`, `full-product-governance`) derived from pioneer repos plus `examples/README.md`."
+  comprehensive: Audits quickstart clarity, pioneer lineage attribution, custom-extension examples, and benchmark freshness in CI.
+persona:
+  role: Customer Onboarding Architect
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Reference Architectures
+    - Developer Quickstarts
+docsToFollow:
+  - README.md
+  - examples/README.md
+bestPractices:
+  - "Provide 3+ concrete example configurations in `examples/` plus a crisp 60-second README quickstart with copy-pasteable commands."
+considerations:
+  - Showcase lightweight, interactive game, enterprise governance, and custom extension archetypes.
+evaluationMethods:
+  - "Verify `examples/` subdirectories, JSON configs, and `README.md`."
+slotAnchors:
+  msp: README explains how to install and run the tool.
+  benchmark: Multi-archetype sample configurations and a clear quickstart guide are included.
+  aaa: "Comprehensive README + 4+ domain examples in `examples/` derived from pioneer repos + live benchmark tests executing every example in CI."
+  low: Abstract documentation with zero working example configurations.
+  high: "`examples/lightweight-starter`, `game-and-interactive-app`, `full-product-governance`, and `custom-rubric-extension`."
+industryStandards:
+  - Stripe / Tailwind 60-Second Quickstart DX
+  - Progressive Onboarding Examples
+  - Runnable Reference Archetypes
+improvementPlaybook:
+  - "Step 1: Include runnable minimal, intermediate, and enterprise configs under `examples/`"
+  - "Step 2: Include expected sample output reports with sanitized paths"
+  - "Step 3: Smoke-test every example project inside automated CI tests"

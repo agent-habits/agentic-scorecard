@@ -1,0 +1,68 @@
+# Tier Manifest: standard
+# Auto-generated from rubrics/disciplines/**/*.yaml — run --compile-rubrics to refresh.
+
+id: agent-habits-standard
+name: Agent Habits Standard Governance Rubric
+profile: standard
+schemaVersion: 1.2.0
+version: 1.0.0
+rubricFingerprint: 67133872bcbc0a504c068afbe18d7573b4e122cc1d3234154f0537892c21079f
+disciplineIds:
+  - engineering-design
+  - quality
+  - reliability
+  - user-experience
+  - product
+  - financial
+  - customer-success
+  - ai-agent-development
+  - agent-habits
+disciplineCount: 9
+criteriaCount: 46
+criteriaPaths:
+  - rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
+  - rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.yaml
+  - rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.org.repo-organization-and-hygiene.yaml
+  - rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.contract-integrity.yaml
+  - rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-dependency-purity.yaml
+  - rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.bounded-contexts-and-language.yaml
+  - rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.suite-completeness.yaml
+  - rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.rollup-math-invariants.yaml
+  - rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.negative-and-boundary-density.yaml
+  - rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.e2e-and-integration-coverage.yaml
+  - rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.version-and-artifact-sync.yaml
+  - rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.docs-and-link-integrity.yaml
+  - rubrics/disciplines/quality/domains/qual.static-analysis-and-types/criteria/qual.static.analyzer-adoption-and-outcomes.yaml
+  - rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.longitudinal-trend-tracking.yaml
+  - rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.actionable-diagnostics.yaml
+  - rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.sre-latency-and-coverage-telemetry.yaml
+  - rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.boundary-and-secret-hygiene.yaml
+  - rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.backup-and-idempotent-recovery.yaml
+  - rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.interactive-governance-dashboard.yaml
+  - rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.wcag-semantics-and-contrast.yaml
+  - rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cli-workflow-ergonomics.yaml
+  - rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.config-dials-and-discoverability.yaml
+  - rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.vision-and-seven-habits.yaml
+  - rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.self-scoring-dogfooding.yaml
+  - rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.adr-and-backlog-completeness.yaml
+  - rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.record-first-plan-persistence.yaml
+  - rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.lightweight-profile-availability.yaml
+  - rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.llm-token-budget-and-batching.yaml
+  - rubrics/disciplines/financial/domains/fin.bundle-and-storage-efficiency/criteria/fin.econ.artifact-and-bundle-footprint.yaml
+  - rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.pioneer-case-studies.yaml
+  - rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.community-and-ci-templates.yaml
+  - rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.troubleshooting-and-wiki-completeness.yaml
+  - rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.cli-and-api-reference-accuracy.yaml
+  - rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.polyglot-packaging-and-plugin-kit.yaml
+  - rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.agent-instructions-and-skills.yaml
+  - rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.human-led-prompt-traceability.yaml
+  - rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.eval.adversarial-anti-inflation-calibration.yaml
+  - rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.provider-agnostic-batched-execution.yaml
+  - rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/criteria/ai.ops.external-agent-and-pipeline-telemetry.yaml
+  - rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.cfg.bounded-role-and-explicit-constraints.yaml
+  - rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.h1.blast-radius-isolation.yaml
+  - rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/criteria/habits.code.workflow-embedded-and-structured-progress.yaml
+  - rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/criteria/habits.h2.ci-workflow-signal-integration.yaml
+  - rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.explicit-permission-boundaries.yaml
+  - rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.gov.irreversibility-deferral-gates.yaml
+  - rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.ops.system-outcomes-and-deferral-telemetry.yaml

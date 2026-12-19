@@ -1,0 +1,41 @@
+# Agentic Scorecard — 1-to-10 Anti-Inflation Calibration Anchors & Tier Thresholds
+# Score 5 = MSP baseline; 7 = Benchmark; 10 = Verified reference standard.
+
+schemaVersion: 1.2.0
+calibrationAnchors:
+  1: "Broken / Hostile: Crashes, corrupts state, violates security boundaries, or completely absent."
+  2: "Barebones Concept: Rudimentary stub or placeholder; frequent failures; zero validation."
+  3: "Early Rough Draft: Works on a single happy path via monolithic hacks; high technical debt; zero tests."
+  4: "Serviceable Prototype: Functional mechanics operate, but flat, fragile, or inconsistent."
+  5: "Minimum Shippable Product (MSP): Clean functional baseline, zero known bugs, basic test coverage."
+  6: "Competent Commercial Standard: Deliberate structure, consistent patterns, good error handling, solid docs."
+  7: "High-Quality Benchmark: Exemplary modularity, edge-case resilience, automated drift checks."
+  8: "Polished Standout: Deep systemic synergy, self-validating pipelines, rich observability, zero friction."
+  9: "Masterwork: Industry-leading craftsmanship; architectural elegance where every constraint is enforced by design."
+  10: "AAA / Reference Standard: Canonical reference implementation; mathematically/empirically verified, zero debt."
+tierThresholds:
+  - tier: S
+    label: S-Tier (Exemplar)
+    minScore: 9.0
+    maxScore: 10.0
+    gateAction: PASS (Auto-Merge Eligible)
+  - tier: A
+    label: A-Tier (Production Grade)
+    minScore: 8.0
+    maxScore: 8.99
+    gateAction: PASS (Auto-Merge Eligible)
+  - tier: B
+    label: B-Tier (Release Candidate)
+    minScore: 7.0
+    maxScore: 7.99
+    gateAction: PASS WITH ADVISORY
+  - tier: C
+    label: C-Tier (MSP / Technical Debt)
+    minScore: 5.5
+    maxScore: 6.99
+    gateAction: HOLD (Requires Remediation Plan)
+  - tier: D
+    label: D-Tier (Deficient / Broken)
+    minScore: 1.0
+    maxScore: 5.49
+    gateAction: BLOCKED (Escalated to Human)

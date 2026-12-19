@@ -1,0 +1,48 @@
+# Criterion Definition: qual.chaos.regression-and-tier-differentiation
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: qual.chaos.regression-and-tier-differentiation
+title: "Multi-Tier Sensitivity & Regression Locking"
+weight: 0.9
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:tier-regression"
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.simulation-and-chaos/criteria/qual.chaos.regression-and-tier-differentiation.yaml
+component: core-engine-and-tests
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Verifies automated regression tests asserting `lite` < `standard` < `comprehensive` criterion counts and distinct composite scores across tiers."
+persona:
+  role: "Calibration & Regression Lock Assessor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Tier Differentiation
+    - Calibration Sensitivity Tests
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - tests/python/test_repo_scoring.py
+bestPractices:
+  - "Assert strict monotonic criterion counts across `lite`, `standard`, and `comprehensive` and catch collapsed identical scores."
+considerations:
+  - Ensures tier presets remain meaningfully distinct as rubrics evolve.
+evaluationMethods:
+  - Check tier differentiation regression tests in tests/python/ and tests/unit/.
+slotAnchors:
+  msp: Multiple presets load without crashing.
+  benchmark: Regression test verifies criterion count progression across all 3 tiers.
+  aaa: "Automated regression tests assert distinct criterion sets, explicit `tierEvaluation` diffs, and score differentiation across all tiers in both Python and Node."
+  low: "`lite`, `standard`, and `comprehensive` return identical scores and criterion sets due to stale fixture wiring."
+  high: "`test_11_tier_differentiation_regression` enforcing strict `lite < standard < comprehensive` criteria and score divergence."
+industryStandards:
+  - Regression Test Locking
+  - Multi-Tier Discrimination Calibration
+  - NIST Evaluation Benchmark Sensitivity
+improvementPlaybook:
+  - "Step 1: Snapshot baseline expectations across `lite`, `standard`, and `comprehensive` profiles"
+  - "Step 2: Verify monotonic criterion counts (`9 < 38 < 60 < 93`) in CI"
+  - "Step 3: Alert if two distinct profiles converge or lose discriminating power"

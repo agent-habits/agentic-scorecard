@@ -1,0 +1,47 @@
+# Domain Definition: dataml.governance-and-serving-safety
+# Groups related categories and criteriaIds under this discipline.
+
+id: dataml.governance-and-serving-safety
+title: "Model Governance & Serving Safety"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/domain.yaml
+persona:
+  role: MLOps Governance Lead
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Model Governance & Serving Safety"
+    - Governance Verification
+docsToFollow:
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+bestPractices:
+  - "Maintain verifiable standards across model governance & serving safety."
+considerations:
+  - Balance depth and maintainability inside dataml.governance-and-serving-safety.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: dataml.gov.serving
+    title: "Model Governance & Serving Safety"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: MLOps Governance Lead
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Model Governance & Serving Safety"
+    docsToFollow:
+      - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+    bestPractices:
+      - "Verify every criterion in model governance & serving safety."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - dataml.gov.model-cards-and-reproducible-seeds
+      - dataml.serve.latency-slas-and-shadow-rollouts

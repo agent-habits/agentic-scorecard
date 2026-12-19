@@ -1,0 +1,11 @@
+{
+  "extends": "lite",
+  "projectName": "lightweight-starter-example",
+  "minimumPassScore": 7.5,
+  "blockOnRegression": true,
+  "activeDisciplines": [
+    "engineering-design",
+    "quality",
+    "user-experience"
+  ]
+}

@@ -1,0 +1,32 @@
+FROM python:3.12-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home --shell /bin/bash scorer \
+    && mkdir -p /data/scoring-db /workspace/target \
+    && chown -R scorer:scorer /data/scoring-db
+
+WORKDIR /app
+COPY --chown=scorer:scorer src ./src
+COPY --chown=scorer:scorer rubrics ./rubrics
+COPY --chown=scorer:scorer .agents ./.agents
+COPY --chown=scorer:scorer docs/assets ./docs/assets
+COPY --chown=scorer:scorer docs/templates ./docs/templates
+COPY --chown=scorer:scorer docs/site/downloads ./docs/site/downloads
+COPY --chown=scorer:scorer agentic-scorecard.config.json pyproject.toml README.md ./
+
+ENV PYTHONPATH=/app/src/python \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    REPO_SCORE_DB_PATH=/data/scoring-db/scores.db \
+    REPO_SCORE_TARGET_DIR=/workspace/target \
+    PORTAL_PORT=8765 \
+    API_PORT=8780
+
+USER scorer
+EXPOSE 8765 8780
+
+HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8780/v1/health', timeout=2)"
+
+ENTRYPOINT ["python", "/app/src/scripts/docker_service_entrypoint.py"]

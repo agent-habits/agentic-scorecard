@@ -1,0 +1,51 @@
+# Domain Definition: qual.simulation-and-chaos
+# Groups related categories and criteriaIds under this discipline.
+
+id: qual.simulation-and-chaos
+title: "Property Fuzzing & Regression Suites"
+weight: 0.9
+tiers:
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.simulation-and-chaos/domain.yaml
+persona:
+  role: "Simulation & Chaos Verification Engineer"
+  personality: Loves trying to break scoring math with adversarial random topologies and tier-regression checks.
+  expertise:
+    - Seeded PRNG Property Fuzzing
+    - Tier-Differentiation Regressions
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Seed PRNG property tests deterministically so failures reproduce identically in CI.
+  - Lock tier score/criterion differentiation in regression tests.
+considerations:
+  - Modeled on reference repositories chaos fuzzing discipline.
+evaluationMethods:
+  - Inspect fuzz suites and tier-differentiation regression tests
+categories:
+  - id: qual.chaos.fuzz-and-regressions
+    title: "Seeded Property Fuzzing & Tier Regressions"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: core
+    persona:
+      role: "Chaos & Regression Judge"
+      personality: Verifies bounds, monotonicity, and cross-tier sensitivity under stress.
+      expertise:
+        - Property-Based Testing
+        - Regression Locking
+    docsToFollow:
+      - tests/python/test_repo_scoring.py
+      - tests/unit/structural-discipline.test.mjs
+    bestPractices:
+      - "Test 100+ randomized tree/score inputs per run and verify lite != standard != comprehensive depth sensitivity."
+    considerations:
+      - "Keep fuzz runs seeded so CI stays 100% deterministic."
+    evaluationMethods:
+      - Execute fuzz and regression suites
+    criteriaIds:
+      - qual.chaos.seeded-property-fuzzing
+      - qual.chaos.regression-and-tier-differentiation

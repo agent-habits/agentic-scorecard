@@ -1,0 +1,50 @@
+# Criterion Definition: prod.trace.adr-and-backlog-completeness
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: prod.trace.adr-and-backlog-completeness
+title: "ADR Architecture Log & Backlog Traceability"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:adr-and-backlog"
+origin: core
+sourceDoc: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.adr-and-backlog-completeness.yaml
+component: governance-traceability
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Counts indexed architecture decision docs and verifies tracked roadmap items in `src/portal/ROADMAP.md`."
+  comprehensive: "Audits unbroken traceability across `docs/VISION_AND_ORIGIN.md`, `docs/FRAMEWORK_ARCHITECTURE.md`, `src/portal/ROADMAP.md`, and structural CI verification."
+persona:
+  role: "ADR & Backlog Custodian"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Architectural Decision Records
+    - Backlog Hygiene
+    - PM Hierarchies
+docsToFollow:
+  - src/portal/ROADMAP.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Maintain indexed ADRs with Context/Decision/Consequences paired with PM traceability tables.
+considerations:
+  - Track both completed foundation items and future roadmap items.
+evaluationMethods:
+  - Count and validate ADR files and PM hierarchy tokens in CI tests.
+slotAnchors:
+  msp: Basic TODO list exists in README or docs.
+  benchmark: Dedicated roadmap and architecture decision docs explain core design choices.
+  aaa: "Indexed architecture decisions cross-linked to roadmap milestones and issue tracker sync."
+  low: Undocumented architectural shifts with zero decision history.
+  high: "`docs/FRAMEWORK_ARCHITECTURE.md` + `src/portal/ROADMAP.md` + `CONTRIBUTING.md` verified automatically by `structural-discipline.test.mjs`."
+industryStandards:
+  - Michael Nygard Architecture Decision Records (ADRs)
+  - Agile Epic/Story/Task Traceability
+  - Git-Tracked Decision Logs
+improvementPlaybook:
+  - "Step 1: Assign sequential ADR numbers with Context/Decision/Consequences sections"
+  - "Step 2: Link every backlog item and PR cleanly to owning initiative shards"
+  - "Step 3: Keep roadmaps and decision logs concise and verified in CI"

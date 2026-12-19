@@ -1,0 +1,55 @@
+# Domain Definition: eng.contracts-and-schemas
+# Groups related categories and criteriaIds under this discipline.
+
+id: eng.contracts-and-schemas
+title: "Formal Schemas & Dependency Hygiene"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/domain.yaml
+persona:
+  role: "Schema & Dependency Governance Architect"
+  personality: Strict enforcer of data contracts and zero-bloat dependencies.
+  expertise:
+    - JSON Schema Draft 2020-12
+    - Supply-Chain Minimalism
+    - Contract Validation
+docsToFollow:
+  - rubrics/schema/rubric-pack.schema.json
+  - rubrics/schema/score-report.schema.json
+bestPractices:
+  - Validate all inputs and outputs against formal schemas.
+  - Minimize external runtime dependencies.
+considerations:
+  - Zero runtime dependencies eliminates CVE churn and install friction.
+evaluationMethods:
+  - Schema validator execution
+  - package.json and pyproject.toml dependency audit
+categories:
+  - id: eng.schemas.validation-and-purity
+    title: "Schema Validation & Runtime Purity"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: "Contract & Runtime Purity Verifier"
+      personality: Uncompromising on malformed payloads and dependency bloat.
+      expertise:
+        - Schema Validation
+        - "Zero-Dependency Python Stdlib & Node.js ESM"
+    docsToFollow:
+      - rubrics/schema/rubric-pack.schema.json
+    bestPractices:
+      - Every compiled preset and generated report must pass schema validation.
+    considerations:
+      - Check both positive and negative schema test cases including tierEvaluation and extension metadata.
+    evaluationMethods:
+      - Automated schema validation probe
+    criteriaIds:
+      - eng.schemas.contract-integrity
+      - eng.schemas.zero-dependency-purity
+      - eng.schemas.fail-safe-error-contracts

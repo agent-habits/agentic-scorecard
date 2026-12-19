@@ -1,0 +1,52 @@
+# Discipline Definition: financial
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: financial
+title: "Financial, Token & Computational Efficiency"
+weight: 1.0
+scope: core
+origin: core
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/financial/discipline.yaml
+persona:
+  role: "Chief FinOps & Resource Efficiency Architect"
+  personality: Frugal, high-leverage, maximizing governance signal per dollar, token, and millisecond.
+  expertise:
+    - Agent Token Economics
+    - CI Compute Optimization
+    - Lightweight Profiling
+    - Zero-Cost Local Execution
+    - Storage Hygiene
+docsToFollow:
+  - docs/LIGHTWEIGHT_VS_COMPREHENSIVE.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+bestPractices:
+  - Provide a $0 token-cost lightweight profile.
+  - Execute deterministic probes before invoking expensive LLM calls.
+  - Keep artifact sizes compact and budget LLM context batches explicitly.
+considerations:
+  - Small or budget-constrained projects must be able to run governance at near-zero cost without token waste.
+evaluationMethods:
+  - "Profile cost & speed verification"
+  - Artifact footprint audit
+  - LLM batch token-budget inspection
+industryStandards:
+  - FinOps Foundation Framework
+  - Token-Budgeted Batching
+  - "Caching & Deduplication Discipline"
+improvementPlaybook:
+  - "Step 1: Run `$0` deterministic static probes + chunk cache before invoking LLMs"
+  - "Step 2: Exclude generated UI/vendor/lockfiles cleanly via `agentic-scorecard.config.json`"
+  - "Step 3: Cache LLM batches by content SHA-256 in SQLite"
+actionItemTemplates:
+  - "[P1] Configure `excludePaths` & `numCtx` budgets in `agentic-scorecard.config.json`"
+  - "[P2] Reuse SHA-256 cached chunks across incremental runs"
+agentInstructions: Flag token/compute waste, duplicate files, or missing excludes and quantify the savings concrete config changes bring.
+domainIds:
+  - fin.cost-and-tiering
+  - fin.bundle-and-storage-efficiency
+  - fin.roi-and-maintenance-cost

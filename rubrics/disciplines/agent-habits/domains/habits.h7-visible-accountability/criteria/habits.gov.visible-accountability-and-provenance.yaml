@@ -1,0 +1,50 @@
+# Criterion Definition: habits.gov.visible-accountability-and-provenance
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: habits.gov.visible-accountability-and-provenance
+title: "Habit 7 Visible Accountability & Cryptographic Provenance"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:habit7-accountability"
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.gov.visible-accountability-and-provenance.yaml
+component: provenance-and-ledger
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits complete evidence attribution across `assessment-provenance.ledger.json` (SHA-256 per file), `evaluation-plan.lock.json`, `VISION_AND_ORIGIN.md`, and `KNOWLEDGE_AND_PROPOSALS_REGISTER.md`."
+persona:
+  role: Habit 7 Accountability Steward
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - "Habit 7: Visible Accountability"
+    - File-Hash Provenance
+    - Audit Trails
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - docs/EVALUATION_PLAN_LOCK.md
+  - rubrics/evaluation-plan.lock.yaml
+bestPractices:
+  - Make every score, inspected file hash, plan lock, and proposal publicly auditable in repo artifacts.
+considerations:
+  - "Directly counters opaque \"black-box score\" critiques."
+evaluationMethods:
+  - "Verify `assessment-provenance.ledger.json`, `evaluation-plan.lock.json`, and `VISION_AND_ORIGIN.md`."
+slotAnchors:
+  msp: Basic test logs and commit messages record recent work.
+  benchmark: Structured provenance ledger records exact assessed files, SHA-256 hashes, and line counts per criterion.
+  aaa: "End-to-end cryptographically linked accountability from human prompt -> plan lock -> SHA-verified file provenance -> live LLM transcript -> signed attestation."
+  low: Unattributed numeric summary with no log of which files, tests, or prompts produced it.
+  high: "`assessment-provenance.ledger.json` + `evaluation-plan.lock.json` + `LIVE_OLLAMA_SCORING_REPORT.md`."
+industryStandards:
+  - Agent Habit 7 (Visible Accountability)
+  - "Cryptographic Audit Provenance (`SHA-256`)"
+  - Transparent Decision Attribution
+improvementPlaybook:
+  - "Step 1: Hash all evaluated inputs and lock evaluation plans before scoring starts"
+  - "Step 2: Link every composite grade to verbatim file citations and timings"
+  - "Step 3: Publish accessible human dashboards exposing detractors cleanly alongside wins"

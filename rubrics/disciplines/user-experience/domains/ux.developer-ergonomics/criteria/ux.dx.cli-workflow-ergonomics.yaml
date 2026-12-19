@@ -1,0 +1,53 @@
+# Criterion Definition: ux.dx.cli-workflow-ergonomics
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: ux.dx.cli-workflow-ergonomics
+title: "1-Command CLI Runner, Action Integration & Inherited Prompt Exporter"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:cli-ergonomics"
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cli-workflow-ergonomics.yaml
+component: cli-and-action
+tierEvaluation:
+  lite: Verifies primary Python and companion Node CLI entrypoints work in 1 command.
+  standard: "Verifies 1-command CLIs, programmatic APIs, root `action.yml`, and persona prompt hydration (`--prompt` / `--adversarial-prompt`)."
+  comprehensive: "Evaluates CLI completeness (`--compile-rubrics`, `--lock-plan`, `--audit-plan`, `--sre-report`, `--llm-live`, `--plugin-score`) plus CI `action.yml` PR-comment automation readiness."
+persona:
+  role: "DX & CLI Architect"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - CLI UX
+    - Subagent Prompt Engineering
+    - GitHub Actions DX
+docsToFollow:
+  - README.md
+  - src/python/agentic_scorecard/cli.py
+  - src/node/bin/agentic-scorecard.mjs
+  - action.yml
+bestPractices:
+  - "Provide 1-command CLIs in Python and Node with crisp `--help`, deterministic exit codes, and root Composite Action."
+considerations:
+  - Automated GitHub PR comment table posting separates MVP from AAA PR ergonomics.
+evaluationMethods:
+  - "Check `cli.py`, `src/node/bin/agentic-scorecard.mjs`, `src/node/index.mjs`, and `action.yml`."
+slotAnchors:
+  msp: Basic script exists to run scoring via CLI.
+  benchmark: Full-featured local CLI supports target path, profiles, compile/lock commands, and CI check mode.
+  aaa: Synchronized Python + Node CLIs + programmatic APIs + GitHub Composite Action posting interactive PR delta tables automatically.
+  low: Manual multi-step script requiring edited source code to change target repo paths.
+  high: "`python -m agentic_scorecard --self` and `python -m agentic_scorecard --plugin-score ../my-repo` working out-of-the-box."
+industryStandards:
+  - "Command Line Interface Guidelines (`clig.dev`)"
+  - POSIX Exit Code Conventions
+  - 60-Second Time-to-First-Value DX
+improvementPlaybook:
+  - "Step 1: Keep common runs (`--self`, `--target .`) to single intuitive invocations"
+  - "Step 2: Provide grouped `--help` text with realistic copy-paste examples"
+  - "Step 3: Return consistent non-zero exit codes only on genuine threshold/gate failures"

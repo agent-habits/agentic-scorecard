@@ -1,0 +1,51 @@
+# Criterion Definition: game.sys.balance-and-agency
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: game.sys.balance-and-agency
+title: "Mathematical Balance Verification, Agency & Tactile Feel Blueprint"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.sys.balance-and-agency.yaml
+component: extended-gameplay
+tierEvaluation:
+  lite: Verifies baseline gameplay balance guidelines and playable solvability contract.
+  standard: "Verifies mathematical balance budgets (`9.0 ES`) and automated solver test harnesses."
+  comprehensive: Audits deterministic solvers paired with Monte Carlo / chaos simulation stress suites across edge-case topologies.
+persona:
+  role: "Principal Gameplay & Balance Assessor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Game Balance Ledgers
+    - Kishōtenketsu Level Design
+    - Tactile Juice
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - Enforce zero-bypass gating, mathematical budget linters, and meaningful player decision forks.
+considerations:
+  - "Can be selected via `--disciplines gameplay-mechanics` for any interactive game repo."
+evaluationMethods:
+  - Verify gameplay rubric templates and solver/balance probes.
+slotAnchors:
+  msp: Core game loop is playable and solvable without softlocks or crashes.
+  benchmark: Automated solvability/balance tests verify levels and character/item budgets.
+  aaa: Full mathematical balance ledger, 100-cycle chaos fuzzing, Kishōtenketsu pacing calibration, and rich tactile/acoustic juice.
+  low: Linear keyhole fetch chores with uncalibrated random stats and broken collisions.
+  high: "`9.0 ES` character linter + BFS solvability validator + pitch-jittered procedural audio."
+industryStandards:
+  - Raph Koster Theory of Fun
+  - Jesse Schell Art of Game Design
+  - "Formal Economy & Mathematical Balance Modeling"
+improvementPlaybook:
+  - "Step 1: Model resource curves, damage/cost ratios, and budget bounds explicitly"
+  - "Step 2: Add automated headless solvers or Monte Carlo sweeps detecting dominant degenerate loops"
+  - "Step 3: Ensure every turn/level offers meaningful trade-offs rather than forced linear chores"

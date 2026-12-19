@@ -1,0 +1,62 @@
+# Domain Definition: eng.solid-principles
+# Groups related categories and criteriaIds under this discipline.
+
+id: eng.solid-principles
+title: "SOLID Principles & Modularity"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.solid-principles/domain.yaml
+persona:
+  role: SOLID Modularity Lead
+  personality: Focused on small, single-purpose modules and clean interfaces.
+  expertise:
+    - Single Responsibility Principle (SRP)
+    - Open/Closed Principle (OCP)
+    - "Liskov Substitution & Interface Segregation"
+    - Dependency Inversion
+docsToFollow:
+  - AGENTS.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Keep source files <= 350 lines ideally (<= 320 for core engines), and strictly <= 600 lines.
+  - Allow adding new rubrics, shards, or hooks without editing core engine logic.
+considerations:
+  - Generated data manifests and JSON presets are evaluated separately from executable source modules.
+evaluationMethods:
+  - "Source file line-count & AST complexity distribution audit"
+  - Extension point inspection
+categories:
+  - id: eng.solid.srp-and-ocp
+    title: "Single Responsibility, Open/Closed & Interface Decoupling"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Codebase Modularity Auditor
+      personality: Methodical inspector of file boundaries, dependency inversion, and extension contracts.
+      expertise:
+        - Module Decomposition
+        - "Plugin & Preset Taxonomies"
+        - "Protocol & Adapter Contracts"
+    docsToFollow:
+      - AGENTS.md
+    bestPractices:
+      - One primary actor/responsibility per file.
+      - Declarative single-source rubric loading with clean extension hooks.
+    considerations:
+      - Check every executable file in python/, src/, and bin/ for line bounds, branching depth, and coupling.
+    evaluationMethods:
+      - Deterministic file line-count probe
+      - "Preset & compiler extensibility verification"
+    criteriaIds:
+      - eng.solid.srp.file-cohesion
+      - eng.solid.ocp.declarative-extensibility
+      - eng.solid.lsp-isp-dip.interface-decoupling
+      - eng.org.repo-organization-and-hygiene

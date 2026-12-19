@@ -1,0 +1,54 @@
+# Domain Definition: saas.cloud-architecture
+# Groups related categories and criteriaIds under this discipline.
+
+id: saas.cloud-architecture
+title: "Statelessness, Tenant Boundaries & API Contracts"
+weight: 1.05
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/saas-cloud-platform/domains/saas.cloud-architecture/domain.yaml
+persona:
+  role: "SaaS Backend & API Architect"
+  personality: Rejects mutable local state traps and unversioned breaking APIs.
+  expertise:
+    - 12-Factor
+    - OpenAPI Contracts
+    - Schema Migrations
+docsToFollow:
+  - docker/docker-compose.yml
+bestPractices:
+  - "Separate config from code and back every DB/API change with deterministic migrations & contract tests."
+considerations:
+  - Evaluates container, DB, and backend service layouts.
+evaluationMethods:
+  - Backend, Alembic/migration, Docker, and API test scan
+categories:
+  - id: saas.cat.core-platform
+    title: "Platform Foundations & Contract Discipline"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: Platform Assessor
+      personality: Pragmatic, reliability-focused, and contract-driven.
+      expertise:
+        - Containers
+        - Migrations
+        - Idempotency
+    docsToFollow:
+      - README.md
+    bestPractices:
+      - Ensure parity across dev, CI, and container builds.
+    considerations:
+      - Scales from single-container MVPs to multi-tenant cloud services.
+    evaluationMethods:
+      - Container, migration, and API endpoint inspection
+    criteriaIds:
+      - saas.arch.tenant-isolation-and-statelessness
+      - saas.api.contract-versioning-and-idempotency

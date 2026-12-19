@@ -1,0 +1,45 @@
+# Criterion Definition: habits.h6.schema-enforced-playbooks
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: habits.h6.schema-enforced-playbooks
+title: "Habit 6 Schema-Enforced Playbooks & Format Linting"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:habits.h6.schema-enforced-playbooks"
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.h6.schema-enforced-playbooks.yaml
+persona:
+  role: Agent Habits Assessor
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Agent Habits Assessor
+    - Agent Habits Habit 6
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - rubrics/source/RUBRIC_FORMAT_SPEC.md
+bestPractices:
+  - Commented YAML rubrics, JSON Schemas, and automated linters verify every shard.
+considerations:
+  - "Verify concrete evidence for habit 6 schema-enforced playbooks & format linting rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full habit 6 schema-enforced playbooks & format linting with strict evidence verification."
+slotAnchors:
+  msp: Rubrics and configs follow a documented structure across modules.
+  benchmark: Commented YAML rubrics, JSON Schemas, and automated linters verify every shard.
+  aaa: Cryptographic plan locks and CI gates prevent unstructured policy drift.
+  low: Unstructured prose docs grow unchecked without schemas or linting.
+  high: Modular YAML corpus verified by automated schema, link, and plan-lock linters.
+industryStandards:
+  - Agent Habits Habit 6
+  - Policy-as-Code
+improvementPlaybook:
+  - "Step 1: Store rubric definitions in schema-validated YAML files"
+  - "Step 2: Enforce linter and plan-lock checks in CI"

@@ -1,0 +1,51 @@
+# Criterion Definition: ux.vis.interactive-governance-dashboard
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: ux.vis.interactive-governance-dashboard
+title: "Standalone Visual HTML Dashboard & Markdown Register Clarity"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ux-reporting"
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.interactive-governance-dashboard.yaml
+component: visual-reporters
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies generation of both executive Markdown Register (`docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md`) and offline standalone HTML Governance Dashboard (`.repo-scoring/reports/self-score.dashboard.html`)."
+  comprehensive: "Evaluates multi-modal report clarity across Markdown registers, standalone HTML dashboards, static adoption src/portal (`docs/site/index.html`), and interactive filtering/trend charts."
+persona:
+  role: "Information Design & Visualization Lead"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Visual Telemetry
+    - Accessible HTML/CSS
+    - Markdown Typography
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md
+  - docs/site/index.html
+bestPractices:
+  - Render 4-level hierarchy with progressive disclosure, color+shape tier badges, and dynamic N-discipline headers.
+considerations:
+  - "Must open directly from disk (`file://`) with zero external server or CDN required."
+evaluationMethods:
+  - Check html-dashboard-reporter.mjs, markdown-reporter.mjs, static-site-generator.mjs, and generated reports.
+slotAnchors:
+  msp: Generates a basic text or markdown summary of scores.
+  benchmark: Generates a structured Markdown register, JSON output, and offline standalone HTML dashboard.
+  aaa: Executive Markdown registers + offline WCAG interactive HTML dashboard with live search/filtering, trend sparklines, and multi-repo comparison charts.
+  low: Raw unformatted JSON dump printed to stdout with no visual hierarchy.
+  high: "`docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md` + `.repo-scoring/reports/self-score.dashboard.html` + `docs/site/index.html` with interactive drilldowns."
+industryStandards:
+  - Edward Tufte Visual Information Clarity
+  - Offline-First Web Apps (Zero CDN)
+  - Print-Friendly Report Stylesheets
+improvementPlaybook:
+  - "Step 1: Render executive tables and actionable next steps above L4 drilldowns"
+  - "Step 2: Keep HTML dashboards self-contained with inline SVG & CSS tokens"
+  - "Step 3: Verify crisp PDF/print output and live filtering across dark and light modes"

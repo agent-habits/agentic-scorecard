@@ -1,0 +1,49 @@
+# Criterion Definition: writ.world.diegetic-lore-and-consistency
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: writ.world.diegetic-lore-and-consistency
+title: "Diegetic Depth, Historical Continuity & Worldbuilding Rigor"
+weight: 0.9
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.world.diegetic-lore-and-consistency.yaml
+component: extended-writing
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Verifies causal timeline continuity and canonical lore/glossary consistency across files.
+  comprehensive: Audits diegetic voice differentiation across factions/speakers and cross-chapter historical consistency checks.
+persona:
+  role: "Worldbuilding & Continuity Editor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Diegetic Storytelling
+    - Timeline Continuity
+    - Glossary Consistency
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Reveal lore through grounded concrete artifacts rather than dry encyclopedia dumps.
+considerations:
+  - "Derived from `reference repositories` editorial and lore quality gates."
+evaluationMethods:
+  - Check canon glossary terms, faction voices, and cross-chapter references.
+slotAnchors:
+  msp: Core setting premise and recurring named entities stay consistent within main docs.
+  benchmark: Canonical glossary and timeline prevent contradictions across documents.
+  aaa: Evocative diegetic worldbuilding with distinct faction idioms and automated canon cross-reference verification.
+  low: Character origins and faction names contradicting themselves two files later.
+  high: Print-ready codices and architectural origin ledgers with unbroken causal lineage.
+industryStandards:
+  - Diegetic Storytelling Standards
+  - "Series Bible & Canon Consistency"
+  - Narrative Continuity Audits
+improvementPlaybook:
+  - "Step 1: Ground lore/origin explanations in observable world artifacts and commits"
+  - "Step 2: Cross-check dates, names, and state transitions for zero anachronisms"
+  - "Step 3: Keep living world/origin glossaries synchronized as new chapters land"

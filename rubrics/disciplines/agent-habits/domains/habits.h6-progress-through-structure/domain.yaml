@@ -1,0 +1,52 @@
+# Domain Definition: habits.h6-progress-through-structure
+# Groups related categories and criteriaIds under this discipline.
+
+id: habits.h6-progress-through-structure
+title: "Habit 6: Progress Through Structure"
+habitNumber: 6
+habitDefinition: "As agentic systems mature, structure increases rather than decreases: interfaces narrow, permissions tighten, playbooks become explicit, and predictability compounds."
+habitUrl: "https://agent-habits.github.io/habits/habit-6/"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/domain.yaml
+persona:
+  role: "Habit 6 Governance & Alignment Assessor"
+  personality: Governance-first and evidence-bound against Agent Habits principles.
+  expertise:
+    - "Habit 6: Progress Through Structure"
+    - Agent Habits Framework
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - AGENTS.md
+  - "https://agent-habits.github.io/habits/habit-6/"
+bestPractices:
+  - "As agentic systems mature, structure increases rather than decreases: interfaces narrow, permissions tighten, playbooks become explicit, and predictability compounds."
+considerations:
+  - Combines static repository controls with operational observability where applicable.
+evaluationMethods:
+  - "Inspect repository artifacts & operational telemetry alignment"
+categories:
+  - id: habits.cat.h6-progress-structure
+    title: "Habit 6: Progress Through Structure"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: core
+    persona:
+      role: Habit 6 Category Judge
+      personality: Unsparing and constructive.
+      expertise:
+        - "Habit 6: Progress Through Structure"
+    docsToFollow:
+      - docs/AGENT_HABITS_ALIGNMENT.md
+    bestPractices:
+      - "As agentic systems mature, structure increases rather than decreases: interfaces narrow, permissions tighten, playbooks become explicit, and predictability compounds."
+    considerations:
+      - Verify concrete controls, not aspirational prose.
+    evaluationMethods:
+      - "Deterministic probe & operational attestation"
+    criteriaIds:
+      - habits.gov.progress-through-structure-escalation
+      - habits.h6.schema-enforced-playbooks

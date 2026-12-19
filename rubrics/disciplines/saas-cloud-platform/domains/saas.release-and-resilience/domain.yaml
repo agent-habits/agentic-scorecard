@@ -1,0 +1,49 @@
+# Domain Definition: saas.release-and-resilience
+# Groups related categories and criteriaIds under this discipline.
+
+id: saas.release-and-resilience
+title: "Rollout Safety & Traffic Resilience"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/saas-cloud-platform/domains/saas.release-and-resilience/domain.yaml
+persona:
+  role: Cloud Reliability Architect
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Rollout Safety & Traffic Resilience"
+    - Governance Verification
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Maintain verifiable standards across rollout safety & traffic resilience."
+considerations:
+  - Balance depth and maintainability inside saas.release-and-resilience.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: saas.rel.rollouts
+    title: "Rollout Safety & Traffic Resilience"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Cloud Reliability Architect
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Rollout Safety & Traffic Resilience"
+    docsToFollow:
+      - docs/FRAMEWORK_ARCHITECTURE.md
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Verify every criterion in rollout safety & traffic resilience."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - saas.rel.zero-downtime-rollouts-and-feature-flags
+      - saas.resil.multi-az-failover-and-rate-limiting

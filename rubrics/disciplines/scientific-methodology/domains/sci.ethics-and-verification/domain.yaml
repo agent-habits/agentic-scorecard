@@ -1,0 +1,47 @@
+# Domain Definition: sci.ethics-and-verification
+# Groups related categories and criteriaIds under this discipline.
+
+id: sci.ethics-and-verification
+title: "Independent Verification & Research Ethics"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/scientific-methodology/domains/sci.ethics-and-verification/domain.yaml
+persona:
+  role: Scientific Ethics Reviewer
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Independent Verification & Research Ethics"
+    - Governance Verification
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Maintain verifiable standards across independent verification & research ethics."
+considerations:
+  - Balance depth and maintainability inside sci.ethics-and-verification.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: sci.ethics.integrity
+    title: "Independent Verification & Research Ethics"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Scientific Ethics Reviewer
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Independent Verification & Research Ethics"
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Verify every criterion in independent verification & research ethics."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - sci.peer.independent-verification-and-limitations
+      - sci.ethics.data-governance-and-bias-disclosure

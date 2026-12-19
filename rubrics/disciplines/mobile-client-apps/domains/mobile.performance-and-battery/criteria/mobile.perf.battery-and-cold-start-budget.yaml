@@ -1,0 +1,44 @@
+# Criterion Definition: mobile.perf.battery-and-cold-start-budget
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: mobile.perf.battery-and-cold-start-budget
+title: "Cold-Start Latency & Battery Drain Budget"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:mobile.perf.battery-and-cold-start-budget"
+origin: extended
+sourceDoc: rubrics/disciplines/mobile-client-apps/domains/mobile.performance-and-battery/criteria/mobile.perf.battery-and-cold-start-budget.yaml
+persona:
+  role: Mobile Perf Engineer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Mobile Perf Engineer
+    - Android Vitals
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Cold-start timing and idle CPU budgets measured on representative devices.
+considerations:
+  - "Verify concrete evidence for cold-start latency & battery drain budget rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full cold-start latency & battery drain budget with strict evidence verification."
+slotAnchors:
+  msp: Background polling avoids excessive wakeups.
+  benchmark: Cold-start timing and idle CPU budgets measured on representative devices.
+  aaa: Continuous CI device-lab regressions block frame drops or battery spikes.
+  low: Unbounded timers drain battery and stall launch screens.
+  high: Measured startup budgets and event-driven wakeups.
+industryStandards:
+  - Android Vitals
+  - Apple Energy Efficiency
+improvementPlaybook:
+  - "Step 1: Establish measurable baseline checks for cold-start latency & battery drain budget"
+  - "Step 2: Automate verification aligned with Android Vitals inside CI"

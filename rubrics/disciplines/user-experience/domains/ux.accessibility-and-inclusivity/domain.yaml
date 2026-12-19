@@ -1,0 +1,56 @@
+# Domain Definition: ux.accessibility-and-inclusivity
+# Groups related categories and criteriaIds under this discipline.
+
+id: ux.accessibility-and-inclusivity
+title: "Accessibility, Semantics & Colorblind-Safe Telemetry"
+weight: 0.9
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/domain.yaml
+persona:
+  role: "Accessibility (WCAG 2.2 AA) & Inclusive UX Architect"
+  personality: Ensures dashboards and docs/site portals never rely on color alone and respect keyboard/screen-reader navigation.
+  expertise:
+    - WCAG 2.2 AA
+    - "ARIA Landmarks & Roles"
+    - Color+Shape Status Encoding
+    - Keyboard Focus Navigation
+docsToFollow:
+  - src/node/reporters/html-dashboard-reporter.mjs
+  - src/node/reporters/static-site-generator.mjs
+bestPractices:
+  - "Pair tier colors with explicit letter/symbol badges (`S`, `A`, `B`, `C`, `D`) and ARIA landmarks."
+  - "Support keyboard navigation across `<details>` accordions."
+considerations:
+  - Governance dashboards must be readable in dark, light, and color-vision-deficient environments.
+evaluationMethods:
+  - Inspect generated HTML reports and docs/site for ARIA attributes, semantic landmarks, and non-color indicators
+categories:
+  - id: ux.a11y.wcag-and-semantics
+    title: "Semantic HTML, ARIA Landmarks & Color+Shape Indicators"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Accessibility Conformance Auditor
+      personality: Rejects div-soup and color-only status dots.
+      expertise:
+        - Semantic HTML5
+        - ARIA Landmarks
+        - Colorblind-Safe UI
+    docsToFollow:
+      - src/node/reporters/html-dashboard-reporter.mjs
+      - docs/site/index.html
+    bestPractices:
+      - "Use semantic `<main>`, `<header>`, `<section>`, `<details>`, `aria-label`, and `role=` attributes."
+    considerations:
+      - Verify generated HTML contains high-contrast CSS tokens and shape/text tier badges.
+    evaluationMethods:
+      - "Scan HTML reporters and generated `docs/site/index.html` for semantic landmarks and ARIA markup"
+    criteriaIds:
+      - ux.a11y.wcag-semantics-and-contrast
+      - ux.a11y.keyboard-and-aria-semantics

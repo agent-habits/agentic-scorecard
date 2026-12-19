@@ -1,0 +1,44 @@
+# Criterion Definition: music.mix.phase-coherence-and-mono-compatibility
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: music.mix.phase-coherence-and-mono-compatibility
+title: "Phase Coherence & Mono Compatibility"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:music.mix.phase-coherence-and-mono-compatibility"
+origin: extended
+sourceDoc: rubrics/disciplines/music-audio-engineering/domains/music.mixing-and-mastering/criteria/music.mix.phase-coherence-and-mono-compatibility.yaml
+persona:
+  role: Mix Quality Reviewer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Mix Quality Reviewer
+    - ITU-R BS.1770
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Automated correlation meter checks verify safe mono fold-down.
+considerations:
+  - "Verify concrete evidence for phase coherence & mono compatibility rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full phase coherence & mono compatibility with strict evidence verification."
+slotAnchors:
+  msp: Masters avoid destructive clipping or hollow stereo collapse.
+  benchmark: Automated correlation meter checks verify safe mono fold-down.
+  aaa: Verified loudness, true-peak, and phase budgets across target devices.
+  low: Severe phase cancellation erases lead elements on mono playback.
+  high: Balanced stereo image passing automated loudness and mono checks.
+industryStandards:
+  - ITU-R BS.1770
+  - EBU R128
+improvementPlaybook:
+  - "Step 1: Establish measurable baseline checks for phase coherence & mono compatibility"
+  - "Step 2: Automate verification aligned with ITU-R BS.1770 inside CI"

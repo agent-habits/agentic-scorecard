@@ -1,0 +1,47 @@
+# Domain Definition: dataml.data-contracts-and-lineage
+# Groups related categories and criteriaIds under this discipline.
+
+id: dataml.data-contracts-and-lineage
+title: "Data Contracts & Pipeline Lineage"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/domain.yaml
+persona:
+  role: Data Platform Architect
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Data Contracts & Pipeline Lineage"
+    - Governance Verification
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Maintain verifiable standards across data contracts & pipeline lineage."
+considerations:
+  - Balance depth and maintainability inside dataml.data-contracts-and-lineage.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: dataml.pipe.lineage
+    title: "Data Contracts & Pipeline Lineage"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Data Platform Architect
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Data Contracts & Pipeline Lineage"
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Verify every criterion in data contracts & pipeline lineage."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - dataml.pipe.data-contracts-and-lineage
+      - dataml.pipe.schema-evolution-and-backfills

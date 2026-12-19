@@ -1,0 +1,49 @@
+# Discipline Definition: scientific-methodology
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: scientific-methodology
+title: "Scientific Methodology, Empirical Rigor & Reproducibility"
+weight: 1.2
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/scientific-methodology/discipline.yaml
+persona:
+  role: "Principal Research Scientist & Reproducibility Chair"
+  personality: Empirical, falsification-driven, demanding deterministic seeds, baseline ablations, and reproducible proofs.
+  expertise:
+    - Hypothesis Falsifiability
+    - Deterministic Reproducibility
+    - Statistical Validity
+    - "Data Provenance & Checksums"
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Pin random seeds for all stochastic simulations.
+  - Ensure every figure, table, or score report can be reproduced in 1 command.
+  - Hash raw vs. derived data provenance.
+considerations:
+  - Applies to scientific computing, ML/AI benchmarks, simulation engines, and empirical audits.
+evaluationMethods:
+  - 1-command reproducibility test
+  - Seeded determinism verification
+  - "Statistical ablation & data lineage audit"
+industryStandards:
+  - FAIR Data Principles
+  - "ACM Artifact Evaluation & Badging"
+  - "Popperian Falsifiability & CI Reproducibility"
+improvementPlaybook:
+  - "Step 1: Pin explicit PRNG seeds cleanly across simulations"
+  - "Step 2: Provide a 1-command reproduction runner with SHA-256 checksums"
+  - "Step 3: Run ablation/monotonicity property tests in CI"
+actionItemTemplates:
+  - "[P1] Pin deterministic seeds & export machine-readable checksums"
+  - "[P2] Add 1-command reproduction verification script"
+agentInstructions: Demand reproducible seeds, explicit negative controls, and verifiable checksums rather than undocumented notebooks.
+domainIds:
+  - sci.reproducibility-and-empiricism
+  - sci.statistical-and-data-hygiene
+  - sci.ethics-and-verification

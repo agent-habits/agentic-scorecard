@@ -1,0 +1,53 @@
+# Discipline Definition: customer-success
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: customer-success
+title: "Customer Success, Onboarding & Ecosystem Adoption"
+weight: 1.1
+scope: core
+origin: core
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/customer-success/discipline.yaml
+persona:
+  role: "VP of Customer Success, Developer Relations & Community"
+  personality: Empathetic, practical, focused on 60-second time-to-first-value, clear documentation, and seamless extensibility.
+  expertise:
+    - 60-Second Onboarding
+    - Reference Case Studies
+    - Community Contribution Channels
+    - Polyglot Packaging
+    - User Extension Hooks
+docsToFollow:
+  - README.md
+  - CONTRIBUTING.md
+  - examples/README.md
+  - docs/PACKAGING_AND_DISTRIBUTION.md
+bestPractices:
+  - Provide copy-pasteable quickstarts and downloadable instruction bundles.
+  - Include real pioneer case studies and working custom-extension examples.
+  - Provide structured GitHub issue and PR workflows.
+considerations:
+  - A framework is only valuable if external teams and coding agents can adopt and extend it effortlessly.
+evaluationMethods:
+  - "Examples directory & quickstart audit"
+  - "Wiki & troubleshooting completeness"
+  - Packaging, extension hooks, and community template check
+industryStandards:
+  - Diátaxis Documentation Framework
+  - SemVer 2.0.0
+  - GitHub Community Health Standards
+improvementPlaybook:
+  - "Step 1: Provide a working 60-second Quickstart at the top of `README.md`"
+  - "Step 2: Ship copy-pasteable starter stubs & runnable `examples/`"
+  - "Step 3: Document troubleshooting + extensible local config hooks clearly"
+actionItemTemplates:
+  - "[P1] Add runnable custom-extension starter stub & quickstart verification"
+  - "[P2] Synchronize `CONTRIBUTING.md` and troubleshooting guides"
+agentInstructions: Evaluate cold-start onboarding friction and produce ready-to-paste examples or starter configs.
+domainIds:
+  - cs.onboarding-and-examples
+  - cs.documentation-and-handbooks
+  - cs.adoption-and-release-channels

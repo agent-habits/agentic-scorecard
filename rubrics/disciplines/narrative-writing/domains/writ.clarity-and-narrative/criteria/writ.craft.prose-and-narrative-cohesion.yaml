@@ -1,0 +1,51 @@
+# Criterion Definition: writ.craft.prose-and-narrative-cohesion
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: writ.craft.prose-and-narrative-cohesion
+title: "Editorial Clarity, Voice Consistency & Narrative Cohesion"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.craft.prose-and-narrative-cohesion.yaml
+component: extended-writing
+tierEvaluation:
+  lite: Verifies clean placeholder-free prose across primary repository docs.
+  standard: Verifies cohesive voice, active headings, worked examples, and zero broken relative Markdown links.
+  comprehensive: Audits full narrative pacing, cliché elimination, consistent canonical glossary usage, and publication-grade clarity.
+persona:
+  role: "Principal Editorial & Narrative Critic"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Editorial Standards
+    - Diegetic Storytelling
+    - Typographic Hierarchy
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - docs/VISION_AND_ORIGIN.md
+bestPractices:
+  - Ensure zero placeholder text, consistent semantic terminology, and high signal-to-noise prose.
+considerations:
+  - Selectable for writing, documentation, tabletop rulebooks, and story worlds.
+evaluationMethods:
+  - Audit markdown corpus for structural completeness and terminology consistency.
+slotAnchors:
+  msp: Writing is grammatically correct, complete, and free of lorem ipsum placeholders.
+  benchmark: Cohesive voice, well-structured headings, callouts, and concrete examples throughout.
+  aaa: Publication-grade editorial precision, evocative voice, unbroken semantic cross-linking, and zero ambiguity.
+  low: "Fragmented drafts with inconsistent terminology and raw `[TODO]` placeholders."
+  high: Chronological print-ready rulebooks and architectural dossiers with worked examples.
+industryStandards:
+  - William Zinsser On Writing Well
+  - Plain Language Guidelines (plainlanguage.gov)
+  - Google Developer Documentation Style Guide
+improvementPlaybook:
+  - "Step 1: Strip filler phrases and generic placeholder copy across prose and specs"
+  - "Step 2: Anchor abstract theses directly to worked code or rulebook examples"
+  - "Step 3: Maintain unified narrative voice and active verbs throughout docs"

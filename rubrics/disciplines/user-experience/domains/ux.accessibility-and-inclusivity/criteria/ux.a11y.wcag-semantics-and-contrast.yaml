@@ -1,0 +1,51 @@
+# Criterion Definition: ux.a11y.wcag-semantics-and-contrast
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: ux.a11y.wcag-semantics-and-contrast
+title: "WCAG 2.2 AA Semantic Markup, ARIA Landmarks & Non-Color Encoding"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ux-accessibility"
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.wcag-semantics-and-contrast.yaml
+component: accessibility-reporters
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies semantic `<main>`/`<section>`/`<details>` markup, ARIA attributes, and text+badge tier labels in generated HTML dashboard and static site."
+  comprehensive: Audits WCAG semantics across HTML dashboard and docs/site src/portal plus automated contrast/axe-core headless verification readiness.
+persona:
+  role: "Accessibility & Inclusive Design Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - WCAG 2.2 AA
+    - ARIA Semantics
+    - Color+Shape Encoding
+docsToFollow:
+  - src/node/reporters/html-dashboard-reporter.mjs
+  - src/node/reporters/static-site-generator.mjs
+  - docs/site/index.html
+bestPractices:
+  - "Include `aria-label` / `role` landmarks, semantic headings (`h1`..`h4`), and text+shape status badges."
+considerations:
+  - Zero-dependency HTML should still achieve high semantic accessibility without JS frameworks.
+evaluationMethods:
+  - Inspect HTML reporter templates and generated HTML files for ARIA and semantic landmarks.
+slotAnchors:
+  msp: Legible HTML structure with standard headings and readable font sizing.
+  benchmark: "Semantic HTML landmarks, ARIA labels, keyboard-expandable `<details>`, and text+color tier indicators."
+  aaa: "Full WCAG 2.2 AA semantic HTML across dashboard and docs/site verified in CI via automated accessibility (`axe-core` / Playwright) assertions."
+  low: "Unlabeled `<div>` clickable badges distinguishing PASS vs FAIL solely via red vs green dots."
+  high: "Semantic `<main>`, `aria-label` regions, accessible `<details>` accordions, and explicit `[PASS]` / `A-Tier` text+shape badges."
+industryStandards:
+  - W3C WCAG 2.2 Level AA
+  - WAI-ARIA Authoring Practices Guide
+  - Non-Color Visual Status Encoding
+improvementPlaybook:
+  - "Step 1: Audit all HTML portals with automated contrast, landmark, and keyboard-focus checks"
+  - "Step 2: Pair every tier/gate color with explicit text labels (`PASS`, `BLOCKED`, `S`..`D`)"
+  - "Step 3: Respect `prefers-reduced-motion` and high-contrast `:focus-visible` outlines"

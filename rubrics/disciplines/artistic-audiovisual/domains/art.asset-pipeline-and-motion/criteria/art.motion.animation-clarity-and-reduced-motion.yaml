@@ -1,0 +1,44 @@
+# Criterion Definition: art.motion.animation-clarity-and-reduced-motion
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: art.motion.animation-clarity-and-reduced-motion
+title: "Purposeful Motion & Reduced-Motion Support"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:art.motion.animation-clarity-and-reduced-motion"
+origin: extended
+sourceDoc: rubrics/disciplines/artistic-audiovisual/domains/art.asset-pipeline-and-motion/criteria/art.motion.animation-clarity-and-reduced-motion.yaml
+persona:
+  role: "Motion & Interaction Designer"
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - "Motion & Interaction Designer"
+    - WCAG 2.2 Animation
+docsToFollow:
+  - docs/BRAND_IDENTITY.md
+bestPractices:
+  - "Subtle functional transitions respect `prefers-reduced-motion`."
+considerations:
+  - "Verify concrete evidence for purposeful motion & reduced-motion support rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full purposeful motion & reduced-motion support with strict evidence verification."
+slotAnchors:
+  msp: UI transitions avoid distracting or seizure-inducing flashing.
+  benchmark: "Subtle functional transitions respect `prefers-reduced-motion`."
+  aaa: Motion tokens and accessibility tests validate calm responsive feedback.
+  low: Gratuitous jarring animations degrade readability and comfort.
+  high: Subtle state-clarifying transitions with respectful accessibility defaults.
+industryStandards:
+  - WCAG 2.2 Animation
+  - Reduced Motion Preferences
+improvementPlaybook:
+  - "Step 1: Keep transitions subtle and purpose-driven"
+  - "Step 2: Respect prefers-reduced-motion media queries in CSS"

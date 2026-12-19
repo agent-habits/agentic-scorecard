@@ -1,0 +1,45 @@
+# Criterion Definition: sci.repro.environment-pinning-and-seed-control
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: sci.repro.environment-pinning-and-seed-control
+title: "Environment Pinning & Seeded Determinism"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:sci.repro.environment-pinning-and-seed-control"
+origin: extended
+sourceDoc: rubrics/disciplines/scientific-methodology/domains/sci.reproducibility-and-empiricism/criteria/sci.repro.environment-pinning-and-seed-control.yaml
+persona:
+  role: Research Reproducibility Chair
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Research Reproducibility Chair
+    - ACM Artifact Evaluation
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Deterministic PRNG seeds and reproducible manifests allow exact re-runs.
+considerations:
+  - "Verify concrete evidence for environment pinning & seeded determinism rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full environment pinning & seeded determinism with strict evidence verification."
+slotAnchors:
+  msp: Experiments document runtime version and input parameters.
+  benchmark: Deterministic PRNG seeds and reproducible manifests allow exact re-runs.
+  aaa: Containerized execution environment reproduces reported figures bit-for-bit.
+  low: Unseeded randomness and undocumented local dependencies break replication.
+  high: Pinned runtime metadata, deterministic seeds, and repeatable test suites.
+industryStandards:
+  - ACM Artifact Evaluation
+  - FAIR Principles
+improvementPlaybook:
+  - "Step 1: Fix explicit PRNG seeds in stochastic tests"
+  - "Step 2: Record runtime versions and fingerprints with every result"

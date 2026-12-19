@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.2.0",
+  "description": "Script-Controlled LLM Endpoint Configuration for Agentic Scorecard. Never store raw API keys in this file; reference environment variable names via apiKeyEnvVar.",
+  "slidingScalePolicy": {
+    "lite": "static-only",
+    "standard": "hybrid-static-and-scoped-llm",
+    "comprehensive": "full-static-plus-multi-chair-llm-and-adversarial"
+  },
+  "targetCriteria": [
+    "eng.solid.srp.file-cohesion",
+    "qual.static.analyzer-adoption-and-outcomes",
+    "ai.gov.agent-instructions-and-skills",
+    "habits.cfg.bounded-role-and-explicit-constraints"
+  ],
+  "endpoints": [
+    {
+      "id": "primary-discipline-chair",
+      "role": "proposer-chair",
+      "provider": "openai-compatible",
+      "baseUrl": "https://api.openai.com/v1/chat/completions",
+      "model": "gpt-4.1",
+      "apiKeyEnvVar": "REPO_SCORE_LLM_API_KEY",
+      "temperature": 0.0,
+      "maxTokens": 1200
+    },
+    {
+      "id": "adversarial-prosecutor-chair",
+      "role": "adversarial-prosecutor",
+      "provider": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1/messages",
+      "model": "claude-3-7-sonnet-latest",
+      "apiKeyEnvVar": "REPO_SCORE_ADVERSARIAL_API_KEY",
+      "temperature": 0.0,
+      "maxTokens": 1200
+    },
+    {
+      "id": "local-offline-ollama-chair",
+      "role": "local-fallback",
+      "provider": "ollama-local",
+      "baseUrl": "http://127.0.0.1:11434/api/chat",
+      "model": "qwen2.5-coder:32b",
+      "apiKeyEnvVar": "OLLAMA_HOST",
+      "temperature": 0.0,
+      "maxTokens": 1200
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+# Discipline Definition: academic-scholarship
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: academic-scholarship
+title: "Academic Scholarship, Citations & Pedagogical Clarity"
+weight: 1.0
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/academic-scholarship/discipline.yaml
+persona:
+  role: "Tenured Academic Editor & Peer Review Chair"
+  personality: Scholarly, rigorous on lineage attribution, formal notation, honest limitations, and pedagogical diagrams.
+  expertise:
+    - "Lineage & Citation Attribution"
+    - Formal Mathematical Notation
+    - Threats to Validity
+    - Pedagogical Diagrams
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - docs/VISION_AND_ORIGIN.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Explicitly cite prior work and exact pioneer commit/PR lineage.
+  - State mathematical formulations clearly.
+  - Document known limitations and trade-offs in every ADR.
+considerations:
+  - Applies to academic repositories, research papers, whitepapers, and formal specifications.
+evaluationMethods:
+  - Citation lineage, mathematical formulation, diagram clarity, and ADR trade-off audit
+industryStandards:
+  - "IEEE / ACM Citation & Threats-to-Validity Rigor"
+  - Mathematical Typographic Clarity
+  - Reproducible Artifact Appendix
+improvementPlaybook:
+  - "Step 1: Document primary origin commits, citations, and prior art cleanly"
+  - "Step 2: Pair complex architecture claims with clean Mermaid/SVG diagrams"
+  - "Step 3: Include explicit Threats-to-Validity & trade-off subsections in ADRs"
+actionItemTemplates:
+  - "[P2] Add explicit Threats-to-Validity & trade-offs table to key ADRs"
+  - "[P2] Verify external citations with automated link checks"
+agentInstructions: Verify attribution accuracy, mathematical formula precision, and explicit limitations sections.
+domainIds:
+  - acad.rigor-and-pedagogy
+  - acad.pedagogical-and-threats
+  - acad.open-artifacts-and-replication

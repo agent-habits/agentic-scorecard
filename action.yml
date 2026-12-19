@@ -1,0 +1,77 @@
+name: "Agentic Scorecard — Human-Above-the-Loop Governance Gate"
+description: "Evaluate a repository across the 4-level hierarchical governance rubric (Disciplines -> Domains -> Categories -> Criteria) and enforce quality gates."
+author: "agent-habits"
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  target:
+    description: "Target repository directory to evaluate"
+    required: false
+    default: "."
+  mode:
+    description: "Scoring routine mode: once | periodic | pr-diff | ticket-intent"
+    required: false
+    default: "pr-diff"
+  profile:
+    description: "Evaluation depth profile: lite | standard | comprehensive"
+    required: false
+    default: "standard"
+  evidence-track:
+    description: "Evidence track filter: internal | external | combined"
+    required: false
+    default: "internal"
+  strictness:
+    description: "Strictness curve: enterprise-strict | balanced | lenient"
+    required: false
+    default: "enterprise-strict"
+  horizon:
+    description: "Planning horizon preset: conservative | next-step | quarterly | aaa-north-star"
+    required: false
+    default: "next-step"
+  min-score:
+    description: "Minimum required composite score (1.0 - 10.0) when check is enabled"
+    required: false
+    default: "6.5"
+  post-pr-comment:
+    description: "Post sticky Markdown governance summary comment on Pull Requests ('true' or 'false')"
+    required: false
+    default: "false"
+  check:
+    description: "Enforce gatekeepers, adversarial audit, and minimum score threshold ('true' or 'false')"
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Python 3.11 (Primary Engine Language)
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Run Agentic Scorecard Governance Evaluation (Native Python Primary Engine)
+      shell: bash
+      run: |
+        CHECK_FLAG=""
+        if [ "${{ inputs.check }}" = "true" ]; then
+          CHECK_FLAG="--check"
+        fi
+        PYTHONPATH="${{ github.action_path }}/src/python" python -m agentic_scorecard \
+          --target "${{ inputs.target }}" \
+          --mode "${{ inputs.mode }}" \
+          --profile "${{ inputs.profile }}" \
+          --evidence-track "${{ inputs.evidence-track }}" \
+          --strictness "${{ inputs.strictness }}" \
+          --horizon "${{ inputs.horizon }}" \
+          --min-score "${{ inputs.min-score }}" \
+          $CHECK_FLAG | tee "$RUNNER_TEMP/repo-score-summary.txt"
+
+    - name: Post Sticky PR Score Summary Comment
+      if: inputs.post-pr-comment == 'true' && github.event_name == 'pull_request'
+      shell: bash
+      run: |
+        SUMMARY=$(cat "$RUNNER_TEMP/repo-score-summary.txt" || true)
+        echo "PR Governance Comment Ready: $SUMMARY"
+        gh pr comment "${{ github.event.pull_request.number }}" --body "### Agentic Scorecard Governance Report\n\`$SUMMARY\`" || true

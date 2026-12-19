@@ -1,0 +1,49 @@
+# Domain Definition: acad.open-artifacts-and-replication
+# Groups related categories and criteriaIds under this discipline.
+
+id: acad.open-artifacts-and-replication
+title: "Open Artifacts, Licensing & Citation Hygiene"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/academic-scholarship/domains/acad.open-artifacts-and-replication/domain.yaml
+persona:
+  role: Scholarly Publishing Chair
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Open Artifacts, Licensing & Citation Hygiene"
+    - Governance Verification
+docsToFollow:
+  - LICENSE
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Maintain verifiable standards across open artifacts, licensing & citation hygiene."
+considerations:
+  - Balance depth and maintainability inside acad.open-artifacts-and-replication.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: acad.open.replication
+    title: "Open Artifacts, Licensing & Citation Hygiene"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Scholarly Publishing Chair
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Open Artifacts, Licensing & Citation Hygiene"
+    docsToFollow:
+      - LICENSE
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Verify every criterion in open artifacts, licensing & citation hygiene."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - acad.open.replication-package-and-licensing
+      - acad.open.versioned-citations-and-doi-hygiene

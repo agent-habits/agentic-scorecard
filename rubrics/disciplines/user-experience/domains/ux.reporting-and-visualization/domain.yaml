@@ -1,0 +1,53 @@
+# Domain Definition: ux.reporting-and-visualization
+# Groups related categories and criteriaIds under this discipline.
+
+id: ux.reporting-and-visualization
+title: "Multi-Modal Reporting & Visual Governance Dashboard"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/domain.yaml
+persona:
+  role: Governance Visualization Lead
+  personality: Turns dense 4-level telemetry into effortless visual clarity.
+  expertise:
+    - Executive Dashboards
+    - Progressive Disclosure
+    - Offline Static HTML
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - src/node/reporters/html-dashboard-reporter.mjs
+bestPractices:
+  - Generate standalone HTML dashboards with semantic landmarks, tier badges, and expandable 4-level drilldowns.
+considerations:
+  - "Dashboard must work 100% offline as a static HTML file with zero external CDN dependencies."
+evaluationMethods:
+  - Verify markdown-reporter.mjs and html-dashboard-reporter.mjs outputs
+categories:
+  - id: ux.vis.dashboards-and-registers
+    title: "Visual Dashboard, Accessibility & Cognitive Load"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: "UI/UX & Report Clarity Inspector"
+      personality: Insists on scannable tables, progressive disclosure, and zero external CDN dependencies.
+      expertise:
+        - Visual Information Hierarchy
+        - Zero-Dependency Static HTML
+        - Markdown Reporting
+    docsToFollow:
+      - docs/FRAMEWORK_ARCHITECTURE.md
+    bestPractices:
+      - Highlight Top Detractors and Next Steps right near the executive table in both Markdown and HTML reports.
+    considerations:
+      - "Keep static docs/site portals (`docs/site/index.html`) synchronized with latest scores and download bundles."
+    evaluationMethods:
+      - Inspect generated HTML dashboard, static site, and Markdown register
+    criteriaIds:
+      - ux.vis.interactive-governance-dashboard
+      - ux.vis.responsive-and-print-fidelity

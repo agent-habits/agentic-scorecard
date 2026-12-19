@@ -1,0 +1,47 @@
+# Domain Definition: game.progression-and-persistence
+# Groups related categories and criteriaIds under this discipline.
+
+id: game.progression-and-persistence
+title: "Progression Pacing & Save Integrity"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/domain.yaml
+persona:
+  role: Game Systems Architect
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Progression Pacing & Save Integrity"
+    - Governance Verification
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Maintain verifiable standards across progression pacing & save integrity."
+considerations:
+  - Balance depth and maintainability inside game.progression-and-persistence.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: game.prog.pacing-and-saves
+    title: "Progression Pacing & Save Integrity"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Game Systems Architect
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Progression Pacing & Save Integrity"
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Verify every criterion in progression pacing & save integrity."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - game.save.deterministic-state-and-recovery
+      - game.prog.onboarding-and-difficulty-curve

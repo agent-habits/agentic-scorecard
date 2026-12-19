@@ -1,0 +1,44 @@
+# Criterion Definition: mobile.sec.permissions-and-secure-storage
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: mobile.sec.permissions-and-secure-storage
+title: "Minimal Permissions & Encrypted Local Storage"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:mobile.sec.permissions-and-secure-storage"
+origin: extended
+sourceDoc: rubrics/disciplines/mobile-client-apps/domains/mobile.offline-and-platform-safety/criteria/mobile.sec.permissions-and-secure-storage.yaml
+persona:
+  role: Mobile AppSec Reviewer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Mobile AppSec Reviewer
+    - OWASP MASVS
+docsToFollow:
+  - SECURITY.md
+bestPractices:
+  - Tokens stored in OS keychain/keystore with clear permission prompts.
+considerations:
+  - "Verify concrete evidence for minimal permissions & encrypted local storage rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full minimal permissions & encrypted local storage with strict evidence verification."
+slotAnchors:
+  msp: App requests only permissions needed for active features.
+  benchmark: Tokens stored in OS keychain/keystore with clear permission prompts.
+  aaa: OWASP MASVS verified with zero plaintext secret leakage.
+  low: Broad unused permissions and plaintext tokens in local preferences.
+  high: Least-privilege runtime permissions and OS-backed secret storage.
+industryStandards:
+  - OWASP MASVS
+  - Platform Security Guides
+improvementPlaybook:
+  - "Step 1: Establish measurable baseline checks for minimal permissions & encrypted local storage"
+  - "Step 2: Automate verification aligned with OWASP MASVS inside CI"

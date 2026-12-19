@@ -1,0 +1,68 @@
+{
+  "name": "@agent-habits/agentic-scorecard",
+  "version": "1.0.0",
+  "description": "A 4-level hierarchical governance and scoring framework (Disciplines -> Domains -> Categories -> Criteria) for Human-Above-the-Loop agentic development.",
+  "type": "module",
+  "main": "src/node/index.mjs",
+  "exports": {
+    ".": "./src/node/index.mjs",
+    "./registry.yaml": "./rubrics/registry.yaml",
+    "./tiers/*": "./rubrics/tiers/*",
+    "./schemas/*": "./rubrics/schema/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "agentic-scorecard": "./src/node/bin/agentic-scorecard.mjs"
+  },
+  "files": [
+    "src/",
+    "rubrics/",
+    "docs/assets/brand/",
+    "docs/assets/badges/",
+    "docs/assets/logo.svg",
+    "docs/templates/",
+    ".agents/",
+    "pyproject.toml",
+    "plugin.json",
+    "action.yml",
+    "agentic-scorecard.config.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:rubrics": "node src/node/presets/generate-presets.mjs",
+    "compile:rubrics": "python -m agentic_scorecard --compile-rubrics",
+    "lock:plan": "python -m agentic_scorecard --lock-plan --profile comprehensive",
+    "score:self": "node src/node/bin/agentic-scorecard.mjs --self",
+    "score:python": "python -m agentic_scorecard --target . --profile comprehensive --check --min-score 6.5",
+    "test:python": "python -m unittest discover -s tests/python -v",
+    "score:static": "node src/node/bin/agentic-scorecard.mjs --target . --no-llm --no-write",
+    "score:lite": "node src/node/bin/agentic-scorecard.mjs --target . --profile lite --no-llm --no-write",
+    "score:standard": "node src/node/bin/agentic-scorecard.mjs --target . --profile standard --no-llm --no-write",
+    "validate:drift": "node tests/validate-drift.mjs",
+    "test": "node tests/run-all.mjs"
+  },
+  "keywords": [
+    "agent-habits",
+    "agentic-scorecard",
+    "repo-scoring",
+    "governance",
+    "rubric",
+    "agentic-coding",
+    "human-above-the-loop",
+    "quality-gates"
+  ],
+  "author": {
+    "name": "Inbar Rose",
+    "url": "https://inbarrose.com"
+  },
+  "homepage": "https://agent-habits.github.io",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agent-habits/agentic-scorecard.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

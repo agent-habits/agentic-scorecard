@@ -1,0 +1,50 @@
+# Criterion Definition: cs.adopt.extensible-user-rubric-hooks
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: cs.adopt.extensible-user-rubric-hooks
+title: "Extensible User Hooks for Custom Components, Criteria & Probes"
+weight: 0.95
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:cs-user-extensions"
+origin: core
+sourceDoc: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.extensible-user-rubric-hooks.yaml
+component: user-extension-hooks
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Verifies Markdown extension attachment directives (`parentDisciplineId`, `parentDomainId`, `parentCategoryId`), `customComponents`, custom probe hooks (`custom_hooks`/`customHooks`), and `examples/custom-rubric-extension/`."
+persona:
+  role: "Extensibility & Hook Architecture Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Pluggable Hooks
+    - Custom Components
+    - Zero-Fork Extension Design
+docsToFollow:
+  - rubrics/source/RUBRIC_FORMAT_SPEC.md
+  - examples/custom-rubric-extension/README.md
+  - src/python/agentic_scorecard/rubric_compiler.py
+bestPractices:
+  - Allow users to add custom disciplines or attach custom criteria to built-in categories via Markdown + config without editing core files.
+considerations:
+  - Provide an honest MSP baseline + detractor when a custom criterion lacks an automated probe hook yet.
+evaluationMethods:
+  - "Run compiler & rollup extension tests against `examples/custom-rubric-extension/`."
+slotAnchors:
+  msp: Users can swap JSON config overrides for weights or gatekeepers.
+  benchmark: "Users can add custom Markdown disciplines, attach criteria to existing parents, register `customComponents`, and inject custom probes."
+  aaa: Full extension ecosystem with dynamic plugin discovery, custom component scoping in CLI/HTML, and auto-scaffolded probe hooks.
+  low: Adding one custom criterion requires editing 4 core engine files inside node_modules/site-packages.
+  high: "Dropping `custom-rubric.md` + `agentic-scorecard.config.json` into any repo and locking an extended plan in 1 command."
+industryStandards:
+  - "Hook & Plugin Extensibility Architecture"
+  - Declarative User Overrides
+  - Safe Sandboxed Custom Probes
+improvementPlaybook:
+  - "Step 1: Allow custom disciplines, domains, criteria, and component rules via external repo configs"
+  - "Step 2: Validate custom criteria cleanly against the formal rubric schema"
+  - "Step 3: Preserve user overrides inside locked evaluation plans so audits cover custom rules"

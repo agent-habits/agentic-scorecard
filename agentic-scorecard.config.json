@@ -1,0 +1,106 @@
+{
+  "extends": "comprehensive",
+  "projectName": "@agent-habits/agentic-scorecard",
+  "primaryLanguage": "python",
+  "scoringStrictness": "enterprise-strict",
+  "planningHorizon": "next-step",
+  "minimumPassScore": 6.5,
+  "blockOnRegression": true,
+  "commitPostureSnapshot": false,
+  "postureSnapshotPath": ".scorecard/posture",
+  "ownerDocsToFollow": [
+    "AGENTS.md",
+    "docs/FRAMEWORK_ARCHITECTURE.md",
+    "docs/AGENT_HABITS_ALIGNMENT.md",
+    "CONTRIBUTING.md"
+  ],
+  "ownerBestPractices": [
+    "Python is the primary language of choice (src/python/agentic_scorecard/*.py and tests/python/), with Node.js/npm maintained as a synchronized polyglot companion.",
+    "Enforce zero external runtime dependencies, <= 320 lines for core modules (<= 350 lines repo-wide), clean Markdown lint, and compact 8-directory root structure."
+  ],
+  "ignoreDirs": [],
+  "excludePaths": [".scorecard/**"],
+  "versionMigrations": {"renamedCriteria": {}, "deprecatedCriteria": []},
+  "components": [
+    {"id": "src/python", "path": "src/python", "maturity": "production", "tags": ["core-engine", "python"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "src/python/agentic_scorecard", "path": "src/python/agentic_scorecard", "maturity": "production", "tags": ["core-engine", "python"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "src/node", "path": "src/node", "maturity": "production", "tags": ["core-engine", "node"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "src/node/core", "path": "src/node/core", "maturity": "production", "tags": ["core-engine", "node"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "src/node/presets", "path": "src/node/presets", "maturity": "production", "tags": ["core-engine", "rubrics"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "src/node/probes", "path": "src/node/probes", "maturity": "production", "tags": ["core-engine", "probes"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "src/node/reporters", "path": "src/node/reporters", "maturity": "production", "tags": ["core-engine", "reporters"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "src/node/bin", "path": "src/node/bin", "maturity": "production", "tags": ["cli"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "src/portal", "path": "src/portal", "maturity": "beta", "tags": ["ui-web", "command-center", "portal"], "scoreIndependently": true, "allowScoreDip": true},
+    {"id": "src/scripts", "path": "src/scripts", "maturity": "production", "tags": ["scripts", "automation"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "docs", "path": "docs", "maturity": "production", "tags": ["docs", "governance"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "docs/site", "path": "docs/site", "maturity": "production", "tags": ["ui-web", "docs-site"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "docs/assets", "path": "docs/assets", "maturity": "production", "tags": ["brand", "assets"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "docs/templates", "path": "docs/templates", "maturity": "production", "tags": ["templates"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "rubrics", "path": "rubrics", "maturity": "production", "tags": ["rubrics", "docs"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "examples", "path": "examples", "maturity": "production", "tags": ["examples", "docs"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "docker", "path": "docker", "maturity": "production", "tags": ["infra-ci", "docker", "runtime"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "tests/python", "path": "tests/python", "maturity": "production", "tags": ["tests", "python"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "tests/node", "path": "tests/node", "maturity": "production", "tags": ["tests", "node"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "tests/e2e", "path": "tests/e2e", "maturity": "production", "tags": ["tests", "e2e", "python"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": ".agents", "path": ".agents", "maturity": "production", "tags": ["agent-kit", "skills", "rules"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": ".github", "path": ".github", "maturity": "production", "tags": ["infra-ci"], "scoreIndependently": true, "allowScoreDip": false}
+  ],
+  "moduleScopes": [
+    {
+      "id": "src/python/agentic_scorecard",
+      "path": "src/python/agentic_scorecard",
+      "ownerRole": "Primary Python Core Engine & Rollup Architect",
+      "maxFileLines": 320,
+      "requiredDocs": ["docs/FRAMEWORK_ARCHITECTURE.md"],
+      "customInstructions": "Primary Python core modules must remain 100% pure Python stdlib, deterministic, type-annotated, and <= 320 lines."
+    },
+    {
+      "id": "src/node/core",
+      "path": "src/node/core",
+      "ownerRole": "Core Engine & Rollup Architect",
+      "maxFileLines": 320,
+      "requiredDocs": ["docs/FRAMEWORK_ARCHITECTURE.md"],
+      "customInstructions": "Core engine modules must remain 100% pure, deterministic, and <= 320 lines."
+    },
+    {
+      "id": "src/node/presets",
+      "path": "src/node/presets",
+      "ownerRole": "Taxonomy & Rubric Preset Curator",
+      "maxFileLines": 350,
+      "requiredDocs": ["docs/DISCIPLINE_AND_DOMAIN_CATALOG.md"],
+      "customInstructions": "Preset builders must separate core, reliability/UX, governance, and extended industry catalogs."
+    },
+    {
+      "id": "src/node/probes",
+      "path": "src/node/probes",
+      "ownerRole": "Deterministic Probe & Safety Engineer",
+      "maxFileLines": 350,
+      "requiredDocs": ["docs/AGENT_HABITS_ALIGNMENT.md"],
+      "customInstructions": "Probes must be strictly read-only on target repositories with zero dynamic eval."
+    },
+    {
+      "id": "src/node/reporters",
+      "path": "src/node/reporters",
+      "ownerRole": "Governance Visualization & Accessibility Lead",
+      "maxFileLines": 350,
+      "requiredDocs": ["docs/FRAMEWORK_ARCHITECTURE.md"],
+      "customInstructions": "Reporters must output executive Markdown and zero-CDN WCAG-accessible HTML."
+    },
+    {
+      "id": "src/portal",
+      "path": "src/portal",
+      "ownerRole": "Command Center Portal Lead",
+      "maxFileLines": 350,
+      "requiredDocs": ["src/portal/README.md", "src/portal/ROADMAP.md", "docs/BRAND_IDENTITY.md"],
+      "customInstructions": "Portal assets must remain zero-CDN, dual-theme, <= 350 lines, and pass all Command Center UX checks."
+    },
+    {
+      "id": "tests",
+      "path": "tests",
+      "ownerRole": "Principal Verification & Structural CI Engineer",
+      "maxFileLines": 350,
+      "requiredDocs": ["CONTRIBUTING.md"],
+      "customInstructions": "Test suites must verify code invariants, E2E flows, and repository structural hygiene."
+    }
+  ]
+}

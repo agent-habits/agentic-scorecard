@@ -1,0 +1,53 @@
+# Domain Definition: sci.statistical-and-data-hygiene
+# Groups related categories and criteriaIds under this discipline.
+
+id: sci.statistical-and-data-hygiene
+title: "Hypotheses, Ablation & Data Provenance"
+weight: 0.95
+tiers:
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/scientific-methodology/domains/sci.statistical-and-data-hygiene/domain.yaml
+persona:
+  role: "Statistical Validity & Data Lineage Director"
+  personality: Questions sample sizes, confounding variables, and unverified input datasets.
+  expertise:
+    - Hypothesis Testing
+    - Baseline Ablation
+    - SHA-256 Data Provenance
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Compare against honest baselines (static vs. LLM, lite vs. comprehensive) and fingerprint input datasets with SHA-256 digests.
+considerations:
+  - Prevents data leakage and ungrounded extrapolation claims.
+evaluationMethods:
+  - Inspect hypothesis framing, ablation comparisons, and cryptographic data provenance ledgers
+categories:
+  - id: sci.stat.rigor-and-lineage
+    title: "Baseline Ablations & Cryptographic Dataset Provenance"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: "Statistical & Provenance Critic"
+      personality: Checks that every empirical result compares against controls and hashes its inputs.
+      expertise:
+        - Ablation Studies
+        - Cryptographic Provenance
+        - Outlier Reporting
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+      - .repo-scoring/reports/assessment-provenance.ledger.json
+    bestPractices:
+      - Document negative controls, tier ablations, and SHA-256 hashes of assessed inputs.
+    considerations:
+      - Core scientific standard transferable to software benchmarking and eval harnesses.
+    evaluationMethods:
+      - Inspect baseline comparison suites and provenance checksum ledgers
+    criteriaIds:
+      - sci.stat.hypothesis-and-ablation-rigor
+      - sci.data.provenance-and-checksum-hygiene

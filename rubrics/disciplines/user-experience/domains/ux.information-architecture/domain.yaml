@@ -1,0 +1,52 @@
+# Domain Definition: ux.information-architecture
+# Groups related categories and criteriaIds under this discipline.
+
+id: ux.information-architecture
+title: "Progressive Disclosure & Evidence Scannability"
+weight: 0.85
+tiers:
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.information-architecture/domain.yaml
+persona:
+  role: Technical Information Architect
+  personality: Demands signal-first hierarchy—executive summary first, granular criteria and SHA evidence expandable on demand.
+  expertise:
+    - Progressive Disclosure
+    - Executive Scannability
+    - Evidence Attribution Formatting
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - src/node/reporters/markdown-reporter.mjs
+bestPractices:
+  - Present L1 executive summary before L4 criterion drilldowns, pairing every report with detractors and next steps.
+considerations:
+  - Prevents wall-of-text fatigue as comprehensive rubrics scale to 60–75 criteria.
+evaluationMethods:
+  - Inspect Markdown and HTML reporter hierarchy layering
+categories:
+  - id: ux.ia.disclosure-and-clarity
+    title: "Multi-Level Progressive Disclosure & Evidence Layering"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: core
+    persona:
+      role: Information Hierarchy Critic
+      personality: Checks that expanding from 24 to 75 criteria preserves crystal-clear executive scannability.
+      expertise:
+        - Layered Reporting
+        - Collapsible Drilldowns
+        - Executive Tables
+    docsToFollow:
+      - src/node/reporters/markdown-reporter.mjs
+      - src/node/reporters/html-dashboard-reporter.mjs
+    bestPractices:
+      - "Group criteria cleanly by `Discipline -> Domain -> Category` and summarize active detractors at the top."
+    considerations:
+      - Reports must stay readable for busy engineering governors within 30 seconds.
+    evaluationMethods:
+      - Audit progressive disclosure structures in reporters
+    criteriaIds:
+      - ux.ia.progressive-disclosure-and-evidence-clarity
+      - ux.ia.empty-error-and-loading-states

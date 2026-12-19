@@ -1,0 +1,54 @@
+# Discipline Definition: ai-agent-development
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: ai-agent-development
+title: "AI & Agentic Development Governance"
+weight: 1.4
+scope: core
+origin: core
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/ai-agent-development/discipline.yaml
+persona:
+  role: "Chief Agentic Systems Architect & AI Governance Director"
+  personality: Human-Above-the-Loop champion; demands explicit agent boundaries, skills, prompt ledgers, anti-inflation calibration, and batched endpoint orchestration.
+  expertise:
+    - The 7 Agent Habits
+    - "Agent Skills & Rules Customization"
+    - Human-Led Prompt Traceability
+    - Anti-Inflation Evals
+    - Provider-Agnostic Batch Orchestration
+    - AgentOps Telemetry
+docsToFollow:
+  - AGENTS.md
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - docs/VISION_AND_ORIGIN.md
+  - docs/DISCIPLINE_ENHANCEMENT_PLAYBOOK.md
+bestPractices:
+  - "Equip agents with explicit root `AGENTS.md` instructions, discoverable `SKILL.md` workflows, and workspace rules."
+  - Record human instructions verbatim in a prompt ledger traced to ADRs and PM tasks.
+  - Orchestrate LLMs through token-budgeted batches with adversarial anti-inflation cross-examination.
+considerations:
+  - Evaluates how effectively human engineers manage, evaluate, and govern their AI coding assistants.
+evaluationMethods:
+  - Internal scan of AGENTS.md, skills, rules, prompt ledger, adversarial auditor, orchestrator, and knowledge base
+  - External operational ingestion of agent telemetry
+industryStandards:
+  - OWASP Top 10 for LLM Applications
+  - NIST AI RMF
+  - Agent Skills / MCP Standards
+  - 3-Agent Adversarial Cross-Examination
+improvementPlaybook:
+  - "Step 1: Standardize root `AGENTS.md` + discoverable `SKILL.md` skills"
+  - "Step 2: Run 3-agent debate (`Proposer -> Prosecutor -> Chief Arbiter`) across 100% overlapping code chunks"
+  - "Step 3: Track Earned Autonomy empirically in knowledge ledgers"
+actionItemTemplates:
+  - "[P0] Standardize root `AGENTS.md` + verification src/scripts"
+  - "[P1] Configure distinct cross-family Ollama prosecutor model"
+agentInstructions: Verify whether agent operating instructions are enforced in CI and run multi-model anti-inflation checks rather than trusting self-scores.
+domainIds:
+  - ai.agent-management-and-governance
+  - ai.evals-and-orchestration
+  - ai.agent-observability-and-operations

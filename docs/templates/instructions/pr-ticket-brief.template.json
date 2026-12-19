@@ -1,0 +1,21 @@
+{
+  "ticketId": "TASK-21",
+  "title": "Add Four Canonical Scoring Routines & Scoped Module Overrides",
+  "intentSummary": "Support once, periodic, pr-diff, and ticket-intent routines with multi-dimensional collateral impact checks and scoped subdirectory overrides.",
+  "targetDisciplines": [
+    "engineering-design",
+    "product",
+    "user-experience"
+  ],
+  "expectedDeliverables": [
+    "src/node/core/routine-runner.mjs",
+    "src/node/core/scoped-config-resolver.mjs",
+    ".agents/skills/agentic-scorecard/SKILL.md"
+  ],
+  "requiredMethodology": {
+    "requireGatekeepersPass": true,
+    "requireAdversarialPass": true,
+    "requireBacklogOrAdrTrace": true,
+    "maxFileLines": 350
+  }
+}

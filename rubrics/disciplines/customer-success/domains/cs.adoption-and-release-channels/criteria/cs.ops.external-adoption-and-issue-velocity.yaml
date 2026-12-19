@@ -1,0 +1,53 @@
+# Criterion Definition: cs.ops.external-adoption-and-issue-velocity
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: cs.ops.external-adoption-and-issue-velocity
+title: "External Adopter Issue Triage Velocity & Ecosystem Telemetry"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: external-operational
+probeId: "probe:external-cs-adoption"
+origin: core
+sourceDoc: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.ops.external-adoption-and-issue-velocity.yaml
+component: external-api-connectors
+externalConnector:
+  system: github-community-and-issue-tracker
+  ingestionModes:
+    - api-query
+    - human-report-ingestion
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: Evaluates external GitHub Issue response SLA, adopter benchmark runs, and community PR velocity via external operational templates or API connectors.
+persona:
+  role: Developer Relations Telemetry Judge
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Community Issue Velocity
+    - External Ecosystem Adoption
+docsToFollow:
+  - docs/templates/operational/ticket-system-api.template.json
+  - docs/templates/operational/README.md
+bestPractices:
+  - Measure time-to-first-response on adopter issues and external repo adoption health externally.
+considerations:
+  - "`external-operational` criterion; surfaces honest gap until live GitHub REST/GraphQL polling ships."
+evaluationMethods:
+  - "Inspect external telemetry adapters and `external-operational.report.json`."
+slotAnchors:
+  msp: Maintainer periodically reviews GitHub issues manually.
+  benchmark: Structured operational report captures external issue triage SLAs and adopter benchmarks.
+  aaa: Automated external API connector aggregating cross-repo adoption telemetry, issue response SLAs, and release upgrade velocity.
+  low: Unanswered adopter bug reports sitting open for months with zero visibility.
+  high: "Automated GitHub Issues & Discussions telemetry tracked in `external-operational.report.json`."
+industryStandards:
+  - CHAOSS Community Health Metrics
+  - GitHub Issue Response SLA Tracking
+  - External Telemetry Decoupling
+improvementPlaybook:
+  - "Step 1: Keep external community adoption metrics separate from static repository probes"
+  - "Step 2: Ingest sanitized issue triage and adopter feedback metrics via operational connectors"
+  - "Step 3: Surface adoption friction themes into structured onboarding backlog items"

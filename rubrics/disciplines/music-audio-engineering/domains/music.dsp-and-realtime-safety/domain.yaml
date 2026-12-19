@@ -1,0 +1,47 @@
+# Domain Definition: music.dsp-and-realtime-safety
+# Groups related categories and criteriaIds under this discipline.
+
+id: music.dsp-and-realtime-safety
+title: "Real-Time DSP & Thread Safety"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/music-audio-engineering/domains/music.dsp-and-realtime-safety/domain.yaml
+persona:
+  role: Audio DSP Architect
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Real-Time DSP & Thread Safety"
+    - Governance Verification
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Maintain verifiable standards across real-time dsp & thread safety."
+considerations:
+  - Balance depth and maintainability inside music.dsp-and-realtime-safety.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: music.dsp.safety
+    title: "Real-Time DSP & Thread Safety"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Audio DSP Architect
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Real-Time DSP & Thread Safety"
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Verify every criterion in real-time dsp & thread safety."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - music.dsp.realtime-audio-safety-and-latency
+      - music.dsp.denormal-and-sample-rate-resilience

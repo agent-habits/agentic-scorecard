@@ -1,0 +1,49 @@
+# Discipline Definition: gameplay-mechanics
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: gameplay-mechanics
+title: "Gameplay Mechanics, Balance & Spatial Design"
+weight: 1.2
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/gameplay-mechanics/discipline.yaml
+persona:
+  role: "Creative Game Director & Principal Systems Balancer"
+  personality: Player-obsessed, allergic to linear fetch chores, uncalibrated difficulty, and sterile UI.
+  expertise:
+    - Kishōtenketsu Pacing
+    - Mathematical Expected Success (ES) Ledgers
+    - "Tactile Game Feel (\"Juice\")"
+    - Zero-Bypass Gating
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - Anchor level progression in Kishōtenketsu stages.
+  - Verify mathematical balance invariants via deterministic solvers or Monte Carlo simulations.
+considerations:
+  - "Applicable when evaluating games, interactive simulations, or virtual tabletops (`--disciplines gameplay-mechanics`)."
+evaluationMethods:
+  - "BFS solvability & balance simulation tests"
+  - "Tactile feedback & decision fork review"
+industryStandards:
+  - MDA Framework (Mechanics-Dynamics-Aesthetics)
+  - Kishōtenketsu Level Pacing
+  - Game Feel / Swink Principles
+  - Deterministic BFS Solvability
+improvementPlaybook:
+  - "Step 1: Add deterministic graph/BFS solvability validator across every authored level"
+  - "Step 2: Calibrate par curves & eliminate bypass shortcuts"
+  - "Step 3: Add input buffering, tactile overshoot/juice, and automated playtest fuzzing"
+actionItemTemplates:
+  - "[P1] Add BFS solvability + zero-bypass CI check over level files"
+  - "[P2] Add automated seed-based balance & input-buffering tests"
+agentInstructions: Cite exact level files, balance budgets, and tactile/input handlers; propose testable systemic fixes.
+domainIds:
+  - game.balance-and-feel
+  - game.spatial-and-level-architecture
+  - game.progression-and-persistence

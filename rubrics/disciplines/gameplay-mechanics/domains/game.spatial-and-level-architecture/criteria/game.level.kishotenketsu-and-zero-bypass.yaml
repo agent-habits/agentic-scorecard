@@ -1,0 +1,49 @@
+# Criterion Definition: game.level.kishotenketsu-and-zero-bypass
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: game.level.kishotenketsu-and-zero-bypass
+title: "Kishōtenketsu Encounter Pacing, BFS Par Calibration & Zero-Bypass Gating"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.kishotenketsu-and-zero-bypass.yaml
+component: extended-gameplay
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Verifies non-bypassable progression gating and deterministic level solvability checks.
+  comprehensive: Audits Kishōtenketsu 4-stage encounter design, BFS optimal-par mathematical calibration, and anti-deadlock state verification.
+persona:
+  role: "Level Solvability & Pacing Assessor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Kishōtenketsu Level Architecture
+    - Zero-Bypass Graph Validation
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - Validate every level manifest with an automated graph solver before shipping.
+considerations:
+  - Extended domain shard tracks live solver fixture expansion.
+evaluationMethods:
+  - Check level solver utilities and Kishōtenketsu rubric anchors.
+slotAnchors:
+  msp: Every authored level has a verified path from spawn to exit without unwinnable softlocks.
+  benchmark: Automated BFS solver verifies path solvability and par targets on every build.
+  aaa: "Kishōtenketsu pacing suites, 0-bypass gate proofs, loopback shortcuts, and calibrated par targets across 100% of levels."
+  low: Doors easily walked around via missing wall tile or unreachable keys behind one-way drops.
+  high: Automated BFS par + lock-key dependency graph verification on every level JSON change.
+industryStandards:
+  - Nintendo Kishotenketsu 4-Beat Level Pacing
+  - "Graph-Theoretic Reachability & Solvability Verification"
+  - Anti-Softlock Invariants
+improvementPlaybook:
+  - "Step 1: Structure encounter progression cleanly around setup, development, twist, and resolution"
+  - "Step 2: Run automated BFS/DFS dependency solvers on every level asset in CI"
+  - "Step 3: Calibrate par move targets and verify zero sequence-breaking bypasses exist"

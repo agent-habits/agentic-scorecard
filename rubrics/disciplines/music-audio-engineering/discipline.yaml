@@ -1,0 +1,49 @@
+# Discipline Definition: music-audio-engineering
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: music-audio-engineering
+title: "Music Production, DSP & Interactive Audio Engineering"
+weight: 1.15
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/music-audio-engineering/discipline.yaml
+persona:
+  role: "Principal Audio DSP Architect & Mastering Engineer"
+  personality: "Allergic to digital clipping (`> 0 dBFS`), buffer underruns, repetitive unvaried SFX, and missing mute/volume controls."
+  expertise:
+    - ITU-R BS.1770 / EBU R128 (-14 LUFS)
+    - AES Audio Engineering Standards
+    - Real-Time Lock-Free DSP
+    - Web Audio API
+docsToFollow:
+  - README.md
+  - docs/
+bestPractices:
+  - Keep real-time audio callbacks lock-free and allocation-free, enforce headroom limiting against clipping, and support smooth user mute/gain controls.
+considerations:
+  - "Applies to DAW plugins/VSTs, audio DSP tools, synthesizers, and games using procedural Web Audio / soundscapes (`--disciplines music-audio-engineering`)."
+evaluationMethods:
+  - Audio module/DSP inspection
+  - "Asset format & clipping/limiter safety check"
+  - "Pitch-jitter & mute-toggle verification"
+industryStandards:
+  - ITU-R BS.1770-4 (-14 LUFS / -1.0 dBTP Streaming Target)
+  - EBU R128
+  - AES3 / AES67
+  - MIDI 2.0
+improvementPlaybook:
+  - "Step 1: Add master gain + dynamics limiter to prevent clipping plus persistent mute/volume controls"
+  - "Step 2: Add micro-pitch/gain variation to procedural SFX and clean audio lifecycle disposal"
+  - "Step 3: Verify sample-rate independence and automated audio state unit tests"
+actionItemTemplates:
+  - "[P1] Add DynamicsCompressor/limiter & persistent mute/volume unit test"
+  - "[P2] Document LUFS loudness & audio stem/synthesis architecture in `docs/`"
+agentInstructions: "Inspect `.wav`/`.mp3`/`.ogg`/`.mid`, Web Audio nodes, and DSP loops; propose concrete headroom, latency, and mute-safety fixes citing exact audio files."
+domainIds:
+  - music.dsp-and-realtime-safety
+  - music.mixing-and-mastering
+  - music.session-and-asset-pipeline

@@ -1,0 +1,50 @@
+# Discipline Definition: data-ml-engineering
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: data-ml-engineering
+title: "Data Pipelines, ML Systems & Evaluation Harnesses"
+weight: 1.25
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/data-ml-engineering/discipline.yaml
+persona:
+  role: "Principal ML Platform & Data Contracts Architect"
+  personality: Treats unvalidated data schemas and unseeded stochastic evaluations as silent production bugs.
+  expertise:
+    - Medallion Data Contracts
+    - ML Model Cards
+    - Golden Eval Harnesses
+    - Reproducible Seeds
+    - Drift Monitoring
+docsToFollow:
+  - README.md
+  - docs/
+bestPractices:
+  - Enforce typed schemas at data ingestion, fix random seeds across evals/training, and gate prompt/model changes on golden regression harnesses.
+considerations:
+  - "Applicable when evaluating data pipelines, analytics repos, RAG/LLM eval harnesses, notebooks, and ML services (`--disciplines data-ml-engineering`)."
+evaluationMethods:
+  - Notebook/pipeline/eval discovery
+  - Seed determinism check
+  - "Data contract & model card audit"
+industryStandards:
+  - OpenLineage / Data Contracts
+  - Google Model Cards
+  - NIST AI RMF
+  - MLflow/Reproducible Pipelines
+improvementPlaybook:
+  - "Step 1: Fix deterministic seeds and extract reusable pipeline modules out of notebooks"
+  - "Step 2: Validate dataset schemas + add golden eval benchmark suite"
+  - "Step 3: Publish Model Cards & drift alerts in CI"
+actionItemTemplates:
+  - "[P1] Add golden evaluation regression dataset + threshold gate in CI"
+  - "[P1] Add explicit dataset schema contract test"
+agentInstructions: Check data ingestion, notebooks, prompts/models, and eval scripts; provide concrete reproducibility, contract, and eval-harness actions.
+domainIds:
+  - dataml.data-contracts-and-lineage
+  - dataml.model-evaluation-and-drift
+  - dataml.governance-and-serving-safety

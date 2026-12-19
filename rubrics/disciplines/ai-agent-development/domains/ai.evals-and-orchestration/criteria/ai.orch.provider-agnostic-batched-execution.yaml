@@ -1,0 +1,51 @@
+# Criterion Definition: ai.orch.provider-agnostic-batched-execution
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: ai.orch.provider-agnostic-batched-execution
+title: "Provider-Agnostic Batch Orchestration & Unified Live Reporting"
+weight: 0.95
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ai-batch-orchestrator"
+origin: core
+sourceDoc: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.provider-agnostic-batched-execution.yaml
+component: llm-orchestrator
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies uniform envelopes for `ollama-local`, `openai-compatible`, `anthropic`, and `gemini` plus `plan_llm_context_batches`."
+  comprehensive: "Audits live batched pipeline execution (`--llm-live --write-report`), static + live hybrid score blending, per-batch latency telemetry, and unified report generation (`LIVE_OLLAMA_SCORING_REPORT.md`)."
+persona:
+  role: Model Orchestration Engineer
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Multi-Provider Request Envelopes
+    - Batched Context Feeding
+    - Live Hybrid Pipelines
+docsToFollow:
+  - src/python/agentic_scorecard/orchestrator.py
+  - src/python/agentic_scorecard/live_pipeline.py
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+bestPractices:
+  - Treat LLM prompting as structured orchestration over directory/file batches with local/remote provider neutrality.
+considerations:
+  - "Secrets must stay in git-ignored `.env`, never hardcoded."
+evaluationMethods:
+  - "Check `orchestrator.py`, `live_pipeline.py`, and provider envelope tests."
+slotAnchors:
+  msp: Single hardcoded OpenAI client script with fixed API endpoint.
+  benchmark: "Provider-agnostic request builder across 4 ecosystems plus directory batch planner and `.env` secrets."
+  aaa: Production-resilient multi-provider orchestrator with full-repo batch streaming, retries/backoff, hybrid score blending, and golden latency benchmarks.
+  low: Calling one cloud vendor API on raw file paths without code context or batching.
+  high: "`live_pipeline.py` running `batch-46`/`batch-55`/`batch-70` through local Ollama and blending into `LIVE_OLLAMA_SCORING_REPORT.md`."
+industryStandards:
+  - OpenAI-Compatible Inference Envelopes
+  - Provider-Neutral LLM Transport Adapters
+  - Reproducible Context Batching
+improvementPlaybook:
+  - "Step 1: Isolate provider URL/header quirks inside thin HTTP transport adapters"
+  - "Step 2: Group repo files into budgeted batches so local 7B-14B models stay accurate"
+  - "Step 3: Record model ID, token/char volume, and wall latency per batch in provenance logs"

@@ -1,0 +1,49 @@
+# Criterion Definition: prod.habits.self-scoring-dogfooding
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: prod.habits.self-scoring-dogfooding
+title: Continuous Honest Self-Scoring Dogfooding Gate
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: true
+minRequiredScore: 8.0
+evidenceSource: internal-repo
+probeId: "probe:self-dogfooding"
+origin: core
+sourceDoc: rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.self-scoring-dogfooding.yaml
+component: self-scoring-dogfooding
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies self-score registers/reports are generated and enforced by automated unit tests (`self-scoring-gate.test.mjs`)."
+  comprehensive: "Verifies automated self-scoring across Python and Node suites at honest non-inflated MVP gates (`>= 7.50`), HTML dashboards, and live Ollama evaluation reports."
+persona:
+  role: "Meta-Governance & Dogfooding Auditor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Self-Referential Verification
+    - Anti-Inflation CI Quality Gates
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md
+bestPractices:
+  - "Grade the repository against its own comprehensive rubric and enforce honest calibrated CI gates (>= 7.50 MVP, >= 9.00 S-Tier)."
+considerations:
+  - Ensures the framework eats its own cooking honestly without score inflation.
+evaluationMethods:
+  - Check RUBRIC_CORPUS_AND_TIER_AUDIT.md, .repo-scoring/reports/self-score.report.json, and self-scoring gate tests.
+slotAnchors:
+  msp: Repository can be scored manually using its CLI.
+  benchmark: Self-score report is committed and gated in automated unit tests and PR CI.
+  aaa: Automated self-scoring generates registers, JSON reports, plan locks, history ledgers, HTML dashboards, and live LLM reports without score inflation.
+  low: A scoring framework that has never been run on its own codebase, or inflates itself to 10/10 unconditionally.
+  high: "`tests/unit/self-scoring-gate.test.mjs` and Python CI enforcing honest `[7.50, 9.00)` MVP calibration."
+industryStandards:
+  - Eating Your Own Dogfood (Continuous Self-Evaluation)
+  - "Goodhart's Law Anti-Inflation Calibration"
+  - Calibrated Maturity Benchmarking
+improvementPlaybook:
+  - "Step 1: Run the framework against its own repository on every PR"
+  - "Step 2: Pin calibrated strictness bounds in tests to detect score inflation"
+  - "Step 3: Require concrete evidence improvements before bumping minimum thresholds"

@@ -1,0 +1,49 @@
+# Domain Definition: music.session-and-asset-pipeline
+# Groups related categories and criteriaIds under this discipline.
+
+id: music.session-and-asset-pipeline
+title: "Session Reproducibility & Rights Hygiene"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/music-audio-engineering/domains/music.session-and-asset-pipeline/domain.yaml
+persona:
+  role: Audio Producer Lead
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Session Reproducibility & Rights Hygiene"
+    - Governance Verification
+docsToFollow:
+  - LICENSE
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Maintain verifiable standards across session reproducibility & rights hygiene."
+considerations:
+  - Balance depth and maintainability inside music.session-and-asset-pipeline.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: music.prod.pipeline
+    title: "Session Reproducibility & Rights Hygiene"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Audio Producer Lead
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Session Reproducibility & Rights Hygiene"
+    docsToFollow:
+      - LICENSE
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Verify every criterion in session reproducibility & rights hygiene."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - music.prod.stem-organization-and-reproducibility
+      - music.prod.sample-licensing-and-metadata-tags

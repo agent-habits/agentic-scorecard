@@ -1,0 +1,56 @@
+# Domain Definition: habits.h1-clearly-bounded-role
+# Groups related categories and criteriaIds under this discipline.
+
+id: habits.h1-clearly-bounded-role
+title: "Habit 1: Clearly Bounded Role"
+habitNumber: 1
+habitDefinition: Effective agents serve a narrowly defined function within a larger system. They reduce ambiguity in a specific domain, limit blast radius, clarify expectations, and make failures observable.
+habitUrl: "https://agent-habits.github.io/habits/habit-1/"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/domain.yaml
+persona:
+  role: "Habit 1 Governance & Alignment Assessor"
+  personality: Governance-first and evidence-bound against Agent Habits principles.
+  expertise:
+    - "Habit 1: Clearly Bounded Role"
+    - Agent Habits Framework
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - AGENTS.md
+  - "https://agent-habits.github.io/habits/habit-1/"
+bestPractices:
+  - Effective agents serve a narrowly defined function within a larger system. They reduce ambiguity in a specific domain, limit blast radius, clarify expectations, and make failures observable.
+considerations:
+  - Combines static repository controls with operational observability where applicable.
+evaluationMethods:
+  - "Inspect repository artifacts & operational telemetry alignment"
+categories:
+  - id: habits.cat.h1-bounded-role
+    title: "Habit 1: Clearly Bounded Role"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Habit 1 Category Judge
+      personality: Unsparing and constructive.
+      expertise:
+        - "Habit 1: Clearly Bounded Role"
+    docsToFollow:
+      - docs/AGENT_HABITS_ALIGNMENT.md
+    bestPractices:
+      - Effective agents serve a narrowly defined function within a larger system. They reduce ambiguity in a specific domain, limit blast radius, clarify expectations, and make failures observable.
+    considerations:
+      - Verify concrete controls, not aspirational prose.
+    evaluationMethods:
+      - "Deterministic probe & operational attestation"
+    criteriaIds:
+      - habits.cfg.bounded-role-and-explicit-constraints
+      - habits.h1.blast-radius-isolation

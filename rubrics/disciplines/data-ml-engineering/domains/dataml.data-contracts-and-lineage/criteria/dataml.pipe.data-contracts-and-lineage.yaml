@@ -1,0 +1,52 @@
+# Criterion Definition: dataml.pipe.data-contracts-and-lineage
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: dataml.pipe.data-contracts-and-lineage
+title: "Dataset Schema Validation, Idempotency & Pipeline Modularity"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.5
+evidenceSource: internal-repo
+probeId: "probe:industry.dataml.pipe"
+origin: extended
+sourceDoc: rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/criteria/dataml.pipe.data-contracts-and-lineage.yaml
+tierEvaluation:
+  lite: Verifies structured data/pipeline directories and clean separation of code vs data files.
+  standard: Verifies schema validation checks and modular Python/SQL transforms outside ad-hoc notebooks.
+  comprehensive: Audits idempotent backfills, data-quality assertions, and lineage/manifest tracking.
+persona:
+  role: Data Pipeline Judge
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Data Contracts
+    - Idempotent ETL
+    - Medallion Architecture
+docsToFollow:
+  - README.md
+bestPractices:
+  - Validate input/output schemas explicitly (Pydantic/Pandera/JSON Schema) and test idempotent reruns.
+considerations:
+  - Prevents corrupted downstream analytics or training datasets.
+evaluationMethods:
+  - "Scan `.sql`/`.py`/`.ipynb`/schema definitions"
+slotAnchors:
+  msp: Data files and transform src/scripts execute cleanly without silent corruption.
+  benchmark: Explicit schema validation + modular tested transform functions.
+  aaa: Strict data contracts, idempotent backfills, lineage metadata, and automated data quality gates in CI.
+  low: 1,500-line undocumented notebook reading mutated CSVs with magic column indexes.
+  high: Modular tested transforms + strict schema contract tests + versioned sample fixtures.
+industryStandards:
+  - dbt Data Contracts
+  - OpenLineage
+  - Great Expectations / Pandera
+improvementPlaybook:
+  - 1) Separate raw data dirs cleanly from authored modules
+  - 2) Validate dataset schemas explicitly before transforms
+  - "3) Refactor notebook logic into tested `.py` modules"
+actionItemTemplates:
+  - "Extract reusable pipeline helpers from notebooks into tested `src/` modules with schema checks"
+agentInstructions: Locate brittle src/scripts or unvalidated data files and provide schema-contract test steps.

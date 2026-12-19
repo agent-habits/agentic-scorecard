@@ -1,0 +1,53 @@
+# Domain Definition: fin.bundle-and-storage-efficiency
+# Groups related categories and criteriaIds under this discipline.
+
+id: fin.bundle-and-storage-efficiency
+title: "Artifact Serialization & Storage Footprint"
+weight: 0.95
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/financial/domains/fin.bundle-and-storage-efficiency/domain.yaml
+persona:
+  role: "Storage & Serialization Efficiency Lead"
+  personality: Allergic to git repository bloat and duplicate megabyte snapshots.
+  expertise:
+    - JSON Serialization Hygiene
+    - Deduplicated History Ledgers
+    - Static Bundle Compression
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md
+bestPractices:
+  - Deduplicate unchanged consecutive snapshots in history ledgers and keep individual reports compact.
+considerations:
+  - "Compiled comprehensive packs (`60+` criteria) must stay cleanly bounded while avoiding git bloat."
+evaluationMethods:
+  - "Measure sizes of `rubrics/`, `reports/`, and `docs/site/`"
+categories:
+  - id: fin.storage.payload-hygiene
+    title: "Compact Serialization & History Deduplication"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: "Payload & Storage Auditor"
+      personality: Checks byte budgets across presets, reports, and HTML dashboards.
+      expertise:
+        - Compact Payloads
+        - Snapshot Deduplication
+    docsToFollow:
+      - docs/FRAMEWORK_ARCHITECTURE.md
+      - src/python/agentic_scorecard/structural_linter.py
+    bestPractices:
+      - "Enforce per-directory byte-size limits in structural linters (`structural_linter.py`)."
+    considerations:
+      - Track both source module sizes and generated artifact sizes.
+    evaluationMethods:
+      - "Audit `reports/*` and `rubrics/presets/*` file byte sizes"
+    criteriaIds:
+      - fin.econ.artifact-and-bundle-footprint
+      - fin.econ.binary-asset-and-cache-hygiene

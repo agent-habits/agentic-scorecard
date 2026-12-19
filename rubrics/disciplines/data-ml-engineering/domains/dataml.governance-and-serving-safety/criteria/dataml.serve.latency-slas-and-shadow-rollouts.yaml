@@ -1,0 +1,44 @@
+# Criterion Definition: dataml.serve.latency-slas-and-shadow-rollouts
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: dataml.serve.latency-slas-and-shadow-rollouts
+title: "Serving Latency SLAs & Safe Model Rollouts"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:dataml.serve.latency-slas-and-shadow-rollouts"
+origin: extended
+sourceDoc: rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.serve.latency-slas-and-shadow-rollouts.yaml
+persona:
+  role: MLOps SRE Lead
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - MLOps SRE Lead
+    - MLOps Maturity Model
+docsToFollow:
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+bestPractices:
+  - Versioned models support rollback and latency tracking per batch.
+considerations:
+  - "Verify concrete evidence for serving latency slas & safe model rollouts rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full serving latency slas & safe model rollouts with strict evidence verification."
+slotAnchors:
+  msp: Inference calls bound timeouts and batch sizes safely.
+  benchmark: Versioned models support rollback and latency tracking per batch.
+  aaa: Shadow/canary model rollouts verify quality before full cutover.
+  low: Unbenchmarked model swaps break latency SLAs without rollback.
+  high: Bounded batched execution with versioned fallback and observability.
+industryStandards:
+  - MLOps Maturity Model
+  - Progressive Model Delivery
+improvementPlaybook:
+  - "Step 1: Establish measurable baseline checks for serving latency slas & safe model rollouts"
+  - "Step 2: Automate verification aligned with MLOps Maturity Model inside CI"

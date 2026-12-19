@@ -1,0 +1,47 @@
+# Domain Definition: mobile.performance-and-battery
+# Groups related categories and criteriaIds under this discipline.
+
+id: mobile.performance-and-battery
+title: "Performance, Memory & Battery Budgets"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/mobile-client-apps/domains/mobile.performance-and-battery/domain.yaml
+persona:
+  role: Mobile Performance Engineer
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Performance, Memory & Battery Budgets"
+    - Governance Verification
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - "Maintain verifiable standards across performance, memory & battery budgets."
+considerations:
+  - Balance depth and maintainability inside mobile.performance-and-battery.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: mobile.perf.budgets
+    title: "Performance, Memory & Battery Budgets"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Mobile Performance Engineer
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Performance, Memory & Battery Budgets"
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - "Verify every criterion in performance, memory & battery budgets."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - mobile.perf.core-web-vitals-and-memory
+      - mobile.perf.battery-and-cold-start-budget

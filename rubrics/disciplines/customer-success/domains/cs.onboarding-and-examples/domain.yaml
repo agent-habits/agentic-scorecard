@@ -1,0 +1,57 @@
+# Domain Definition: cs.onboarding-and-examples
+# Groups related categories and criteriaIds under this discipline.
+
+id: cs.onboarding-and-examples
+title: "Reference Examples, Pioneer Case Studies & Quickstart"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/domain.yaml
+persona:
+  role: "Developer Onboarding & Examples Lead"
+  personality: Believes concrete working examples teach 10x faster than abstract theory.
+  expertise:
+    - Starter Kits
+    - Real-World Case Studies
+    - Documentation Clarity
+docsToFollow:
+  - README.md
+  - examples/README.md
+bestPractices:
+  - Provide examples for lightweight projects, interactive/game apps, full governance, and custom rubric extensions.
+considerations:
+  - "Ground examples in `reference repositories`, `reference repositories`, and `reference repositories` patterns."
+evaluationMethods:
+  - Verify examples/ directory and README.md quickstart
+categories:
+  - id: cs.examples.reference-packs
+    title: "Multi-Archetype Reference Examples & Community Channels"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Onboarding Experience Judge
+      personality: Tests whether a new user can understand, run, and extend the framework in under 60 seconds.
+      expertise:
+        - Time-to-First-Value
+        - Example-Driven Documentation
+        - Community Templates
+    docsToFollow:
+      - README.md
+      - examples/README.md
+      - CONTRIBUTING.md
+    bestPractices:
+      - Include ready-to-inspect examples across project sizes paired with clear GitHub community templates.
+    considerations:
+      - Every example config and custom rubric doc must be valid and documented.
+    evaluationMethods:
+      - "Inspect README.md, examples/**, CONTRIBUTING.md, LICENSE, and .github/"
+    criteriaIds:
+      - cs.examples.pioneer-case-studies
+      - cs.examples.community-and-ci-templates

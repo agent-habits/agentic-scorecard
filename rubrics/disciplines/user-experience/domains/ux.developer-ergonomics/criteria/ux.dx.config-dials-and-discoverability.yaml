@@ -1,0 +1,51 @@
+# Criterion Definition: ux.dx.config-dials-and-discoverability
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: ux.dx.config-dials-and-discoverability
+title: "Configuration Dials Documentation & Opinionated Defaults"
+weight: 0.9
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ux-config-dials"
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.config-dials-and-discoverability.yaml
+component: configuration-dials
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies `docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md` documents defaults, weights, batch budgets, and `.env` toggles."
+  comprehensive: "Audits alignment between documented dials (`DEFAULT_ORCHESTRATION_KNOBS`, `agentic-scorecard.config.json`, `.env.example`) and actual CLI/runtime parameters."
+persona:
+  role: "Developer Dials & Defaults Critic"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Sensible Defaults
+    - Progressive Configuration
+    - Orchestration Knobs
+docsToFollow:
+  - docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md
+  - src/python/agentic_scorecard/orchestrator.py
+  - .env.example
+bestPractices:
+  - Expose opinionated zero-config defaults while documenting every dial, weight, threshold, and batch parameter for power users.
+considerations:
+  - Keeps simple runs effortless and complex LLM orchestrations transparent.
+evaluationMethods:
+  - "Check presence and parameter coverage of `CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md`."
+slotAnchors:
+  msp: Basic environment variables or flags are mentioned in README.
+  benchmark: Dedicated dials guide explains defaults, weights, provider settings, and context batch limits.
+  aaa: "Complete dials guide synchronized automatically against `DEFAULT_ORCHESTRATION_KNOBS`, `agentic-scorecard.config.json`, and JSON Schema descriptions."
+  low: Undocumented magic timeouts, weights, and env vars scattered across 15 files.
+  high: "`docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md` paired with `.env.example` and annotated `agentic-scorecard.config.json`."
+industryStandards:
+  - Twelve-Factor App Config
+  - Progressive Configuration Disclosure
+  - Documented Opinionated Defaults
+improvementPlaybook:
+  - "Step 1: Ensure every scoring feature works sensibly with zero config flags"
+  - "Step 2: Document every dial (`strictness`, `horizon`, `maxBatchChars`, weights) with safe defaults"
+  - "Step 3: Cross-link config schemas directly from CLI errors and src/portal UI tooltips"

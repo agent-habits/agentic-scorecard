@@ -1,0 +1,54 @@
+# Domain Definition: eng.performance-and-concurrency
+# Groups related categories and criteriaIds under this discipline.
+
+id: eng.performance-and-concurrency
+title: "Complexity, Latency & Memory Discipline"
+weight: 0.85
+tiers:
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.performance-and-concurrency/domain.yaml
+persona:
+  role: "Principal Performance & Systems Efficiency Engineer"
+  personality: Numbers-driven, measuring algorithmic complexity, millisecond latency, and memory headroom.
+  expertise:
+    - Time Complexity Budgets
+    - Bounded Payloads
+    - "Streaming & Batching"
+docsToFollow:
+  - docs/SRE_OBSERVABILITY_AND_COVERAGE.md
+  - src/python/agentic_scorecard/sre_observability.py
+bestPractices:
+  - Keep full static repo scans under 500 ms and memory payloads bounded without quadratic file re-reads.
+  - Budget LLM prompts explicitly.
+considerations:
+  - Performance guarantees keep CLI checks sub-second in git pre-commit and PR workflows.
+evaluationMethods:
+  - Latency profiling via SRE observability telemetry
+  - "Static payload & loop inspection"
+categories:
+  - id: eng.perf.latency-and-memory
+    title: "Algorithmic Complexity, Latency & Bounded State"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: core
+    persona:
+      role: "Latency & Memory Budget Judge"
+      personality: Intolerant of unmeasured $O(n^2)$ directory scans or unbounded memory growth.
+      expertise:
+        - Latency Budgets
+        - Single-Pass Traversals
+        - Deterministic State
+    docsToFollow:
+      - src/python/agentic_scorecard/sre_observability.py
+      - src/python/agentic_scorecard/orchestrator.py
+    bestPractices:
+      - Measure every pipeline phase in milliseconds and enforce hard character/file caps per LLM batch.
+    considerations:
+      - Ensures scaling cleanly from 50-file MVPs to 5,000-file monorepos.
+    evaluationMethods:
+      - Inspect SRE phase timings and batch planner bounds
+    criteriaIds:
+      - eng.perf.complexity-and-latency-budgets
+      - eng.perf.deterministic-state-and-memory

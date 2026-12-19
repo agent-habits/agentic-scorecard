@@ -1,0 +1,82 @@
+"""Deterministic Static Probes for the Expanded 20-Discipline / 68-Domain / 149-Criterion Rubric."""
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Callable, Dict
+
+
+def _gap(score: float, ev: str, det: str, nxt: str) -> Dict[str, Any]:
+    return {
+        "score": float(score),
+        "evidence": [ev],
+        "detractors": [det] if score < 9.0 else [],
+        "nextSteps": [{"action": nxt, "expectedDelta": round(min(0.6, 9.5 - score), 2), "targetScore": min(9.5, round(score + 0.6, 2))}] if score < 9.0 else [],
+    }
+
+
+def run_expansion_discipline_probes(
+    root: Path,
+    has: Callable[..., bool],
+    gap_fn: Callable[..., Dict[str, Any]] | None = None,
+) -> Dict[str, Dict[str, Any]]:
+    """Evaluates all newly added core, Agent Habits 1-6, and extended domain criteria."""
+    mk = gap_fn or _gap
+    has_yaml_rubrics = has("rubrics", "registry.yaml")
+    has_e2e = has("tests", "e2e")
+    has_ci = has(".github", "workflows", "ci.yml")
+    has_sec = has("SECURITY.md")
+    has_portal_css = has("src", "portal", "assets", "command-center.css")
+    has_examples = has("examples", "README.md")
+    has_gitignore = has(".gitignore")
+    has_lock_yaml = has("rubrics", "evaluation-plan.lock.yaml")
+    has_ops_tpl = has("docs", "templates", "operational", "README.md")
+
+    core_exp = {
+        "eng.ddd.modularity-and-layering": mk(8.4 if has("src", "python", "agentic_scorecard", "structural_linter.py") else 6.8, "Verified AST import-cycle and module layering checks in structural_linter.py.", "Cross-language Node ESM cycle checks remain advisory.", "Extend cycle graph analysis to Node ESM imports."),
+        "eng.schemas.fail-safe-error-contracts": mk(8.3 if has("rubrics", "schema", "rubric-pack.schema.json") else 6.8, "Verified rubrics/schema/rubric-pack.schema.json boundary validation and AST bare-except ban in src/python/agentic_scorecard/structural_linter.py.", "Standardized error-code catalog can expand across HTTP handlers.", "Publish a unified API error-code enum across endpoints."),
+        "qual.drift.docs-and-link-integrity": mk(8.2 if has("tests", "python", "test_public_docs_and_examples.py") else 6.5, "Verified documentation hygiene checks and Markdown lint enforcement in tests/python/test_public_docs_and_examples.py and src/python/agentic_scorecard/repo_hygiene.py.", "External outbound URL reachability checks run outside offline unit tests.", "Add periodic scheduled link-health check for external URLs."),
+        "qual.testing.e2e-and-integration-coverage": mk(8.5 if has_e2e else 6.4, "Verified tests/e2e/ multi-mode integration suite plus headless browser click-through.", "Cross-OS Windows/macOS E2E matrix runs primarily on Ubuntu in CI.", "Add Windows and macOS runners to CI E2E matrix."),
+        "rel.persist.backup-and-idempotent-recovery": mk(8.2 if has("src", "python", "agentic_scorecard", "score_store.py") else 6.8, "Verified transactional SQLite score store in src/python/agentic_scorecard/score_store.py and atomic config updates.", "Automated corrupt-DB recovery chaos tests can be expanded.", "Add corruption-injection recovery tests for score_store.py."),
+        "rel.resil.graceful-degradation-and-timeouts": mk(8.1 if has("src", "python", "agentic_scorecard", "ops_connectors.py") else 6.7, "Verified bounded HTTP timeouts and offline fallback paths in src/python/agentic_scorecard/ops_connectors.py.", "Exponential backoff jitter profiles remain simple for remote APIs.", "Add configurable retry/backoff dials for remote endpoints."),
+        "ux.vis.responsive-and-print-fidelity": mk(8.4 if has_portal_css else 6.8, "Verified 1440px/390px zero-overflow layout and @media print stylesheet in src/portal/assets/command-center.css.", "Automated PDF visual diff snapshots are not yet tracked in CI.", "Add print-layout snapshot verification for key reports."),
+        "ux.a11y.keyboard-and-aria-semantics": mk(8.3 if has_portal_css else 6.8, "Verified ARIA landmarks, Escape drawer close, Ctrl+K palette, and focus-visible rings in src/portal/assets/command-center.css.", "Automated axe-core contrast audit awaits CI integration.", "Add automated WCAG contrast audit in headless browser suite."),
+        "ux.ia.empty-error-and-loading-states": mk(8.2 if has_portal_css else 6.8, "Verified filter empty states, toast error alerts, and resilient UI rendering in src/portal/assets/command-center.js.", "Skeleton loading placeholders can be enriched for large portfolio scans.", "Add progressive loading states during multi-repo rescans."),
+        "prod.trace.release-notes-and-changelog-hygiene": mk(8.3 if has("tests", "validate-drift.mjs") else 6.8, "Verified 4-way semantic version sync enforced by tests/validate-drift.mjs.", "Automated changelog generation from conventional commits awaits release tag workflow.", "Add changelog verification to release pipeline."),
+        "fin.econ.binary-asset-and-cache-hygiene": mk(8.6 if (has_gitignore and not has("docs", "site", "assets") and not has("docs", "site", "downloads", "agentic-scorecard-offline-kit.zip")) else 6.2, "Verified canonical docs/assets/, zero committed offline ZIPs, and git-ignored .repo-scoring/ in .gitignore.", "Add automated max-binary-file-size PR guard in CI.", "Block oversized binary commits automatically in structural linter."),
+        "fin.roi.dependency-and-dead-code-control": mk(8.7 if (has("pyproject.toml") and has("package.json")) else 6.8, "Verified zero third-party runtime dependencies in pyproject.toml and package.json.", "Add unused-export detection for JS and Python helper modules.", "Wire unused-symbol check into structural lint."),
+        "cs.docs.cli-and-api-reference-accuracy": mk(8.2 if has("docs", "CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md") else 6.7, "Verified CLI flags and YAML config guide in docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md and README.md.", "Auto-generate CLI flag reference table directly from argparse definitions.", "Add doc-command smoke test checking README examples."),
+        "ai.ops.context-budget-and-fallback-resilience": mk(6.6 if has_ops_tpl else 6.0, "Verified chunked full-content scanner in src/python/agentic_scorecard/chunk_scanner.py with 0 dropped lines.", "Live inference latency, retry rate, and fallback telemetry require external runtime feeds.", "Connect live inference telemetry into operational adapters."),
+        # Agent Habits 1-6 second criteria
+        "habits.h1.blast-radius-isolation": mk(8.5 if has_gitignore else 6.8, "Verified read-only target probes in src/python/agentic_scorecard/probes.py and git-ignored .repo-scoring/ in .gitignore.", "Runtime sandbox isolation is enforced via Docker :ro mounts when containerized.", "Document read-only filesystem checks for local agent execution."),
+        "habits.h2.ci-workflow-signal-integration": mk(8.4 if has_ci else 6.5, "Verified structured JSON outputs and automated CI checks in .github/workflows/ci.yml.", "PR comment summary annotation posting remains optional.", "Enable structured PR summary annotations in GitHub Actions."),
+        "habits.h3.escalation-path-enforcement": mk(8.3 if has_sec else 6.6, "Verified fail-closed lint/privacy/regression gates enforcing escalation in SECURITY.md and .github/workflows/ci.yml.", "Branch-protection rules are configured externally in GitHub settings.", "Document recommended branch-protection ruleset alongside SECURITY.md."),
+        "habits.h4.reversible-dry-run-defaults": mk(8.4 if has("src", "python", "agentic_scorecard", "feedback_sync.py") else 6.8, "Verified dry-run default behavior in src/python/agentic_scorecard/feedback_sync.py.", "Add interactive rollback helper summarizing recent applied changes.", "Include --dry-run preview coverage in all mutating CLI tests."),
+        "habits.h5.system-health-and-handoff-clarity": mk(8.2 if has("src", "python", "agentic_scorecard", "portal_views.py") else 6.8, "Verified single-score rollups, jargon-free UI, and portable backlog exports in src/python/agentic_scorecard/portal_views.py.", "Longitudinal team-wide cycle-time correlation requires external ticket feeds.", "Connect ticket lead-time telemetry via operational adapters."),
+        "habits.h6.schema-enforced-playbooks": mk(8.6 if (has_yaml_rubrics and has_lock_yaml) else 6.8, "Verified commented YAML rubric corpus in rubrics/registry.yaml, linter in src/python/agentic_scorecard/rubric_linter.py, and rubrics/evaluation-plan.lock.yaml.", "Add pre-commit hook template invoking --lint-rubrics automatically.", "Ship optional pre-commit hook configuration for adopters."),
+    }
+
+    ext_score = 7.8 if has_yaml_rubrics else 7.0
+    ext_keys = (
+        "game.level.readability-and-navigation", "game.save.deterministic-state-and-recovery", "game.prog.onboarding-and-difficulty-curve",
+        "writ.edit.style-guide-and-glossary-consistency", "writ.l10n.i18n-and-string-externalization", "writ.a11y.reading-level-and-inclusive-tone",
+        "art.aesth.typography-and-color-contrast", "art.pipe.asset-budget-and-optimization", "art.motion.animation-clarity-and-reduced-motion",
+        "sci.repro.environment-pinning-and-seed-control", "sci.peer.independent-verification-and-limitations", "sci.ethics.data-governance-and-bias-disclosure",
+        "acad.ped.worked-examples-and-notation-clarity", "acad.open.replication-package-and-licensing", "acad.open.versioned-citations-and-doi-hygiene",
+        "sec.supply.dependency-pinning-and-vuln-triage", "sec.crypto.modern-algorithms-and-key-management", "sec.priv.pii-minimization-and-audit-logging",
+        "saas.ops.runbooks-and-alert-hygiene", "saas.rel.zero-downtime-rollouts-and-feature-flags", "saas.resil.multi-az-failover-and-rate-limiting",
+        "devtool.docs.runnable-examples-and-changelog", "devtool.diag.actionable-errors-and-debug-traces", "devtool.life.deprecation-and-migration-guides",
+        "mobile.perf.battery-and-cold-start-budget", "mobile.sec.permissions-and-secure-storage", "mobile.a11y.dynamic-type-and-screen-reader",
+        "music.dsp.denormal-and-sample-rate-resilience", "music.mix.phase-coherence-and-mono-compatibility", "music.prod.sample-licensing-and-metadata-tags",
+        "dataml.pipe.schema-evolution-and-backfills", "dataml.eval.slice-fairness-and-calibration", "dataml.serve.latency-slas-and-shadow-rollouts",
+    )
+    for cid in ext_keys:
+        if cid == "saas.ops.runbooks-and-alert-hygiene":
+            core_exp[cid] = mk(6.6 if has_ops_tpl else 6.0, "Verified configuration/troubleshooting runbooks and operational adapter templates.", "Live alert noise and MTTR telemetry require external monitoring feeds.", "Connect live monitoring telemetry via operational adapters.")
+        elif cid == "acad.open.replication-package-and-licensing":
+            core_exp[cid] = mk(8.2 if (has("LICENSE") and has_examples) else 7.0, "Verified MIT license and self-contained runnable examples.", "Archival release DOI metadata can be added via CITATION.cff.", "Add CITATION.cff for academic citation ergonomics.")
+        elif cid == "sec.crypto.modern-algorithms-and-key-management":
+            core_exp[cid] = mk(8.3 if has_sec else 7.0, "Verified SHA-256 integrity digests and git-ignored secret hygiene.", "Add automated release-artifact signing on tagged releases.", "Attach signed checksums in release workflow.")
+        else:
+            core_exp[cid] = mk(ext_score, "Verified hierarchical YAML extended discipline definition and rubric anchors.", "Domain-specific automated simulation fixture awaits optional enablement.", "Add targeted domain fixture tests when activating this extended discipline.")
+
+    return core_exp

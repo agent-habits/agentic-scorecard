@@ -1,0 +1,60 @@
+# Domain Definition: rel.security-and-constraints
+# Groups related categories and criteriaIds under this discipline.
+
+id: rel.security-and-constraints
+title: "Security Hygiene, Permission Boundaries & Safe Execution"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/reliability/domains/rel.security-and-constraints/domain.yaml
+persona:
+  role: "Agent Security & Permission Boundary Auditor"
+  personality: Vigilant against credential leaks, unsafe shell eval, supply-chain blind spots, and unbounded file mutations.
+  expertise:
+    - Habit 3 Explicit Constraints
+    - Secret Hygiene
+    - Read-Only Auditing
+    - AST Security Rules
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - AGENTS.md
+  - .env.example
+bestPractices:
+  - Probes must be strictly read-only on target repositories.
+  - "Never commit secrets or `.env` files."
+  - "Forbid `eval()`/`exec()` and bare `except:`."
+considerations:
+  - "Security discipline is mandatory even in `lite` tier via a Gatekeeper criterion."
+evaluationMethods:
+  - Static AST scan for unsafe primitives, secret hygiene, and .gitignore checks
+categories:
+  - id: rel.sec.safe-probes
+    title: "Read-Only Probe Safety, Secret Hygiene & Supply-Chain Scanning"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Security Boundary Inspector
+      personality: Strict enforcer of least privilege, secret protection, and safe static analysis.
+      expertise:
+        - Static Code Safety
+        - "Gitignore & Secret Protection"
+        - AST Forbidden-Call Checks
+    docsToFollow:
+      - docs/AGENT_HABITS_ALIGNMENT.md
+      - src/python/agentic_scorecard/structural_linter.py
+    bestPractices:
+      - "Never execute untrusted target repo src/scripts or invoke `eval`/`exec`; reject hardcoded API keys in configs."
+    considerations:
+      - "Ensure `.gitignore` protects `.env` and temporary/sensitive artifacts across both Python and Node."
+    evaluationMethods:
+      - Inspect AST linter rules, .gitignore, .env.example, and validator negative tests
+    criteriaIds:
+      - rel.sec.boundary-and-secret-hygiene
+      - rel.sec.supply-chain-and-secret-scanning

@@ -1,0 +1,47 @@
+# Domain Definition: dataml.model-evaluation-and-drift
+# Groups related categories and criteriaIds under this discipline.
+
+id: dataml.model-evaluation-and-drift
+title: "Model Evaluation & Calibration Drift"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/domain.yaml
+persona:
+  role: ML Evaluation Lead
+  personality: Evidence-driven, anti-inflationary, and rigorous.
+  expertise:
+    - "Model Evaluation & Calibration Drift"
+    - Governance Verification
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - "Maintain verifiable standards across model evaluation & calibration drift."
+considerations:
+  - Balance depth and maintainability inside dataml.model-evaluation-and-drift.
+evaluationMethods:
+  - Deterministic probes and structured review.
+categories:
+  - id: dataml.eval.harness
+    title: "Model Evaluation & Calibration Drift"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: ML Evaluation Lead
+      personality: Concise and evidence-focused.
+      expertise:
+        - "Model Evaluation & Calibration Drift"
+    docsToFollow:
+      - docs/FRAMEWORK_ARCHITECTURE.md
+    bestPractices:
+      - "Verify every criterion in model evaluation & calibration drift."
+    considerations:
+      - Avoid redundant checks across sibling categories.
+    evaluationMethods:
+      - Automated probe check
+    criteriaIds:
+      - dataml.eval.golden-eval-harness-and-drift
+      - dataml.eval.slice-fairness-and-calibration

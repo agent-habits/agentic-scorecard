@@ -1,0 +1,51 @@
+# Criterion Definition: fin.econ.lightweight-profile-availability
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: fin.econ.lightweight-profile-availability
+title: "Tiered Lightweight (`lite`), Balanced (`standard`) & Enterprise (`comprehensive`) Profiles"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:tiered-profiles"
+origin: core
+sourceDoc: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.lightweight-profile-availability.yaml
+component: tiered-presets
+tierEvaluation:
+  lite: "Verifies compiled `lite.rubric.json` runs at $0 token cost with fast deterministic anchor criteria."
+  standard: "Verifies `lite`, `standard`, and `comprehensive` presets plus `docs/LIGHTWEIGHT_VS_COMPREHENSIVE.md` graduation guidance."
+  comprehensive: Audits 5-gear sliding-scale transitions, single-source Markdown compilation into tier subsets, and CI token-cost budget controls.
+persona:
+  role: Tiered Governance Economist
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Cost-Proportional Governance
+    - Preset Architecture
+    - Sliding Scale Depth
+docsToFollow:
+  - docs/LIGHTWEIGHT_VS_COMPREHENSIVE.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - "Ship single-source compiled `lite`, `standard`, and `comprehensive` presets with clear graduation guidance."
+considerations:
+  - Lite profile must run with $0 token cost and < 500ms latency.
+evaluationMethods:
+  - "Verify presets in `rubrics/presets/` and `docs/LIGHTWEIGHT_VS_COMPREHENSIVE.md`."
+slotAnchors:
+  msp: Single default rubric configuration exists.
+  benchmark: Multiple configurations (lite, standard, full) are compiled cleanly from shared sources.
+  aaa: "Schema-validated single-source presets (`lite`, `standard`, `comprehensive`, `full-catalog`), 5-gear sliding scale, and automated CI cost-budget enforcement."
+  low: Monolithic expensive evaluation that costs $5 of LLM tokens on every trivial commit.
+  high: "`rubrics/presets/lite.rubric.json` running 9 core anchor criteria at $0 cost and < 200ms latency."
+industryStandards:
+  - FinOps Unit Economics
+  - Tiered Quality-Gate Cost Engineering
+  - Zero-Cost Local Baseline Execution
+improvementPlaybook:
+  - "Step 1: Anchor `lite` tier to fast deterministic static probes requiring zero token spend"
+  - "Step 2: Provide progressive `standard` and `comprehensive` expansion packs"
+  - "Step 3: Validate strict cost/latency graduation across all tiers in regression tests"

@@ -1,0 +1,45 @@
+# Criterion Definition: habits.h3.escalation-path-enforcement
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: habits.h3.escalation-path-enforcement
+title: "Habit 3 Escalation Path & Policy Enforcement"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:habits.h3.escalation-path-enforcement"
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.escalation-path-enforcement.yaml
+persona:
+  role: Agent Habits Assessor
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Agent Habits Assessor
+    - Agent Habits Habit 3
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - SECURITY.md
+bestPractices:
+  - Automated gates block merges or exports when privacy/policy invariants fail.
+considerations:
+  - "Verify concrete evidence for habit 3 escalation path & policy enforcement rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full habit 3 escalation path & policy enforcement with strict evidence verification."
+slotAnchors:
+  msp: Written rules specify what actions require human review or approval.
+  benchmark: Automated gates block merges or exports when privacy/policy invariants fail.
+  aaa: Policy-enforced runtime approval queues prevent forbidden mutations structurally.
+  low: Constraints exist only as vague reminders with zero enforcement.
+  high: Fail-closed automated gates blocking secret leaks, regressions, and forbidden edits.
+industryStandards:
+  - Agent Habits Habit 3
+  - Fail-Closed Governance
+improvementPlaybook:
+  - "Step 1: Document forbidden actions and escalation triggers clearly"
+  - "Step 2: Enforce critical constraints via fail-closed CI checks"

@@ -1,0 +1,45 @@
+# Criterion Definition: acad.ped.worked-examples-and-notation-clarity
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: acad.ped.worked-examples-and-notation-clarity
+title: "Worked Examples & Formal Notation Clarity"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:acad.ped.worked-examples-and-notation-clarity"
+origin: extended
+sourceDoc: rubrics/disciplines/academic-scholarship/domains/acad.pedagogical-and-threats/criteria/acad.ped.worked-examples-and-notation-clarity.yaml
+persona:
+  role: Academic Pedagogy Reviewer
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Academic Pedagogy Reviewer
+    - Reproducible Research
+docsToFollow:
+  - examples/README.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Worked end-to-end examples explain inputs, formulas, and expected outputs.
+considerations:
+  - "Verify concrete evidence for worked examples & formal notation clarity rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full worked examples & formal notation clarity with strict evidence verification."
+slotAnchors:
+  msp: Key formulas or concepts include at least one concrete example.
+  benchmark: Worked end-to-end examples explain inputs, formulas, and expected outputs.
+  aaa: Interactive notebooks or executable sample scripts validate every claim.
+  low: Abstract assertions lack worked examples or define symbols inconsistently.
+  high: Runnable example configurations with clear notation and expected outputs.
+industryStandards:
+  - Reproducible Research
+  - Pedagogical Scaffolding
+improvementPlaybook:
+  - "Step 1: Add concise worked examples under examples/"
+  - "Step 2: Verify documented numbers match live tool outputs"

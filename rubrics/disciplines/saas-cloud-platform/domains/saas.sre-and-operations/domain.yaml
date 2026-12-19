@@ -1,0 +1,49 @@
+# Domain Definition: saas.sre-and-operations
+# Groups related categories and criteriaIds under this discipline.
+
+id: saas.sre-and-operations
+title: "Production Telemetry, Error Budgets & SaaS FinOps"
+weight: 1.0
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/saas-cloud-platform/domains/saas.sre-and-operations/domain.yaml
+persona:
+  role: "Principal SaaS SRE & FinOps Lead"
+  personality: Measures reliability via user-visible SLIs and unit economics.
+  expertise:
+    - OpenTelemetry
+    - SLO Error Budgets
+    - Cloud Unit Economics
+docsToFollow:
+  - docs/
+bestPractices:
+  - Emit structured request logs with correlation IDs and monitor p95 latency + token/compute spend.
+considerations:
+  - Bridges code instrumentation with external operational telemetry.
+evaluationMethods:
+  - Logging, metrics, and rate-limiter code audit
+categories:
+  - id: saas.cat.observability-finops
+    title: "Telemetry, Rate Limits & Unit Economics"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: "SRE & FinOps Assessor"
+      personality: Connects instrumentation directly to operational stability and cost caps.
+      expertise:
+        - OpenTelemetry
+        - Circuit Breakers
+    docsToFollow:
+      - docs/templates/operational/observability-and-finops-api.template.json
+    bestPractices:
+      - Add correlation IDs, rate limiting, and spend alerts cleanly.
+    considerations:
+      - Vital for AI-enabled SaaS backends.
+    evaluationMethods:
+      - Inspect structured logging, rate-limit, and telemetry modules
+    criteriaIds:
+      - saas.ops.slo-error-budgets-and-finops
+      - saas.ops.runbooks-and-alert-hygiene

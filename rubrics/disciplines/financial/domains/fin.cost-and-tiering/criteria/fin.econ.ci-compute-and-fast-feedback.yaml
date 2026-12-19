@@ -1,0 +1,48 @@
+# Criterion Definition: fin.econ.ci-compute-and-fast-feedback
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: fin.econ.ci-compute-and-fast-feedback
+title: "CI Workflow Compute Efficiency & Fast Developer Feedback Loops"
+weight: 0.85
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:fin-ci-compute"
+origin: core
+sourceDoc: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.ci-compute-and-fast-feedback.yaml
+component: ci-pipelines
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Inspects `.github/workflows/ci.yml` and `periodic-score.yml` for fail-fast job ordering (lint & unit tests first in < 15s) and avoiding redundant heavy steps."
+persona:
+  role: "CI FinOps & Compute Optimizer"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - CI Pipeline Budgeting
+    - Fail-Fast Job Gating
+docsToFollow:
+  - .github/workflows/ci.yml
+  - .github/workflows/periodic-score.yml
+bestPractices:
+  - "Run lightweight Python structural lint & unit tests as an early gatekeeper job before artifact builds."
+considerations:
+  - Avoids burning CI minutes when basic lint or syntax fails.
+evaluationMethods:
+  - "Inspect `.github/workflows/*.yml` job dependency graph and local test suite execution times."
+slotAnchors:
+  msp: CI runs project tests on pull requests.
+  benchmark: Fail-fast CI gate job runs structural checks cleanly before downstream verification and uploads.
+  aaa: Minimal-minute fail-fast CI DAG with path filtering, caching, and quantified CI compute budget checks.
+  low: Single serial 20-minute CI job compiling docs and uploading artifacts even when a syntax error fails in second 1.
+  high: "Two-stage `.github/workflows/ci.yml` with `pr-structural-and-lint-gate` running before artifact upload."
+industryStandards:
+  - Green Software Foundation CI Carbon Efficiency
+  - Fail-Fast Pipeline Staging
+  - DORA Lead Time Optimization
+improvementPlaybook:
+  - "Step 1: Place sub-second structural lint and unit tests in an initial fail-fast CI job"
+  - "Step 2: Gate heavier artifact builds and multi-OS jobs on fast checks passing"
+  - "Step 3: Measure end-to-end PR workflow runtime and eliminate redundant matrix installs"

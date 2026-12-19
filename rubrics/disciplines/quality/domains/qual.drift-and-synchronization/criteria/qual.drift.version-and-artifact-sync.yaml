@@ -1,0 +1,50 @@
+# Criterion Definition: qual.drift.version-and-artifact-sync
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: qual.drift.version-and-artifact-sync
+title: "4-Way Version Sync, Markdown-to-Preset Parity & Artifact Drift Audit"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: true
+minRequiredScore: 8.0
+evidenceSource: internal-repo
+probeId: "probe:drift-validation"
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.version-and-artifact-sync.yaml
+component: drift-and-static-analyzers
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Verifies 4-way version parity and mandatory preset/report freshness via validate-drift.mjs.
+  comprehensive: Verifies 4-way version parity, Python/Node compiled preset parity against single-source Markdown docs, and plan-lock drift status.
+persona:
+  role: "Drift & Synchronization Auditor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Version Governance
+    - Artifact Integrity
+    - Single-Source Parity
+docsToFollow:
+  - AGENTS.md
+  - tests/validate-drift.mjs
+bestPractices:
+  - Verify pyproject.toml, __init__.py, package.json, and version.mjs stay aligned and validate all preset and report artifacts.
+considerations:
+  - Adapted from reference repositories validate-drift.mjs pattern.
+evaluationMethods:
+  - Check tests/validate-drift.mjs and version alignment.
+slotAnchors:
+  msp: Version is declared cleanly in package manifests.
+  benchmark: Automated script checks 4-way version alignment and required self-score artifacts.
+  aaa: Comprehensive validate-drift.mjs + release-tag verification checking version parity, single-source Markdown preset compilation parity, schemas, and report freshness.
+  low: package.json says 1.0.0 while pyproject.toml, Python engine, and reports say 0.2.0.
+  high: "npm run validate:drift checking 4-way version parity, schema validity, compiled preset parity, and report freshness."
+industryStandards:
+  - GitOps Reproducibility
+  - Semantic Versioning (SemVer 2.0)
+  - Zero-Drift Generated Artifact Governance
+improvementPlaybook:
+  - "Step 1: Unify version metadata reading in shared drift validators"
+  - "Step 2: Recompile tier presets in memory during CI and diff against committed JSON"
+  - "Step 3: Reject PRs with unsynced manifests or stale evaluation plan locks"

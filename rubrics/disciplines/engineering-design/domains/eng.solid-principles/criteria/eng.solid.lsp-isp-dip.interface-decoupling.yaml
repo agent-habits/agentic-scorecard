@@ -1,0 +1,50 @@
+# Criterion Definition: eng.solid.lsp-isp-dip.interface-decoupling
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: eng.solid.lsp-isp-dip.interface-decoupling
+title: "Interface Segregation & Dependency Inversion Across Polyglot Runtimes"
+weight: 0.9
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:interface-decoupling"
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.lsp-isp-dip.interface-decoupling.yaml
+component: polyglot-architecture
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: Audits interface segregation across probes, orchestrators, reporters, and pluggable LLM/storage adapters so high-level policy never imports concrete HTTP transport or terminal I/O details directly.
+persona:
+  role: "Interface & Dependency Inversion Reviewer"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Dependency Inversion
+    - "Narrow Ports & Adapters"
+    - Polyglot Parity
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - src/python/agentic_scorecard/__init__.py
+  - src/node/index.mjs
+bestPractices:
+  - Depend on narrow dicts/schemas between probes, engines, and reporters; isolate HTTP transport in dedicated provider adapter modules.
+considerations:
+  - Avoid coupling core evaluation math to CLI argparse/process.argv or live HTTP clients.
+evaluationMethods:
+  - Inspect import graph across src/python/agentic_scorecard/ and src/node/core/ to confirm engine purity.
+slotAnchors:
+  msp: Rollup logic is callable programmatically without invoking CLI stdout/stderr parsing.
+  benchmark: Clear separation between domain rollup math, filesystem probes, HTTP LLM connectors, and Markdown/HTML formatters.
+  aaa: Strict hexagonal separation where core rollup and compiler modules perform zero network I/O and accept injectable probe/extension/provider adapters.
+  low: Rollup engine directly parses sys.argv, makes blocking HTTP requests, and prints raw ANSI tables inside weighted sum loops.
+  high: Pure engine.py / rollup-engine.mjs consuming compiled packs, probe maps, and injectable hooks with clean CLI shells.
+industryStandards:
+  - Interface Segregation Principle (ISP)
+  - Dependency Inversion Principle (DIP)
+  - "Hexagonal Ports & Adapters"
+improvementPlaybook:
+  - "Step 1: Define narrow DTO dicts/schemas between probes, engines, and reporters"
+  - "Step 2: Inject HTTP/LLM/file adapters via explicit constructors"
+  - "Step 3: Assert zero transport imports inside core scoring engines"

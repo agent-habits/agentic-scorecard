@@ -1,0 +1,49 @@
+# Criterion Definition: mobile.perf.core-web-vitals-and-memory
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: mobile.perf.core-web-vitals-and-memory
+title: "Main-Thread Responsiveness, Bundle Budgets & Frame Pacing"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.0
+evidenceSource: internal-repo
+probeId: "probe:industry.mobile.perf"
+origin: extended
+sourceDoc: rubrics/disciplines/mobile-client-apps/domains/mobile.performance-and-battery/criteria/mobile.perf.core-web-vitals-and-memory.yaml
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Verifies code-splitting / lazy routes or bounded client asset budgets.
+  comprehensive: "Audits Core Web Vitals targets (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`), virtualized lists, and CI bundle-size gates."
+persona:
+  role: Client Performance Judge
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Core Web Vitals
+    - Render Budgets
+docsToFollow:
+  - package.json
+bestPractices:
+  - Lazy-load heavy views/editors and virtualize large lists.
+considerations:
+  - Direct impact on low-end mobile devices and battery life.
+evaluationMethods:
+  - Inspect bundle config, lazy imports, and frontend build setup
+slotAnchors:
+  msp: Client builds cleanly and renders primary view without frozen event loops.
+  benchmark: Modular code/asset layout with build tooling and typed TS checks.
+  aaa: Automated Core Web Vitals / bundle budget checks in CI, zero layout shift, and < 16ms interaction frames.
+  low: Single 3MB unsplit JS bundle blocking render on mobile networks.
+  high: Route code-splitting + virtualized lists + automated Lighthouse/CI bundle-size checks.
+industryStandards:
+  - Google Core Web Vitals (LCP / INP / CLS)
+  - Rail Model
+improvementPlaybook:
+  - "1) Lazy-load heavy route bundles (`React.lazy`/dynamic imports)"
+  - 2) Memoize/virtualize heavy canvas or table renders
+  - 3) Enforce CI build bundle budget
+actionItemTemplates:
+  - "Add CI bundle-size check & lazy route splitting for oversized pages"
+agentInstructions: "Highlight heavy synchronous imports or > 1,000-line UI views and propose concrete splitting/lazy-loading steps."

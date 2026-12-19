@@ -1,0 +1,55 @@
+# Domain Definition: cs.documentation-and-handbooks
+# Groups related categories and criteriaIds under this discipline.
+
+id: cs.documentation-and-handbooks
+title: "Wiki Suites, Site Portal & Troubleshooting"
+weight: 0.9
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/domain.yaml
+persona:
+  role: "Technical Documentation & Adoption Portal Architect"
+  personality: Believes self-service wikis and downloadable instruction bundles eliminate adopter friction.
+  expertise:
+    - GitHub Wiki Architecture
+    - Static Adoption Portals
+    - Downloadable Agent Bundles
+docsToFollow:
+  - docs/wiki/Home.md
+  - docs/site/index.html
+  - docs/PACKAGING_AND_DISTRIBUTION.md
+bestPractices:
+  - Ship cohesive multi-page wikis, offline static src/portal HTML, and 1-command downloadable install scripts.
+considerations:
+  - Documentation must stay synchronized with compiled CLI flags and Agent Habits branding.
+evaluationMethods:
+  - "Inspect `docs/wiki/`, `docs/site/index.html`, and `docs/site/downloads/`"
+categories:
+  - id: cs.docs.wiki-and-portals
+    title: "Adoption Portal, Wiki Guide & Downloadable Bundles"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: Developer Documentation Judge
+      personality: Checks completeness of self-service guides and downloadable bundle instructions.
+      expertise:
+        - Wiki Navigation
+        - Static Documentation Sites
+        - Troubleshooting Playbooks
+    docsToFollow:
+      - docs/wiki/Home.md
+      - docs/site/index.html
+    bestPractices:
+      - "Maintain synchronized wiki guides, static HTML src/portal (`docs/site/index.html`), and OS-specific install bundles."
+    considerations:
+      - "Ensure `agent-habits.github.io` badge and attribution render consistently across docs and site."
+    evaluationMethods:
+      - "Verify `docs/wiki/`, `docs/site/index.html`, and `docs/site/downloads/`"
+    criteriaIds:
+      - cs.docs.troubleshooting-and-wiki-completeness
+      - cs.docs.cli-and-api-reference-accuracy

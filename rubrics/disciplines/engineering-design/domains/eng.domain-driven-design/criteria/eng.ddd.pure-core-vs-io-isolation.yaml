@@ -1,0 +1,48 @@
+# Criterion Definition: eng.ddd.pure-core-vs-io-isolation
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: eng.ddd.pure-core-vs-io-isolation
+title: Functional Core / Imperative Shell Separation
+weight: 0.9
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ddd-core-isolation"
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.pure-core-vs-io-isolation.yaml
+component: core-engine
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Verifies that pure scoring math (`engine.py`, `rollup-engine.mjs`) executes deterministically in-memory on dictionaries/objects without performing filesystem walks or HTTP calls."
+persona:
+  role: Functional Core Isolation Auditor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Functional Core Imperative Shell
+    - Deterministic Unit Testability
+docsToFollow:
+  - src/python/agentic_scorecard/engine.py
+  - src/node/core/rollup-engine.mjs
+bestPractices:
+  - Keep rollup, prioritization, adversarial auditing, and tier filtering free of disk or network side effects.
+considerations:
+  - Pure functions enable fast seeded fuzzing without temp directories or network mocks.
+evaluationMethods:
+  - Inspect imports and AST of core calculation modules for filesystem or network calls.
+slotAnchors:
+  msp: Core calculation functions take structured inputs and return structured results.
+  benchmark: Math engine runs independently of CLI argument parsing and report writing.
+  aaa: "100% pure functional core (`engine.py` / `rollup-engine.mjs`) verified with zero `os`/`fs`/`urllib`/`http` imports and exercised via seeded in-memory property fuzz tests."
+  low: "Rollup function reads `.env`, walks disk, and writes HTML mid-calculation."
+  high: "Pure in-memory `evaluate_and_rollup(pack, probes)` fed by separate filesystem probes and written by separate reporters."
+industryStandards:
+  - Functional Core / Imperative Shell
+  - Gary Bernhardt Boundaries Architecture
+  - Referential Transparency
+improvementPlaybook:
+  - "Step 1: Strip `open()`, `os`, and `urllib` calls from rollup and calibration functions"
+  - "Step 2: Pass pre-collected probe dicts into pure evaluation functions"
+  - "Step 3: Test core math offline with zero temp files"

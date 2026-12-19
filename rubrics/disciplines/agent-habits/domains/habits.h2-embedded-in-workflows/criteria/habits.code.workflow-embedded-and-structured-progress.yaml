@@ -1,0 +1,51 @@
+# Criterion Definition: habits.code.workflow-embedded-and-structured-progress
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: habits.code.workflow-embedded-and-structured-progress
+title: "Habit 2 Workflow-Embedded Routines & CI Integration"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: true
+minRequiredScore: 8.5
+evidenceSource: internal-repo
+probeId: "probe:agent-habits-codified"
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/criteria/habits.code.workflow-embedded-and-structured-progress.yaml
+component: workflow-routines
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies executable scoring routines (`once`, `periodic`, `pr-diff`, `ticket-intent`), schema validation, and CI workflow gating."
+  comprehensive: Audits multi-dimensional collateral impact matrix (Habit 5), compiled single-source rubrics, plan-lock workflow hooks, and PR CI enforcement.
+persona:
+  role: "Habits 2 & 5 Codified Workflow Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Workflow Embedding
+    - Multi-Dimensional Collateral Checks
+    - "Schema & Test Structure"
+docsToFollow:
+  - src/node/core/routine-runner.mjs
+  - .github/workflows/ci.yml
+  - rubrics/schema/rubric-pack.schema.json
+bestPractices:
+  - Codify habits into executable CLI routines, formal JSON schemas, collateral impact guards, and CI gates.
+considerations:
+  - Evaluates Codified evidence—proving the habits are enforced in code, not just prose.
+evaluationMethods:
+  - "Verify executable routines (`routine-runner.mjs`), collateral impact matrix, and CI workflow."
+slotAnchors:
+  msp: Basic linter or test script runs in the repository workflow.
+  benchmark: Automated CI workflow, executable scoring routines, and schema validation enforce rules on PRs.
+  aaa: "Complete Codified Evidence: 4 executable routines (Habit 2), multi-dimensional collateral impact matrix optimizing global outcomes (Habit 5), and strict CI PR gates."
+  low: Philosophy written in markdown with zero executable code or CI enforcement.
+  high: "`src/node/core/routine-runner.mjs` + `src/python/agentic_scorecard/engine.py` + `.github/workflows/ci.yml`."
+industryStandards:
+  - "Agent Habits 2 & 5 (Workflow-Embedded Routines & Collateral Outcomes)"
+  - CI Policy-as-Code
+  - Automated Regression Prevention
+improvementPlaybook:
+  - "Step 1: Replace prose-only checklists with executable CLI and CI gatekeepers"
+  - "Step 2: Guard unrelated subsystems with cross-module structural tests"
+  - "Step 3: Measure collateral breakage rate cleanly across commits"

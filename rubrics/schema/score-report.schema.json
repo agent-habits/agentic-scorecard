@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-habits.github.io/agentic-scorecard/schemas/score-report.schema.json",
+  "title": "Agentic Scorecard Evaluation Report",
+  "description": "Formal schema for a 4-level rolled-up repository score report including criterion evidence, detractors, next steps, gatekeeper status, and historical trend delta.",
+  "type": "object",
+  "required": [
+    "reportVersion",
+    "generatedAt",
+    "targetRepo",
+    "rubricId",
+    "rubricVersion",
+    "profile",
+    "summary",
+    "disciplines",
+    "topDetractors",
+    "prioritizedNextSteps"
+  ],
+  "properties": {
+    "reportVersion": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "targetRepo": {
+      "type": "object",
+      "required": ["name", "path"],
+      "properties": {
+        "name": { "type": "string" },
+        "path": { "type": "string" }
+      }
+    },
+    "rubricId": { "type": "string" },
+    "rubricVersion": { "type": "string" },
+    "profile": { "type": "string" },
+    "summary": {
+      "type": "object",
+      "required": [
+        "rawScore",
+        "finalScore",
+        "maxScore",
+        "normalizedPercentage",
+        "tier",
+        "tierLabel",
+        "gateAction",
+        "gatekeepersPassed",
+        "failedGatekeepers",
+        "totalDisciplines",
+        "totalDomains",
+        "totalCategories",
+        "totalCriteria"
+      ],
+      "properties": {
+        "rawScore": { "type": "number", "minimum": 1, "maximum": 10 },
+        "finalScore": { "type": "number", "minimum": 1, "maximum": 10 },
+        "maxScore": { "type": "number", "const": 10 },
+        "normalizedPercentage": { "type": "number", "minimum": 10, "maximum": 100 },
+        "tier": { "type": "string" },
+        "tierLabel": { "type": "string" },
+        "gateAction": { "type": "string" },
+        "gatekeepersPassed": { "type": "boolean" },
+        "failedGatekeepers": { "type": "array", "items": { "type": "string" } },
+        "totalDisciplines": { "type": "integer", "minimum": 1 },
+        "totalDomains": { "type": "integer", "minimum": 1 },
+        "totalCategories": { "type": "integer", "minimum": 1 },
+        "totalCriteria": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "disciplines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "weight", "score", "normalizedPercentage", "domains"]
+      }
+    },
+    "topDetractors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["criterionId", "severity", "issue", "impactPoints"]
+      }
+    },
+    "prioritizedNextSteps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["criterionId", "action", "expectedDelta", "targetScore"]
+      }
+    }
+  }
+}

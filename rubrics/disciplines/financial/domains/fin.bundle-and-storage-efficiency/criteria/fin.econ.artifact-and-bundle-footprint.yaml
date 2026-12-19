@@ -1,0 +1,49 @@
+# Criterion Definition: fin.econ.artifact-and-bundle-footprint
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: fin.econ.artifact-and-bundle-footprint
+title: "Compact Artifact Serialization & Zero-Bloat Repository Footprint"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:footprint-efficiency"
+origin: core
+sourceDoc: rubrics/disciplines/financial/domains/fin.bundle-and-storage-efficiency/criteria/fin.econ.artifact-and-bundle-footprint.yaml
+component: report-artifacts
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Verifies generated JSON reports, history ledgers, and HTML dashboards stay well under size ceilings with history deduplication.
+  comprehensive: "Audits tiered JSON byte-size budgets in `structural_linter.py`, compressed single-source presets, and zero binary artifact bloat."
+persona:
+  role: "Storage & Payload Efficiency Inspector"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - JSON Serialization Hygiene
+    - Repository Size Budgeting
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - src/python/agentic_scorecard/structural_linter.py
+bestPractices:
+  - Keep generated JSON reports compact and deduplicate history snapshots cleanly.
+considerations:
+  - Prevents git repository bloat when committing historical score ledgers and expanded rubrics.
+evaluationMethods:
+  - "Measure file sizes of `rubrics/`, `reports/`, and `src/`."
+slotAnchors:
+  msp: No multi-megabyte binary or JSON bloat committed to git.
+  benchmark: All generated report artifacts stay compact with automated size checks in structural linting.
+  aaa: Tiered byte-size CI budgets enforced across source, report, dashboard, and compiled preset artifacts with automated compression/deduplication regression checks.
+  low: 36MB un-deduplicated JSON snapshot files committed on every run.
+  high: "Compact `self-score.report.json`, deduplicated `self-score.history.json`, and structural byte-size checks."
+industryStandards:
+  - Clean Repository Storage Hygiene
+  - Idempotent Ledger Deduplication
+  - Artifact Byte-Budgeting
+improvementPlaybook:
+  - "Step 1: Suppress redundant consecutive history entries when composite scores are unchanged"
+  - "Step 2: Strip verbose scratch dumps from git-tracked directories via `.gitignore`"
+  - "Step 3: Enforce byte ceilings on compiled packs and report artifacts in CI"

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability Disclosure
+    url: ../blob/main/SECURITY.md
+    about: Please review SECURITY.md and report vulnerabilities privately instead of opening a public issue.
+  - name: Documentation & Architecture Guides
+    url: ../blob/main/docs/wiki/Home.md
+    about: Read the 4-level scoring hierarchy, CLI dials, and integration guides before filing a question.
+  - name: Agent Habits Framework
+    url: https://agent-habits.github.io
+    about: Explore the broader Agent Habits ecosystem and principles behind Agentic Scorecard.

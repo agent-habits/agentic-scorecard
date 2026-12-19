@@ -1,0 +1,52 @@
+# Criterion Definition: ai.gov.agent-instructions-and-skills
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: ai.gov.agent-instructions-and-skills
+title: "Structured Agent Operating Instructions (`AGENTS.md`), Skills (`SKILL.md`) & Rules"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: true
+minRequiredScore: 8.5
+evidenceSource: internal-repo
+probeId: "probe:ai-agent-instructions-and-skills"
+origin: core
+sourceDoc: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.agent-instructions-and-skills.yaml
+component: agent-skills-and-rules
+tierEvaluation:
+  lite: "Verifies root `AGENTS.md` and discoverable `.agents/skills/*/SKILL.md` exist with explicit rules."
+  standard: "Verifies `AGENTS.md`, `.agents/skills/agentic-scorecard/SKILL.md`, `.agents/rules/agentic-scorecard-governance.md`, and `docs/templates/instructions/*`."
+  comprehensive: "Audits complete agent customization ecosystem (`AGENTS.md`, skills, rules, `agents/*.md`, portable bundles, and `plugin.json` bundling)."
+persona:
+  role: "Agent Skill & Instruction Architect"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - AGENTS.md Design
+    - SKILL.md Progressive Disclosure
+    - Workspace Rules
+docsToFollow:
+  - AGENTS.md
+  - .agents/skills/agentic-scorecard/SKILL.md
+  - .agents/rules/agentic-scorecard-governance.md
+bestPractices:
+  - "Ship root `AGENTS.md`, auto-discovered `.agents/skills/*/SKILL.md`, `.agents/rules/*.md`, and portable templates."
+considerations:
+  - "100% internal-repo evidence; runs fast on every local scan and PR check."
+evaluationMethods:
+  - "Verify presence and structure of `AGENTS.md`, `.agents/skills/`, `.agents/rules/`, and `docs/templates/instructions/`."
+slotAnchors:
+  msp: "Basic `AGENTS.md` or copilot instructions file exists at repository root."
+  benchmark: "Comprehensive `AGENTS.md` paired with structured workspace rules, skills, and agent checklists."
+  aaa: "Full agent customization ecosystem: `AGENTS.md`, YAML skills, workspace rules, portable bundles, and automated instruction-linter validation."
+  low: Zero agent instructions; AI assistants guess conventions and push unreviewed changes to main.
+  high: "`AGENTS.md` + `.agents/skills/agentic-scorecard/SKILL.md` + `.agents/rules/agentic-scorecard-governance.md` + `plugin.json`."
+industryStandards:
+  - AGENTS.md Open Specification
+  - "Agent Skills Progressive Disclosure (`SKILL.md`)"
+  - Scoped Behavioral Guardrails
+improvementPlaybook:
+  - "Step 1: Keep concise build/test/constraint invariants in root `AGENTS.md`"
+  - "Step 2: Put deep procedural workflows in progressive-disclosure `SKILL.md` files"
+  - "Step 3: Package portable rules and plugin descriptors for drop-in multi-agent adoption"

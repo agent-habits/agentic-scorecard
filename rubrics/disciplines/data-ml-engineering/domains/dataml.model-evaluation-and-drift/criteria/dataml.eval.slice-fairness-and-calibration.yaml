@@ -1,0 +1,44 @@
+# Criterion Definition: dataml.eval.slice-fairness-and-calibration
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: dataml.eval.slice-fairness-and-calibration
+title: "Slice Fairness, Anti-Inflation & Calibration"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:dataml.eval.slice-fairness-and-calibration"
+origin: extended
+sourceDoc: rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.slice-fairness-and-calibration.yaml
+persona:
+  role: Applied ML Scientist
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Applied ML Scientist
+    - Model Cards
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Per-slice evaluation detects regressions masked by overall averages.
+considerations:
+  - "Verify concrete evidence for slice fairness, anti-inflation & calibration rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full slice fairness, anti-inflation & calibration with strict evidence verification."
+slotAnchors:
+  msp: Aggregate evaluation scores are checked on held-out examples.
+  benchmark: Per-slice evaluation detects regressions masked by overall averages.
+  aaa: Continuous calibration tracking flags drift and bias shifts automatically.
+  low: Single inflated average masks severe failures on minority slices.
+  high: Calibrated multi-tier evaluation preventing score inflation.
+industryStandards:
+  - Model Cards
+  - NIST AI RMF
+improvementPlaybook:
+  - "Step 1: Establish measurable baseline checks for slice fairness, anti-inflation & calibration"
+  - "Step 2: Automate verification aligned with Model Cards inside CI"

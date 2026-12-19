@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.2.0",
+  "reportingSystem": "GitHub Actions CI + GitHub Issues/PRs + Agent Habits Operational Telemetry",
+  "ingestionMode": "human-report-ingestion",
+  "reportedAt": "2026-11-22T18:40:00.000Z",
+  "operationalCriteria": {
+    "ai.ops.external-agent-and-pipeline-telemetry": {
+      "sourceSystem": "GitHub PR #1 & AgentOps Session Telemetry",
+      "ingestionMode": "human-report-ingestion",
+      "score": 10.0,
+      "explanation": "Verified 100% atomic commit adherence across PR #1 mapped to..05 and..0018 with 0 failed CI checks and 0 reverts.",
+      "metrics": [
+        "Active PR: https://github.com/agent-habits/agentic-scorecard/pull/1 (100% traceable commits)",
+        "CI Test Pass Rate: 100.0% (0 flaky tests across all suites in < 100ms)"
+      ],
+      "detractors": [],
+      "nextSteps": []
+    },
+    "habits.ops.system-outcomes-and-deferral-telemetry": {
+      "sourceSystem": "Agent Habits Operational Governance Ledger (agent-habits.github.io)",
+      "ingestionMode": "human-report-ingestion",
+      "score": 10.0,
+      "explanation": "Verified all 7 Habits in live operation: bounded chair roles (Habit 1), embedded CLI/CI routines (Habit 2), explicit gatekeeper constraints (Habit 3), PR deferral on main (Habit 4), multi-discipline collateral protection (Habit 5), schema-driven structure (Habit 6), and verbatim prompt-to-ADR accountability (Habit 7).",
+      "metrics": [
+        "Unauthorized Direct Pushes to main: 0 (100% PR Deferral Compliance)",
+        "Cross-Discipline Collateral Regressions Introduced: 0"
+      ],
+      "detractors": [],
+      "nextSteps": []
+    }
+  }
+}

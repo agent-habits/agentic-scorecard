@@ -1,0 +1,27 @@
+{
+  "extends": "comprehensive",
+  "projectName": "example-custom-extension-repo",
+  "minimumPassScore": 7.0,
+  "customRubricPaths": [
+    "examples/custom-rubric-extension/custom-rubric.md"
+  ],
+  "customComponents": [
+    {
+      "id": "custom-payments-worker",
+      "path": "src/payments",
+      "ownerRole": "Payments Reliability Engineer",
+      "maxFileLines": 280,
+      "criteriaIds": [
+        "eng.solid.srp.custom-component-boundary",
+        "compliance.release.custom-signoff"
+      ]
+    }
+  ],
+  "nodeOverrides": {
+    "custom-compliance": {
+      "bestPractices": [
+        "Verify custom-payments-worker changes have dual reviewer sign-off."
+      ]
+    }
+  }
+}

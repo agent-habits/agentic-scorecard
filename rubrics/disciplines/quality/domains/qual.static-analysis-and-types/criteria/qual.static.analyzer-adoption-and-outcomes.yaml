@@ -1,0 +1,49 @@
+# Criterion Definition: qual.static.analyzer-adoption-and-outcomes
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: qual.static.analyzer-adoption-and-outcomes
+title: "Static Code Analyzer Adoption, Configuration & Clean Outcomes"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:static-code-analyzers"
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.static-analysis-and-types/criteria/qual.static.analyzer-adoption-and-outcomes.yaml
+component: drift-and-static-analyzers
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Discovers configured deterministic analyzers (`pyproject.toml`, drift, schema validator, SRP linter) and verifies 0-error pass outcomes."
+  comprehensive: "Evaluates internal static analyzers plus external ecosystem linter/typechecker strictness (`ruff`, `mypy`, `eslint`, `tsc --noEmit`) recorded in `.repo-scoring/reports/static-analysis.report.json`."
+persona:
+  role: "Static Analysis & Deterministic Tooling Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Static Code Analysis
+    - "Linters & Typecheckers"
+    - Zero-LLM Verification Outcomes
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - "Require strict configuration and 100% clean outcomes (0 errors) before triggering expensive LLM gears."
+considerations:
+  - Static analysis criteria must run in milliseconds with zero LLM dependency.
+evaluationMethods:
+  - Run discoverAndEvaluateStaticAnalyzers() and inspect .repo-scoring/reports/static-analysis.report.json.
+slotAnchors:
+  msp: At least 1 deterministic static analyzer or drift checker is configured and passes.
+  benchmark: 2+ ecosystem static analyzers are configured with strict rules and zero errors.
+  aaa: "4+ multi-layer static analyzers plus external `ruff`/`mypy`/`eslint` CI enforcement passing with 0 errors and full SHA provenance."
+  low: No static analysis tools configured; relying exclusively on unstructured LLM prompts to spot syntax or schema bugs.
+  high: "`npm run score:static` and `python -m agentic_scorecard --lint-structure --check` verifying multi-layer static checks in milliseconds."
+industryStandards:
+  - SARIF Static Analysis Standard
+  - "PEP 8 / Ruff & ESLint Hygiene"
+  - Continuous Static Gatekeeping
+improvementPlaybook:
+  - "Step 1: Wire zero-dependency structural linters alongside optional Ruff/ESLint runners"
+  - "Step 2: Surface concrete file:line diagnostics on violations"
+  - "Step 3: Enforce exit-code blocking on structural regressions in CI"

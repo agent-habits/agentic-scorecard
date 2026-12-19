@@ -1,0 +1,50 @@
+# Criterion Definition: sci.repro.empirical-reproducibility
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: sci.repro.empirical-reproducibility
+title: "Deterministic 1-Command Reproducibility & Falsifiable Evidence"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/scientific-methodology/domains/sci.reproducibility-and-empiricism/criteria/sci.repro.empirical-reproducibility.yaml
+component: extended-science
+tierEvaluation:
+  lite: Verifies deterministic src/scripts run in 1 command with fixed seeds and reproducible outputs.
+  standard: Verifies deterministic rerun parity across identical inputs and environment manifest tracking.
+  comprehensive: Audits end-to-end 1-command reproduction of metrics/reports, falsifiable invariant suites, and adversarial challenge verification.
+persona:
+  role: Chair of Scientific Reproducibility
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Empirical Validation
+    - Seeded Determinism
+    - Falsifiability
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Guarantee 1-command reproduction of all reports and back every claim with falsifiable metrics.
+considerations:
+  - "Selectable via `--disciplines scientific-methodology`."
+evaluationMethods:
+  - Verify deterministic probe repeatability and evidence citations.
+slotAnchors:
+  msp: Core src/scripts run and produce documented outputs on a standard machine.
+  benchmark: Fixed seeds and automated src/scripts regenerate all metrics and tables deterministically.
+  aaa: "100% deterministic 1-command artifact reproduction, falsifiable invariant suites, and adversarial cross-examination of all claims."
+  low: Manual notebook cells run out of order with unrecorded random seeds.
+  high: Automated 1-command simulation and scoring pipeline with 0 invariant failures.
+industryStandards:
+  - FAIR Guiding Principles
+  - "ACM Artifact Review & Badging (Reproducible)"
+  - Turing Way Reproducibility Handbook
+improvementPlaybook:
+  - "Step 1: Pin explicit RNG seeds and record runtime/version metadata in every output"
+  - "Step 2: Provide a single CLI command reproducing all benchmark figures and reports"
+  - "Step 3: Back every empirical performance/quality claim with reproducible script output"

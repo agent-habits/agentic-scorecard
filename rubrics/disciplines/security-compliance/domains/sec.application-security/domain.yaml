@@ -1,0 +1,54 @@
+# Domain Definition: sec.application-security
+# Groups related categories and criteriaIds under this discipline.
+
+id: sec.application-security
+title: "Application & Authorization Integrity"
+weight: 1.1
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/security-compliance/domains/sec.application-security/domain.yaml
+persona:
+  role: "AppSec Boundary & AuthZ Lead"
+  personality: Refuses implicit trust, raw string SQL/shell interpolation, or untested permission checks.
+  expertise:
+    - Input Validation
+    - RBAC / ABAC Policy
+    - "Secret & PII Redaction"
+docsToFollow:
+  - SECURITY.md
+bestPractices:
+  - Validate all external inputs strictly via typed schemas and test AuthZ deny paths alongside allow paths.
+considerations:
+  - Covers HTTP APIs, MCP/agent tool execution, and CLI subprocess invocation.
+evaluationMethods:
+  - Negative AuthZ test scan
+  - Unsafe API/subprocess AST check
+categories:
+  - id: sec.cat.appsec-controls
+    title: "Input Hygiene & Least-Privilege Policy"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: AppSec Reviewer
+      personality: Demands concrete deny-by-default evidence.
+      expertise:
+        - OWASP Top 10
+        - Policy-as-Code
+    docsToFollow:
+      - SECURITY.md
+    bestPractices:
+      - Pair strict schema parsing with declarative Rego/RBAC authorization tests.
+    considerations:
+      - Applies to both runtime services and agent tool wrappers.
+    evaluationMethods:
+      - Schema, AST, and AuthZ test audit
+    criteriaIds:
+      - sec.appsec.owasp-asvs-and-input-validation
+      - sec.authz.least-privilege-and-policy-gates

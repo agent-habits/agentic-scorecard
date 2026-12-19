@@ -1,0 +1,51 @@
+# Domain Definition: acad.pedagogical-and-threats
+# Groups related categories and criteriaIds under this discipline.
+
+id: acad.pedagogical-and-threats
+title: "Pedagogical Clarity, Diagrams & Threats to Validity"
+weight: 0.9
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/academic-scholarship/domains/acad.pedagogical-and-threats/domain.yaml
+persona:
+  role: "Pedagogy & Research Validity Chair"
+  personality: Evaluates how effectively novices learn the model and whether authors honestly surface blind spots.
+  expertise:
+    - Pedagogical Diagrams
+    - Worked Case Studies
+    - Threats to Validity
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docs/LIGHTWEIGHT_VS_COMPREHENSIVE.md
+bestPractices:
+  - Pair formal equations with intuitive walkthroughs, tables, diagrams, and explicit Threats to Validity sections.
+considerations:
+  - Honest Threats to Validity prevents overselling preliminary MVP benchmarks.
+evaluationMethods:
+  - Inspect pedagogical diagrams, worked examples, and documented limitations
+categories:
+  - id: acad.ped.teaching-and-validity
+    title: "Pedagogical Diagrams & Honest Limitations Analysis"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: "Pedagogy & Validity Auditor"
+      personality: Rewards crystal-clear visual teaching aids paired with candid caveats.
+      expertise:
+        - Pedagogical Visualization
+        - Threats to Validity Analysis
+    docsToFollow:
+      - docs/FRAMEWORK_ARCHITECTURE.md
+      - docs/MVP_ASSESSMENT_AND_IMPROVEMENT_PROPOSALS.md
+    bestPractices:
+      - Surface methodological limitations alongside worked multi-repo examples.
+    considerations:
+      - Extended academic domain shard.
+    evaluationMethods:
+      - Inspect architecture diagrams, worked case studies, and ADR limitation disclosures
+    criteriaIds:
+      - acad.ped.diagrams-and-threats-to-validity
+      - acad.ped.worked-examples-and-notation-clarity

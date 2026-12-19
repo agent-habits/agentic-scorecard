@@ -1,0 +1,50 @@
+# Criterion Definition: prod.prio.sdlc-maturity-and-risk-ranking
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: prod.prio.sdlc-maturity-and-risk-ranking
+title: "SDLC Stage Maturity Inference & Risk-Weighted Remediation Engine"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:sdlc-prioritization"
+origin: core
+sourceDoc: rubrics/disciplines/product/domains/prod.prioritization-and-maturity/criteria/prod.prio.sdlc-maturity-and-risk-ranking.yaml
+component: prioritization-engine
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Verifies both Python (`engine.py`) and Node (`prioritization-engine.mjs`) compute maturity inference and risk-weighted `priorityIndex` rankings (`Horizon 2` vs `Horizon 3`)."
+persona:
+  role: "SDLC Risk & Maturity Assessor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - SDLC Stage Modeling
+    - Risk Multipliers
+    - Horizon Planning
+docsToFollow:
+  - src/node/core/prioritization-engine.mjs
+  - src/python/agentic_scorecard/engine.py
+  - tests/node/prioritization-engine.test.mjs
+bestPractices:
+  - Multiply expected delta by discipline weight, gatekeeper multiplier, risk category, and SDLC stage multiplier.
+considerations:
+  - Ranks blocked security/reliability items ahead of cosmetic polish.
+evaluationMethods:
+  - "Check `prioritizeNextSteps()` / `prioritize_next_steps()` and unit test assertions."
+slotAnchors:
+  msp: Next steps are listed alongside low-scoring criteria.
+  benchmark: Next steps sorted by expected score delta and severity.
+  aaa: "Dual-runtime SDLC maturity inference + risk-weighted `priorityIndex` matrix tested across all SDLC stages (`inception` through `evolution`)."
+  low: Sorting next steps randomly so trivial typo fixes appear above security gatekeeper failures.
+  high: "Security detractor weighted 2.0x * 1.8x * gatekeeper multiplier ranked `#1` in Horizon 2."
+industryStandards:
+  - WSJF (Weighted Shortest Job First) Prioritization
+  - NIST Risk-Weighted Remediation
+  - SDLC Stage-Gate Governance
+improvementPlaybook:
+  - "Step 1: Infer repository SDLC stage accurately from existing artifact maturity"
+  - "Step 2: Weight expected delta by risk tier, gatekeeper urgency, and horizon target"
+  - "Step 3: Surface realistic single-increment action plans rather than overwhelming wishlists"

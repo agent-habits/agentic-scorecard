@@ -1,0 +1,51 @@
+# Criterion Definition: eng.schemas.zero-dependency-purity
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: eng.schemas.zero-dependency-purity
+title: Zero-Bloat Runtime Dependency Purity
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:dependency-hygiene"
+origin: core
+sourceDoc: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-dependency-purity.yaml
+component: polyglot-packages
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Verifies package.json and pyproject.toml declare zero external runtime dependencies.
+  comprehensive: "Audits both manifests and source imports to confirm 100% Python 3.9+ stdlib and Node.js >= 18 ESM purity plus lockfile/SBOM supply-chain hygiene."
+persona:
+  role: "Supply-Chain & Runtime Footprint Auditor"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Zero-Dependency Architecture
+    - "Stdlib & ESM Portability"
+    - Supply-Chain Hygiene
+docsToFollow:
+  - pyproject.toml
+  - package.json
+  - AGENTS.md
+bestPractices:
+  - Prefer native Python stdlib and Node platform APIs over heavy third-party dependency trees.
+considerations:
+  - Keep cold-start execution instantaneous and immune to third-party transitive breakage.
+evaluationMethods:
+  - Inspect pyproject.toml dependencies, package.json dependencies, and runtime imports.
+slotAnchors:
+  msp: Reasonable dependency footprint without redundant or deprecated packages.
+  benchmark: Minimal dependencies (< 3 runtime packages) with clean manifest hygiene.
+  aaa: Zero external runtime dependencies in Python and Node, verified clean imports across all modules, and signed SBOM/release provenance.
+  low: 500MB node_modules or heavyweight Python dependency tree required just to lint a markdown table.
+  high: "Zero runtime dependencies in pyproject.toml and package.json; pure native Python stdlib & Node ESM modules."
+industryStandards:
+  - Minimal Supply-Chain Surface (SLSA)
+  - Python Stdlib-First Design
+  - Node Built-In ESM Platform APIs
+improvementPlaybook:
+  - "Step 1: Inspect `pyproject.toml` and `package.json` for unnecessary runtime packages"
+  - "Step 2: Replace utility wrappers with stdlib (`sqlite3`, `urllib`, `ast`, `node:test`)"
+  - "Step 3: Assert 0 external runtime dependencies in CI"

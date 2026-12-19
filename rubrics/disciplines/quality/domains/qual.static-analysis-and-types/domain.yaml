@@ -1,0 +1,55 @@
+# Domain Definition: qual.static-analysis-and-types
+# Groups related categories and criteriaIds under this discipline.
+
+id: qual.static-analysis-and-types
+title: "Static Code Analyzers & AST Inspection"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.static-analysis-and-types/domain.yaml
+persona:
+  role: "Static Analysis & AST Tooling Lead"
+  personality: Insists that deterministic linters, schemas, and AST walkers catch structural defects at $0 cost before LLMs ever run.
+  expertise:
+    - Static Analyzers
+    - Python AST Linting
+    - "Cyclomatic Complexity & Cycle Graphs"
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - src/python/agentic_scorecard/structural_linter.py
+bestPractices:
+  - Adopt deterministic zero-LLM static analyzers and enforce clean 0-error outcomes.
+  - "Run pure-Python AST complexity & cycle inspection in CI."
+considerations:
+  - Static checks execute in milliseconds with $0 LLM token spend.
+evaluationMethods:
+  - Static analyzer bridge report inspection
+  - Structural AST linter execution
+categories:
+  - id: qual.static.tooling-and-ast
+    title: "Ecosystem Analyzers & Native AST Audits"
+    weight: 1.0
+    tiers:
+      - standard
+      - comprehensive
+    origin: core
+    persona:
+      role: "Static Analysis & Deterministic Tooling Judge"
+      personality: Uncompromising on strict lint gates and honest complexity measurement.
+      expertise:
+        - Static Code Analysis
+        - "Linters & Typecheckers"
+        - AST Cyclomatic Complexity
+    docsToFollow:
+      - docs/FRAMEWORK_ARCHITECTURE.md
+    bestPractices:
+      - Pair JSON schema, drift, PEP 621, and AST linters with clean machine-readable reports.
+    considerations:
+      - Surface genuine high-complexity functions instead of hiding them behind relaxed limits.
+    evaluationMethods:
+      - Execute discoverAndEvaluateStaticAnalyzers() and structural_linter
+    criteriaIds:
+      - qual.static.analyzer-adoption-and-outcomes
+      - qual.static.ast-complexity-and-cycles

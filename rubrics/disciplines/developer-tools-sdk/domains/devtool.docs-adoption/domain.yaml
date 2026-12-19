@@ -1,0 +1,49 @@
+# Domain Definition: devtool.docs-adoption
+# Groups related categories and criteriaIds under this discipline.
+
+id: devtool.docs-adoption
+title: "Diátaxis Documentation & 60-Second Onboarding"
+weight: 0.95
+tiers:
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/developer-tools-sdk/domains/devtool.docs-adoption/domain.yaml
+persona:
+  role: Staff Developer Advocate
+  personality: "Evaluates documentation from a cold-start developer's perspective."
+  expertise:
+    - Diátaxis Framework
+    - Runnable Quickstarts
+docsToFollow:
+  - README.md
+  - examples/
+bestPractices:
+  - Ship copy-paste runnable examples verified in CI.
+considerations:
+  - Documentation that goes stale breaks trust.
+evaluationMethods:
+  - Examples, quickstart, and docs audit
+categories:
+  - id: devtool.cat.docs-recipes
+    title: "Quickstart & Cookbook Clarity"
+    weight: 1.0
+    tiers:
+      - comprehensive
+    origin: extended
+    persona:
+      role: Docs Quality Assessor
+      personality: Checks runnable snippets vs hand-wavy prose.
+      expertise:
+        - Diátaxis
+        - Copy-Paste Recipes
+    docsToFollow:
+      - README.md
+    bestPractices:
+      - Separate quickstart tutorials from deep reference specs cleanly.
+    considerations:
+      - Improves human onboarding and LLM agent accuracy alike.
+    evaluationMethods:
+      - Check README, examples/, and docs index structure
+    criteriaIds:
+      - devtool.docs.diataxis-quickstart-and-recipes
+      - devtool.docs.runnable-examples-and-changelog

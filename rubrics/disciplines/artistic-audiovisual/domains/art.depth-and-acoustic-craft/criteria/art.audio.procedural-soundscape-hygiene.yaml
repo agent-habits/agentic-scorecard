@@ -1,0 +1,48 @@
+# Criterion Definition: art.audio.procedural-soundscape-hygiene
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: art.audio.procedural-soundscape-hygiene
+title: "Procedural Sound Synthesis, Pitch Variance & Mute Hygiene"
+weight: 0.85
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/artistic-audiovisual/domains/art.depth-and-acoustic-craft/criteria/art.audio.procedural-soundscape-hygiene.yaml
+component: extended-art
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: Evaluates procedural audio synthesis diversity (pitch randomization to avoid fatigue), volume normalization, and instant mute/opt-in controls.
+persona:
+  role: "Procedural Audio & Acoustics Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Web Audio Synthesis
+    - Pitch Micro-Randomization
+    - Non-Intrusive Mute UX
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Vary synthesized SFX pitch (+/- 50 cents), normalize gain safely, and expose accessible mute toggles.
+considerations:
+  - Prevents ear-piercing repetitive clicks in audio-enabled games/apps.
+evaluationMethods:
+  - Inspect audio synthesis wrappers, gain caps, and mute state persistence.
+slotAnchors:
+  msp: Audio respects browser autoplay policies and provides a working mute control.
+  benchmark: Balanced gain staging paired with non-repetitive SFX variations.
+  aaa: Rich procedural Web Audio synthesis with pitch/timbre jitter, musical event stingers, and instant accessible mute toggle.
+  low: Blaring raw square-wave oscillator at 1.0 gain firing un-throttled on every mouse move.
+  high: Pitch-jittered envelope-shaped chimes capped safely with persisted user mute preference.
+industryStandards:
+  - W3C Web Audio API Safe Gain envelopes
+  - ITU-R BS.1770 Loudness Normalization
+  - Game Audio Fatigue Prevention (Pitch Randomization)
+improvementPlaybook:
+  - "Step 1: Clamp master output gain and shape ADSR envelopes cleanly to eliminate clicks"
+  - "Step 2: Apply subtle pitch jitter (+/- 50 cents) on repetitive UI/gameplay triggers"
+  - "Step 3: Persist an explicit accessible mute control synced across audio subsystems"

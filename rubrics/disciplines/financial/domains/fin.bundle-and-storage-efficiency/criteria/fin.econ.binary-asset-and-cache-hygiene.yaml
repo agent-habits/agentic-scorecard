@@ -1,0 +1,45 @@
+# Criterion Definition: fin.econ.binary-asset-and-cache-hygiene
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: fin.econ.binary-asset-and-cache-hygiene
+title: "Binary Asset & Ephemeral Cache Hygiene"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:fin.econ.binary-asset-and-cache-hygiene"
+origin: core
+sourceDoc: rubrics/disciplines/financial/domains/fin.bundle-and-storage-efficiency/criteria/fin.econ.binary-asset-and-cache-hygiene.yaml
+persona:
+  role: "FinOps & Storage Engineer"
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - "FinOps & Storage Engineer"
+    - Git Hygiene Best Practices
+docsToFollow:
+  - docs/PACKAGING_AND_DISTRIBUTION.md
+  - .gitignore
+bestPractices:
+  - Zero committed generated archives or duplicate assets; on-demand ZIP export.
+considerations:
+  - "Verify concrete evidence for binary asset & ephemeral cache hygiene rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full binary asset & ephemeral cache hygiene with strict evidence verification."
+slotAnchors:
+  msp: Generated caches and large scan reports are git-ignored.
+  benchmark: Zero committed generated archives or duplicate assets; on-demand ZIP export.
+  aaa: Automated repository bloat gates block oversized binary commits in CI.
+  low: Committed megabyte ZIP archives and duplicate SVGs bloat every git clone.
+  high: Canonical single asset directory and git-ignored on-demand exports/reports.
+industryStandards:
+  - Git Hygiene Best Practices
+  - FinOps Storage Governance
+improvementPlaybook:
+  - "Step 1: Route runtime outputs and ZIPs to git-ignored directories"
+  - "Step 2: Deduplicate brand assets behind a single canonical path"

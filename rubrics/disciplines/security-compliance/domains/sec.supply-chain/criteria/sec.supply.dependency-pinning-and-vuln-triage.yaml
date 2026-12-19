@@ -1,0 +1,45 @@
+# Criterion Definition: sec.supply.dependency-pinning-and-vuln-triage
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: sec.supply.dependency-pinning-and-vuln-triage
+title: "Dependency Pinning & Vulnerability Triage"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:sec.supply.dependency-pinning-and-vuln-triage"
+origin: extended
+sourceDoc: rubrics/disciplines/security-compliance/domains/sec.supply-chain/criteria/sec.supply.dependency-pinning-and-vuln-triage.yaml
+persona:
+  role: Supply-Chain Security Lead
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Supply-Chain Security Lead
+    - SLSA Supply-Chain Levels
+docsToFollow:
+  - SECURITY.md
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Zero unnecessary dependencies or lockfiles pin transitive versions.
+considerations:
+  - "Verify concrete evidence for dependency pinning & vulnerability triage rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full dependency pinning & vulnerability triage with strict evidence verification."
+slotAnchors:
+  msp: Project documents dependency policy and vulnerability reporting.
+  benchmark: Zero unnecessary dependencies or lockfiles pin transitive versions.
+  aaa: Automated SCA scanning, signed SBOMs, and SLSA provenance in CI.
+  low: Unpinned floating dependencies with no vulnerability reporting policy.
+  high: Zero runtime dependencies plus SECURITY.md disclosure workflow.
+industryStandards:
+  - SLSA Supply-Chain Levels
+  - NIST SSDF
+improvementPlaybook:
+  - "Step 1: Maintain SECURITY.md and lock dependency trees"
+  - "Step 2: Minimize external runtime packages to reduce attack surface"

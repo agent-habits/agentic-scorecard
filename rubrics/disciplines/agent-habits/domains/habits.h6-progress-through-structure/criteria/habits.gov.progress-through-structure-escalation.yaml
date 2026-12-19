@@ -1,0 +1,50 @@
+# Criterion Definition: habits.gov.progress-through-structure-escalation
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: habits.gov.progress-through-structure-escalation
+title: Habit 6 Progress Through Structure (Tighter Schemas with Higher Autonomy)
+weight: 0.95
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:habit6-structure"
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.gov.progress-through-structure-escalation.yaml
+component: structural-compiler-and-linter
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Verifies expanding criteria/capabilities produces *stricter* formal structure (single-source Markdown grammar, JSON schemas, AST structural linter, plan-locks) rather than ad-hoc prompts."
+persona:
+  role: Habit 6 Structural Evolution Auditor
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - "Habit 6: Progress Through Structure"
+    - Single-Source Compilers
+    - Formal Schemas
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - rubrics/source/RUBRIC_FORMAT_SPEC.md
+  - src/python/agentic_scorecard/structural_linter.py
+bestPractices:
+  - Every increase in scoring scope or automation must be matched by formal schemas, compilers, and automated structural tests.
+considerations:
+  - Captures the core Agent Habits insight that structured artifacts compound agent reliability.
+evaluationMethods:
+  - "Inspect growth from schemas -> structural AST linter -> single-source compiler -> plan-locks."
+slotAnchors:
+  msp: Project uses basic configuration schemas alongside Markdown docs.
+  benchmark: Automated AST structural lint, JSON schemas, and single-source compilers govern repository growth.
+  aaa: Formal Markdown-to-JSON compiler + cryptographic plan locks + AST complexity linter scaling structure automatically with capability.
+  low: Growing from 10 checks to 75 checks via copy-pasted src/scripts with no schema or structural enforcement.
+  high: "Single-source `rubrics/source/disciplines/*.md` + `rubric_compiler.py` + `structural_linter.py`."
+industryStandards:
+  - Agent Habit 6 (Progress Through Structure)
+  - Schema-Tightened Autonomy Scaling
+  - Deterministic Structural Linters
+improvementPlaybook:
+  - "Step 1: Match every increase in autonomous agent scope with tighter schemas and AST linters"
+  - "Step 2: Require plan locks and drift checks before higher-tier execution"
+  - "Step 3: Audit structural compliance continuously in pre-commit and PR gates"

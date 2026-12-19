@@ -1,0 +1,45 @@
+# Criterion Definition: habits.h5.system-health-and-handoff-clarity
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: habits.h5.system-health-and-handoff-clarity
+title: "Habit 5 System Health & Cross-Team Handoff Clarity"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:habits.h5.system-health-and-handoff-clarity"
+origin: core
+sourceDoc: rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.h5.system-health-and-handoff-clarity.yaml
+persona:
+  role: Agent Habits Assessor
+  personality: Evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Agent Habits Assessor
+    - Agent Habits Habit 5
+docsToFollow:
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - CONTRIBUTING.md
+bestPractices:
+  - Portable backlog exports and single-score rollups reduce reviewer cognitive load.
+considerations:
+  - "Verify concrete evidence for habit 5 system health & cross-team handoff clarity rather than aspirational prose."
+evaluationMethods:
+  - Deterministic repository probe or structured operational adapter check.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: "Audits full habit 5 system health & cross-team handoff clarity with strict evidence verification."
+slotAnchors:
+  msp: Reports surface clear prioritized next actions instead of raw score dumps.
+  benchmark: Portable backlog exports and single-score rollups reduce reviewer cognitive load.
+  aaa: Longitudinal outcome metrics track reduced cycle time and defect rates.
+  low: Outputs optimize local score numbers while confusing downstream maintainers.
+  high: Simple rolled-up scores paired with actionable, realistic incremental backlog items.
+industryStandards:
+  - Agent Habits Habit 5
+  - Systems Thinking
+improvementPlaybook:
+  - "Step 1: Pair scores with focused, low-noise remediation items"
+  - "Step 2: Keep user-facing reports concise and jargon-free"

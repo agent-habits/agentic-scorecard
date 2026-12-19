@@ -1,0 +1,31 @@
+{
+  "registrationSchemaVersion": "1.2.0",
+  "connectorId": "external-observability-and-finops-api",
+  "interfaceType": "apm-and-billing-api",
+  "system": "datadog-sentry-pagerduty-or-cloud-finops",
+  "description": "Registers external production APM observability, incident response (MTTR/SLAs), and LLM/Cloud FinOps billing APIs.",
+  "connections": {
+    "observability": {
+      "provider": "datadog-or-sentry",
+      "endpointUrl": "https://api.datadoghq.com/api/v1/slo",
+      "authEnvVar": "DD_API_KEY"
+    },
+    "finops": {
+      "provider": "llm-token-and-ci-billing",
+      "endpointUrl": "https://billing.example.internal/api/v1/repo-cost",
+      "authEnvVar": "FINOPS_API_TOKEN"
+    }
+  },
+  "operationalBudgets": {
+    "uptimeSloPercent": 99.95,
+    "maxMttrMinutes": 15,
+    "maxMonthlyAgentTokenCostUsd": 50.0
+  },
+  "criteriaMappings": [
+    {
+      "criterionId": "habits.ops.system-outcomes-and-deferral-telemetry",
+      "metricExpression": "uptimePercent >= 99.95 && monthlyCostUsd <= 50 ? 10: 7",
+      "evidenceTemplate": "Production SLO & FinOps Feed: Uptime {uptimePercent}%, MTTR {mttrMinutes}m, Monthly Agent Token Spend ${monthlyCostUsd}."
+    }
+  ]
+}

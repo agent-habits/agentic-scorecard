@@ -1,0 +1,53 @@
+# Discipline Definition: product
+# Edit domainIds or defaults, then run: python -m agentic_scorecard --compile-rubrics
+
+id: product
+title: "Product Vision, Agent Habits & Lifecycle Governance"
+weight: 1.3
+scope: core
+origin: core
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/product/discipline.yaml
+persona:
+  role: "Chief Product Governor & Agent Habits Steward"
+  personality: Strategic, principle-anchored, ensuring every technical artifact serves the human governor without unrequested drift.
+  expertise:
+    - The 7 Agent Habits
+    - Human-Above-the-Loop Governance
+    - "ADR & Backlog Traceability"
+    - SDLC Risk Prioritization
+    - Proposal Triage
+docsToFollow:
+  - docs/VISION_AND_ORIGIN.md
+  - docs/AGENT_HABITS_ALIGNMENT.md
+  - src/portal/ROADMAP.md
+  - docs/FRAMEWORK_ARCHITECTURE.md
+bestPractices:
+  - Preserve founding vision verbatim.
+  - Record prompts, ADRs, plans, and commits before operating.
+  - Align architecture explicitly with the 7 Agent Habits.
+considerations:
+  - Governance is a design property, not an afterthought.
+evaluationMethods:
+  - "Documentation & traceability audit"
+  - Agent Habits self-assessment check
+  - "SDLC prioritization & proposal ledger verification"
+industryStandards:
+  - The Seven Agent Habits (agent-habits.github.io)
+  - MADR Architecture Decision Records
+  - DORA Delivery Metrics
+improvementPlaybook:
+  - "Step 1: Anchor decisions in numbered ADRs traced to verbatim human prompts"
+  - "Step 2: Shard growing ledgers/backlogs and prune completed items to Git"
+  - "Step 3: Rank work via risk-weighted SDLC impact"
+actionItemTemplates:
+  - "[P0] Record ADR + backlog shard before major implementation"
+  - "[P1] Enable continuous self-scoring dogfooding gate in CI"
+agentInstructions: "Check prompt->ADR->backlog->test traceability and enforce Record-First discipline before code changes."
+domainIds:
+  - prod.vision-and-habits
+  - prod.lifecycle-traceability
+  - prod.prioritization-and-maturity

@@ -1,0 +1,52 @@
+# Criterion Definition: qual.testing.suite-completeness
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: qual.testing.suite-completeness
+title: "Automated Test Suite Coverage & Execution Speed"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: true
+minRequiredScore: 8.5
+evidenceSource: internal-repo
+probeId: "probe:automated-tests"
+origin: core
+sourceDoc: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.suite-completeness.yaml
+component: test-harness
+tierEvaluation:
+  lite: Verifies multiple automated test files exist in tests/ with zero-dependency runnable harnesses.
+  standard: Verifies comprehensive deterministic test coverage across Python and Node unit suites executing cleanly under 3 seconds.
+  comprehensive: Audits polyglot suite completeness, seeded chaos/fuzz testing coverage, negative test cases, and cross-runtime compiler parity.
+persona:
+  role: Automated Test Harness Judge
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Unit Testing
+    - Fast Feedback Loops
+    - Polyglot Verification
+docsToFollow:
+  - AGENTS.md
+  - tests/python/test_repo_scoring.py
+  - tests/run-all.mjs
+bestPractices:
+  - Cover every core module in src/python/agentic_scorecard/ and src/node/core/ with dedicated deterministic suites.
+considerations:
+  - Full deterministic suite should execute in < 3 seconds with 0 failures.
+evaluationMethods:
+  - Scan tests/python/ and tests/unit/ and verify execution breadth.
+slotAnchors:
+  msp: Basic automated test script exists and passes on main.
+  benchmark: "Dedicated unit tests cover > 75% of core modules with clear positive and negative assertions."
+  aaa: Comprehensive polyglot test suites + property fuzzing + mutation testing and multi-OS CI matrix passing in < 3s with zero skipped assertions.
+  low: "No tests directory or a placeholder npm test script that echoes \"no tests\"."
+  high: 16 Python unittest + fuzz tests and 16 Node modular suites executing in ~2 seconds total.
+industryStandards:
+  - ISTQB Test Pyramid
+  - Google Testing Blog Fast-Feedback Standard
+  - Polyglot CI Matrix Verification
+improvementPlaybook:
+  - "Step 1: Map every core Python and JS module to a dedicated test file"
+  - "Step 2: Replace slow subprocess loops with fast in-memory fixtures"
+  - "Step 3: Enforce full suite execution (< 3s) as a required PR gatekeeper"

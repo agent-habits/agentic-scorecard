@@ -1,0 +1,50 @@
+# Criterion Definition: saas.api.contract-versioning-and-idempotency
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: saas.api.contract-versioning-and-idempotency
+title: "API Contracts, Migrations & Pagination Discipline"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 6.5
+evidenceSource: internal-repo
+probeId: "probe:industry.saas.api"
+origin: extended
+sourceDoc: rubrics/disciplines/saas-cloud-platform/domains/saas.cloud-architecture/criteria/saas.api.contract-versioning-and-idempotency.yaml
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Verifies typed request/response models and schema migration tracking.
+  comprehensive: Audits OpenAPI contract snapshot tests, bounded pagination, and idempotency/retry semantics.
+persona:
+  role: "API Contract & Data Lead"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - OpenAPI 3.1
+    - Schema Evolution
+    - Idempotency
+docsToFollow:
+  - README.md
+bestPractices:
+  - Validate API responses against OpenAPI contracts and bound all list endpoints with pagination.
+considerations:
+  - Prevents silent frontend/client breakages.
+evaluationMethods:
+  - Check models, migrations, and API contract tests
+slotAnchors:
+  msp: Consistent JSON response shapes and HTTP status codes on main routes.
+  benchmark: Typed request/response schemas and versioned DB migration scripts.
+  aaa: CI-enforced OpenAPI backward-compatibility checks, cursor pagination, and idempotency tests.
+  low: "Unbounded `SELECT *` endpoints returning inconsistent ad-hoc dicts."
+  high: Strict FastAPI/Zod OpenAPI spec + Alembic CI migration test + typed client generation.
+industryStandards:
+  - OpenAPI 3.1
+  - Stripe/Google API Design Guide
+improvementPlaybook:
+  - 1) Export versioned OpenAPI spec in CI
+  - "2) Add schema snapshot & error-envelope tests"
+  - "3) Enforce pagination + `Idempotency-Key` on writes"
+actionItemTemplates:
+  - "Add API contract regression & standardized error-envelope tests"
+agentInstructions: Inspect API routers/schemas and list concrete missing pagination, versioning, or contract tests.
