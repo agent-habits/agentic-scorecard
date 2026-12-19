@@ -279,37 +279,21 @@ def evaluate_components_and_anomalies(
             anomalies.append({"code": "INTENTIONAL_EXPERIMENTAL_DIP", "severity": "info", "componentId": c["id"], "message": f"Early-stage component `{c['path']}` ({c['maturity']}) scored {c['score']}/10 below avg {avg_score}; tolerated.", "recommendation": "Mature tests & structure before promoting to `production`."})
 
     suggested = [{"id": c["id"], "path": c["path"], "maturity": "production" if c["maturity"] == "unclassified" and c["score"] >= 6.5 else c["maturity"], "tags": c["tags"], "scoreIndependently": True, "allowScoreDip": c["allowScoreDip"]} for c in components[:12]]
-    return {"architectureFilesParsed": arch_files, "componentCount": len(components), "averageComponentScore": avg_score,
-            "uncategorizedCount": sum(1 for c in components if c["codeFileCount"] > 0 and not c["categorized"] and "docs" not in (c.get("tags") or []) and "tests" not in (c.get("tags") or [])),
-            "autoTaggedCount": sum(1 for c in components if c["autoTagged"]), "anomalyCount": len(anomalies),
-            "intentionalDipComponents": dip_components, "components": components, "anomalies": anomalies, "suggestedComponentsConfig": suggested}
-
-
+    return {
+        "architectureFilesParsed": arch_files, "componentCount": len(components), "averageComponentScore": avg_score,
+        "uncategorizedCount": sum(1 for c in components if c["codeFileCount"] > 0 and not c["categorized"] and "docs" not in (c.get("tags") or []) and "tests" not in (c.get("tags") or [])),
+        "autoTaggedCount": sum(1 for c in components if c["autoTagged"]), "anomalyCount": len(anomalies),
+        "intentionalDipComponents": dip_components, "components": components, "anomalies": anomalies, "suggestedComponentsConfig": suggested,
+    }
 def render_components_and_anomalies_html(comp_audit: Dict[str, Any], esc: Callable[[Any], str]) -> str:
     """Renders compact, jargon-free HTML tables for independent components and detected anomalies."""
-    comps = comp_audit.get("components") or []
-    anoms = comp_audit.get("anomalies") or []
-    c_rows = "".join(
-        f"<tr><td><code>{esc(c['id'])}</code></td><td><code>{esc(c['path'])}</code></td><td>{esc(c['maturity'])}</td><td>{esc(', '.join(c.get('tags') or []))}</td><td>{c['codeFileCount']} ({c['matchingTestsCount']} tests)</td><td><b>{c['score']:.2f}</b></td><td><span class='pill {'ok' if c['status']=='HEALTHY' else 'warn'}'>{esc(c['status'])}</span></td></tr>"
-        for c in comps
-    ) or "<tr><td colspan='7'>No components discovered.</td></tr>"
-    a_rows = "".join(
-        f"<tr><td><span class='pill {'warn' if a['severity']=='warning' else 'ok'}'>{esc(a['code'])}</span></td><td><code>{esc(a['componentId'])}</code></td><td>{esc(a['message'])}</td><td>{esc(a['recommendation'])}</td></tr>"
-        for a in anoms
-    ) or "<tr><td colspan='4'>No structural or classification anomalies detected.</td></tr>"
-    return (
-        f"<h3>Subsystems &amp; Components ({len(comps)})</h3>"
-        f"<p class='muted'>Architecture docs: <code>{esc(', '.join(comp_audit.get('architectureFilesParsed') or ['none discovered']))}</code></p>"
-        f"<table><thead><tr><th>Component</th><th>Path</th><th>Maturity</th><th>Tags</th><th>Code / Tests</th><th>Score</th><th>Status</th></tr></thead><tbody>{c_rows}</tbody></table>"
-        f"<h3>Detected Anomalies &amp; Auto-Tag Findings ({len(anoms)})</h3>"
-        f"<table><thead><tr><th>Anomaly</th><th>Component</th><th>Finding</th><th>Suggested Action</th></tr></thead><tbody>{a_rows}</tbody></table>"
-    )
-
-
+    comps, anoms = comp_audit.get("components") or [], comp_audit.get("anomalies") or []
+    c_rows = "".join(f"<tr><td><code>{esc(c['id'])}</code></td><td><code>{esc(c['path'])}</code></td><td>{esc(c['maturity'])}</td><td>{esc(', '.join(c.get('tags') or []))}</td><td>{c['codeFileCount']} ({c['matchingTestsCount']} tests)</td><td><b>{c['score']:.2f}</b></td><td><span class='pill {'ok' if c['status']=='HEALTHY' else 'warn'}'>{esc(c['status'])}</span></td></tr>" for c in comps) or "<tr><td colspan='7'>No components discovered.</td></tr>"
+    a_rows = "".join(f"<tr><td><span class='pill {'warn' if a['severity']=='warning' else 'ok'}'>{esc(a['code'])}</span></td><td><code>{esc(a['componentId'])}</code></td><td>{esc(a['message'])}</td><td>{esc(a['recommendation'])}</td></tr>" for a in anoms) or "<tr><td colspan='4'>No structural or classification anomalies detected.</td></tr>"
+    return f"<h3>Subsystems &amp; Components ({len(comps)})</h3><p class='muted'>Architecture docs: <code>{esc(', '.join(comp_audit.get('architectureFilesParsed') or ['none discovered']))}</code></p><table><thead><tr><th>Component</th><th>Path</th><th>Maturity</th><th>Tags</th><th>Code / Tests</th><th>Score</th><th>Status</th></tr></thead><tbody>{c_rows}</tbody></table><h3>Detected Anomalies &amp; Auto-Tag Findings ({len(anoms)})</h3><table><thead><tr><th>Anomaly</th><th>Component</th><th>Finding</th><th>Suggested Action</th></tr></thead><tbody>{a_rows}</tbody></table>"
 def render_components_markdown_section(comp_audit: Dict[str, Any]) -> str:
     """Renders a clean Markdown summary of independent component scores and anomalies."""
-    comps = comp_audit.get("components") or []
-    anoms = comp_audit.get("anomalies") or []
+    comps, anoms = comp_audit.get("components") or [], comp_audit.get("anomalies") or []
     lines = ["## Components & Structural Anomalies", "| Component | Path | Maturity | Tags | Code / Tests | Score |", "|:--- |:--- |:--- |:--- |:---: |:---: |"]
     for c in comps[:15]:
         lines.append(f"| `{c['id']}` | `{c['path']}` | {c['maturity']} | {', '.join(c.get('tags') or [])} | {c['codeFileCount']} / {c['matchingTestsCount']} | {c['score']:.2f} |")
