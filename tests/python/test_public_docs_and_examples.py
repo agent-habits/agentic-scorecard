@@ -89,6 +89,44 @@ class PublicDocsAndExamplesTests(unittest.TestCase):
         self.assertIn("#8a1c2e", site_html)
         self.assertIn("Source Serif 4", site_html)
         self.assertNotIn("Self-Scored across", site_html)
+        self.assertNotIn("(`agent-habits.github.io`)", site_html)
+        self.assertIn('property="og:title"', site_html)
+        self.assertIn('property="og:image"', site_html)
+        self.assertIn("skip-link", site_html)
+        self.assertIn('id="mobile-nav"', site_html)
+        self.assertIn('id="plate-lightbox"', site_html)
+        self.assertIn("data-stage-btn=", site_html)
+        self.assertIn("station-tab-btn", site_html)
+        self.assertIn('id="philosophy"', site_html)
+        self.assertIn("Human-Above-the-Loop", site_html)
+        self.assertIn('href="rubrics.html"', site_html)
+        self.assertIn('href="agent-quickstart.html"', site_html)
+        self.assertIn('id="badge"', site_html)
+        self.assertNotIn('class="figures"', site_html)
+        self.assertNotIn("zero-dependency governance and scoring framework", site_html.lower())
+        self.assertNotIn("color: var(--seal); font-weight: 400;", site_html)
+
+        badge_svg = (ROOT_DIR / "docs" / "assets" / "badges" / "practices-agent-habits.svg").read_text(encoding="utf-8")
+        for token in ("GOVERNED", "#fcfcfa", "#8a1c2e", 'width="270"'):
+            self.assertIn(token, badge_svg)
+
+        agents_path = ROOT_DIR / "docs" / "site" / "agent-quickstart.html"
+        self.assertTrue(agents_path.is_file(), "Missing sub-page: docs/site/agent-quickstart.html")
+        agents_html = agents_path.read_text(encoding="utf-8")
+        for token in ("agent-quickstart.html", ".github/workflows/agentic-scorecard.yml", "Operating Constraints", "Defer Irreversibility"):
+            self.assertIn(token, agents_html)
+
+        rubrics_path = ROOT_DIR / "docs" / "site" / "rubrics.html"
+        self.assertTrue(rubrics_path.is_file(), "Missing sub-page: docs/site/rubrics.html")
+        rubrics_html = rubrics_path.read_text(encoding="utf-8")
+        self.assertIn("tier-scale", rubrics_html)
+        self.assertIn("data-tiers=", rubrics_html)
+        self.assertIn('id="disc-filter"', rubrics_html)
+        self.assertIn("ux.vis.public-docs-site-and-brand-fidelity", rubrics_html)
+        self.assertIn("cs.docs.copywriting-and-anti-slop-clarity", rubrics_html)
+        self.assertNotIn("(`agent-habits.github.io`)", rubrics_html)
+        self.assertIn(".toLowerCase()", rubrics_html)
+        self.assertGreaterEqual(site_html.count('class="copy-btn"'), 5)
         for shot in ("portal-dark.png", "portal-rubrics.png", "report-tab1.png"):
             self.assertIn(f"../assets/screenshots/{shot}", site_html)
         self.assertTrue((ROOT_DIR / "docs" / "assets" / "brand" / "agentic-scorecard-mark.svg").is_file())
@@ -117,6 +155,40 @@ class PublicDocsAndExamplesTests(unittest.TestCase):
                 if not (p.parent / href).resolve().exists():
                     broken.append(f"{rel} -> {href}")
         self.assertEqual(broken, [], f"Broken relative Markdown links: {broken}")
+
+    def test_05_docs_site_scored_as_component_and_rubric_criterion(self) -> None:
+        import sys
+        sys.path.insert(0, str(ROOT_DIR / "src" / "python"))
+        from agentic_scorecard.components import evaluate_components_and_anomalies
+        from agentic_scorecard.ui_auditor import audit_copywriting_clarity, audit_static_docs_site_surface
+
+        site_path = ROOT_DIR / "docs" / "site" / "index.html"
+        html = site_path.read_text(encoding="utf-8")
+        res = audit_static_docs_site_surface(html, "docs/site/index.html", site_dir=site_path.parent)
+        self.assertEqual(res["passedChecks"], res["totalChecks"], f"Failed checks: {res['improvements']}")
+        self.assertEqual(res["totalChecks"], 12)
+        self.assertEqual(res["score"], 10.0)
+        self.assertEqual(res["grade"], "A+")
+
+        copy_res = audit_copywriting_clarity(html, "docs/site/index.html", has_style_rule=(ROOT_DIR / ".agents" / "rules" / "copywriting-and-anti-slop.md").is_file())
+        self.assertEqual(copy_res["passedChecks"], 6, f"Copywriting issues: {copy_res['improvements']}")
+        self.assertEqual(copy_res["slopHits"], [])
+
+        agents_path = ROOT_DIR / "docs" / "site" / "agent-quickstart.html"
+        a_res = audit_static_docs_site_surface(agents_path.read_text(encoding="utf-8"), "docs/site/agent-quickstart.html", site_dir=agents_path.parent)
+        self.assertEqual(a_res["missingAssets"], [])
+
+        bad = audit_static_docs_site_surface(html.replace('property="og:title"', '').replace('portal-dark.png', 'missing-shot.png'), "bad.html", site_dir=site_path.parent)
+        self.assertLess(bad["passedChecks"], 12)
+        self.assertIn("missing-shot.png", " ".join(bad["missingAssets"]))
+
+        comp_audit = evaluate_components_and_anomalies(ROOT_DIR)
+        site_comp = next((c for c in comp_audit["components"] if c["id"] == "docs/site"), None)
+        self.assertIsNotNone(site_comp)
+        self.assertEqual(site_comp["status"], "HEALTHY")
+        self.assertGreaterEqual(site_comp["score"], 8.0)
+        oversized_site = [a for a in comp_audit["anomalies"] if a["code"] == "OVERSIZED_COMPONENT_FILE" and a["componentId"] in ("docs/site", "docs")]
+        self.assertEqual(oversized_site, [])
 
 
 if __name__ == "__main__":

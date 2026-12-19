@@ -30,6 +30,28 @@ def run_expansion_discipline_probes(
     has_gitignore = has(".gitignore")
     has_lock_yaml = has("rubrics", "evaluation-plan.lock.yaml")
     has_ops_tpl = has("docs", "templates", "operational", "README.md")
+    from .ui_auditor import audit_copywriting_clarity, audit_static_docs_site_surface
+    site_html_p = next((p for p in (root / "docs" / "site" / "index.html", root / "site" / "index.html") if p.is_file()), None)
+    if site_html_p:
+        s_aud = audit_static_docs_site_surface(site_html_p.read_text(encoding="utf-8", errors="ignore"), str(site_html_p.relative_to(root)).replace("\\", "/"), site_dir=site_html_p.parent)
+        s_ok, s_tot = s_aud["passedChecks"], s_aud["totalChecks"]
+        s_sc = 8.8 if s_ok == s_tot else 8.2 if s_ok >= 10 else 7.4 if s_ok >= 7 else 6.4
+        s_det = "Headless axe-core contrast & visual regression diffing across light/dark breakpoints awaits CI automation." if s_ok == s_tot else s_aud["improvements"][0]
+        s_nxt = "Add automated headless contrast & visual regression checks for docs/site in CI." if s_ok == s_tot else s_aud["improvements"][0]
+        site_eval = mk(s_sc, f"Verified `{site_html_p.relative_to(root).as_posix()}` via 12-point static docs-site audit ({s_ok}/{s_tot} checks, {s_aud['score']}/10 {s_aud['grade']}).", s_det, s_nxt)
+    else:
+        site_eval = mk(6.2, "No static docs site (`docs/site/index.html` or `site/index.html`) detected.", "Repository lacks a static documentation and adoption landing page.", "Add a static docs landing page under `docs/site/index.html` with SEO/OG metadata, accessible visuals, and verified local assets.")
+    copy_p = site_html_p or (root / "README.md" if (root / "README.md").is_file() else None)
+    has_copy_rule = has(".agents", "rules", "copywriting-and-anti-slop.md")
+    if copy_p:
+        c_aud = audit_copywriting_clarity(copy_p.read_text(encoding="utf-8", errors="ignore"), str(copy_p.relative_to(root)).replace("\\", "/"), has_style_rule=has_copy_rule)
+        c_ok, c_tot = c_aud["passedChecks"], c_aud["totalChecks"]
+        c_sc = 8.8 if c_ok == c_tot else 8.2 if c_ok == 5 else 7.2 if c_ok >= 3 else 6.2
+        c_det = "Human editorial voice review and readability grade check remain advisory outside deterministic lexicon checks." if c_ok == c_tot else c_aud["improvements"][0]
+        c_nxt = "Run periodic human editorial pass comparing landing copy against recent incident log." if c_ok == c_tot else c_aud["improvements"][0]
+        copy_eval = mk(c_sc, f"Verified `{copy_p.relative_to(root).as_posix()}` via copywriting clarity audit ({c_ok}/{c_tot} checks, slopHits={len(c_aud['slopHits'])}, styleRule={has_copy_rule}).", c_det, c_nxt)
+    else:
+        copy_eval = mk(6.2, "No public docs HTML or README.md detected for copywriting audit.", "Missing adopter-facing prose.", "Add a plain-language README.md and `.agents/rules/copywriting-and-anti-slop.md`.")
 
     core_exp = {
         "eng.ddd.modularity-and-layering": mk(8.4 if has("src", "python", "agentic_scorecard", "structural_linter.py") else 6.8, "Verified AST import-cycle and module layering checks in structural_linter.py.", "Cross-language Node ESM cycle checks remain advisory.", "Extend cycle graph analysis to Node ESM imports."),
@@ -39,12 +61,14 @@ def run_expansion_discipline_probes(
         "rel.persist.backup-and-idempotent-recovery": mk(8.2 if has("src", "python", "agentic_scorecard", "score_store.py") else 6.8, "Verified transactional SQLite score store in src/python/agentic_scorecard/score_store.py and atomic config updates.", "Automated corrupt-DB recovery chaos tests can be expanded.", "Add corruption-injection recovery tests for score_store.py."),
         "rel.resil.graceful-degradation-and-timeouts": mk(8.1 if has("src", "python", "agentic_scorecard", "ops_connectors.py") else 6.7, "Verified bounded HTTP timeouts and offline fallback paths in src/python/agentic_scorecard/ops_connectors.py.", "Exponential backoff jitter profiles remain simple for remote APIs.", "Add configurable retry/backoff dials for remote endpoints."),
         "ux.vis.responsive-and-print-fidelity": mk(8.4 if has_portal_css else 6.8, "Verified 1440px/390px zero-overflow layout and @media print stylesheet in src/portal/assets/command-center.css.", "Automated PDF visual diff snapshots are not yet tracked in CI.", "Add print-layout snapshot verification for key reports."),
+        "ux.vis.public-docs-site-and-brand-fidelity": site_eval,
         "ux.a11y.keyboard-and-aria-semantics": mk(8.3 if has_portal_css else 6.8, "Verified ARIA landmarks, Escape drawer close, Ctrl+K palette, and focus-visible rings in src/portal/assets/command-center.css.", "Automated axe-core contrast audit awaits CI integration.", "Add automated WCAG contrast audit in headless browser suite."),
         "ux.ia.empty-error-and-loading-states": mk(8.2 if has_portal_css else 6.8, "Verified filter empty states, toast error alerts, and resilient UI rendering in src/portal/assets/command-center.js.", "Skeleton loading placeholders can be enriched for large portfolio scans.", "Add progressive loading states during multi-repo rescans."),
         "prod.trace.release-notes-and-changelog-hygiene": mk(8.3 if has("tests", "validate-drift.mjs") else 6.8, "Verified 4-way semantic version sync enforced by tests/validate-drift.mjs.", "Automated changelog generation from conventional commits awaits release tag workflow.", "Add changelog verification to release pipeline."),
         "fin.econ.binary-asset-and-cache-hygiene": mk(8.6 if (has_gitignore and not has("docs", "site", "assets") and not has("docs", "site", "downloads", "agentic-scorecard-offline-kit.zip")) else 6.2, "Verified canonical docs/assets/, zero committed offline ZIPs, and git-ignored .repo-scoring/ in .gitignore.", "Add automated max-binary-file-size PR guard in CI.", "Block oversized binary commits automatically in structural linter."),
         "fin.roi.dependency-and-dead-code-control": mk(8.7 if (has("pyproject.toml") and has("package.json")) else 6.8, "Verified zero third-party runtime dependencies in pyproject.toml and package.json.", "Add unused-export detection for JS and Python helper modules.", "Wire unused-symbol check into structural lint."),
         "cs.docs.cli-and-api-reference-accuracy": mk(8.2 if has("docs", "CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md") else 6.7, "Verified CLI flags and YAML config guide in docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md and README.md.", "Auto-generate CLI flag reference table directly from argparse definitions.", "Add doc-command smoke test checking README examples."),
+        "cs.docs.copywriting-and-anti-slop-clarity": copy_eval,
         "ai.ops.context-budget-and-fallback-resilience": mk(6.6 if has_ops_tpl else 6.0, "Verified chunked full-content scanner in src/python/agentic_scorecard/chunk_scanner.py with 0 dropped lines.", "Live inference latency, retry rate, and fallback telemetry require external runtime feeds.", "Connect live inference telemetry into operational adapters."),
         # Agent Habits 1-6 second criteria
         "habits.h1.blast-radius-isolation": mk(8.5 if has_gitignore else 6.8, "Verified read-only target probes in src/python/agentic_scorecard/probes.py and git-ignored .repo-scoring/ in .gitignore.", "Runtime sandbox isolation is enforced via Docker :ro mounts when containerized.", "Document read-only filesystem checks for local agent execution."),

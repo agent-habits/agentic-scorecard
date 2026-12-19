@@ -6,7 +6,7 @@ name: Agent Habits Comprehensive Governance Rubric
 profile: comprehensive
 schemaVersion: 1.2.0
 version: 1.0.0
-rubricFingerprint: bc1d036a81b2f855a0ec8d82784839390a59c54a45a484da6cb0ca6d6cc4ae7e
+rubricFingerprint: 6686426cbfd93b621641b565f6cd7f1b3232c783ea507c4694c7fcf56490af18
 disciplineIds:
   - engineering-design
   - quality
@@ -18,7 +18,7 @@ disciplineIds:
   - ai-agent-development
   - agent-habits
 disciplineCount: 9
-criteriaCount: 83
+criteriaCount: 85
 criteriaPaths:
   - rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
   - rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.yaml
@@ -53,6 +53,7 @@ criteriaPaths:
   - rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.resil.graceful-degradation-and-timeouts.yaml
   - rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.interactive-governance-dashboard.yaml
   - rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.responsive-and-print-fidelity.yaml
+  - rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.public-docs-site-and-brand-fidelity.yaml
   - rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.wcag-semantics-and-contrast.yaml
   - rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.keyboard-and-aria-semantics.yaml
   - rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.progressive-disclosure-and-evidence-clarity.yaml
@@ -78,6 +79,7 @@ criteriaPaths:
   - rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.community-and-ci-templates.yaml
   - rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.troubleshooting-and-wiki-completeness.yaml
   - rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.cli-and-api-reference-accuracy.yaml
+  - rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.copywriting-and-anti-slop-clarity.yaml
   - rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.polyglot-packaging-and-plugin-kit.yaml
   - rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.extensible-user-rubric-hooks.yaml
   - rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.ops.external-adoption-and-issue-velocity.yaml

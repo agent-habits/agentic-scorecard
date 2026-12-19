@@ -228,10 +228,15 @@ def evaluate_components_and_anomalies(
             matched_tests = 1
         has_docs = any(f.suffix.lower() in {".md", ".rst"} for f in files) or any("doc" in t for t in tags)
 
+        site_audit = None
         if rel == "rubrics" and (root / "rubrics" / "registry.yaml").is_file():
             from .rubric_linter import score_rubric_corpus
             raw_sc = float(score_rubric_corpus(root)["score"])
             tags = sorted(set(tags) | {"rubric-corpus"})
+        elif ("docs-site" in tags or rel in ("docs/site", "site")) and (root / rel / "index.html").is_file():
+            from .ui_auditor import audit_static_docs_site_surface
+            site_audit = audit_static_docs_site_surface((root / rel / "index.html").read_text(encoding="utf-8", errors="ignore"), f"{rel}/index.html", site_dir=(root / rel))
+            raw_sc, tags = float(site_audit["score"]), sorted(set(tags) | {"docs-site", "ui-web"})
         elif code_files:
             size_score = max(2.0, 9.2 - (len(oversized) / len(code_files)) * 6.0)
             syntax_score = max(1.0, 9.5 - syntax_err * 3.5)
@@ -261,6 +266,8 @@ def evaluate_components_and_anomalies(
             anomalies.append({"code": "NO_MATCHING_TESTS", "severity": "warning", "componentId": spec["id"], "message": f"`{rel}` has {len(code_files)} code files with 0 matching tests.", "recommendation": f"Add unit/smoke tests targeting `{rel}`."})
         if oversized:
             anomalies.append({"code": "OVERSIZED_COMPONENT_FILE", "severity": "warning", "componentId": spec["id"], "message": f"`{oversized[0]['file']}` has {oversized[0]['lines']} lines (> {oversized[0]['limit']}).", "recommendation": "Split oversized module along cohesive responsibilities."})
+        if site_audit and site_audit["passedChecks"] < site_audit["totalChecks"]:
+            anomalies.append({"code": "DOCS_SITE_QUALITY_GAP", "severity": "warning", "componentId": spec["id"], "message": f"`{rel}/index.html` passed {site_audit['passedChecks']}/{site_audit['totalChecks']} docs-site checks.", "recommendation": site_audit["improvements"][0]})
         if maturity == "production" and score < 5.5:
             anomalies.append({"code": "MATURITY_MISMATCH", "severity": "warning", "componentId": spec["id"], "message": f"Production component `{rel}` scored {score}/10 (< 5.5).", "recommendation": "Either raise test/SRP health or mark maturity as `beta`/`experimental`."})
 
@@ -272,37 +279,21 @@ def evaluate_components_and_anomalies(
             anomalies.append({"code": "INTENTIONAL_EXPERIMENTAL_DIP", "severity": "info", "componentId": c["id"], "message": f"Early-stage component `{c['path']}` ({c['maturity']}) scored {c['score']}/10 below avg {avg_score}; tolerated.", "recommendation": "Mature tests & structure before promoting to `production`."})
 
     suggested = [{"id": c["id"], "path": c["path"], "maturity": "production" if c["maturity"] == "unclassified" and c["score"] >= 6.5 else c["maturity"], "tags": c["tags"], "scoreIndependently": True, "allowScoreDip": c["allowScoreDip"]} for c in components[:12]]
-    return {"architectureFilesParsed": arch_files, "componentCount": len(components), "averageComponentScore": avg_score,
-            "uncategorizedCount": sum(1 for c in components if c["codeFileCount"] > 0 and not c["categorized"] and "docs" not in (c.get("tags") or []) and "tests" not in (c.get("tags") or [])),
-            "autoTaggedCount": sum(1 for c in components if c["autoTagged"]), "anomalyCount": len(anomalies),
-            "intentionalDipComponents": dip_components, "components": components, "anomalies": anomalies, "suggestedComponentsConfig": suggested}
-
-
+    return {
+        "architectureFilesParsed": arch_files, "componentCount": len(components), "averageComponentScore": avg_score,
+        "uncategorizedCount": sum(1 for c in components if c["codeFileCount"] > 0 and not c["categorized"] and "docs" not in (c.get("tags") or []) and "tests" not in (c.get("tags") or [])),
+        "autoTaggedCount": sum(1 for c in components if c["autoTagged"]), "anomalyCount": len(anomalies),
+        "intentionalDipComponents": dip_components, "components": components, "anomalies": anomalies, "suggestedComponentsConfig": suggested,
+    }
 def render_components_and_anomalies_html(comp_audit: Dict[str, Any], esc: Callable[[Any], str]) -> str:
     """Renders compact, jargon-free HTML tables for independent components and detected anomalies."""
-    comps = comp_audit.get("components") or []
-    anoms = comp_audit.get("anomalies") or []
-    c_rows = "".join(
-        f"<tr><td><code>{esc(c['id'])}</code></td><td><code>{esc(c['path'])}</code></td><td>{esc(c['maturity'])}</td><td>{esc(', '.join(c.get('tags') or []))}</td><td>{c['codeFileCount']} ({c['matchingTestsCount']} tests)</td><td><b>{c['score']:.2f}</b></td><td><span class='pill {'ok' if c['status']=='HEALTHY' else 'warn'}'>{esc(c['status'])}</span></td></tr>"
-        for c in comps
-    ) or "<tr><td colspan='7'>No components discovered.</td></tr>"
-    a_rows = "".join(
-        f"<tr><td><span class='pill {'warn' if a['severity']=='warning' else 'ok'}'>{esc(a['code'])}</span></td><td><code>{esc(a['componentId'])}</code></td><td>{esc(a['message'])}</td><td>{esc(a['recommendation'])}</td></tr>"
-        for a in anoms
-    ) or "<tr><td colspan='4'>No structural or classification anomalies detected.</td></tr>"
-    return (
-        f"<h3>Subsystems &amp; Components ({len(comps)})</h3>"
-        f"<p class='muted'>Architecture docs: <code>{esc(', '.join(comp_audit.get('architectureFilesParsed') or ['none discovered']))}</code></p>"
-        f"<table><thead><tr><th>Component</th><th>Path</th><th>Maturity</th><th>Tags</th><th>Code / Tests</th><th>Score</th><th>Status</th></tr></thead><tbody>{c_rows}</tbody></table>"
-        f"<h3>Detected Anomalies &amp; Auto-Tag Findings ({len(anoms)})</h3>"
-        f"<table><thead><tr><th>Anomaly</th><th>Component</th><th>Finding</th><th>Suggested Action</th></tr></thead><tbody>{a_rows}</tbody></table>"
-    )
-
-
+    comps, anoms = comp_audit.get("components") or [], comp_audit.get("anomalies") or []
+    c_rows = "".join(f"<tr><td><code>{esc(c['id'])}</code></td><td><code>{esc(c['path'])}</code></td><td>{esc(c['maturity'])}</td><td>{esc(', '.join(c.get('tags') or []))}</td><td>{c['codeFileCount']} ({c['matchingTestsCount']} tests)</td><td><b>{c['score']:.2f}</b></td><td><span class='pill {'ok' if c['status']=='HEALTHY' else 'warn'}'>{esc(c['status'])}</span></td></tr>" for c in comps) or "<tr><td colspan='7'>No components discovered.</td></tr>"
+    a_rows = "".join(f"<tr><td><span class='pill {'warn' if a['severity']=='warning' else 'ok'}'>{esc(a['code'])}</span></td><td><code>{esc(a['componentId'])}</code></td><td>{esc(a['message'])}</td><td>{esc(a['recommendation'])}</td></tr>" for a in anoms) or "<tr><td colspan='4'>No structural or classification anomalies detected.</td></tr>"
+    return f"<h3>Subsystems &amp; Components ({len(comps)})</h3><p class='muted'>Architecture docs: <code>{esc(', '.join(comp_audit.get('architectureFilesParsed') or ['none discovered']))}</code></p><table><thead><tr><th>Component</th><th>Path</th><th>Maturity</th><th>Tags</th><th>Code / Tests</th><th>Score</th><th>Status</th></tr></thead><tbody>{c_rows}</tbody></table><h3>Detected Anomalies &amp; Auto-Tag Findings ({len(anoms)})</h3><table><thead><tr><th>Anomaly</th><th>Component</th><th>Finding</th><th>Suggested Action</th></tr></thead><tbody>{a_rows}</tbody></table>"
 def render_components_markdown_section(comp_audit: Dict[str, Any]) -> str:
     """Renders a clean Markdown summary of independent component scores and anomalies."""
-    comps = comp_audit.get("components") or []
-    anoms = comp_audit.get("anomalies") or []
+    comps, anoms = comp_audit.get("components") or [], comp_audit.get("anomalies") or []
     lines = ["## Components & Structural Anomalies", "| Component | Path | Maturity | Tags | Code / Tests | Score |", "|:--- |:--- |:--- |:--- |:---: |:---: |"]
     for c in comps[:15]:
         lines.append(f"| `{c['id']}` | `{c['path']}` | {c['maturity']} | {', '.join(c.get('tags') or [])} | {c['codeFileCount']} / {c['matchingTestsCount']} | {c['score']:.2f} |")

@@ -26,12 +26,12 @@ from .portal_ui import render_portfolio_portal_html
 from .posture_workbench import handle_workbench_get, handle_workbench_post
 from .scan_manager import PortalScanManager, WorkspaceRegistry, inspect_ollama_status
 from .service_api import compute_run_diff_from_db, evaluate_pr_non_regression_gate
-from .ui_auditor import audit_ui_surface_quality
+from .ui_auditor import audit_static_docs_site_surface
 
 
 def _site_audit() -> Dict[str, Any] | None:
     site_html = Path(__file__).resolve().parents[3] / "docs/site" / "index.html"
-    return audit_ui_surface_quality(site_html.read_text(encoding="utf-8"), "docs/site/index.html") if site_html.is_file() else None
+    return audit_static_docs_site_surface(site_html.read_text(encoding="utf-8"), "docs/site/index.html", site_dir=site_html.parent) if site_html.is_file() else None
 
 
 def evaluate_workspace_repos(

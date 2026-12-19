@@ -38,7 +38,7 @@ jobs:
           mkdir -p .repo-scoring/pages-dist/assets .repo-scoring/pages-dist/downloads
           cp -R docs/site/* .repo-scoring/pages-dist/
           cp -R docs/assets/* .repo-scoring/pages-dist/assets/
-          python -c "from pathlib import Path; p = Path('.repo-scoring/pages-dist/index.html'); p.write_text(p.read_text(encoding='utf-8').replace('../assets/', 'assets/'), encoding='utf-8')"
+          python -c "from pathlib import Path; [p.write_text(p.read_text(encoding='utf-8').replace('../assets/', 'assets/'), encoding='utf-8') for p in Path('.repo-scoring/pages-dist').glob('*.html')]"
           PYTHONPATH=src/python python -m agentic_scorecard --export-zip .repo-scoring/pages-dist/downloads/agentic-scorecard-offline-kit.zip
 
       - name: Setup Pages

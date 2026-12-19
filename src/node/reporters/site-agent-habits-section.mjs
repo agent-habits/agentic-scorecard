@@ -96,7 +96,7 @@ export function renderAgentHabitsReviewSection(catalogOrReport, esc) {
                 <span class="reg-lead">&ldquo;${esc(h.lead)}&rdquo;</span>
                 <span class="reg-blurb">${esc(h.description)}</span>
                 <details class="crit-det">
-                  <summary>Domain <code>${esc(h.domainId)}</code> &mdash; ${criteria.length} rubric criteria &darr;</summary>
+                  <summary><span><code>${esc(h.domainId)}</code> &mdash; ${criteria.length} criteria</span></summary>
                   <ul class="crit-list">${critList || '<li>Evaluated in comprehensive and full-catalog tiers.</li>'}</ul>
                 </details>
               </div>

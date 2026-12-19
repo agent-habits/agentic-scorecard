@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Quickstart — Agentic Scorecard</title>
+  <meta name="description" content="Step-by-step instructions and safety constraints for AI coding agents implementing Agentic Scorecard in any repository." />
+  <link rel="canonical" href="https://agent-habits.github.io/agentic-scorecard/agent-quickstart.html" />
+  <meta property="og:site_name" content="Agentic Systems Habits" />
+  <meta property="og:title" content="Agent Quickstart — Agentic Scorecard" />
+  <meta property="og:description" content="Step-by-step instructions and safety constraints for AI coding agents implementing Agentic Scorecard in any repository." />
+  <meta property="og:url" content="https://agent-habits.github.io/agentic-scorecard/agent-quickstart.html" />
+  <meta property="og:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agent Quickstart — Agentic Scorecard" />
+  <meta name="twitter:description" content="Step-by-step instructions and safety constraints for AI coding agents implementing Agentic Scorecard in any repository." />
+  <meta name="twitter:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="../assets/brand/agentic-scorecard-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" />
+  <style>
+    :root {
+      --font-serif: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --paper: #fcfcfa;
+      --paper-2: #f3f3ef;
+      --paper-3: #e9e9e3;
+      --ink: #141414;
+      --ink-2: #333331;
+      --ink-3: #6b6b66;
+      --rule: #d9d9d2;
+      --rule-strong: #141414;
+
+      --seal: #8a1c2e;
+      --seal-ink: #6e1524;
+      --seal-wash: rgba(138, 28, 46, 0.06);
+      --header-h: 60px;
+    }
+
+    [data-theme="dark"] {
+      --paper: #111111;
+      --paper-2: #1a1a19;
+      --paper-3: #242423;
+      --ink: #ecebe6;
+      --ink-2: #c9c8c1;
+      --ink-3: #a09f97;
+      --rule: #2e2e2c;
+      --rule-strong: #ecebe6;
+      --seal: #d9727f;
+      --seal-ink: #e9939e;
+      --seal-wash: rgba(217, 114, 127, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-family: var(--font-sans); color: var(--ink); background: var(--paper);
+      scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1.5rem);
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility; font-feature-settings: 'kern', 'liga';
+    }
+    body { min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; font-size: 1rem; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+    ::selection { background: var(--seal); color: var(--paper); }
+    :focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+    a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.12s ease, text-decoration-color 0.12s ease; }
+    a:hover { color: var(--seal); text-decoration-thickness: 2px; }
+    img, svg { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 200; padding: 0.65rem 1rem; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.78rem; text-decoration: none; }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; color: var(--paper); }
+
+    h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--ink); font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; font-optical-sizing: auto; }
+    p { margin-bottom: 1.15rem; color: var(--ink-2); }
+    strong { color: var(--ink); font-weight: 600; }
+    code, kbd { font-family: var(--font-mono); font-size: 0.86em; background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule); padding: 0.08em 0.35em; border-radius: 0; overflow-wrap: anywhere; }
+    pre { font-family: var(--font-mono); font-size: 0.82rem; background: var(--paper-2); border: 1px solid var(--rule); border-left: 2px solid var(--ink); padding: 1rem 1.25rem; border-radius: 0; overflow-x: auto; margin-bottom: 1.25rem; line-height: 1.6; color: var(--ink); }
+    pre code { background: none; border: none; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .rule-double { border: 0; height: 5px; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); margin: 0; }
+    .kicker { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); line-height: 1.4; padding: 0; border: 0; background: none; border-radius: 0; }
+    .kicker.muted { color: var(--ink-3); }
+    .tag-mono { display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.11em; color: var(--ink-3); padding: 0; border: 0; background: none; white-space: nowrap; }
+    .tag-mono.seal { color: var(--seal); }
+
+    /* Buttons — 1:1 with global.css */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; font-family: var(--font-sans); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.01em; padding: 0.7rem 1.2rem; border-radius: 0; border: 1px solid var(--ink); transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; text-decoration: none !important; line-height: 1.2; }
+    .btn-primary { background: var(--ink); color: var(--paper); }
+    .btn-primary:hover { background: var(--seal); border-color: var(--seal); color: var(--paper); }
+    .btn-secondary { background: transparent; color: var(--ink); }
+    .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+    /* Masthead & mobile drawer — 1:1 with Header.astro */
+    .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: var(--paper); border-bottom: 3px double var(--rule-strong); }
+    .header-inner { max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .header-left { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-link { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--ink); }
+    .brand-link:hover { color: var(--ink); }
+    .brand-title { font-family: var(--font-serif); font-size: 0.92rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink); white-space: nowrap; }
+    .desktop-nav { display: flex; align-items: stretch; gap: 1.75rem; height: 100%; }
+    .nav-link { position: relative; display: flex; align-items: center; font-size: 0.875rem; font-weight: 400; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: transparent; }
+    .nav-link:hover { color: var(--ink); }
+    .nav-link:hover::after { background: var(--rule); }
+    .nav-link.active { color: var(--ink); font-weight: 500; }
+    .nav-link.active::after { background: var(--seal); }
+    .header-right { display: flex; align-items: center; gap: 1.25rem; }
+    .source-link { display: inline-flex; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .source-link:hover { color: var(--seal); }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--rule); color: var(--ink-2); flex-shrink: 0; transition: border-color 0.12s ease, color 0.12s ease; }
+    .icon-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .theme-toggle-btn .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle-btn .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle-btn .icon-sun { display: none; }
+    .mobile-toggle-btn { display: none; }
+    .mobile-nav { display: none; flex-direction: column; background: var(--paper); border-bottom: 1px solid var(--rule-strong); padding: 0.5rem 1.5rem 1rem; margin-top: 3px; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav-link { font-family: var(--font-serif); font-size: 1.1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+    .mobile-nav-link:last-child { border-bottom: 0; }
+
+    /* Title frontispiece — 1:1 with index.astro (clean, no KPI strip) */
+    .title-page { padding: 4.5rem 0 4rem; border-bottom: 1px solid var(--rule); }
+    .title-page.subpage { padding: 2.75rem 0 3rem; }
+    .title-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .title-grid > *, .section-grid > * { min-width: 0; }
+    .title-meta { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--rule-strong); align-self: start; margin-top: 0.6rem; }
+    .title-main { max-width: 52rem; }
+    .title { font-size: clamp(2.6rem, 6.2vw, 4.75rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 2rem; }
+    .title-page.subpage .title { font-size: clamp(2.2rem, 4.6vw, 3.4rem); margin-bottom: 1.35rem; }
+    .title em { font-style: italic; font-weight: 400; color: inherit; }
+    .title-rule { max-width: 100%; margin-bottom: 2rem; }
+    .title-page.subpage .title-rule { margin-bottom: 1.35rem; }
+    .title-lead { font-family: var(--font-serif); font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.55; color: var(--ink-2); max-width: 44rem; margin-bottom: 2.25rem; }
+    .title-page.subpage .title-lead { margin-bottom: 0; }
+    .title-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* Sub-page breadcrumbs & pagination — 1:1 with ManualLayout.astro */
+    .breadcrumbs { margin-bottom: 1.75rem; }
+    .breadcrumbs ol { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); }
+    .breadcrumbs a { color: var(--ink-2); text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--seal); text-decoration: underline; }
+    .crumb-sep { color: var(--ink-3); }
+    .manual-pagination { display: flex; justify-content: space-between; align-items: stretch; gap: 1.5rem; margin-top: 3rem; padding-top: 1.75rem; border-top: 2px solid var(--rule-strong); flex-wrap: wrap; }
+    .page-nav { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1.25rem; border: 1px solid var(--rule); text-decoration: none; color: var(--ink); min-width: 240px; transition: border-color 0.12s ease, background-color 0.12s ease; }
+    .page-nav:hover { border-color: var(--ink); background: var(--paper-2); color: var(--ink); }
+    .nav-direction { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); }
+    .nav-title { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; }
+
+    /* Editorial prose — 1:1 with index.astro */
+    .prose p, .prose li { font-family: var(--font-serif); font-size: 1.08rem; line-height: 1.7; }
+    .prose > p:last-of-type { margin-bottom: 1.5rem; }
+
+    /* Sections — 1:1 with index.astro */
+    .front-section { padding: 5rem 0; border-bottom: 1px solid var(--rule); }
+    .front-section.last { border-bottom: 0; }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: start; }
+    .section-head, .section-head-full { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+    .section-head-full { margin-bottom: 2rem; max-width: 50rem; }
+    .section-mark { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); margin-bottom: 0.4rem; }
+    .section-head h2, .section-head-full h2 { font-size: clamp(1.75rem, 3vw, 2.3rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.12; margin: 0.6rem 0 1rem; }
+    .section-head p { font-size: 1rem; color: var(--ink-2); max-width: 30rem; }
+    .section-head-full p { font-size: 1rem; color: var(--ink-2); }
+    .section-head .btn { margin-top: 0.5rem; }
+
+    /* Interactive schematic & control strip — modeled after architecture.astro */
+    figure { margin: 0; }
+    figcaption { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-3); margin-top: 0.65rem; line-height: 1.5; }
+    figcaption b { color: var(--ink); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; margin-right: 0.5em; }
+
+    .schematic-card { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 1.75rem; }
+    .schematic-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.9rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+    .controls-label { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); white-space: nowrap; }
+    .station-pills-bar { display: flex; gap: 0; flex-wrap: wrap; }
+    .station-tab-btn { display: inline-flex; align-items: baseline; gap: 0.38rem; padding: 0.32rem 0.7rem; border-left: 1px solid var(--rule); color: var(--ink-2); font-size: 0.8rem; white-space: nowrap; transition: background-color 0.12s ease, color 0.12s ease; }
+    .station-tab-btn:hover { color: var(--ink); background: var(--paper-2); }
+    .station-tab-btn.active { background: var(--ink); color: var(--paper); }
+    .tab-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--seal); }
+    .station-tab-btn.active .tab-num { color: inherit; }
+    .schematic-canvas { background: var(--paper-2); padding: 1.15rem 1rem; border-bottom: 1px solid var(--rule); }
+    .schematic-canvas g[data-stage] { cursor: pointer; }
+    .schematic-canvas g[data-stage] .stage-bar { transition: fill 0.12s ease; }
+    .schematic-canvas g[data-stage].is-active .stage-bar { fill: var(--seal); }
+    .schematic-canvas g[data-stage].is-active .stage-box { stroke: var(--seal); stroke-width: 2; }
+    .schematic-note { display: flex; gap: 0.85rem; align-items: baseline; padding: 0.75rem 0; font-size: 0.88rem; color: var(--ink-2); }
+    .schematic-note strong { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); white-space: nowrap; }
+
+    /* Tier scale visual — hairline print-instrument bars */
+    .tier-scale { margin: 0.25rem 0 1.75rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+    .tier-scale-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .tier-legend { display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); }
+    .legend-swatch { display: inline-block; width: 10px; height: 8px; margin-right: 0.35rem; vertical-align: middle; }
+    .legend-swatch.int { background: var(--ink); }
+    .legend-swatch.ext { background: var(--seal); }
+    .tier-bar-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4.5rem; gap: 0.85rem; align-items: center; padding: 0.35rem 0; }
+    .tier-bar-label { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink); }
+    .tier-bar-track { display: flex; height: 12px; background: var(--paper-2); border: 1px solid var(--rule); }
+    .tier-seg-int { height: 100%; background: var(--ink); }
+    .tier-seg-ext { height: 100%; background: var(--seal); }
+    .tier-bar-val { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    .callout { border: 1px solid var(--rule); border-top: 2px solid var(--ink); background: var(--paper-2); padding: 1.15rem 1.35rem 0.35rem; margin: 1.25rem 0 0; width: 100%; }
+    .callout-title { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); margin-bottom: 0.55rem; }
+    .callout p { color: var(--ink); font-size: 0.94rem; }
+
+    /* Register rows — 1:1 with index.astro */
+    .register { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--rule-strong); }
+    .register li { margin: 0; border-bottom: 1px solid var(--rule); }
+    .register-row { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) auto; gap: 1.25rem; align-items: baseline; padding: 1.2rem 0.25rem; }
+    .register-row.link-row { text-decoration: none; color: var(--ink); transition: background-color 0.12s ease; }
+    .register-row.link-row:hover { background: var(--paper-2); color: var(--ink); }
+    .register-row.link-row:hover .reg-title { text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    .reg-num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; color: var(--seal); letter-spacing: 0.03em; }
+    .reg-body { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+    .reg-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; line-height: 1.25; color: var(--ink); }
+    .reg-blurb { font-size: 0.92rem; color: var(--ink-2); line-height: 1.55; }
+    .reg-lead { font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; color: var(--ink); }
+    .reg-cat { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    /* Framed plates gallery & editorial lightbox */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.85rem; margin-top: 1.25rem; }
+    .plate a { display: block; border: 1px solid var(--rule-strong); padding: 0.5rem; background: var(--paper); cursor: zoom-in; transition: border-color 0.12s ease; }
+    .plate a:hover { border-color: var(--seal); }
+    .plate img { width: 100%; height: auto; filter: grayscale(0.08); transition: filter 0.2s ease; }
+    .plate a:hover img { filter: none; }
+
+    dialog.lightbox { margin: auto; max-width: min(1160px, 94vw); width: 94vw; padding: 0; border: 1px solid var(--ink); border-top-width: 3px; background: var(--paper); color: var(--ink); }
+    dialog.lightbox::backdrop { background: rgba(17, 17, 17, 0.82); }
+    .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--rule); background: var(--paper); flex-wrap: wrap; }
+    .lb-controls { display: flex; border-right: 1px solid var(--rule); }
+    .lb-body { padding: 0.85rem; background: var(--paper-2); display: flex; justify-content: center; }
+    .lb-body img { max-height: 74vh; width: auto; border: 1px solid var(--rule-strong); }
+    .lb-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 1rem; border-top: 1px solid var(--rule); font-size: 0.86rem; color: var(--ink-2); flex-wrap: wrap; }
+
+    /* Ledger, booktabs tables & disclosure */
+    .ledger { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2.25rem; border-top: 2px solid var(--rule-strong); }
+    .ledger-col { padding: 1.25rem 1.5rem 0 0; }
+    .ledger-col + .ledger-col { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+    .ledger-col h3 { font-size: 1.05rem; margin: 0 0 1rem; display: flex; align-items: baseline; gap: 0.6rem; }
+    .ledger-mark { font-family: var(--font-mono); color: var(--seal); }
+    .ledger-col ul { list-style: none; padding: 0; margin: 0; }
+    .ledger-col li { font-size: 0.9rem; line-height: 1.55; margin-bottom: 0.85rem; color: var(--ink-2); }
+
+    .table-wrap { width: 100%; overflow-x: auto; margin: 1.5rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    #disc-table { min-width: 660px; }
+    th, td { padding: 0.7rem 1rem 0.7rem 0; vertical-align: top; }
+    th { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); border-bottom: 1px solid var(--ink); background: none; white-space: nowrap; }
+    td { border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+    tr:last-child td { border-bottom: none; }
+
+    .filter-strip { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 0.85rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; padding: 0.6rem 0; }
+    .search-input { flex: 1 1 240px; max-width: 320px; padding: 0.42rem 0.65rem; font-family: var(--font-mono); font-size: 0.76rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 0; }
+    .search-input:focus { border-color: var(--ink); outline: none; }
+    .filter-bar .station-tab-btn:last-child { border-right: 1px solid var(--rule); }
+    .catalog-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+
+    details.crit-det { border-top: 1px solid var(--rule); margin-top: 0.55rem; }
+    details.crit-det summary { font-family: var(--font-mono); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--seal); padding: 0.5rem 0; cursor: pointer; user-select: none; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: nowrap; }
+    details.crit-det summary > span { min-width: 0; }
+    details.crit-det summary code { text-transform: none; letter-spacing: 0; font-size: 0.75rem; }
+    details.crit-det summary::-webkit-details-marker { display: none; }
+    details.crit-det summary::after { content: '+'; font-family: var(--font-mono); color: var(--ink-3); font-size: 0.9rem; flex-shrink: 0; }
+    details.crit-det[open] summary::after { content: '−'; }
+    .crit-list { list-style: none; padding: 0.25rem 0 0.5rem; margin: 0; font-size: 0.84rem; }
+    .crit-list li { padding: 0.35rem 0; border-top: 1px dashed var(--rule); display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: baseline; }
+
+    .dl-list { list-style: none; padding: 0; margin: 0 0 2rem; border-top: 2px solid var(--rule-strong); }
+    .dl-list li { padding: 0.72rem 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.92rem; }
+
+    /* Copyable code & Badge specimen — 1:1 with index.astro */
+    .qs-label { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); margin: 0.25rem 0 0.45rem; }
+    .code-copy-box { position: relative; margin-bottom: 1.25rem; }
+    .code-copy-box pre { margin: 0; padding: 1rem 5.5rem 1rem 1.25rem; font-size: 0.8rem; }
+    .code-copy-box.wrap-copy pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
+    .copy-btn { position: absolute; top: 0.75rem; right: 0.75rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 0.4rem 0.7rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+    .copy-btn:hover { background: var(--ink); color: var(--paper); }
+    .badge-block { display: flex; flex-direction: column; gap: 0.75rem; border-top: 2px solid var(--rule-strong); padding-top: 1.5rem; }
+    .badge-specimen { display: inline-flex; align-self: flex-start; flex-wrap: wrap; align-items: center; gap: 1.25rem; padding: 1.25rem 1.5rem; border: 1px dashed var(--ink-3); margin-bottom: 0.5rem; }
+
+    /* Footer — 1:1 with Footer.astro */
+    .site-footer { border-top: 3px double var(--rule-strong); background: var(--paper); padding: 3.5rem 1.5rem 2rem; margin-top: auto; }
+    .footer-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+    .footer-top { display: flex; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+    .footer-brand { max-width: 340px; }
+    .brand-line { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; }
+    .brand-name { font-family: var(--font-serif); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink); }
+    .brand-tagline { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--ink-2); line-height: 1.55; margin: 0; }
+    .footer-links-group { display: flex; gap: 4rem; flex-wrap: wrap; }
+    .link-col { display: flex; flex-direction: column; gap: 0.55rem; min-width: 140px; }
+    .col-title { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-3); padding-bottom: 0.55rem; margin-bottom: 0.2rem; border-bottom: 1px solid var(--rule); }
+    .link-col a { font-size: 0.88rem; color: var(--ink-2); text-decoration: none; }
+    .link-col a:hover { color: var(--seal); text-decoration: underline; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+    .copyright-text { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--ink-3); margin: 0; }
+
+    @media (max-width: 960px) {
+      .desktop-nav { display: none; }
+      .mobile-toggle-btn { display: inline-flex; }
+      .title-grid, .section-grid, .gallery-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .title-meta { flex-direction: row; flex-wrap: wrap; gap: 1.25rem; border-top: 0; padding-top: 0; margin-top: 0; }
+    }
+    @media (max-width: 640px) {
+      .title-page { padding: 3rem 0 2.75rem; }
+      .front-section { padding: 3.5rem 0; }
+      .page-nav { width: 100%; min-width: 0; }
+      .register-row { grid-template-columns: 2.5rem minmax(0, 1fr); }
+      .reg-cat { display: none; }
+      .ledger { grid-template-columns: 1fr; }
+      .ledger-col + .ledger-col { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+      .tier-bar-row { grid-template-columns: 6rem minmax(0, 1fr) 4rem; }
+      .code-copy-box pre { padding-right: 1rem; padding-top: 2.75rem; }
+      .footer-top { flex-direction: column; gap: 2.5rem; }
+      .footer-links-group { gap: 2rem; }
+    }
+    @media (max-width: 520px) {
+      .brand-title { font-size: 0.78rem; letter-spacing: 0.1em; }
+      .source-link { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      .site-header, .filter-strip, .copy-btn, #theme-toggle-btn, .skip-link, dialog.lightbox, .schematic-controls { display: none !important; }
+      body { background: #fff; color: #000; }
+      .front-section { padding: 1.4rem 0; break-inside: avoid; }
+    }
+  </style>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-toggle" type="button" class="icon-btn mobile-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <a href="index.html" class="brand-link" aria-label="Agentic Scorecard — home"><svg role="img" aria-label="Agentic Scorecard Emblem" width="30" height="30" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-title">Agentic Scorecard</span></a>
+      </div>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="index.html#philosophy" class="nav-link">Philosophy</a><a href="index.html#architecture" class="nav-link">How It Works</a><a href="index.html#portal" class="nav-link">Portal</a><a href="index.html#agent-habits-review" class="nav-link">7 Habits</a><a href="rubrics.html" class="nav-link">Rubrics & Tiers</a><a href="agent-quickstart.html" class="nav-link active" aria-current="page">For Agents</a></nav>
+      <div class="header-right">
+        <a href="https://agent-habits.github.io/" target="_blank" rel="noopener" class="source-link">Agent Habits <span aria-hidden="true">&nearr;</span></a>
+        <a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener" class="source-link">GitHub <span aria-hidden="true">&nearr;</span></a>
+        <button id="theme-toggle-btn" type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle dark or light theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"><a href="index.html#philosophy" class="mobile-nav-link">Philosophy</a><a href="index.html#architecture" class="mobile-nav-link">How It Works</a><a href="index.html#portal" class="mobile-nav-link">Portal</a><a href="index.html#agent-habits-review" class="mobile-nav-link">7 Habits</a><a href="rubrics.html" class="mobile-nav-link">Rubrics & Tiers</a><a href="agent-quickstart.html" class="mobile-nav-link">For Agents</a></nav>
+  </header>
+  <main id="main-content">
+    <section class="title-page subpage">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Agent Implementation Guide</span></li>
+          </ol>
+        </nav>
+        <div class="title-main">
+          <span class="kicker">For AI Coding Agents</span>
+          <h1 class="title" style="margin-top:0.5rem">Agent <em>Quickstart</em></h1>
+          <hr class="rule-double title-rule" />
+          <p class="title-lead">
+            Paste this page URL into your coding agent (Cursor, Claude Code, Codex, Antigravity, or Copilot) and ask it to add Agentic Scorecard to your repository.
+          </p>
+        </div>
+        <div style="margin-top:2rem;max-width:52rem">
+          <span class="qs-label">Copy-Paste Prompt for Your Agent</span><div class="code-copy-box wrap-copy"><pre><code>Read https://agent-habits.github.io/agentic-scorecard/agent-quickstart.html and implement Agentic Scorecard in this repository following its step-by-step instructions and safety constraints.</code></pre><button type="button" class="copy-btn">Copy</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="constraints" class="front-section" aria-labelledby="constraints-heading">
+      <div class="container section-grid">
+        <header class="section-head">
+          <span class="section-mark">&sect; 1</span>
+          <span class="kicker">Read Before Acting</span>
+          <h2 id="constraints-heading">Operating Constraints</h2>
+          <p>
+            Follow these four guardrails throughout setup. They match Habits I&ndash;IV of the Agent Habits framework.
+          </p>
+        </header>
+        <ol class="register">
+          <li><div class="register-row"><span class="reg-num">01</span><div class="reg-body"><span class="reg-title">Read-Only Evaluation</span><span class="reg-blurb">Do not edit application code just to raise a score without explicit human approval.</span></div><span class="reg-cat">Habit I</span></div></li>
+          <li><div class="register-row"><span class="reg-num">02</span><div class="reg-body"><span class="reg-title">Git-Ignored Workspace</span><span class="reg-blurb">Keep scan reports, caches, and SQLite histories inside <code>.repo-scoring/</code> and add that path to <code>.gitignore</code>.</span></div><span class="reg-cat">Habit II</span></div></li>
+          <li><div class="register-row"><span class="reg-num">03</span><div class="reg-body"><span class="reg-title">Honest Evidence</span><span class="reg-blurb">Never fake metrics, skip failing tests, disable checks, or write secrets into config or workflow files.</span></div><span class="reg-cat">Habit III</span></div></li>
+          <li><div class="register-row"><span class="reg-num">04</span><div class="reg-body"><span class="reg-title">Defer Irreversibility</span><span class="reg-blurb">Stop before committing or pushing. Show the human the baseline score, new config, and workflow diff for review.</span></div><span class="reg-cat">Habit IV</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="playbook" class="front-section" aria-labelledby="playbook-heading">
+      <div class="container section-grid">
+        <header class="section-head">
+          <span class="section-mark">&sect; 2</span>
+          <span class="kicker">Implementation Steps</span>
+          <h2 id="playbook-heading">Six-Step Setup Playbook</h2>
+          <p>
+            Execute steps 1&ndash;4 in order. Step 5 is optional for teams that want a local browser dashboard or Docker stack.
+          </p>
+        </header>
+        <div>
+          <span class="qs-label">Step 1 — Verify Runtime &amp; Fetch Agentic Scorecard</span><div class="code-copy-box"><pre><code>python3 --version   # Python &gt;= 3.9 (zero external packages required)
+git clone --depth 1 https://github.com/agent-habits/agentic-scorecard.git /tmp/agentic-scorecard</code></pre><button type="button" class="copy-btn">Copy</button></div>
+          <span class="qs-label">Step 2 — Run a Read-Only Baseline Scan</span><div class="code-copy-box"><pre><code>PYTHONPATH=/tmp/agentic-scorecard/src/python \
+  python3 -m agentic_scorecard --target . --feedback-report</code></pre><button type="button" class="copy-btn">Copy</button></div>
+          <span class="qs-label">Step 3 — Add agentic-scorecard.config.json &amp; Ignore Workspace</span><div class="code-copy-box"><pre><code># Save as agentic-scorecard.config.json in the target repo root:
+{
+  &quot;extends&quot;: &quot;standard&quot;,
+  &quot;projectName&quot;: &quot;your-repo-name&quot;,
+  &quot;minimumPassScore&quot;: 6.5,
+  &quot;blockOnRegression&quot;: true,
+  &quot;ignoreDirs&quot;: [],
+  &quot;excludePaths&quot;: [&quot;.repo-scoring/**&quot;]
+}
+
+# Ensure .gitignore contains:
+.repo-scoring/</code></pre><button type="button" class="copy-btn">Copy</button></div>
+          <span class="qs-label">Step 4 — Add a PR Gate (.github/workflows/agentic-scorecard.yml)</span><div class="code-copy-box"><pre><code>name: Agentic Scorecard PR Gate
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.11&quot;
+      - name: Run Agentic Scorecard
+        run: |
+          git clone --depth 1 https://github.com/agent-habits/agentic-scorecard.git /tmp/agentic-scorecard
+          PYTHONPATH=/tmp/agentic-scorecard/src/python \
+            python -m agentic_scorecard --target . --profile standard --check</code></pre><button type="button" class="copy-btn">Copy</button></div>
+          <span class="qs-label">Step 5 (Optional) — Launch Local Portal or Docker Stack</span><div class="code-copy-box"><pre><code># Interactive browser dashboard on localhost:
+PYTHONPATH=/tmp/agentic-scorecard/src/python \
+  python3 -m agentic_scorecard --serve-portal . --port 8765
+
+# Or self-hosted Docker Compose with bundled local Ollama:
+/tmp/agentic-scorecard/src/scripts/deploy_local_stack.sh --target . --mode bundled-llm</code></pre><button type="button" class="copy-btn">Copy</button></div>
+          <div class="callout">
+            <div class="callout-title">Step 6 &mdash; Hand-Off Checklist for Human Review</div>
+            <p>
+              Before finishing, report: (1) the baseline score and gate verdict, (2) which files you created or edited, (3) the top three realistic improvements from the report, and (4) confirmation that <code>git status</code> contains no files under <code>.repo-scoring/</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bundles" class="front-section last" aria-labelledby="bundles-heading">
+      <div class="container section-grid">
+        <header class="section-head">
+          <span class="section-mark">&sect; 3</span>
+          <span class="kicker">Direct Downloads</span>
+          <h2 id="bundles-heading">Machine-Readable Bundles</h2>
+          <p>
+            For offline or restricted environments, download a single instruction file or bootstrap script directly.
+          </p>
+        </header>
+        <ul class="dl-list">
+          <li><a href="downloads/AGENTIC_SCORECARD_INSTRUCTIONS_BUNDLE.md" download>Master Agent Instructions Bundle (.md)</a><span class="tag-mono">Markdown</span></li>
+          <li><a href="downloads/agentic-scorecard-instructions-bundle.json" download>Agent Instructions Bundle (.json)</a><span class="tag-mono">JSON</span></li>
+          <li><a href="downloads/install-agentic-scorecard.sh" download>POSIX Bootstrap Script (.sh)</a><span class="tag-mono">Shell</span></li>
+          <li><a href="downloads/install-agentic-scorecard.ps1" download>Windows PowerShell Bootstrap Script (.ps1)</a><span class="tag-mono">PowerShell</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container" style="padding-bottom:4rem">
+      <nav class="manual-pagination" aria-label="Page navigation">
+        <a href="index.html" class="page-nav">
+          <span class="nav-direction">&larr; Back</span>
+          <span class="nav-title">Philosophy &amp; System Overview</span>
+        </a>
+        <a href="rubrics.html" class="page-nav">
+          <span class="nav-direction">Next &rarr;</span>
+          <span class="nav-title">Rubrics &amp; Evaluation Tiers</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-line"><svg role="img" aria-label="Agentic Scorecard Emblem" width="26" height="26" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-name">Agentic Scorecard</span></div>
+          <p class="brand-tagline">Human-Above-the-Loop governance and evidence-backed posture scoring for agentic repositories.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="link-col"><span class="col-title">Documentation</span><a href="index.html#philosophy">Philosophy</a><a href="index.html#architecture">How It Works</a><a href="rubrics.html">Rubrics &amp; Tiers</a><a href="agent-quickstart.html">Agent Quickstart</a></div>
+          <div class="link-col"><span class="col-title">Agent Habits</span><a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Framework Home &nearr;</a><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener">The 7 Habits &nearr;</a><a href="https://agent-habits.github.io/badge/" target="_blank" rel="noopener">Adopt the Badge &nearr;</a><a href="https://agent-habits.github.io/resources/" target="_blank" rel="noopener">Resources &nearr;</a></div>
+          <div class="link-col"><span class="col-title">Project</span><a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener">GitHub Repository &nearr;</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a><a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose &nearr;</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; MIT License</p>
+        <a href="#top" class="kicker">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var PLATES = [{"fig":"Fig. 2","file":"portal-dark.png","alt":"Local Command Center Posture Overview","caption":"Posture across tracked repositories, showing discipline health, drift flags, and quick actions."},{"fig":"Fig. 3","file":"portal-rubrics.png","alt":"Rubrics, Policy and Suggested Diff Studio","caption":"Inspect YAML rubric rules, tune evaluation dials, and preview suggested config diffs."},{"fig":"Fig. 4","file":"portal-integrations.png","alt":"CI, Offline ZIP and Local Operational Adapters Hub","caption":"Wire GitHub Actions PR gates, build offline ZIP bundles, and connect local JSON telemetry feeds."},{"fig":"Fig. 5","file":"portal-scan-manager.png","alt":"Workspace Repositories and Local Ollama Scan Manager","caption":"Register local repos, check Ollama status, and launch deterministic or model-assisted scans."},{"fig":"Fig. 6","file":"report-tab1.png","alt":"5-Tab Governance Report Overview and Trends","caption":"Repository report overview: headline score, trend history, gate verdicts, and top next steps."},{"fig":"Fig. 7","file":"report-tab2.png","alt":"5-Tab Governance Report Discipline and Domain Breakdown","caption":"Breakdown by discipline, domain, category, and criterion comparing current scores with realistic targets."}];
+      var STAGES = [{"num":"01","label":"Inputs","note":"The tool reads your source tree, config file, YAML rubric rules, and any optional local operational JSON feeds."},{"num":"02","label":"Evaluate","note":"Pure Python (>= 3.9) and Node (>= 18) checks inspect files, tests, security, and docs. Local Ollama or Docker LLM review is opt-in."},{"num":"03","label":"Verify","note":"An anti-inflation audit caps unsupported high scores. SHA-256 plan locks flag unreviewed rubric edits before a PR gate runs."},{"num":"04","label":"Outputs","note":"It outputs a score, concrete detractors, PR gate verdicts, HTML reports, and SQLite trend history under git-ignored .repo-scoring/."}];
+      var activeTier = 'ALL';
+      var activePlate = 0;
+
+      window.selectPipelineStage = function (idx) {
+        if (!STAGES.length) return;
+        var st = STAGES[Math.max(0, Math.min(idx, STAGES.length - 1))];
+        document.querySelectorAll('[data-stage-btn]').forEach(function (btn) {
+          var isOn = Number(btn.getAttribute('data-stage-btn')) === idx;
+          btn.classList.toggle('active', isOn);
+          btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+        });
+        document.querySelectorAll('g[data-stage]').forEach(function (g) {
+          g.classList.toggle('is-active', Number(g.getAttribute('data-stage')) === idx);
+        });
+        var lbl = document.getElementById('pipeline-stage-label');
+        var txt = document.getElementById('pipeline-stage-text');
+        if (lbl) lbl.textContent = 'Stage ' + st.num + ' · ' + st.label;
+        if (txt) txt.textContent = st.note;
+      };
+
+      function applyCatalogFilter() {
+        var q = (document.getElementById('disc-filter')?.value || '').toLowerCase().trim();
+        var rows = document.querySelectorAll('#disc-table tbody tr');
+        var shown = 0;
+        var crits = 0;
+        var tierCrits = 0;
+        rows.forEach(function (tr) {
+          var txt = (tr.getAttribute('data-search') || tr.textContent || '').toLowerCase();
+          var scope = tr.getAttribute('data-scope') || 'core';
+          var tiers = (tr.getAttribute('data-tiers') || '').split(',');
+          var isExt = tr.getAttribute('data-ext') === '1';
+          var tierOk = activeTier === 'ALL'
+            || (activeTier === 'EXT' ? isExt
+              : (activeTier === 'lite' || activeTier === 'standard') ? (scope === 'core' && tiers.indexOf(activeTier) !== -1)
+              : scope === activeTier);
+          var vis = tierOk && (!q || txt.indexOf(q) !== -1);
+          tr.style.display = vis ? '' : 'none';
+          if (vis) {
+            shown += 1;
+            crits += Number(tr.getAttribute('data-crits') || 0);
+            if (activeTier === 'lite') tierCrits += Number(tr.getAttribute('data-lite-crits') || 0);
+            if (activeTier === 'standard') tierCrits += Number(tr.getAttribute('data-std-crits') || 0);
+          }
+        });
+        var cntEl = document.getElementById('catalog-count');
+        if (cntEl) {
+          var critNote = (activeTier === 'lite' || activeTier === 'standard')
+            ? tierCrits + ' ' + activeTier + ' criteria'
+            : crits + ' criteria';
+          cntEl.textContent = 'Showing ' + shown + ' of ' + rows.length + ' disciplines (' + critNote + ')';
+        }
+      }
+
+      window.filterCatalog = applyCatalogFilter;
+      window.filterSiteTier = function (tier, btn) {
+        activeTier = tier || 'ALL';
+        document.querySelectorAll('.filter-bar .btn-filter').forEach(function (b) { b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+        applyCatalogFilter();
+      };
+      window.filterSiteBd = function (tier) { window.filterSiteTier(tier); };
+
+      window.toggleAllCriteria = function (btn) {
+        var dets = Array.from(document.querySelectorAll('#disc-table tbody tr')).filter(function (r) { return r.style.display !== 'none'; }).map(function (r) { return r.querySelector('details.crit-det'); }).filter(Boolean);
+        var openAny = dets.some(function (d) { return !d.open; });
+        dets.forEach(function (d) { d.open = openAny; });
+        if (btn) btn.textContent = openAny ? 'Collapse All Criteria' : 'Expand All Criteria';
+      };
+
+      var dlg = document.getElementById('plate-lightbox');
+      function renderPlate(idx) {
+        if (!PLATES.length || !dlg) return;
+        activePlate = (idx + PLATES.length) % PLATES.length;
+        var p = PLATES[activePlate];
+        var src = '../assets/screenshots/' + p.file;
+        document.getElementById('lb-img').src = src;
+        document.getElementById('lb-img').alt = p.alt;
+        document.getElementById('lb-fig').textContent = p.fig + ' — ' + p.alt;
+        document.getElementById('lb-caption').textContent = p.caption;
+        document.getElementById('lb-raw').href = src;
+      }
+      window.openLightbox = function (idx) {
+        if (!dlg || typeof dlg.showModal !== 'function') return true;
+        renderPlate(idx);
+        dlg.showModal();
+        return false;
+      };
+      window.stepLightbox = function (delta) { renderPlate(activePlate + delta); };
+      window.closeLightbox = function () { if (dlg && dlg.open) dlg.close(); };
+      if (dlg) {
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!dlg.open) return;
+          if (e.key === 'ArrowRight') renderPlate(activePlate + 1);
+          if (e.key === 'ArrowLeft') renderPlate(activePlate - 1);
+        });
+      }
+
+      var mobBtn = document.getElementById('mobile-menu-toggle');
+      var mobNav = document.getElementById('mobile-nav');
+      if (mobBtn && mobNav) {
+        mobBtn.addEventListener('click', function () {
+          var isOpen = mobNav.classList.toggle('open');
+          mobBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        mobNav.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            mobNav.classList.remove('open');
+            mobBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var codeEl = btn.closest('.code-copy-box')?.querySelector('code');
+          if (!codeEl || !navigator.clipboard) return;
+          var orig = btn.textContent;
+          navigator.clipboard.writeText(codeEl.textContent || '').then(function () {
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = orig; }, 1600);
+          });
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        var links = Array.from(document.querySelectorAll('.desktop-nav .nav-link'));
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var id = '#' + en.target.id;
+            links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === id); });
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        document.querySelectorAll('main section[id]').forEach(function (s) { obs.observe(s); });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -51,7 +51,7 @@ from .score_store import SQLiteScoreStore, resolve_db_path
 from .badge_and_e2e import export_repo_scoring_badge, render_repo_scoring_badge_svg, run_interactive_ui_clickthrough_audit
 from .service_api import compute_run_diff_from_db, create_scoring_api_server, evaluate_pr_non_regression_gate, query_portfolio_from_db, query_repo_components_from_db, serve_scoring_api
 from .ops_connectors import collect_live_operational_evidence, parse_github_remote
-from .ui_auditor import audit_command_center_surface, audit_ui_surface_quality
+from .ui_auditor import audit_command_center_surface, audit_copywriting_clarity, audit_static_docs_site_surface, audit_ui_surface_quality
 from .chunk_scanner import build_full_repo_chunks, run_multipass_full_content_scan
 from .model_advisor import recommend_ollama_models, route_models_for_repo, select_dynamic_model_route
 from .offline_bundle import build_offline_markdown_zip
@@ -292,7 +292,7 @@ __all__ = [
     "build_feedback_sync_plan", "compute_run_diff_from_db", "create_scoring_api_server", "evaluate_pr_non_regression_gate", "query_portfolio_from_db", "query_repo_components_from_db", "serve_scoring_api",
     "export_repo_scoring_badge", "render_repo_scoring_badge_svg", "run_interactive_ui_clickthrough_audit",
     "create_portal_server", "run_three_agent_debate_batch", "evaluate_workspace_repos", "load_portfolio_entries",
-    "render_portfolio_portal_html", "serve_multi_repo_portal", "collect_live_operational_evidence", "parse_github_remote", "audit_ui_surface_quality", "audit_command_center_surface",
+    "render_portfolio_portal_html", "serve_multi_repo_portal", "collect_live_operational_evidence", "parse_github_remote", "audit_ui_surface_quality", "audit_command_center_surface", "audit_static_docs_site_surface", "audit_copywriting_clarity",
     "PortalScanManager", "WorkspaceRegistry", "inspect_ollama_status", "render_service_benchmark_markdown", "run_service_architecture_benchmark",
     "build_compose_command", "detect_host_hardware_profile", "validate_docker_stack_files",
     "ContentAddressedWorkspaceStore", "build_content_addressed_manifest", "build_delta_upload_payload", "push_repo_delta_to_service",

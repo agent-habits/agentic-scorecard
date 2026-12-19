@@ -84,7 +84,7 @@ class AllModesAndChannelsE2ETests(unittest.TestCase):
             for tier in ("lite", "standard", "comprehensive", "full-catalog"):
                 res = agentic_scorecard.run_repo_score(repo, profile=tier, mode="once", evidence_track="combined", min_score=1.0)
                 counts[tier] = int(res["reportSummary"]["totalCriteria"])
-            self.assertEqual(counts, {"lite": 9, "standard": 46, "comprehensive": 83, "full-catalog": 149})
+            self.assertEqual(counts, {"lite": 9, "standard": 48, "comprehensive": 85, "full-catalog": 151})
             self.assertTrue(counts["lite"] < counts["standard"] < counts["comprehensive"] < counts["full-catalog"])
 
     def test_02_all_4_modes_once_periodic_pr_diff_and_ticket_intent(self) -> None:

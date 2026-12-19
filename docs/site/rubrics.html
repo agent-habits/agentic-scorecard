@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubrics &amp; Evaluation Tiers — Agentic Scorecard</title>
+  <meta name="description" content="Explore the progressive evaluation tiers and interactive YAML rubric catalog behind Agentic Scorecard." />
+  <link rel="canonical" href="https://agent-habits.github.io/agentic-scorecard/rubrics.html" />
+  <meta property="og:site_name" content="Agentic Systems Habits" />
+  <meta property="og:title" content="Rubrics &amp; Evaluation Tiers — Agentic Scorecard" />
+  <meta property="og:description" content="Explore the progressive evaluation tiers and interactive YAML rubric catalog behind Agentic Scorecard." />
+  <meta property="og:url" content="https://agent-habits.github.io/agentic-scorecard/rubrics.html" />
+  <meta property="og:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rubrics &amp; Evaluation Tiers — Agentic Scorecard" />
+  <meta name="twitter:description" content="Explore the progressive evaluation tiers and interactive YAML rubric catalog behind Agentic Scorecard." />
+  <meta name="twitter:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="../assets/brand/agentic-scorecard-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" />
+  <style>
+    :root {
+      --font-serif: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --paper: #fcfcfa;
+      --paper-2: #f3f3ef;
+      --paper-3: #e9e9e3;
+      --ink: #141414;
+      --ink-2: #333331;
+      --ink-3: #6b6b66;
+      --rule: #d9d9d2;
+      --rule-strong: #141414;
+
+      --seal: #8a1c2e;
+      --seal-ink: #6e1524;
+      --seal-wash: rgba(138, 28, 46, 0.06);
+      --header-h: 60px;
+    }
+
+    [data-theme="dark"] {
+      --paper: #111111;
+      --paper-2: #1a1a19;
+      --paper-3: #242423;
+      --ink: #ecebe6;
+      --ink-2: #c9c8c1;
+      --ink-3: #a09f97;
+      --rule: #2e2e2c;
+      --rule-strong: #ecebe6;
+      --seal: #d9727f;
+      --seal-ink: #e9939e;
+      --seal-wash: rgba(217, 114, 127, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-family: var(--font-sans); color: var(--ink); background: var(--paper);
+      scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1.5rem);
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility; font-feature-settings: 'kern', 'liga';
+    }
+    body { min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; font-size: 1rem; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+    ::selection { background: var(--seal); color: var(--paper); }
+    :focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+    a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.12s ease, text-decoration-color 0.12s ease; }
+    a:hover { color: var(--seal); text-decoration-thickness: 2px; }
+    img, svg { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 200; padding: 0.65rem 1rem; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.78rem; text-decoration: none; }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; color: var(--paper); }
+
+    h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--ink); font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; font-optical-sizing: auto; }
+    p { margin-bottom: 1.15rem; color: var(--ink-2); }
+    strong { color: var(--ink); font-weight: 600; }
+    code, kbd { font-family: var(--font-mono); font-size: 0.86em; background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule); padding: 0.08em 0.35em; border-radius: 0; overflow-wrap: anywhere; }
+    pre { font-family: var(--font-mono); font-size: 0.82rem; background: var(--paper-2); border: 1px solid var(--rule); border-left: 2px solid var(--ink); padding: 1rem 1.25rem; border-radius: 0; overflow-x: auto; margin-bottom: 1.25rem; line-height: 1.6; color: var(--ink); }
+    pre code { background: none; border: none; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .rule-double { border: 0; height: 5px; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); margin: 0; }
+    .kicker { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); line-height: 1.4; padding: 0; border: 0; background: none; border-radius: 0; }
+    .kicker.muted { color: var(--ink-3); }
+    .tag-mono { display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.11em; color: var(--ink-3); padding: 0; border: 0; background: none; white-space: nowrap; }
+    .tag-mono.seal { color: var(--seal); }
+
+    /* Buttons — 1:1 with global.css */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; font-family: var(--font-sans); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.01em; padding: 0.7rem 1.2rem; border-radius: 0; border: 1px solid var(--ink); transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; text-decoration: none !important; line-height: 1.2; }
+    .btn-primary { background: var(--ink); color: var(--paper); }
+    .btn-primary:hover { background: var(--seal); border-color: var(--seal); color: var(--paper); }
+    .btn-secondary { background: transparent; color: var(--ink); }
+    .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+    /* Masthead & mobile drawer — 1:1 with Header.astro */
+    .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: var(--paper); border-bottom: 3px double var(--rule-strong); }
+    .header-inner { max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .header-left { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-link { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--ink); }
+    .brand-link:hover { color: var(--ink); }
+    .brand-title { font-family: var(--font-serif); font-size: 0.92rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink); white-space: nowrap; }
+    .desktop-nav { display: flex; align-items: stretch; gap: 1.75rem; height: 100%; }
+    .nav-link { position: relative; display: flex; align-items: center; font-size: 0.875rem; font-weight: 400; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: transparent; }
+    .nav-link:hover { color: var(--ink); }
+    .nav-link:hover::after { background: var(--rule); }
+    .nav-link.active { color: var(--ink); font-weight: 500; }
+    .nav-link.active::after { background: var(--seal); }
+    .header-right { display: flex; align-items: center; gap: 1.25rem; }
+    .source-link { display: inline-flex; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .source-link:hover { color: var(--seal); }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--rule); color: var(--ink-2); flex-shrink: 0; transition: border-color 0.12s ease, color 0.12s ease; }
+    .icon-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .theme-toggle-btn .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle-btn .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle-btn .icon-sun { display: none; }
+    .mobile-toggle-btn { display: none; }
+    .mobile-nav { display: none; flex-direction: column; background: var(--paper); border-bottom: 1px solid var(--rule-strong); padding: 0.5rem 1.5rem 1rem; margin-top: 3px; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav-link { font-family: var(--font-serif); font-size: 1.1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+    .mobile-nav-link:last-child { border-bottom: 0; }
+
+    /* Title frontispiece — 1:1 with index.astro (clean, no KPI strip) */
+    .title-page { padding: 4.5rem 0 4rem; border-bottom: 1px solid var(--rule); }
+    .title-page.subpage { padding: 2.75rem 0 3rem; }
+    .title-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .title-grid > *, .section-grid > * { min-width: 0; }
+    .title-meta { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--rule-strong); align-self: start; margin-top: 0.6rem; }
+    .title-main { max-width: 52rem; }
+    .title { font-size: clamp(2.6rem, 6.2vw, 4.75rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 2rem; }
+    .title-page.subpage .title { font-size: clamp(2.2rem, 4.6vw, 3.4rem); margin-bottom: 1.35rem; }
+    .title em { font-style: italic; font-weight: 400; color: inherit; }
+    .title-rule { max-width: 100%; margin-bottom: 2rem; }
+    .title-page.subpage .title-rule { margin-bottom: 1.35rem; }
+    .title-lead { font-family: var(--font-serif); font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.55; color: var(--ink-2); max-width: 44rem; margin-bottom: 2.25rem; }
+    .title-page.subpage .title-lead { margin-bottom: 0; }
+    .title-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* Sub-page breadcrumbs & pagination — 1:1 with ManualLayout.astro */
+    .breadcrumbs { margin-bottom: 1.75rem; }
+    .breadcrumbs ol { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); }
+    .breadcrumbs a { color: var(--ink-2); text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--seal); text-decoration: underline; }
+    .crumb-sep { color: var(--ink-3); }
+    .manual-pagination { display: flex; justify-content: space-between; align-items: stretch; gap: 1.5rem; margin-top: 3rem; padding-top: 1.75rem; border-top: 2px solid var(--rule-strong); flex-wrap: wrap; }
+    .page-nav { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1.25rem; border: 1px solid var(--rule); text-decoration: none; color: var(--ink); min-width: 240px; transition: border-color 0.12s ease, background-color 0.12s ease; }
+    .page-nav:hover { border-color: var(--ink); background: var(--paper-2); color: var(--ink); }
+    .nav-direction { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); }
+    .nav-title { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; }
+
+    /* Editorial prose — 1:1 with index.astro */
+    .prose p, .prose li { font-family: var(--font-serif); font-size: 1.08rem; line-height: 1.7; }
+    .prose > p:last-of-type { margin-bottom: 1.5rem; }
+
+    /* Sections — 1:1 with index.astro */
+    .front-section { padding: 5rem 0; border-bottom: 1px solid var(--rule); }
+    .front-section.last { border-bottom: 0; }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: start; }
+    .section-head, .section-head-full { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+    .section-head-full { margin-bottom: 2rem; max-width: 50rem; }
+    .section-mark { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); margin-bottom: 0.4rem; }
+    .section-head h2, .section-head-full h2 { font-size: clamp(1.75rem, 3vw, 2.3rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.12; margin: 0.6rem 0 1rem; }
+    .section-head p { font-size: 1rem; color: var(--ink-2); max-width: 30rem; }
+    .section-head-full p { font-size: 1rem; color: var(--ink-2); }
+    .section-head .btn { margin-top: 0.5rem; }
+
+    /* Interactive schematic & control strip — modeled after architecture.astro */
+    figure { margin: 0; }
+    figcaption { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-3); margin-top: 0.65rem; line-height: 1.5; }
+    figcaption b { color: var(--ink); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; margin-right: 0.5em; }
+
+    .schematic-card { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 1.75rem; }
+    .schematic-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.9rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+    .controls-label { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); white-space: nowrap; }
+    .station-pills-bar { display: flex; gap: 0; flex-wrap: wrap; }
+    .station-tab-btn { display: inline-flex; align-items: baseline; gap: 0.38rem; padding: 0.32rem 0.7rem; border-left: 1px solid var(--rule); color: var(--ink-2); font-size: 0.8rem; white-space: nowrap; transition: background-color 0.12s ease, color 0.12s ease; }
+    .station-tab-btn:hover { color: var(--ink); background: var(--paper-2); }
+    .station-tab-btn.active { background: var(--ink); color: var(--paper); }
+    .tab-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--seal); }
+    .station-tab-btn.active .tab-num { color: inherit; }
+    .schematic-canvas { background: var(--paper-2); padding: 1.15rem 1rem; border-bottom: 1px solid var(--rule); }
+    .schematic-canvas g[data-stage] { cursor: pointer; }
+    .schematic-canvas g[data-stage] .stage-bar { transition: fill 0.12s ease; }
+    .schematic-canvas g[data-stage].is-active .stage-bar { fill: var(--seal); }
+    .schematic-canvas g[data-stage].is-active .stage-box { stroke: var(--seal); stroke-width: 2; }
+    .schematic-note { display: flex; gap: 0.85rem; align-items: baseline; padding: 0.75rem 0; font-size: 0.88rem; color: var(--ink-2); }
+    .schematic-note strong { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); white-space: nowrap; }
+
+    /* Tier scale visual — hairline print-instrument bars */
+    .tier-scale { margin: 0.25rem 0 1.75rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+    .tier-scale-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .tier-legend { display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); }
+    .legend-swatch { display: inline-block; width: 10px; height: 8px; margin-right: 0.35rem; vertical-align: middle; }
+    .legend-swatch.int { background: var(--ink); }
+    .legend-swatch.ext { background: var(--seal); }
+    .tier-bar-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4.5rem; gap: 0.85rem; align-items: center; padding: 0.35rem 0; }
+    .tier-bar-label { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink); }
+    .tier-bar-track { display: flex; height: 12px; background: var(--paper-2); border: 1px solid var(--rule); }
+    .tier-seg-int { height: 100%; background: var(--ink); }
+    .tier-seg-ext { height: 100%; background: var(--seal); }
+    .tier-bar-val { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    .callout { border: 1px solid var(--rule); border-top: 2px solid var(--ink); background: var(--paper-2); padding: 1.15rem 1.35rem 0.35rem; margin: 1.25rem 0 0; width: 100%; }
+    .callout-title { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); margin-bottom: 0.55rem; }
+    .callout p { color: var(--ink); font-size: 0.94rem; }
+
+    /* Register rows — 1:1 with index.astro */
+    .register { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--rule-strong); }
+    .register li { margin: 0; border-bottom: 1px solid var(--rule); }
+    .register-row { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) auto; gap: 1.25rem; align-items: baseline; padding: 1.2rem 0.25rem; }
+    .register-row.link-row { text-decoration: none; color: var(--ink); transition: background-color 0.12s ease; }
+    .register-row.link-row:hover { background: var(--paper-2); color: var(--ink); }
+    .register-row.link-row:hover .reg-title { text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    .reg-num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; color: var(--seal); letter-spacing: 0.03em; }
+    .reg-body { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+    .reg-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; line-height: 1.25; color: var(--ink); }
+    .reg-blurb { font-size: 0.92rem; color: var(--ink-2); line-height: 1.55; }
+    .reg-lead { font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; color: var(--ink); }
+    .reg-cat { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    /* Framed plates gallery & editorial lightbox */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.85rem; margin-top: 1.25rem; }
+    .plate a { display: block; border: 1px solid var(--rule-strong); padding: 0.5rem; background: var(--paper); cursor: zoom-in; transition: border-color 0.12s ease; }
+    .plate a:hover { border-color: var(--seal); }
+    .plate img { width: 100%; height: auto; filter: grayscale(0.08); transition: filter 0.2s ease; }
+    .plate a:hover img { filter: none; }
+
+    dialog.lightbox { margin: auto; max-width: min(1160px, 94vw); width: 94vw; padding: 0; border: 1px solid var(--ink); border-top-width: 3px; background: var(--paper); color: var(--ink); }
+    dialog.lightbox::backdrop { background: rgba(17, 17, 17, 0.82); }
+    .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--rule); background: var(--paper); flex-wrap: wrap; }
+    .lb-controls { display: flex; border-right: 1px solid var(--rule); }
+    .lb-body { padding: 0.85rem; background: var(--paper-2); display: flex; justify-content: center; }
+    .lb-body img { max-height: 74vh; width: auto; border: 1px solid var(--rule-strong); }
+    .lb-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 1rem; border-top: 1px solid var(--rule); font-size: 0.86rem; color: var(--ink-2); flex-wrap: wrap; }
+
+    /* Ledger, booktabs tables & disclosure */
+    .ledger { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2.25rem; border-top: 2px solid var(--rule-strong); }
+    .ledger-col { padding: 1.25rem 1.5rem 0 0; }
+    .ledger-col + .ledger-col { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+    .ledger-col h3 { font-size: 1.05rem; margin: 0 0 1rem; display: flex; align-items: baseline; gap: 0.6rem; }
+    .ledger-mark { font-family: var(--font-mono); color: var(--seal); }
+    .ledger-col ul { list-style: none; padding: 0; margin: 0; }
+    .ledger-col li { font-size: 0.9rem; line-height: 1.55; margin-bottom: 0.85rem; color: var(--ink-2); }
+
+    .table-wrap { width: 100%; overflow-x: auto; margin: 1.5rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    #disc-table { min-width: 660px; }
+    th, td { padding: 0.7rem 1rem 0.7rem 0; vertical-align: top; }
+    th { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); border-bottom: 1px solid var(--ink); background: none; white-space: nowrap; }
+    td { border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+    tr:last-child td { border-bottom: none; }
+
+    .filter-strip { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 0.85rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; padding: 0.6rem 0; }
+    .search-input { flex: 1 1 240px; max-width: 320px; padding: 0.42rem 0.65rem; font-family: var(--font-mono); font-size: 0.76rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 0; }
+    .search-input:focus { border-color: var(--ink); outline: none; }
+    .filter-bar .station-tab-btn:last-child { border-right: 1px solid var(--rule); }
+    .catalog-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+
+    details.crit-det { border-top: 1px solid var(--rule); margin-top: 0.55rem; }
+    details.crit-det summary { font-family: var(--font-mono); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--seal); padding: 0.5rem 0; cursor: pointer; user-select: none; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: nowrap; }
+    details.crit-det summary > span { min-width: 0; }
+    details.crit-det summary code { text-transform: none; letter-spacing: 0; font-size: 0.75rem; }
+    details.crit-det summary::-webkit-details-marker { display: none; }
+    details.crit-det summary::after { content: '+'; font-family: var(--font-mono); color: var(--ink-3); font-size: 0.9rem; flex-shrink: 0; }
+    details.crit-det[open] summary::after { content: '−'; }
+    .crit-list { list-style: none; padding: 0.25rem 0 0.5rem; margin: 0; font-size: 0.84rem; }
+    .crit-list li { padding: 0.35rem 0; border-top: 1px dashed var(--rule); display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: baseline; }
+
+    .dl-list { list-style: none; padding: 0; margin: 0 0 2rem; border-top: 2px solid var(--rule-strong); }
+    .dl-list li { padding: 0.72rem 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.92rem; }
+
+    /* Copyable code & Badge specimen — 1:1 with index.astro */
+    .qs-label { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); margin: 0.25rem 0 0.45rem; }
+    .code-copy-box { position: relative; margin-bottom: 1.25rem; }
+    .code-copy-box pre { margin: 0; padding: 1rem 5.5rem 1rem 1.25rem; font-size: 0.8rem; }
+    .code-copy-box.wrap-copy pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
+    .copy-btn { position: absolute; top: 0.75rem; right: 0.75rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 0.4rem 0.7rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+    .copy-btn:hover { background: var(--ink); color: var(--paper); }
+    .badge-block { display: flex; flex-direction: column; gap: 0.75rem; border-top: 2px solid var(--rule-strong); padding-top: 1.5rem; }
+    .badge-specimen { display: inline-flex; align-self: flex-start; flex-wrap: wrap; align-items: center; gap: 1.25rem; padding: 1.25rem 1.5rem; border: 1px dashed var(--ink-3); margin-bottom: 0.5rem; }
+
+    /* Footer — 1:1 with Footer.astro */
+    .site-footer { border-top: 3px double var(--rule-strong); background: var(--paper); padding: 3.5rem 1.5rem 2rem; margin-top: auto; }
+    .footer-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+    .footer-top { display: flex; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+    .footer-brand { max-width: 340px; }
+    .brand-line { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; }
+    .brand-name { font-family: var(--font-serif); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink); }
+    .brand-tagline { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--ink-2); line-height: 1.55; margin: 0; }
+    .footer-links-group { display: flex; gap: 4rem; flex-wrap: wrap; }
+    .link-col { display: flex; flex-direction: column; gap: 0.55rem; min-width: 140px; }
+    .col-title { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-3); padding-bottom: 0.55rem; margin-bottom: 0.2rem; border-bottom: 1px solid var(--rule); }
+    .link-col a { font-size: 0.88rem; color: var(--ink-2); text-decoration: none; }
+    .link-col a:hover { color: var(--seal); text-decoration: underline; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+    .copyright-text { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--ink-3); margin: 0; }
+
+    @media (max-width: 960px) {
+      .desktop-nav { display: none; }
+      .mobile-toggle-btn { display: inline-flex; }
+      .title-grid, .section-grid, .gallery-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .title-meta { flex-direction: row; flex-wrap: wrap; gap: 1.25rem; border-top: 0; padding-top: 0; margin-top: 0; }
+    }
+    @media (max-width: 640px) {
+      .title-page { padding: 3rem 0 2.75rem; }
+      .front-section { padding: 3.5rem 0; }
+      .page-nav { width: 100%; min-width: 0; }
+      .register-row { grid-template-columns: 2.5rem minmax(0, 1fr); }
+      .reg-cat { display: none; }
+      .ledger { grid-template-columns: 1fr; }
+      .ledger-col + .ledger-col { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+      .tier-bar-row { grid-template-columns: 6rem minmax(0, 1fr) 4rem; }
+      .code-copy-box pre { padding-right: 1rem; padding-top: 2.75rem; }
+      .footer-top { flex-direction: column; gap: 2.5rem; }
+      .footer-links-group { gap: 2rem; }
+    }
+    @media (max-width: 520px) {
+      .brand-title { font-size: 0.78rem; letter-spacing: 0.1em; }
+      .source-link { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      .site-header, .filter-strip, .copy-btn, #theme-toggle-btn, .skip-link, dialog.lightbox, .schematic-controls { display: none !important; }
+      body { background: #fff; color: #000; }
+      .front-section { padding: 1.4rem 0; break-inside: avoid; }
+    }
+  </style>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-toggle" type="button" class="icon-btn mobile-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <a href="index.html" class="brand-link" aria-label="Agentic Scorecard — home"><svg role="img" aria-label="Agentic Scorecard Emblem" width="30" height="30" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-title">Agentic Scorecard</span></a>
+      </div>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="index.html#philosophy" class="nav-link">Philosophy</a><a href="index.html#architecture" class="nav-link">How It Works</a><a href="index.html#portal" class="nav-link">Portal</a><a href="index.html#agent-habits-review" class="nav-link">7 Habits</a><a href="rubrics.html" class="nav-link active" aria-current="page">Rubrics & Tiers</a><a href="agent-quickstart.html" class="nav-link">For Agents</a></nav>
+      <div class="header-right">
+        <a href="https://agent-habits.github.io/" target="_blank" rel="noopener" class="source-link">Agent Habits <span aria-hidden="true">&nearr;</span></a>
+        <a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener" class="source-link">GitHub <span aria-hidden="true">&nearr;</span></a>
+        <button id="theme-toggle-btn" type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle dark or light theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"><a href="index.html#philosophy" class="mobile-nav-link">Philosophy</a><a href="index.html#architecture" class="mobile-nav-link">How It Works</a><a href="index.html#portal" class="mobile-nav-link">Portal</a><a href="index.html#agent-habits-review" class="mobile-nav-link">7 Habits</a><a href="rubrics.html" class="mobile-nav-link">Rubrics & Tiers</a><a href="agent-quickstart.html" class="mobile-nav-link">For Agents</a></nav>
+  </header>
+  <main id="main-content">
+    <section class="title-page subpage">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Rubrics &amp; Evaluation Tiers</span></li>
+          </ol>
+        </nav>
+        <div class="title-main">
+          <span class="kicker">Reference Specification</span>
+          <h1 class="title" style="margin-top:0.5rem">Rubrics &amp; <em>Evaluation Tiers</em></h1>
+          <hr class="rule-double title-rule" />
+          <p class="title-lead">
+            One commented YAML corpus compiles into progressive evaluation profiles, from fast pull-request gates to full governance audits, without duplicating rules.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tiers" class="front-section" aria-labelledby="tiers-heading">
+      <div class="container section-grid">
+        <header class="section-head">
+          <span class="section-mark">&sect; 1</span>
+          <span class="kicker">Progressive Depth</span>
+          <h2 id="tiers-heading">Evaluation Tiers</h2>
+          <p>
+            Pick the depth that fits your review cadence. Every tier draws from the same YAML files and SHA-256 plan-lock checks.
+          </p>
+        </header>
+        <div>
+          
+          <figure class="tier-scale">
+            <div class="tier-scale-head">
+              <span class="kicker muted">Evaluation Depth by Evidence Track</span>
+              <span class="tier-legend">
+                <span><i class="legend-swatch int"></i>Internal Repo</span>
+                <span><i class="legend-swatch ext"></i>External Ops</span>
+              </span>
+            </div>
+              <div class="tier-bar-row" title="lite: 9 criteria (9 internal)">
+                <span class="tier-bar-label">lite</span>
+                <div class="tier-bar-track" aria-hidden="true">
+                  <span class="tier-seg-int" style="width:5.96%"></span>
+                  
+                </div>
+                <span class="tier-bar-val">9 crits</span>
+              </div>
+              <div class="tier-bar-row" title="standard: 48 criteria (46 internal, 2 external)">
+                <span class="tier-bar-label">standard</span>
+                <div class="tier-bar-track" aria-hidden="true">
+                  <span class="tier-seg-int" style="width:30.46%"></span>
+                  <span class="tier-seg-ext" style="width:1.32%"></span>
+                </div>
+                <span class="tier-bar-val">48 crits</span>
+              </div>
+              <div class="tier-bar-row" title="comprehensive: 85 criteria (79 internal, 6 external)">
+                <span class="tier-bar-label">comprehensive</span>
+                <div class="tier-bar-track" aria-hidden="true">
+                  <span class="tier-seg-int" style="width:52.32%"></span>
+                  <span class="tier-seg-ext" style="width:3.97%"></span>
+                </div>
+                <span class="tier-bar-val">85 crits</span>
+              </div>
+              <div class="tier-bar-row" title="full-catalog: 151 criteria (144 internal, 7 external)">
+                <span class="tier-bar-label">full-catalog</span>
+                <div class="tier-bar-track" aria-hidden="true">
+                  <span class="tier-seg-int" style="width:95.36%"></span>
+                  <span class="tier-seg-ext" style="width:4.64%"></span>
+                </div>
+                <span class="tier-bar-val">151 crits</span>
+              </div>
+            <figcaption><b>Fig. 1</b>Proportional criterion count across evaluation profiles, distinguishing repository checks from external operational feeds.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tier Profile</th><th>Criteria</th><th>Typical Cadence &amp; Scope</th></tr></thead>
+              <tbody>
+                <tr><td><code>lite</code></td><td><strong>9</strong></td><td>Fast PR-diff structure, hygiene, test, and security gates (&lt; 1s, $0 tokens).</td></tr>
+                <tr><td><code>standard</code></td><td><strong>48</strong></td><td>Balanced repository scorecard across 9 core software and agentic disciplines.</td></tr>
+                <tr><td><code>comprehensive</code></td><td><strong>85</strong></td><td>Full engineering, UX, product, FinOps, AI agent, and 7-Habit audit.</td></tr>
+                <tr><td><code>full-catalog</code></td><td><strong>151</strong></td><td>All 20 disciplines / 68 domains including extended game, data/ML, security, and science packs.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="catalog" class="front-section last" aria-labelledby="rubrics-heading">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 2</span>
+          <span class="kicker">Open YAML Rubric Corpus</span>
+          <h2 id="rubrics-heading">Interactive Rubric Catalog</h2>
+          <p>
+            Every discipline, domain, category, and criterion is authored once in commented YAML under <code>rubrics/disciplines/</code> and compiled into deterministic evaluation tiers. Browse <strong>20 disciplines</strong>, <strong>68 domains</strong>, and <strong>151 criteria</strong> (7 flagged <code>EXTERNAL / OPERATIONAL</code>).
+          </p>
+        </header>
+        <div class="filter-strip">
+          <div class="filter-bar">
+            <input id="disc-filter" class="search-input" type="search" placeholder="Filter ID, title, or criterion..." aria-label="Filter rubric catalog" oninput="filterCatalog()" />
+            <div class="station-pills-bar" role="group" aria-label="Filter rubric catalog by scope or tier">
+              <button type="button" class="station-tab-btn btn-filter active" data-tier="ALL" onclick="filterSiteTier('ALL', this)">All (20)</button>
+              <button type="button" class="station-tab-btn btn-filter" data-tier="core" onclick="filterSiteTier('core', this)">Core</button>
+              <button type="button" class="station-tab-btn btn-filter" data-tier="extended" onclick="filterSiteTier('extended', this)">Extended</button>
+              <button type="button" class="station-tab-btn btn-filter" data-tier="lite" onclick="filterSiteTier('lite', this)">Lite (9)</button>
+              <button type="button" class="station-tab-btn btn-filter" data-tier="standard" onclick="filterSiteTier('standard', this)">Standard (48)</button>
+              <button type="button" class="station-tab-btn btn-filter" data-tier="EXT" onclick="filterSiteTier('EXT', this)">External Ops</button>
+            </div>
+          </div>
+          <div class="catalog-meta">
+            <span id="catalog-count" class="kicker muted">Showing 20 of 20 disciplines (151 criteria)</span>
+            <button id="toggle-expand-btn" type="button" class="station-tab-btn" style="border-right:1px solid var(--rule)" onclick="toggleAllCriteria(this)">Expand All Criteria</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="disc-table">
+            <thead>
+              <tr><th>Discipline ID</th><th>Title &amp; Criteria</th><th>Scope</th><th>Domains</th><th>Criteria</th><th>Evidence Track</th></tr>
+            </thead>
+            <tbody>
+              <tr data-scope="core" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="12" data-lite-crits="1" data-std-crits="6" data-search="engineering-design engineering design &amp; architecture core eng.solid.srp.file-cohesion file cohesion &amp; single responsibility bounds eng.solid.ocp.declarative-extensibility open/closed declarative preset &amp; extension architecture eng.solid.lsp-isp-dip.interface-decoupling interface segregation &amp; dependency inversion across polyglot runtimes eng.org.repo-organization-and-hygiene repository directory structure, formatting &amp; hygiene eng.schemas.contract-integrity formal schema definition &amp; automated contract validation eng.schemas.zero-dependency-purity zero-bloat runtime dependency purity eng.schemas.fail-safe-error-contracts fail-safe validation &amp; typed error contracts eng.ddd.bounded-contexts-and-language ubiquitous language &amp; cross-runtime naming alignment eng.ddd.pure-core-vs-io-isolation functional core / imperative shell separation eng.ddd.modularity-and-layering explicit module layering &amp; acyclic dependencies eng.perf.complexity-and-latency-budgets algorithmic complexity &amp; sub-second static latency budgets eng.perf.deterministic-state-and-memory bounded payloads, memory discipline &amp; repeatability">
+                <td><code>engineering-design</code></td>
+                <td>
+                  <strong>Engineering Design &amp; Architecture</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 12 criteria</summary>
+                    <ul class="crit-list"><li><code>eng.solid.srp.file-cohesion</code> <span>File Cohesion &amp; Single Responsibility Bounds</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>eng.solid.ocp.declarative-extensibility</code> <span>Open/Closed Declarative Preset &amp; Extension Architecture</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>eng.solid.lsp-isp-dip.interface-decoupling</code> <span>Interface Segregation &amp; Dependency Inversion Across Polyglot Runtimes</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>eng.org.repo-organization-and-hygiene</code> <span>Repository Directory Structure, Formatting &amp; Hygiene</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>eng.schemas.contract-integrity</code> <span>Formal Schema Definition &amp; Automated Contract Validation</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>eng.schemas.zero-dependency-purity</code> <span>Zero-Bloat Runtime Dependency Purity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>eng.schemas.fail-safe-error-contracts</code> <span>Fail-Safe Validation &amp; Typed Error Contracts</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>eng.ddd.bounded-contexts-and-language</code> <span>Ubiquitous Language &amp; Cross-Runtime Naming Alignment</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>eng.ddd.pure-core-vs-io-isolation</code> <span>Functional Core / Imperative Shell Separation</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>eng.ddd.modularity-and-layering</code> <span>Explicit Module Layering &amp; Acyclic Dependencies</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>eng.perf.complexity-and-latency-budgets</code> <span>Algorithmic Complexity &amp; Sub-Second Static Latency Budgets</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>eng.perf.deterministic-state-and-memory</code> <span>Bounded Payloads, Memory Discipline &amp; Repeatability</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono ">Core</span></td>
+                <td>4</td>
+                <td><strong>12</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="core" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="10" data-lite-crits="1" data-std-crits="7" data-search="quality quality, testing &amp; verification core qual.testing.suite-completeness automated test suite coverage &amp; execution speed qual.testing.rollup-math-invariants mathematical rollup, ceiling &amp; gatekeeper invariant verification qual.testing.negative-and-boundary-density negative failure modes, error paths &amp; boundary assertion density qual.testing.e2e-and-integration-coverage end-to-end &amp; integration test coverage qual.drift.version-and-artifact-sync 4-way version sync, markdown-to-preset parity &amp; artifact drift audit qual.drift.docs-and-link-integrity documentation &amp; relative link integrity qual.chaos.seeded-property-fuzzing seeded property-based topology &amp; score fuzzing qual.chaos.regression-and-tier-differentiation multi-tier sensitivity &amp; regression locking qual.static.analyzer-adoption-and-outcomes static code analyzer adoption, configuration &amp; clean outcomes qual.static.ast-complexity-and-cycles native ast cyclomatic complexity &amp; import-cycle hygiene">
+                <td><code>quality</code></td>
+                <td>
+                  <strong>Quality, Testing &amp; Verification</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 10 criteria</summary>
+                    <ul class="crit-list"><li><code>qual.testing.suite-completeness</code> <span>Automated Test Suite Coverage &amp; Execution Speed</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>qual.testing.rollup-math-invariants</code> <span>Mathematical Rollup, Ceiling &amp; Gatekeeper Invariant Verification</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>qual.testing.negative-and-boundary-density</code> <span>Negative Failure Modes, Error Paths &amp; Boundary Assertion Density</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>qual.testing.e2e-and-integration-coverage</code> <span>End-to-End &amp; Integration Test Coverage</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>qual.drift.version-and-artifact-sync</code> <span>4-Way Version Sync, Markdown-to-Preset Parity &amp; Artifact Drift Audit</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>qual.drift.docs-and-link-integrity</code> <span>Documentation &amp; Relative Link Integrity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>qual.chaos.seeded-property-fuzzing</code> <span>Seeded Property-Based Topology &amp; Score Fuzzing</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>qual.chaos.regression-and-tier-differentiation</code> <span>Multi-Tier Sensitivity &amp; Regression Locking</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>qual.static.analyzer-adoption-and-outcomes</code> <span>Static Code Analyzer Adoption, Configuration &amp; Clean Outcomes</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>qual.static.ast-complexity-and-cycles</code> <span>Native AST Cyclomatic Complexity &amp; Import-Cycle Hygiene</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono ">Core</span></td>
+                <td>4</td>
+                <td><strong>10</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="core" data-ext="1" data-tiers="standard,comprehensive,lite" data-crits="9" data-lite-crits="1" data-std-crits="5" data-search="reliability reliability, observability &amp; operational safety core rel.obs.longitudinal-trend-tracking longitudinal score history ledger &amp; regression detection rel.obs.actionable-diagnostics actionable detractors, evidence citations &amp; next-step directives rel.obs.sre-latency-and-coverage-telemetry sre scan observability, throughput &amp; repo coverage accounting rel.sec.boundary-and-secret-hygiene explicit permission boundaries, read-only probes &amp; secret hygiene rel.sec.supply-chain-and-secret-scanning automated secret scanning, sast &amp; supply-chain attestation rel.persist.schema-migration-and-plan-locks backward-compatible schema migration &amp; auditable plan-locks rel.persist.backup-and-idempotent-recovery idempotent storage &amp; safe recovery rel.ops.external-ci-stability-and-slas external ci workflow pass rate, flake history &amp; incident recovery slas rel.resil.graceful-degradation-and-timeouts bounded timeouts &amp; graceful degradation">
+                <td><code>reliability</code></td>
+                <td>
+                  <strong>Reliability, Observability &amp; Operational Safety</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 9 criteria</summary>
+                    <ul class="crit-list"><li><code>rel.obs.longitudinal-trend-tracking</code> <span>Longitudinal Score History Ledger &amp; Regression Detection</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>rel.obs.actionable-diagnostics</code> <span>Actionable Detractors, Evidence Citations &amp; Next-Step Directives</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>rel.obs.sre-latency-and-coverage-telemetry</code> <span>SRE Scan Observability, Throughput &amp; Repo Coverage Accounting</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>rel.sec.boundary-and-secret-hygiene</code> <span>Explicit Permission Boundaries, Read-Only Probes &amp; Secret Hygiene</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>rel.sec.supply-chain-and-secret-scanning</code> <span>Automated Secret Scanning, SAST &amp; Supply-Chain Attestation</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>rel.persist.schema-migration-and-plan-locks</code> <span>Backward-Compatible Schema Migration &amp; Auditable Plan-Locks</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>rel.persist.backup-and-idempotent-recovery</code> <span>Idempotent Storage &amp; Safe Recovery</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>rel.ops.external-ci-stability-and-slas</code> <span>External CI Workflow Pass Rate, Flake History &amp; Incident Recovery SLAs</span> <span class="tag-mono seal">EXTERNAL / OPERATIONAL</span> <span class="tag-mono">comprehensive</span></li><li><code>rel.resil.graceful-degradation-and-timeouts</code> <span>Bounded Timeouts &amp; Graceful Degradation</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono ">Core</span></td>
+                <td>4</td>
+                <td><strong>9</strong></td>
+                <td><span class="tag-mono seal">Split (+ External Ops)</span></td>
+              </tr>
+              <tr data-scope="core" data-ext="0" data-tiers="standard,comprehensive,lite" data-crits="10" data-lite-crits="1" data-std-crits="5" data-search="user-experience user experience (ux), visualization &amp; developer ergonomics (dx) core ux.vis.interactive-governance-dashboard standalone visual html dashboard &amp; markdown register clarity ux.vis.responsive-and-print-fidelity responsive layout &amp; print/pdf report fidelity ux.vis.public-docs-site-and-brand-fidelity public static docs site, brand identity &amp; interactive explorer ux.a11y.wcag-semantics-and-contrast wcag 2.2 aa semantic markup, aria landmarks &amp; non-color encoding ux.a11y.keyboard-and-aria-semantics keyboard navigation &amp; focus management ux.ia.progressive-disclosure-and-evidence-clarity 4-level progressive disclosure &amp; signal-first layout ux.ia.empty-error-and-loading-states clear empty, error &amp; loading states ux.dx.cli-workflow-ergonomics 1-command cli runner, action integration &amp; inherited prompt exporter ux.dx.config-dials-and-discoverability configuration dials documentation &amp; opinionated defaults ux.dx.cross-platform-and-error-recovery cross-platform portability &amp; actionable error recovery">
+                <td><code>user-experience</code></td>
+                <td>
+                  <strong>User Experience (UX), Visualization &amp; Developer Ergonomics (DX)</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 10 criteria</summary>
+                    <ul class="crit-list"><li><code>ux.vis.interactive-governance-dashboard</code> <span>Standalone Visual HTML Dashboard &amp; Markdown Register Clarity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>ux.vis.responsive-and-print-fidelity</code> <span>Responsive Layout &amp; Print/PDF Report Fidelity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>ux.vis.public-docs-site-and-brand-fidelity</code> <span>Public Static Docs Site, Brand Identity &amp; Interactive Explorer</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>ux.a11y.wcag-semantics-and-contrast</code> <span>WCAG 2.2 AA Semantic Markup, ARIA Landmarks &amp; Non-Color Encoding</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>ux.a11y.keyboard-and-aria-semantics</code> <span>Keyboard Navigation &amp; Focus Management</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>ux.ia.progressive-disclosure-and-evidence-clarity</code> <span>4-Level Progressive Disclosure &amp; Signal-First Layout</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>ux.ia.empty-error-and-loading-states</code> <span>Clear Empty, Error &amp; Loading States</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>ux.dx.cli-workflow-ergonomics</code> <span>1-Command CLI Runner, Action Integration &amp; Inherited Prompt Exporter</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>ux.dx.config-dials-and-discoverability</code> <span>Configuration Dials Documentation &amp; Opinionated Defaults</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>ux.dx.cross-platform-and-error-recovery</code> <span>Cross-Platform Portability &amp; Actionable Error Recovery</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono ">Core</span></td>
+                <td>4</td>
+                <td><strong>10</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="core" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="7" data-lite-crits="1" data-std-crits="4" data-search="product product vision, agent habits &amp; lifecycle governance core prod.habits.vision-and-seven-habits founding vision preservation &amp; seven agent habits operationalization prod.habits.self-scoring-dogfooding continuous honest self-scoring dogfooding gate prod.trace.adr-and-backlog-completeness adr architecture log &amp; backlog traceability prod.trace.record-first-plan-persistence record-first session resilience &amp; stored plan artifacts prod.trace.release-notes-and-changelog-hygiene release readiness &amp; versioned change hygiene prod.prio.sdlc-maturity-and-risk-ranking sdlc stage maturity inference &amp; risk-weighted remediation engine prod.gov.proposal-triage-and-scope-fidelity knowledge preservation &amp; proposal triage fidelity">
+                <td><code>product</code></td>
+                <td>
+                  <strong>Product Vision, Agent Habits &amp; Lifecycle Governance</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 7 criteria</summary>
+                    <ul class="crit-list"><li><code>prod.habits.vision-and-seven-habits</code> <span>Founding Vision Preservation &amp; Seven Agent Habits Operationalization</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>prod.habits.self-scoring-dogfooding</code> <span>Continuous Honest Self-Scoring Dogfooding Gate</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>prod.trace.adr-and-backlog-completeness</code> <span>ADR Architecture Log &amp; Backlog Traceability</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>prod.trace.record-first-plan-persistence</code> <span>Record-First Session Resilience &amp; Stored Plan Artifacts</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>prod.trace.release-notes-and-changelog-hygiene</code> <span>Release Readiness &amp; Versioned Change Hygiene</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>prod.prio.sdlc-maturity-and-risk-ranking</code> <span>SDLC Stage Maturity Inference &amp; Risk-Weighted Remediation Engine</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>prod.gov.proposal-triage-and-scope-fidelity</code> <span>Knowledge Preservation &amp; Proposal Triage Fidelity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono ">Core</span></td>
+                <td>3</td>
+                <td><strong>7</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="core" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="7" data-lite-crits="1" data-std-crits="3" data-search="financial financial, token &amp; computational efficiency core fin.econ.lightweight-profile-availability tiered lightweight (lite), balanced (standard) &amp; enterprise (comprehensive) profiles fin.econ.llm-token-budget-and-batching llm context token budgeting, batching &amp; local endpoint economics fin.econ.ci-compute-and-fast-feedback ci workflow compute efficiency &amp; fast developer feedback loops fin.econ.artifact-and-bundle-footprint compact artifact serialization &amp; zero-bloat repository footprint fin.econ.binary-asset-and-cache-hygiene binary asset &amp; ephemeral cache hygiene fin.roi.zero-bloat-maintenance-ratio single-source definition roi &amp; polyglot sync leverage fin.roi.dependency-and-dead-code-control dependency minimalism &amp; dead-code control">
+                <td><code>financial</code></td>
+                <td>
+                  <strong>Financial, Token &amp; Computational Efficiency</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 7 criteria</summary>
+                    <ul class="crit-list"><li><code>fin.econ.lightweight-profile-availability</code> <span>Tiered Lightweight (<code>lite</code>), Balanced (<code>standard</code>) &amp; Enterprise (<code>comprehensive</code>) Profiles</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>fin.econ.llm-token-budget-and-batching</code> <span>LLM Context Token Budgeting, Batching &amp; Local Endpoint Economics</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>fin.econ.ci-compute-and-fast-feedback</code> <span>CI Workflow Compute Efficiency &amp; Fast Developer Feedback Loops</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>fin.econ.artifact-and-bundle-footprint</code> <span>Compact Artifact Serialization &amp; Zero-Bloat Repository Footprint</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>fin.econ.binary-asset-and-cache-hygiene</code> <span>Binary Asset &amp; Ephemeral Cache Hygiene</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>fin.roi.zero-bloat-maintenance-ratio</code> <span>Single-Source Definition ROI &amp; Polyglot Sync Leverage</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>fin.roi.dependency-and-dead-code-control</code> <span>Dependency Minimalism &amp; Dead-Code Control</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono ">Core</span></td>
+                <td>3</td>
+                <td><strong>7</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="core" data-ext="1" data-tiers="lite,standard,comprehensive" data-crits="8" data-lite-crits="1" data-std-crits="6" data-search="customer-success customer success, onboarding &amp; ecosystem adoption core cs.examples.pioneer-case-studies real-world reference examples &amp; 60-second quickstart onboarding cs.examples.community-and-ci-templates community contribution channels, issue templates &amp; public release readiness cs.docs.troubleshooting-and-wiki-completeness multi-page wiki suite, static site portal &amp; download bundles cs.docs.cli-and-api-reference-accuracy cli &amp; api reference accuracy cs.docs.copywriting-and-anti-slop-clarity technical copywriting, plain language &amp; anti-slop clarity cs.adopt.polyglot-packaging-and-plugin-kit polyglot packaging (pyproject, npm, action.yml, plugin.json) cs.adopt.extensible-user-rubric-hooks extensible user hooks for custom components, criteria &amp; probes cs.ops.external-adoption-and-issue-velocity external adopter issue triage velocity &amp; ecosystem telemetry">
+                <td><code>customer-success</code></td>
+                <td>
+                  <strong>Customer Success, Onboarding &amp; Ecosystem Adoption</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 8 criteria</summary>
+                    <ul class="crit-list"><li><code>cs.examples.pioneer-case-studies</code> <span>Real-World Reference Examples &amp; 60-Second Quickstart Onboarding</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>cs.examples.community-and-ci-templates</code> <span>Community Contribution Channels, Issue Templates &amp; Public Release Readiness</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>cs.docs.troubleshooting-and-wiki-completeness</code> <span>Multi-Page Wiki Suite, Static Site Portal &amp; Download Bundles</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>cs.docs.cli-and-api-reference-accuracy</code> <span>CLI &amp; API Reference Accuracy</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>cs.docs.copywriting-and-anti-slop-clarity</code> <span>Technical Copywriting, Plain Language &amp; Anti-Slop Clarity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>cs.adopt.polyglot-packaging-and-plugin-kit</code> <span>Polyglot Packaging (<code>pyproject</code>, <code>npm</code>, <code>action.yml</code>, <code>plugin.json</code>)</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>cs.adopt.extensible-user-rubric-hooks</code> <span>Extensible User Hooks for Custom Components, Criteria &amp; Probes</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>cs.ops.external-adoption-and-issue-velocity</code> <span>External Adopter Issue Triage Velocity &amp; Ecosystem Telemetry</span> <span class="tag-mono seal">EXTERNAL / OPERATIONAL</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono ">Core</span></td>
+                <td>3</td>
+                <td><strong>8</strong></td>
+                <td><span class="tag-mono seal">Split (+ External Ops)</span></td>
+              </tr>
+              <tr data-scope="core" data-ext="1" data-tiers="lite,standard,comprehensive" data-crits="8" data-lite-crits="1" data-std-crits="5" data-search="ai-agent-development ai &amp; agentic development governance core ai.gov.agent-instructions-and-skills structured agent operating instructions (agents.md), skills (skill.md) &amp; rules ai.gov.human-led-prompt-traceability human-led verbatim prompt ledger &amp; decision traceability (prompt -&gt; adr -&gt; pm) ai.gov.knowledge-base-and-earned-autonomy persistent knowledge base &amp; earned autonomy calibration ai.eval.adversarial-anti-inflation-calibration adversarial meta-scoring &amp; anti-inflation calibration engine ai.orch.provider-agnostic-batched-execution provider-agnostic batch orchestration &amp; unified live reporting ai.orch.multi-agent-debate-readiness multi-agent automated debate orchestrator ai.ops.external-agent-and-pipeline-telemetry external agent telemetry, ticket system sync &amp; operational sla attestation ai.ops.context-budget-and-fallback-resilience context budgeting &amp; model fallback resilience">
+                <td><code>ai-agent-development</code></td>
+                <td>
+                  <strong>AI &amp; Agentic Development Governance</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 8 criteria</summary>
+                    <ul class="crit-list"><li><code>ai.gov.agent-instructions-and-skills</code> <span>Structured Agent Operating Instructions (<code>AGENTS.md</code>), Skills (<code>SKILL.md</code>) &amp; Rules</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>ai.gov.human-led-prompt-traceability</code> <span>Human-Led Verbatim Prompt Ledger &amp; Decision Traceability (<code>PROMPT -&gt; ADR -&gt; PM</code>)</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>ai.gov.knowledge-base-and-earned-autonomy</code> <span>Persistent Knowledge Base &amp; Earned Autonomy Calibration</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>ai.eval.adversarial-anti-inflation-calibration</code> <span>Adversarial Meta-Scoring &amp; Anti-Inflation Calibration Engine</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>ai.orch.provider-agnostic-batched-execution</code> <span>Provider-Agnostic Batch Orchestration &amp; Unified Live Reporting</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>ai.orch.multi-agent-debate-readiness</code> <span>Multi-Agent Automated Debate Orchestrator</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>ai.ops.external-agent-and-pipeline-telemetry</code> <span>External Agent Telemetry, Ticket System Sync &amp; Operational SLA Attestation</span> <span class="tag-mono seal">EXTERNAL / OPERATIONAL</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>ai.ops.context-budget-and-fallback-resilience</code> <span>Context Budgeting &amp; Model Fallback Resilience</span> <span class="tag-mono seal">EXTERNAL / OPERATIONAL</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono ">Core</span></td>
+                <td>3</td>
+                <td><strong>8</strong></td>
+                <td><span class="tag-mono seal">Split (+ External Ops)</span></td>
+              </tr>
+              <tr data-scope="core" data-ext="1" data-tiers="lite,standard,comprehensive" data-crits="14" data-lite-crits="1" data-std-crits="7" data-search="agent-habits agentic systems habits &amp; governance (agent-habits.github.io) core habits.cfg.bounded-role-and-explicit-constraints habit 1 bounded roles &amp; persona scope habits.h1.blast-radius-isolation habit 1 blast-radius isolation &amp; read-only defaults habits.code.workflow-embedded-and-structured-progress habit 2 workflow-embedded routines &amp; ci integration habits.h2.ci-workflow-signal-integration habit 2 ci pipeline &amp; structured signal integration habits.h3.explicit-permission-boundaries habit 3 explicit constraints &amp; permission boundaries habits.h3.escalation-path-enforcement habit 3 escalation path &amp; policy enforcement habits.gov.irreversibility-deferral-gates habit 4 deferral of irreversible actions &amp; escalation gates habits.h4.reversible-dry-run-defaults habit 4 dry-run defaults &amp; reversible proposals habits.ops.system-outcomes-and-deferral-telemetry operational evidence: live deferral compliance &amp; system outcomes habits.h5.system-health-and-handoff-clarity habit 5 system health &amp; cross-team handoff clarity habits.gov.progress-through-structure-escalation habit 6 progress through structure (tighter schemas with higher autonomy) habits.h6.schema-enforced-playbooks habit 6 schema-enforced playbooks &amp; format linting habits.gov.visible-accountability-and-provenance habit 7 visible accountability &amp; cryptographic provenance habits.ops.runtime-decision-auditability habit 7 runtime decision auditability &amp; incident ownership">
+                <td><code>agent-habits</code></td>
+                <td>
+                  <strong>Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>)</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 14 criteria</summary>
+                    <ul class="crit-list"><li><code>habits.cfg.bounded-role-and-explicit-constraints</code> <span>Habit 1 Bounded Roles &amp; Persona Scope</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>habits.h1.blast-radius-isolation</code> <span>Habit 1 Blast-Radius Isolation &amp; Read-Only Defaults</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>habits.code.workflow-embedded-and-structured-progress</code> <span>Habit 2 Workflow-Embedded Routines &amp; CI Integration</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>habits.h2.ci-workflow-signal-integration</code> <span>Habit 2 CI Pipeline &amp; Structured Signal Integration</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>habits.h3.explicit-permission-boundaries</code> <span>Habit 3 Explicit Constraints &amp; Permission Boundaries</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>habits.h3.escalation-path-enforcement</code> <span>Habit 3 Escalation Path &amp; Policy Enforcement</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>habits.gov.irreversibility-deferral-gates</code> <span>Habit 4 Deferral of Irreversible Actions &amp; Escalation Gates</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>habits.h4.reversible-dry-run-defaults</code> <span>Habit 4 Dry-Run Defaults &amp; Reversible Proposals</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>habits.ops.system-outcomes-and-deferral-telemetry</code> <span>Operational Evidence: Live Deferral Compliance &amp; System Outcomes</span> <span class="tag-mono seal">EXTERNAL / OPERATIONAL</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>habits.h5.system-health-and-handoff-clarity</code> <span>Habit 5 System Health &amp; Cross-Team Handoff Clarity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>habits.gov.progress-through-structure-escalation</code> <span>Habit 6 Progress Through Structure (Tighter Schemas with Higher Autonomy)</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>habits.h6.schema-enforced-playbooks</code> <span>Habit 6 Schema-Enforced Playbooks &amp; Format Linting</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>habits.gov.visible-accountability-and-provenance</code> <span>Habit 7 Visible Accountability &amp; Cryptographic Provenance</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>habits.ops.runtime-decision-auditability</code> <span>Habit 7 Runtime Decision Auditability &amp; Incident Ownership</span> <span class="tag-mono seal">EXTERNAL / OPERATIONAL</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono ">Core</span></td>
+                <td>7</td>
+                <td><strong>14</strong></td>
+                <td><span class="tag-mono seal">Split (+ External Ops)</span></td>
+              </tr>
+              <tr data-scope="extended" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="6" data-lite-crits="0" data-std-crits="0" data-search="gameplay-mechanics gameplay mechanics, balance &amp; spatial design extended game.sys.balance-and-agency mathematical balance verification, agency &amp; tactile feel blueprint game.feel.tactile-juice-and-audio-feedback tactile game feel, responsive animation &amp; multi-input parity game.level.kishotenketsu-and-zero-bypass kishōtenketsu encounter pacing, bfs par calibration &amp; zero-bypass gating game.level.readability-and-navigation spatial readability, sightlines &amp; signposting game.save.deterministic-state-and-recovery deterministic save state &amp; corruption recovery game.prog.onboarding-and-difficulty-curve onboarding clarity &amp; difficulty curve pacing">
+                <td><code>gameplay-mechanics</code></td>
+                <td>
+                  <strong>Gameplay Mechanics, Balance &amp; Spatial Design</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 6 criteria</summary>
+                    <ul class="crit-list"><li><code>game.sys.balance-and-agency</code> <span>Mathematical Balance Verification, Agency &amp; Tactile Feel Blueprint</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>game.feel.tactile-juice-and-audio-feedback</code> <span>Tactile Game Feel, Responsive Animation &amp; Multi-Input Parity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>game.level.kishotenketsu-and-zero-bypass</code> <span>Kishōtenketsu Encounter Pacing, BFS Par Calibration &amp; Zero-Bypass Gating</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>game.level.readability-and-navigation</code> <span>Spatial Readability, Sightlines &amp; Signposting</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>game.save.deterministic-state-and-recovery</code> <span>Deterministic Save State &amp; Corruption Recovery</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>game.prog.onboarding-and-difficulty-curve</code> <span>Onboarding Clarity &amp; Difficulty Curve Pacing</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono seal">Extended</span></td>
+                <td>3</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="extended" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="6" data-lite-crits="0" data-std-crits="0" data-search="narrative-writing narrative design, technical writing &amp; editorial craft extended writ.craft.prose-and-narrative-cohesion editorial clarity, voice consistency &amp; narrative cohesion writ.world.diegetic-lore-and-consistency diegetic depth, historical continuity &amp; worldbuilding rigor writ.edit.typographic-and-terminology-rigor structural typography, clean callouts &amp; canonical glossary sync writ.edit.style-guide-and-glossary-consistency style guide, voice &amp; glossary consistency writ.l10n.i18n-and-string-externalization string externalization &amp; localization hygiene writ.a11y.reading-level-and-inclusive-tone plain-language clarity &amp; inclusive tone">
+                <td><code>narrative-writing</code></td>
+                <td>
+                  <strong>Narrative Design, Technical Writing &amp; Editorial Craft</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 6 criteria</summary>
+                    <ul class="crit-list"><li><code>writ.craft.prose-and-narrative-cohesion</code> <span>Editorial Clarity, Voice Consistency &amp; Narrative Cohesion</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>writ.world.diegetic-lore-and-consistency</code> <span>Diegetic Depth, Historical Continuity &amp; Worldbuilding Rigor</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>writ.edit.typographic-and-terminology-rigor</code> <span>Structural Typography, Clean Callouts &amp; Canonical Glossary Sync</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>writ.edit.style-guide-and-glossary-consistency</code> <span>Style Guide, Voice &amp; Glossary Consistency</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>writ.l10n.i18n-and-string-externalization</code> <span>String Externalization &amp; Localization Hygiene</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>writ.a11y.reading-level-and-inclusive-tone</code> <span>Plain-Language Clarity &amp; Inclusive Tone</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono seal">Extended</span></td>
+                <td>3</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="extended" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="6" data-lite-crits="0" data-std-crits="0" data-search="artistic-audiovisual artistic direction, visual aesthetics &amp; sound design extended art.aesth.visual-and-acoustic-harmony visual palette harmony, design tokens &amp; asset spec integrity art.aesth.typography-and-color-contrast typography hierarchy &amp; color contrast craft art.depth.lighting-and-shader-craft architectural depth cues, elevation layering &amp; visual atmosphere art.audio.procedural-soundscape-hygiene procedural sound synthesis, pitch variance &amp; mute hygiene art.pipe.asset-budget-and-optimization asset budget, vector reuse &amp; optimization art.motion.animation-clarity-and-reduced-motion purposeful motion &amp; reduced-motion support">
+                <td><code>artistic-audiovisual</code></td>
+                <td>
+                  <strong>Artistic Direction, Visual Aesthetics &amp; Sound Design</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 6 criteria</summary>
+                    <ul class="crit-list"><li><code>art.aesth.visual-and-acoustic-harmony</code> <span>Visual Palette Harmony, Design Tokens &amp; Asset Spec Integrity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>art.aesth.typography-and-color-contrast</code> <span>Typography Hierarchy &amp; Color Contrast Craft</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>art.depth.lighting-and-shader-craft</code> <span>Architectural Depth Cues, Elevation Layering &amp; Visual Atmosphere</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>art.audio.procedural-soundscape-hygiene</code> <span>Procedural Sound Synthesis, Pitch Variance &amp; Mute Hygiene</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>art.pipe.asset-budget-and-optimization</code> <span>Asset Budget, Vector Reuse &amp; Optimization</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>art.motion.animation-clarity-and-reduced-motion</code> <span>Purposeful Motion &amp; Reduced-Motion Support</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono seal">Extended</span></td>
+                <td>3</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="extended" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="6" data-lite-crits="0" data-std-crits="0" data-search="scientific-methodology scientific methodology, empirical rigor &amp; reproducibility extended sci.repro.empirical-reproducibility deterministic 1-command reproducibility &amp; falsifiable evidence sci.repro.environment-pinning-and-seed-control environment pinning &amp; seeded determinism sci.stat.hypothesis-and-ablation-rigor explicit baselines, ablations &amp; multi-condition comparisons sci.data.provenance-and-checksum-hygiene raw vs. derived data lineage &amp; cryptographic checksums sci.peer.independent-verification-and-limitations limitations disclosure &amp; verification protocol sci.ethics.data-governance-and-bias-disclosure data governance, consent &amp; bias disclosure">
+                <td><code>scientific-methodology</code></td>
+                <td>
+                  <strong>Scientific Methodology, Empirical Rigor &amp; Reproducibility</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 6 criteria</summary>
+                    <ul class="crit-list"><li><code>sci.repro.empirical-reproducibility</code> <span>Deterministic 1-Command Reproducibility &amp; Falsifiable Evidence</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>sci.repro.environment-pinning-and-seed-control</code> <span>Environment Pinning &amp; Seeded Determinism</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>sci.stat.hypothesis-and-ablation-rigor</code> <span>Explicit Baselines, Ablations &amp; Multi-Condition Comparisons</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>sci.data.provenance-and-checksum-hygiene</code> <span>Raw vs. Derived Data Lineage &amp; Cryptographic Checksums</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>sci.peer.independent-verification-and-limitations</code> <span>Limitations Disclosure &amp; Verification Protocol</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>sci.ethics.data-governance-and-bias-disclosure</code> <span>Data Governance, Consent &amp; Bias Disclosure</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono seal">Extended</span></td>
+                <td>3</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="extended" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="6" data-lite-crits="0" data-std-crits="0" data-search="academic-scholarship academic scholarship, citations &amp; pedagogical clarity extended acad.schol.lineage-and-formal-rigor formal mathematical formulation, lineage attribution &amp; trade-off transparency acad.cite.primary-source-verification primary source citation completeness &amp; creator lineage integrity acad.ped.diagrams-and-threats-to-validity intuitive architectural diagrams, worked examples &amp; threats to validity acad.ped.worked-examples-and-notation-clarity worked examples &amp; formal notation clarity acad.open.replication-package-and-licensing open license &amp; self-contained replication package acad.open.versioned-citations-and-doi-hygiene versioned citations &amp; attribution hygiene">
+                <td><code>academic-scholarship</code></td>
+                <td>
+                  <strong>Academic Scholarship, Citations &amp; Pedagogical Clarity</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 6 criteria</summary>
+                    <ul class="crit-list"><li><code>acad.schol.lineage-and-formal-rigor</code> <span>Formal Mathematical Formulation, Lineage Attribution &amp; Trade-Off Transparency</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>acad.cite.primary-source-verification</code> <span>Primary Source Citation Completeness &amp; Creator Lineage Integrity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>acad.ped.diagrams-and-threats-to-validity</code> <span>Intuitive Architectural Diagrams, Worked Examples &amp; Threats to Validity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>acad.ped.worked-examples-and-notation-clarity</code> <span>Worked Examples &amp; Formal Notation Clarity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>acad.open.replication-package-and-licensing</code> <span>Open License &amp; Self-Contained Replication Package</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>acad.open.versioned-citations-and-doi-hygiene</code> <span>Versioned Citations &amp; Attribution Hygiene</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono seal">Extended</span></td>
+                <td>3</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="extended" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="6" data-lite-crits="0" data-std-crits="0" data-search="security-compliance security, appsec &amp; supply-chain governance extended sec.appsec.owasp-asvs-and-input-validation input validation, injection defense &amp; safe execution sec.authz.least-privilege-and-policy-gates least-privilege authorization &amp; guardrail policy tests sec.supply.slsa-sbom-and-secret-hygiene secret scanning, vulnerability audits &amp; sbom generation sec.supply.dependency-pinning-and-vuln-triage dependency pinning &amp; vulnerability triage sec.crypto.modern-algorithms-and-key-management modern hashing &amp; safe secret management sec.priv.pii-minimization-and-audit-logging pii minimization &amp; non-sensitive audit logs">
+                <td><code>security-compliance</code></td>
+                <td>
+                  <strong>Security, AppSec &amp; Supply-Chain Governance</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 6 criteria</summary>
+                    <ul class="crit-list"><li><code>sec.appsec.owasp-asvs-and-input-validation</code> <span>Input Validation, Injection Defense &amp; Safe Execution</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>sec.authz.least-privilege-and-policy-gates</code> <span>Least-Privilege Authorization &amp; Guardrail Policy Tests</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>sec.supply.slsa-sbom-and-secret-hygiene</code> <span>Secret Scanning, Vulnerability Audits &amp; SBOM Generation</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>sec.supply.dependency-pinning-and-vuln-triage</code> <span>Dependency Pinning &amp; Vulnerability Triage</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>sec.crypto.modern-algorithms-and-key-management</code> <span>Modern Hashing &amp; Safe Secret Management</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>sec.priv.pii-minimization-and-audit-logging</code> <span>PII Minimization &amp; Non-Sensitive Audit Logs</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono seal">Extended</span></td>
+                <td>3</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="extended" data-ext="1" data-tiers="lite,standard,comprehensive" data-crits="6" data-lite-crits="0" data-std-crits="0" data-search="saas-cloud-platform saas architecture, cloud apis &amp; sre operations extended saas.arch.tenant-isolation-and-statelessness 12-factor parity, container hygiene &amp; isolation boundaries saas.api.contract-versioning-and-idempotency api contracts, migrations &amp; pagination discipline saas.ops.slo-error-budgets-and-finops structured telemetry, backpressure &amp; cost controls saas.ops.runbooks-and-alert-hygiene operational runbooks &amp; alert hygiene saas.rel.zero-downtime-rollouts-and-feature-flags safe rollouts, feature flags &amp; rollback plan saas.resil.multi-az-failover-and-rate-limiting rate limiting, bounded queues &amp; failover">
+                <td><code>saas-cloud-platform</code></td>
+                <td>
+                  <strong>SaaS Architecture, Cloud APIs &amp; SRE Operations</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 6 criteria</summary>
+                    <ul class="crit-list"><li><code>saas.arch.tenant-isolation-and-statelessness</code> <span>12-Factor Parity, Container Hygiene &amp; Isolation Boundaries</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>saas.api.contract-versioning-and-idempotency</code> <span>API Contracts, Migrations &amp; Pagination Discipline</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>saas.ops.slo-error-budgets-and-finops</code> <span>Structured Telemetry, Backpressure &amp; Cost Controls</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>saas.ops.runbooks-and-alert-hygiene</code> <span>Operational Runbooks &amp; Alert Hygiene</span> <span class="tag-mono seal">EXTERNAL / OPERATIONAL</span> <span class="tag-mono">comprehensive</span></li><li><code>saas.rel.zero-downtime-rollouts-and-feature-flags</code> <span>Safe Rollouts, Feature Flags &amp; Rollback Plan</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>saas.resil.multi-az-failover-and-rate-limiting</code> <span>Rate Limiting, Bounded Queues &amp; Failover</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono seal">Extended</span></td>
+                <td>3</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag-mono seal">Split (+ External Ops)</span></td>
+              </tr>
+              <tr data-scope="extended" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="6" data-lite-crits="0" data-std-crits="0" data-search="developer-tools-sdk developer tools, clis, sdks &amp; plugin platforms extended devtool.cli.ergonomics-help-and-exit-codes cli ergonomics, actionable errors &amp; machine output devtool.sdk.semver-and-plugin-extensibility public api stability, semver &amp; plugin extensibility devtool.docs.diataxis-quickstart-and-recipes diátaxis structure &amp; runnable cookbook examples devtool.docs.runnable-examples-and-changelog runnable starter recipes &amp; migration guides devtool.diag.actionable-errors-and-debug-traces actionable error messages &amp; exit codes devtool.life.deprecation-and-migration-guides schema deprecation &amp; migration guides">
+                <td><code>developer-tools-sdk</code></td>
+                <td>
+                  <strong>Developer Tools, CLIs, SDKs &amp; Plugin Platforms</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 6 criteria</summary>
+                    <ul class="crit-list"><li><code>devtool.cli.ergonomics-help-and-exit-codes</code> <span>CLI Ergonomics, Actionable Errors &amp; Machine Output</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>devtool.sdk.semver-and-plugin-extensibility</code> <span>Public API Stability, SemVer &amp; Plugin Extensibility</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>devtool.docs.diataxis-quickstart-and-recipes</code> <span>Diátaxis Structure &amp; Runnable Cookbook Examples</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>devtool.docs.runnable-examples-and-changelog</code> <span>Runnable Starter Recipes &amp; Migration Guides</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>devtool.diag.actionable-errors-and-debug-traces</code> <span>Actionable Error Messages &amp; Exit Codes</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>devtool.life.deprecation-and-migration-guides</code> <span>Schema Deprecation &amp; Migration Guides</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono seal">Extended</span></td>
+                <td>3</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="extended" data-ext="0" data-tiers="standard,comprehensive,lite" data-crits="6" data-lite-crits="0" data-std-crits="0" data-search="mobile-client-apps mobile, pwa &amp; interactive client applications extended mobile.perf.core-web-vitals-and-memory main-thread responsiveness, bundle budgets &amp; frame pacing mobile.perf.battery-and-cold-start-budget cold-start latency &amp; battery drain budget mobile.resil.offline-first-and-graceful-sync local persistence, optimistic state &amp; offline resilience mobile.sec.permissions-and-secure-storage minimal permissions &amp; encrypted local storage mobile.ux.responsive-touch-and-hig-parity responsive viewport, touch targets &amp; platform hig parity mobile.a11y.dynamic-type-and-screen-reader dynamic type, contrast &amp; screen-reader parity">
+                <td><code>mobile-client-apps</code></td>
+                <td>
+                  <strong>Mobile, PWA &amp; Interactive Client Applications</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 6 criteria</summary>
+                    <ul class="crit-list"><li><code>mobile.perf.core-web-vitals-and-memory</code> <span>Main-Thread Responsiveness, Bundle Budgets &amp; Frame Pacing</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>mobile.perf.battery-and-cold-start-budget</code> <span>Cold-Start Latency &amp; Battery Drain Budget</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>mobile.resil.offline-first-and-graceful-sync</code> <span>Local Persistence, Optimistic State &amp; Offline Resilience</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>mobile.sec.permissions-and-secure-storage</code> <span>Minimal Permissions &amp; Encrypted Local Storage</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>mobile.ux.responsive-touch-and-hig-parity</code> <span>Responsive Viewport, Touch Targets &amp; Platform HIG Parity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>mobile.a11y.dynamic-type-and-screen-reader</code> <span>Dynamic Type, Contrast &amp; Screen-Reader Parity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono seal">Extended</span></td>
+                <td>3</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="extended" data-ext="0" data-tiers="standard,comprehensive,lite" data-crits="6" data-lite-crits="0" data-std-crits="0" data-search="music-audio-engineering music production, dsp &amp; interactive audio engineering extended music.dsp.realtime-audio-safety-and-latency glitch-free dsp lifecycle, gesture unlock &amp; mute ergonomics music.dsp.denormal-and-sample-rate-resilience sample-rate resilience &amp; denormal protection music.mix.loudness-lufs-and-headroom loudness calibration, clipping prevention &amp; dynamic balance music.mix.phase-coherence-and-mono-compatibility phase coherence &amp; mono compatibility music.prod.stem-organization-and-reproducibility stems, presets, sample rate &amp; licensing provenance music.prod.sample-licensing-and-metadata-tags sample licensing &amp; metadata tagging">
+                <td><code>music-audio-engineering</code></td>
+                <td>
+                  <strong>Music Production, DSP &amp; Interactive Audio Engineering</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 6 criteria</summary>
+                    <ul class="crit-list"><li><code>music.dsp.realtime-audio-safety-and-latency</code> <span>Glitch-Free DSP Lifecycle, Gesture Unlock &amp; Mute Ergonomics</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>music.dsp.denormal-and-sample-rate-resilience</code> <span>Sample-Rate Resilience &amp; Denormal Protection</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>music.mix.loudness-lufs-and-headroom</code> <span>Loudness Calibration, Clipping Prevention &amp; Dynamic Balance</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>music.mix.phase-coherence-and-mono-compatibility</code> <span>Phase Coherence &amp; Mono Compatibility</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>music.prod.stem-organization-and-reproducibility</code> <span>Stems, Presets, Sample Rate &amp; Licensing Provenance</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>music.prod.sample-licensing-and-metadata-tags</code> <span>Sample Licensing &amp; Metadata Tagging</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono seal">Extended</span></td>
+                <td>3</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+              <tr data-scope="extended" data-ext="0" data-tiers="lite,standard,comprehensive" data-crits="6" data-lite-crits="0" data-std-crits="0" data-search="data-ml-engineering data pipelines, ml systems &amp; evaluation harnesses extended dataml.pipe.data-contracts-and-lineage dataset schema validation, idempotency &amp; pipeline modularity dataml.pipe.schema-evolution-and-backfills safe schema evolution &amp; idempotent backfills dataml.eval.golden-eval-harness-and-drift golden evaluation harness, metric regression &amp; calibration dataml.eval.slice-fairness-and-calibration slice fairness, anti-inflation &amp; calibration dataml.gov.model-cards-and-reproducible-seeds model cards, prompt provenance &amp; seed determinism dataml.serve.latency-slas-and-shadow-rollouts serving latency slas &amp; safe model rollouts">
+                <td><code>data-ml-engineering</code></td>
+                <td>
+                  <strong>Data Pipelines, ML Systems &amp; Evaluation Harnesses</strong>
+                  <details class="crit-det">
+                    <summary>Inspect 6 criteria</summary>
+                    <ul class="crit-list"><li><code>dataml.pipe.data-contracts-and-lineage</code> <span>Dataset Schema Validation, Idempotency &amp; Pipeline Modularity</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">lite / standard / comprehensive</span></li><li><code>dataml.pipe.schema-evolution-and-backfills</code> <span>Safe Schema Evolution &amp; Idempotent Backfills</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>dataml.eval.golden-eval-harness-and-drift</code> <span>Golden Evaluation Harness, Metric Regression &amp; Calibration</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">standard / comprehensive</span></li><li><code>dataml.eval.slice-fairness-and-calibration</code> <span>Slice Fairness, Anti-Inflation &amp; Calibration</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>dataml.gov.model-cards-and-reproducible-seeds</code> <span>Model Cards, Prompt Provenance &amp; Seed Determinism</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li><li><code>dataml.serve.latency-slas-and-shadow-rollouts</code> <span>Serving Latency SLAs &amp; Safe Model Rollouts</span> <span class="tag-mono">INTERNAL REPO</span> <span class="tag-mono">comprehensive</span></li></ul>
+                  </details>
+                </td>
+                <td><span class="tag-mono seal">Extended</span></td>
+                <td>3</td>
+                <td><strong>6</strong></td>
+                <td><span class="tag-mono">Internal Repo</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="container" style="padding-bottom:4rem">
+      <nav class="manual-pagination" aria-label="Page navigation">
+        <a href="index.html" class="page-nav">
+          <span class="nav-direction">&larr; Back</span>
+          <span class="nav-title">Philosophy &amp; System Overview</span>
+        </a>
+        <a href="agent-quickstart.html" class="page-nav">
+          <span class="nav-direction">Next &rarr;</span>
+          <span class="nav-title">Agent Quickstart Guide</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-line"><svg role="img" aria-label="Agentic Scorecard Emblem" width="26" height="26" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-name">Agentic Scorecard</span></div>
+          <p class="brand-tagline">Human-Above-the-Loop governance and evidence-backed posture scoring for agentic repositories.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="link-col"><span class="col-title">Documentation</span><a href="index.html#philosophy">Philosophy</a><a href="index.html#architecture">How It Works</a><a href="rubrics.html">Rubrics &amp; Tiers</a><a href="agent-quickstart.html">Agent Quickstart</a></div>
+          <div class="link-col"><span class="col-title">Agent Habits</span><a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Framework Home &nearr;</a><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener">The 7 Habits &nearr;</a><a href="https://agent-habits.github.io/badge/" target="_blank" rel="noopener">Adopt the Badge &nearr;</a><a href="https://agent-habits.github.io/resources/" target="_blank" rel="noopener">Resources &nearr;</a></div>
+          <div class="link-col"><span class="col-title">Project</span><a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener">GitHub Repository &nearr;</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a><a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose &nearr;</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; MIT License</p>
+        <a href="#top" class="kicker">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var PLATES = [{"fig":"Fig. 2","file":"portal-dark.png","alt":"Local Command Center Posture Overview","caption":"Posture across tracked repositories, showing discipline health, drift flags, and quick actions."},{"fig":"Fig. 3","file":"portal-rubrics.png","alt":"Rubrics, Policy and Suggested Diff Studio","caption":"Inspect YAML rubric rules, tune evaluation dials, and preview suggested config diffs."},{"fig":"Fig. 4","file":"portal-integrations.png","alt":"CI, Offline ZIP and Local Operational Adapters Hub","caption":"Wire GitHub Actions PR gates, build offline ZIP bundles, and connect local JSON telemetry feeds."},{"fig":"Fig. 5","file":"portal-scan-manager.png","alt":"Workspace Repositories and Local Ollama Scan Manager","caption":"Register local repos, check Ollama status, and launch deterministic or model-assisted scans."},{"fig":"Fig. 6","file":"report-tab1.png","alt":"5-Tab Governance Report Overview and Trends","caption":"Repository report overview: headline score, trend history, gate verdicts, and top next steps."},{"fig":"Fig. 7","file":"report-tab2.png","alt":"5-Tab Governance Report Discipline and Domain Breakdown","caption":"Breakdown by discipline, domain, category, and criterion comparing current scores with realistic targets."}];
+      var STAGES = [{"num":"01","label":"Inputs","note":"The tool reads your source tree, config file, YAML rubric rules, and any optional local operational JSON feeds."},{"num":"02","label":"Evaluate","note":"Pure Python (>= 3.9) and Node (>= 18) checks inspect files, tests, security, and docs. Local Ollama or Docker LLM review is opt-in."},{"num":"03","label":"Verify","note":"An anti-inflation audit caps unsupported high scores. SHA-256 plan locks flag unreviewed rubric edits before a PR gate runs."},{"num":"04","label":"Outputs","note":"It outputs a score, concrete detractors, PR gate verdicts, HTML reports, and SQLite trend history under git-ignored .repo-scoring/."}];
+      var activeTier = 'ALL';
+      var activePlate = 0;
+
+      window.selectPipelineStage = function (idx) {
+        if (!STAGES.length) return;
+        var st = STAGES[Math.max(0, Math.min(idx, STAGES.length - 1))];
+        document.querySelectorAll('[data-stage-btn]').forEach(function (btn) {
+          var isOn = Number(btn.getAttribute('data-stage-btn')) === idx;
+          btn.classList.toggle('active', isOn);
+          btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+        });
+        document.querySelectorAll('g[data-stage]').forEach(function (g) {
+          g.classList.toggle('is-active', Number(g.getAttribute('data-stage')) === idx);
+        });
+        var lbl = document.getElementById('pipeline-stage-label');
+        var txt = document.getElementById('pipeline-stage-text');
+        if (lbl) lbl.textContent = 'Stage ' + st.num + ' · ' + st.label;
+        if (txt) txt.textContent = st.note;
+      };
+
+      function applyCatalogFilter() {
+        var q = (document.getElementById('disc-filter')?.value || '').toLowerCase().trim();
+        var rows = document.querySelectorAll('#disc-table tbody tr');
+        var shown = 0;
+        var crits = 0;
+        var tierCrits = 0;
+        rows.forEach(function (tr) {
+          var txt = (tr.getAttribute('data-search') || tr.textContent || '').toLowerCase();
+          var scope = tr.getAttribute('data-scope') || 'core';
+          var tiers = (tr.getAttribute('data-tiers') || '').split(',');
+          var isExt = tr.getAttribute('data-ext') === '1';
+          var tierOk = activeTier === 'ALL'
+            || (activeTier === 'EXT' ? isExt
+              : (activeTier === 'lite' || activeTier === 'standard') ? (scope === 'core' && tiers.indexOf(activeTier) !== -1)
+              : scope === activeTier);
+          var vis = tierOk && (!q || txt.indexOf(q) !== -1);
+          tr.style.display = vis ? '' : 'none';
+          if (vis) {
+            shown += 1;
+            crits += Number(tr.getAttribute('data-crits') || 0);
+            if (activeTier === 'lite') tierCrits += Number(tr.getAttribute('data-lite-crits') || 0);
+            if (activeTier === 'standard') tierCrits += Number(tr.getAttribute('data-std-crits') || 0);
+          }
+        });
+        var cntEl = document.getElementById('catalog-count');
+        if (cntEl) {
+          var critNote = (activeTier === 'lite' || activeTier === 'standard')
+            ? tierCrits + ' ' + activeTier + ' criteria'
+            : crits + ' criteria';
+          cntEl.textContent = 'Showing ' + shown + ' of ' + rows.length + ' disciplines (' + critNote + ')';
+        }
+      }
+
+      window.filterCatalog = applyCatalogFilter;
+      window.filterSiteTier = function (tier, btn) {
+        activeTier = tier || 'ALL';
+        document.querySelectorAll('.filter-bar .btn-filter').forEach(function (b) { b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+        applyCatalogFilter();
+      };
+      window.filterSiteBd = function (tier) { window.filterSiteTier(tier); };
+
+      window.toggleAllCriteria = function (btn) {
+        var dets = Array.from(document.querySelectorAll('#disc-table tbody tr')).filter(function (r) { return r.style.display !== 'none'; }).map(function (r) { return r.querySelector('details.crit-det'); }).filter(Boolean);
+        var openAny = dets.some(function (d) { return !d.open; });
+        dets.forEach(function (d) { d.open = openAny; });
+        if (btn) btn.textContent = openAny ? 'Collapse All Criteria' : 'Expand All Criteria';
+      };
+
+      var dlg = document.getElementById('plate-lightbox');
+      function renderPlate(idx) {
+        if (!PLATES.length || !dlg) return;
+        activePlate = (idx + PLATES.length) % PLATES.length;
+        var p = PLATES[activePlate];
+        var src = '../assets/screenshots/' + p.file;
+        document.getElementById('lb-img').src = src;
+        document.getElementById('lb-img').alt = p.alt;
+        document.getElementById('lb-fig').textContent = p.fig + ' — ' + p.alt;
+        document.getElementById('lb-caption').textContent = p.caption;
+        document.getElementById('lb-raw').href = src;
+      }
+      window.openLightbox = function (idx) {
+        if (!dlg || typeof dlg.showModal !== 'function') return true;
+        renderPlate(idx);
+        dlg.showModal();
+        return false;
+      };
+      window.stepLightbox = function (delta) { renderPlate(activePlate + delta); };
+      window.closeLightbox = function () { if (dlg && dlg.open) dlg.close(); };
+      if (dlg) {
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!dlg.open) return;
+          if (e.key === 'ArrowRight') renderPlate(activePlate + 1);
+          if (e.key === 'ArrowLeft') renderPlate(activePlate - 1);
+        });
+      }
+
+      var mobBtn = document.getElementById('mobile-menu-toggle');
+      var mobNav = document.getElementById('mobile-nav');
+      if (mobBtn && mobNav) {
+        mobBtn.addEventListener('click', function () {
+          var isOpen = mobNav.classList.toggle('open');
+          mobBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        mobNav.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            mobNav.classList.remove('open');
+            mobBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var codeEl = btn.closest('.code-copy-box')?.querySelector('code');
+          if (!codeEl || !navigator.clipboard) return;
+          var orig = btn.textContent;
+          navigator.clipboard.writeText(codeEl.textContent || '').then(function () {
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = orig; }, 1600);
+          });
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        var links = Array.from(document.querySelectorAll('.desktop-nav .nav-link'));
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var id = '#' + en.target.id;
+            links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === id); });
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        document.querySelectorAll('main section[id]').forEach(function (s) { obs.observe(s); });
+      }
+    })();
+  </script>
+</body>
+</html>
