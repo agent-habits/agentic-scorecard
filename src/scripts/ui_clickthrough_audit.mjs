@@ -214,15 +214,15 @@ async function runAudit(baseUrl, outDir) {
     await cdp.send('Page.navigate', { url: new URL('/site/index.html', baseUrl).toString() });
     await sleep(700);
     const siteBg = await cdp.eval(`getComputedStyle(document.body).backgroundColor`);
-    const siteImgsOk = await cdp.eval(`Array.from(document.images).every(i => i.complete && i.naturalWidth > 0) && document.images.length >= 2`);
+    const siteImgsOk = await cdp.eval(`Array.from(document.images).every(i => i.complete && i.naturalWidth > 0) && document.images.length >= 6`);
     await cdp.eval(`(() => { const f = document.getElementById('disc-filter'); f.value = 'agent-habits'; f.dispatchEvent(new Event('input')); })()`);
     await sleep(100);
     const filtRows = await cdp.eval(`Array.from(document.querySelectorAll('#disc-table tbody tr')).filter(r => r.style.display !== 'none').length`);
-    await cdp.eval(`(() => { const f = document.getElementById('disc-filter'); f.value = ''; filterSiteBd('ACT'); filterSiteBd('ALL'); })()`);
-    const habitsOk = await cdp.eval(`(() => { const t = document.body.innerText; const titles = ['Clearly Bounded Role', 'Embedded in Workflows', 'Explicit Constraints', 'Defers Irreversibility', 'Optimizes for System Outcomes', 'Progress Through Structure', 'Visible Accountability']; return Boolean(document.getElementById('agent-habits-heading')) && titles.every(x => t.includes(x)) && t.includes('EXTERNAL / OPERATIONAL') && Boolean(document.querySelector('a[href*="agent-habits.github.io"]')); })()`);
+    await cdp.eval(`(() => { const f = document.getElementById('disc-filter'); f.value = ''; filterSiteBd('ALL'); })()`);
+    const habitsOk = await cdp.eval(`(() => { const t = document.body.innerText; const titles = ['Clearly Bounded Role', 'Embedded in Workflows', 'Explicit Constraints', 'Defers Irreversibility', 'Optimizes for System Outcomes', 'Progress Through Structure', 'Visible Accountability']; return Boolean(document.getElementById('agent-habits-heading')) && titles.every(x => t.includes(x)) && t.includes('EXTERNAL / OPERATIONAL') && !t.includes('Self-Scored across') && Boolean(document.querySelector('a[href*="agent-habits.github.io"]')); })()`);
     if (outDir) await cdp.shot(path.join(outDir, 'site-dark.png'));
-    rec('static-site-assets', 'Static Docs Site Brand SVG, Interactive Filter & 7 Agent Habits Review', Boolean(siteImgsOk) && filtRows >= 1 && Boolean(habitsOk), `imgs=${siteImgsOk}, filtered=${filtRows}, habits=${habitsOk}`);
-    rec('brand-unity', 'Portal, 5-Tab Report & Docs Site Share Obsidian Brand Chrome', portalBg === 'rgb(9, 11, 14)' && reportBg === 'rgb(9, 11, 14)' && siteBg === 'rgb(9, 11, 14)' && reportBrandOk);
+    rec('static-site-assets', 'Static Docs Site Standard Theme, Portal Gallery, Filter & 7 Agent Habits', Boolean(siteImgsOk) && filtRows >= 1 && Boolean(habitsOk), `imgs=${siteImgsOk}, filtered=${filtRows}, habits=${habitsOk}`);
+    rec('brand-unity', 'Portal & Report Share Obsidian Chrome; Docs Site Uses Agent Habits Standard Palette', portalBg === 'rgb(9, 11, 14)' && reportBg === 'rgb(9, 11, 14)' && (siteBg === 'rgb(252, 252, 250)' || siteBg === 'rgb(17, 17, 17)') && reportBrandOk);
 
     const consoleErrors = errs();
     const failedRequests = badNet();
