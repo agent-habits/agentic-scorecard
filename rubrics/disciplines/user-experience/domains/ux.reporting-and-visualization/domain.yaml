@@ -45,9 +45,10 @@ categories:
     bestPractices:
       - Highlight Top Detractors and Next Steps right near the executive table in both Markdown and HTML reports.
     considerations:
-      - "Keep static docs/site portals (`docs/site/index.html`) synchronized with latest scores and download bundles."
+      - "Keep static docs/site portals (`docs/site/index.html`) synchronized with rubric catalog, brand identity, and download bundles."
     evaluationMethods:
       - Inspect generated HTML dashboard, static site, and Markdown register
     criteriaIds:
       - ux.vis.interactive-governance-dashboard
       - ux.vis.responsive-and-print-fidelity
+      - ux.vis.public-docs-site-and-brand-fidelity

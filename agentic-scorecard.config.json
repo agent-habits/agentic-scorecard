@@ -95,6 +95,14 @@
       "customInstructions": "Portal assets must remain zero-CDN, dual-theme, <= 350 lines, and pass all Command Center UX checks."
     },
     {
+      "id": "docs/site",
+      "path": "docs/site",
+      "ownerRole": "Static Docs Site & Brand Identity Lead",
+      "maxFileLines": 2000,
+      "requiredDocs": ["docs/BRAND_IDENTITY.md", "docs/AGENT_HABITS_CROSSLINKS.md"],
+      "customInstructions": "Static GitHub Pages site must mirror Agent Habits Standard visual identity, pass all 12 docs-site UX/SEO/a11y/asset checks, and remain generated from <= 350-line reporter modules."
+    },
+    {
       "id": "tests",
       "path": "tests",
       "ownerRole": "Principal Verification & Structural CI Engineer",

@@ -1,0 +1,50 @@
+# Criterion Definition: cs.docs.copywriting-and-anti-slop-clarity
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: cs.docs.copywriting-and-anti-slop-clarity
+title: "Technical Copywriting, Plain Language & Anti-Slop Clarity"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:cs.docs.copywriting-and-anti-slop-clarity"
+origin: core
+sourceDoc: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.copywriting-and-anti-slop-clarity.yaml
+persona:
+  role: Technical Editor & Plain-Language Lead
+  personality: Direct, allergic to promotional filler, and insistent on clear mechanisms over buzzwords.
+  expertise:
+    - Plain-Language Technical Writing
+    - Anti-Slop Editorial Review
+    - Developer Landing Pages
+docsToFollow:
+  - .agents/rules/copywriting-and-anti-slop.md
+  - docs/BRAND_IDENTITY.md
+bestPractices:
+  - Explain how the tool works in plain English before naming internal taxonomy or tiers.
+  - Ban generic AI-slop lexicon, dangling participial tails, and comma-stacked feature-list taglines.
+considerations:
+  - "Ground copywriting reviews in Wikipedia's Signs of AI writing, plain-language guidelines (Strunk & White / GOV.UK), and the Google Developer Documentation Style Guide."
+evaluationMethods:
+  - Deterministic `audit_copywriting_clarity` scan over visible public prose plus presence check for `.agents/rules/copywriting-and-anti-slop.md`.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies public prose avoids banned AI-slop vocabulary, feature-list taglines, and vague authority claims."
+  comprehensive: "Audits all 6 copywriting clarity checks including concise hero thesis, plain-language mechanism verbs, and codified editorial rules."
+slotAnchors:
+  msp: Public docs explain what the tool does without broken prose or severe jargon overload.
+  benchmark: Zero banned AI-slop terms, concise hero thesis (<= 42 words), active mechanism verbs, and a codified anti-slop rule file.
+  aaa: Full editorial two-layer validation loop with zero slop hits, varied sentence cadence, and human-reviewed landing prose.
+  low: Copy reads like generic LLM hype packed with buzzwords, vague authority claims, and long comma-stacked feature lists.
+  high: "Verified 6/6 copywriting clarity checks with crisp plain-language explanations and codified `.agents/rules/copywriting-and-anti-slop.md`."
+industryStandards:
+  - Wikipedia Signs of AI Writing (WikiProject AI Cleanup)
+  - Plain Language Guidelines (Strunk & White / GOV.UK)
+  - Google Developer Documentation Style Guide
+improvementPlaybook:
+  - "Step 1: Add `.agents/rules/copywriting-and-anti-slop.md` banning AI-slop words and rhetorical formulas"
+  - "Step 2: Run `audit_copywriting_clarity()` against `docs/site/index.html` and rewrite flagged taglines or buzzwords"
+  - "Step 3: Explain the concrete mechanism (inputs -> checks -> outputs) in plain active voice before naming tiers"

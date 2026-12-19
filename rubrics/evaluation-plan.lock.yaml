@@ -4,8 +4,8 @@
 lockId: agentic-scorecard-evaluation-plan-lock
 tier: comprehensive
 evidenceTrack: internal
-rubricFingerprint: f067eeb9d9a241b60af77f07de8b6bcf8c0ac613e6119d613cd71200e1476fc9
-includedCount: 77
+rubricFingerprint: 3fb5801852a547b3ed0827f899f035ddad567eeb64734dbebcb33a743392ec76
+includedCount: 79
 excludedCount: 6
 includedCriteria:
   - id: eng.solid.srp.file-cohesion
@@ -350,6 +350,17 @@ includedCriteria:
     tiers:
       - comprehensive
     activeTierEvaluation: "Audits full responsive layout & print/pdf report fidelity with strict evidence verification."
+  - id: ux.vis.public-docs-site-and-brand-fidelity
+    disciplineId: user-experience
+    domainId: ux.reporting-and-visualization
+    categoryId: ux.vis.dashboards-and-registers
+    probeId: "probe:ux.vis.public-docs-site-and-brand-fidelity"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Audits all 12 static docs site UX, accessibility, SEO, brand parity, and interactive explorer checks.
   - id: ux.a11y.wcag-semantics-and-contrast
     disciplineId: user-experience
     domainId: ux.accessibility-and-inclusivity
@@ -618,6 +629,17 @@ includedCriteria:
       - standard
       - comprehensive
     activeTierEvaluation: "Audits full cli & api reference accuracy with strict evidence verification."
+  - id: cs.docs.copywriting-and-anti-slop-clarity
+    disciplineId: customer-success
+    domainId: cs.documentation-and-handbooks
+    categoryId: cs.docs.wiki-and-portals
+    probeId: "probe:cs.docs.copywriting-and-anti-slop-clarity"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Audits all 6 copywriting clarity checks including concise hero thesis, plain-language mechanism verbs, and codified editorial rules.
   - id: cs.adopt.polyglot-packaging-and-plugin-kit
     disciplineId: customer-success
     domainId: cs.adoption-and-release-channels
@@ -840,16 +862,16 @@ excludedByTierOrScopeIds:
   - habits.ops.runtime-decision-auditability
 sourceManifest:
   - path: rubrics/registry.yaml
-    sha256: 2e044475b592e38d0b2b63da8ffe4da289036858df28a940e39d90d143fa9539
-    bytes: 8986
+    sha256: 9d4937c4245631dc470eb8d1d7aa03c101d6a6ff3274f2b1481daaf7185c7330
+    bytes: 8987
     origin: core
   - path: rubrics/calibration.yaml
     sha256: 2d8afb3be59c911b71a41a7d727a7eaf292b9ab5026571e18db0bc2f89f3c621
     bytes: 1932
     origin: core
   - path: rubrics/tiers/full-catalog.manifest.yaml
-    sha256: 0b5b18032f32feb49c78e7844992ca8abfe1853c45906dca5c1cbbcae8f0de37
-    bytes: 20722
+    sha256: 734a8585d2dfef8a3b30d1c0055dd266487acb9d13fcd1d3bc639ec5afe4f5a8
+    bytes: 20994
     origin: core
   - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
     sha256: 54888b16e3fb3743bb4ca2925e0e344e110fcac80c97aa5e6258e1bdbd1db9e3
@@ -983,6 +1005,10 @@ sourceManifest:
     sha256: 269d073e2ea1bbe63f7cabd92c8764780c6cbe198ca9d78a73caeb26e6ab1e94
     bytes: 1971
     origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.public-docs-site-and-brand-fidelity.yaml
+    sha256: 15fbf4d45ce60f520f14128bb4c558e4cf3ef0f2de76b26425bae7b5526953ff
+    bytes: 3012
+    origin: core
   - path: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.wcag-semantics-and-contrast.yaml
     sha256: 874614e0249a68e11e219b9c0b4360e0d62c22302790990c228c27cac1b0ad21
     bytes: 2723
@@ -1082,6 +1108,10 @@ sourceManifest:
   - path: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.cli-and-api-reference-accuracy.yaml
     sha256: 44975f957cc2329e468bfee3aa70e87a76c850293d7b21ae6f010bf82189cb89
     bytes: 1999
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.copywriting-and-anti-slop-clarity.yaml
+    sha256: a7687f2e45d6412f66bb46f796dcf1e52266e1154a166e45570fbd0a9c5a2fec
+    bytes: 3038
     origin: core
   - path: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.polyglot-packaging-and-plugin-kit.yaml
     sha256: a14fa5d206e1051d37ad0b0c8f9ff3c866fe51d33e9fdf14c2c35e91b416484f

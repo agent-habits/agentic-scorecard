@@ -53,3 +53,4 @@ categories:
     criteriaIds:
       - cs.docs.troubleshooting-and-wiki-completeness
       - cs.docs.cli-and-api-reference-accuracy
+      - cs.docs.copywriting-and-anti-slop-clarity

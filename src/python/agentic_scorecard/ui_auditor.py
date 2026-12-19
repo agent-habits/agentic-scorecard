@@ -8,7 +8,8 @@ landing pages across 8 concrete UX/A11y/DX dimensions without requiring headless
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List
+from pathlib import Path
+from typing import Any, Dict, List, Optional
 
 
 _CHECKS = [
@@ -84,4 +85,143 @@ def audit_command_center_surface(html_text: str, surface_name: str = "command-ce
         "totalChecks": len(_COMMAND_CENTER_CHECKS),
         "checks": checks,
         "improvements": improvements,
+    }
+
+
+_LOCAL_REF_RE = re.compile(r"""(?:src|href)\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+
+
+def _find_missing_local_assets(html_text: str, site_dir: Optional[Path]) -> List[str]:
+    if not site_dir:
+        return []
+    missing: List[str] = []
+    seen = set()
+    for match in _LOCAL_REF_RE.finditer(html_text or ""):
+        raw = match.group(1).strip()
+        if not raw or raw.startswith(("http://", "https://", "#", "mailto:", "data:", "javascript:", "//")):
+            continue
+        rel = raw.split("#", 1)[0].split("?", 1)[0].strip()
+        if not rel or rel in seen:
+            continue
+        seen.add(rel)
+        if not (site_dir / rel).resolve().exists():
+            missing.append(rel)
+    return sorted(missing)
+
+
+_DOCS_SITE_CHECKS = [
+    ("semantic-landmarks", "Semantic Landmarks (<header>, <nav>, <main>, <section>, <footer>)", lambda h: all(t in h for t in ("<header", "<nav", "<main", "<section", "<footer"))),
+    ("skip-and-focus", "Skip Link, :focus-visible & prefers-reduced-motion", lambda h: ("skip-link" in h or "#main-content" in h) and ":focus-visible" in h and "prefers-reduced-motion" in h),
+    ("aria-semantics", "ARIA Labels, Roles & Expanded State", lambda h: ("aria-label=" in h or "aria-labelledby=" in h) and "role=" in h and "aria-expanded=" in h),
+    ("responsive-mobile-nav", "Responsive Viewport, @media & Mobile Navigation", lambda h: 'name="viewport"' in h and "@media" in h and ("mobile-nav" in h or "mobile-menu-toggle" in h)),
+    ("dual-theme-and-color", "Dual Light/Dark Theme Toggle & theme-color Meta", lambda h: "data-theme" in h and 'name="theme-color"' in h and ("theme-toggle" in h or "toggleTheme" in h)),
+    ("seo-and-social-meta", "SEO Description, Canonical & OpenGraph/Twitter Cards", lambda h: all(t in h for t in ('name="description"', 'rel="canonical"', 'property="og:title"', 'property="og:image"', 'name="twitter:card"'))),
+    ("print-stylesheet", "Print-to-PDF Friendly Layout (@media print)", lambda h: "@media print" in h),
+    ("editorial-visuals", "Accessible Inline SVG Visuals, <figure> & <figcaption>", lambda h: bool(re.search(r"<svg\b[^>]*(?:role=|aria-label=)", h, re.I)) and "<figure" in h and "<figcaption" in h),
+    ("interactive-discovery", "Interactive Discovery (Tabs/Search, Copy Buttons & <details> Drilldowns)", lambda h: (("<input" in h and ("oninput" in h or "addEventListener" in h)) or ('role="tab"' in h and "rubrics.html" in h)) and "copy-btn" in h and "<details" in h),
+    ("showcase-plates-and-viewer", "Alt-Tagged Showcase Images & Lightbox Viewer (<dialog>)", lambda h: "<img" in h and "alt=" in h and ("<dialog" in h or "lightbox" in h)),
+]
+
+
+def audit_static_docs_site_surface(
+    html_text: str,
+    surface_name: str = "docs/site/index.html",
+    site_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Scores a static GitHub Pages documentation site across 12 UX, SEO, A11y & asset checks (0-10)."""
+    text = html_text or ""
+    checks: List[Dict[str, Any]] = []
+    improvements: List[str] = []
+    for cid, label, fn in _DOCS_SITE_CHECKS:
+        ok = bool(fn(text))
+        checks.append({"id": cid, "label": label, "passed": ok})
+        if not ok:
+            improvements.append(f"Add {label} to `{surface_name}`.")
+    missing_assets = _find_missing_local_assets(text, site_dir)
+    assets_ok = len(missing_assets) == 0
+    checks.append({"id": "local-asset-integrity", "label": "Local Relative Asset & Download Integrity", "passed": assets_ok})
+    if not assets_ok:
+        improvements.append(f"Fix missing local asset references in `{surface_name}`: {', '.join(missing_assets[:6])}.")
+    hygiene_ok = ("Self-Scored across" not in text) and ("(`agent-habits.github.io`)" not in text) and ("MIT" in text)
+    checks.append({"id": "docs-site-hygiene", "label": "Docs-Site Hygiene (No Self-Score Dump, Clean Prose, License)", "passed": hygiene_ok})
+    if not hygiene_ok:
+        improvements.append(f"Remove self-score dumps or raw markdown backticks and retain MIT license attribution in `{surface_name}`.")
+    ok_cnt = sum(1 for c in checks if c["passed"])
+    score = round(2.0 + (ok_cnt / len(checks)) * 8.0, 2)
+    grade = "A+" if score >= 9.5 else "A" if score >= 8.5 else "B" if score >= 7.0 else "C"
+    return {
+        "surface": surface_name,
+        "score": score,
+        "grade": grade,
+        "passedChecks": ok_cnt,
+        "totalChecks": len(checks),
+        "checks": checks,
+        "missingAssets": missing_assets,
+        "improvements": improvements,
+    }
+
+
+_SLOP_PHRASES = (
+    "delve", "leverage", "seamless", "robust", "unlock", "tapestry", "beacon",
+    "game-changer", "supercharge", "cutting-edge", "revolutionize",
+    "it's not just", "stands as a testament", "in today's fast-paced", "serves as a catalyst",
+)
+_VAGUE_AUTHORITY = ("industry experts argue", "studies show", "many experts believe")
+_MECHANISM_VERBS = ("scans", "reads", "checks", "scores", "blocks", "compares", "outputs", "runs")
+_HERO_LEAD_RE = re.compile(r"""<p\b[^>]*class=["'][^"']*title-lead[^"']*["'][^>]*>(.*?)</p>""", re.I | re.S)
+
+
+def _visible_prose(raw: str) -> str:
+    cleaned = re.sub(r"""<(style|script|pre)\b[^>]*>.*?</\1>""", " ", raw or "", flags=re.I | re.S)
+    cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def audit_copywriting_clarity(
+    text: str,
+    surface_name: str = "docs/site/index.html",
+    has_style_rule: bool = False,
+) -> Dict[str, Any]:
+    """Audits prose for AI-slop lexicon, concise hero tagline, plain-language mechanism & style rule (0-10)."""
+    raw = text or ""
+    prose = _visible_prose(raw)
+    low = prose.lower()
+    slop_hits = [p for p in _SLOP_PHRASES if re.search(rf"\b{re.escape(p)}\b", low)]
+    auth_hits = [p for p in _VAGUE_AUTHORITY if p in low]
+    hero_m = _HERO_LEAD_RE.search(raw)
+    hero_text = _visible_prose(hero_m.group(1)) if hero_m else ""
+    hero_words = len(hero_text.split()) if hero_text else 0
+    hero_ok = (not hero_text) or hero_words <= 42
+    tagline_ok = ("zero-dependency governance and scoring framework" not in hero_text.lower()) and (hero_text.count(",") < 4)
+    mech_ok = sum(1 for v in _MECHANISM_VERBS if re.search(rf"\b{v}\b", low)) >= 2
+
+    checks = [
+        {"id": "zero-ai-slop-lexicon", "label": "Zero Banned AI-Slop Vocabulary", "passed": not slop_hits},
+        {"id": "concise-hero-lead", "label": "Concise Hero Lead (<= 42 words)", "passed": hero_ok},
+        {"id": "concrete-mechanism", "label": "Plain-Language Action Mechanism Verbs", "passed": mech_ok},
+        {"id": "zero-vague-authority", "label": "Zero Phantom-Authority Claims", "passed": not auth_hits},
+        {"id": "style-rule-codified", "label": "Codified Editorial & Anti-Slop Rule", "passed": bool(has_style_rule)},
+        {"id": "zero-feature-list-tagline", "label": "No Cluttered Feature-List Tagline", "passed": tagline_ok},
+    ]
+    improvements: List[str] = []
+    if slop_hits:
+        improvements.append(f"Remove banned AI-slop terms in `{surface_name}`: {', '.join(slop_hits[:6])}.")
+    if not hero_ok:
+        improvements.append(f"Tighten hero tagline in `{surface_name}` ({hero_words} words > 42 limit).")
+    if not mech_ok:
+        improvements.append(f"Add concrete plain-language verbs explaining what `{surface_name}` reads, checks, and outputs.")
+    if auth_hits:
+        improvements.append(f"Replace vague authority claims in `{surface_name}`: {', '.join(auth_hits)}.")
+    if not has_style_rule:
+        improvements.append("Add `.agents/rules/copywriting-and-anti-slop.md` editorial style rule.")
+    if not tagline_ok:
+        improvements.append(f"Rewrite comma-stacked feature-list tagline in `{surface_name}` into one clear thesis.")
+    ok_cnt = sum(1 for c in checks if c["passed"])
+    score = round(2.0 + (ok_cnt / len(checks)) * 8.0, 2)
+    grade = "A+" if score >= 9.5 else "A" if score >= 8.5 else "B" if score >= 7.0 else "C"
+    return {
+        "surface": surface_name, "score": score, "grade": grade,
+        "passedChecks": ok_cnt, "totalChecks": len(checks),
+        "slopHits": slop_hits, "heroWordCount": hero_words,
+        "checks": checks, "improvements": improvements,
     }

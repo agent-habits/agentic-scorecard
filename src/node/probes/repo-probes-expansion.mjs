@@ -1,6 +1,58 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 /**
- * Deterministic Static Probes for the Expanded 20-Discipline / 68-Domain / 149-Criterion Rubric.
+ * Deterministic Static Probes for the Expanded 20-Discipline / 68-Domain / 150-Criterion Rubric.
  */
+
+function evalStaticDocsSite(gap) {
+  const rel = ['docs/site/index.html', 'site/index.html'].find((p) => fs.existsSync(path.resolve(process.cwd(), p)));
+  if (!rel) {
+    return gap(6.2, 'No static docs site (`docs/site/index.html` or `site/index.html`) detected.', 'Repository lacks a static documentation landing page.', 'Add a static docs landing page under `docs/site/index.html` with SEO/OG metadata, accessible visuals, and verified local assets.');
+  }
+  const h = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
+  const checks = [
+    ['<header', '<nav', '<main', '<section', '<footer'].every((t) => h.includes(t)),
+    (h.includes('skip-link') || h.includes('#main-content')) && h.includes(':focus-visible') && h.includes('prefers-reduced-motion'),
+    (h.includes('aria-label=') || h.includes('aria-labelledby=')) && h.includes('role=') && h.includes('aria-expanded='),
+    h.includes('name="viewport"') && h.includes('@media') && (h.includes('mobile-nav') || h.includes('mobile-menu-toggle')),
+    h.includes('data-theme') && h.includes('name="theme-color"') && (h.includes('theme-toggle') || h.includes('toggleTheme')),
+    ['name="description"', 'rel="canonical"', 'property="og:title"', 'property="og:image"', 'name="twitter:card"'].every((t) => h.includes(t)),
+    h.includes('@media print'),
+    /<svg\b[^>]*(?:role=|aria-label=)/i.test(h) && h.includes('<figure') && h.includes('<figcaption'),
+    ((h.includes('<input') && (h.includes('oninput') || h.includes('addEventListener'))) || (h.includes('role="tab"') && h.includes('rubrics.html'))) && h.includes('copy-btn') && h.includes('<details'),
+    h.includes('<img') && h.includes('alt=') && (h.includes('<dialog') || h.includes('lightbox')),
+    !h.includes('Self-Scored across') && !h.includes('(`agent-habits.github.io`)') && h.includes('MIT'),
+    Array.from(h.matchAll(/(?:src|href)\s*=\s*["']([^"']+)["']/gi)).map((m) => m[1].trim()).filter((u) => u && !/^(?:https?:|#|mailto:|data:|javascript:|\/\/)/i.test(u)).every((u) => fs.existsSync(path.resolve(path.dirname(path.resolve(process.cwd(), rel)), u.split('#')[0].split('?')[0])))
+  ];
+    const ok = checks.filter(Boolean).length;
+  const sc = ok === 12 ? 8.8 : ok >= 10 ? 8.2 : ok >= 7 ? 7.4 : 6.4;
+  return gap(sc, `Verified \`${rel}\` via static docs-site surface probe (${ok}/12 checks).`, ok === 12 ? 'Headless axe-core contrast & visual regression diffing across light/dark breakpoints awaits CI automation.' : `Only ${ok}/12 docs-site UX/SEO/a11y/hygiene checks passed.`, 'Add automated headless contrast & visual regression checks for docs/site in CI.');
+}
+
+function evalCopywritingClarity(has, gap) {
+  const rel = ['docs/site/index.html', 'site/index.html', 'README.md'].find((p) => fs.existsSync(path.resolve(process.cwd(), p)));
+  if (!rel) return gap(6.2, 'No public docs HTML or README.md detected.', 'Missing adopter-facing prose.', 'Add a plain-language README.md and `.agents/rules/copywriting-and-anti-slop.md`.');
+  const raw = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
+  const prose = raw.replace(/<(style|script|pre)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const low = prose.toLowerCase();
+  const banned = ['delve', 'leverage', 'seamless', 'robust', 'unlock', 'tapestry', 'beacon', 'game-changer', 'supercharge', 'cutting-edge', 'revolutionize', "it's not just", 'stands as a testament', "in today's fast-paced", 'serves as a catalyst'];
+  const slopHits = banned.filter((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(low));
+  const heroM = raw.match(/<p\b[^>]*class=["'][^"']*title-lead[^"']*["'][^>]*>([\s\S]*?)<\/p>/i);
+  const heroTxt = heroM ? heroM[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
+  const hasRule = has('.agents', 'rules', 'copywriting-and-anti-slop.md');
+  const checks = [
+    slopHits.length === 0,
+    !heroTxt || heroTxt.split(/\s+/).length <= 42,
+    ['scans', 'reads', 'checks', 'scores', 'blocks', 'compares', 'outputs', 'runs'].filter((v) => new RegExp(`\\b${v}\\b`).test(low)).length >= 2,
+    !['industry experts argue', 'studies show', 'many experts believe'].some((v) => low.includes(v)),
+    hasRule,
+    !heroTxt.toLowerCase().includes('zero-dependency governance and scoring framework') && (heroTxt.split(',').length - 1) < 4
+  ];
+  const ok = checks.filter(Boolean).length;
+  const sc = ok === 6 ? 8.8 : ok === 5 ? 8.2 : ok >= 3 ? 7.2 : 6.2;
+  return gap(sc, `Verified \`${rel}\` via copywriting clarity audit (${ok}/6 checks, slopHits=${slopHits.length}, styleRule=${hasRule}).`, ok === 6 ? 'Human editorial voice review remains advisory outside deterministic lexicon checks.' : `Copywriting clarity check passed ${ok}/6.`, 'Update `.agents/rules/copywriting-and-anti-slop.md` and prune flagged buzzwords or long taglines.');
+}
 
 export function runExpansionDisciplineProbes(has, gap) {
   const hasYamlRubrics = has('rubrics', 'registry.yaml');
@@ -21,12 +73,14 @@ export function runExpansionDisciplineProbes(has, gap) {
     'rel.persist.backup-and-idempotent-recovery': gap(has('src', 'python', 'agentic_scorecard', 'score_store.py') ? 8.2 : 6.8, 'Verified transactional SQLite score store in src/python/agentic_scorecard/score_store.py and atomic config updates.', 'Automated corrupt-DB recovery chaos tests can be expanded.', 'Add corruption-injection recovery tests for score_store.py.'),
     'rel.resil.graceful-degradation-and-timeouts': gap(has('src', 'python', 'agentic_scorecard', 'ops_connectors.py') ? 8.1 : 6.7, 'Verified bounded HTTP timeouts and offline fallback paths in src/python/agentic_scorecard/ops_connectors.py.', 'Exponential backoff jitter profiles remain simple for remote APIs.', 'Add configurable retry/backoff dials for remote endpoints.'),
     'ux.vis.responsive-and-print-fidelity': gap(hasPortalCss ? 8.4 : 6.8, 'Verified 1440px/390px zero-overflow layout and @media print stylesheet in src/portal/assets/command-center.css.', 'Automated PDF visual diff snapshots are not yet tracked in CI.', 'Add print-layout snapshot verification for key reports.'),
+    'ux.vis.public-docs-site-and-brand-fidelity': evalStaticDocsSite(gap),
     'ux.a11y.keyboard-and-aria-semantics': gap(hasPortalCss ? 8.3 : 6.8, 'Verified ARIA landmarks, Escape drawer close, Ctrl+K palette, and focus-visible rings in src/portal/assets/command-center.css.', 'Automated axe-core contrast audit awaits CI integration.', 'Add automated WCAG contrast audit in headless browser suite.'),
     'ux.ia.empty-error-and-loading-states': gap(hasPortalCss ? 8.2 : 6.8, 'Verified filter empty states, toast error alerts, and resilient UI rendering in src/portal/assets/command-center.js.', 'Skeleton loading placeholders can be enriched for large portfolio scans.', 'Add progressive loading states during multi-repo rescans.'),
     'prod.trace.release-notes-and-changelog-hygiene': gap(has('tests', 'validate-drift.mjs') ? 8.3 : 6.8, 'Verified 4-way semantic version sync enforced by tests/validate-drift.mjs.', 'Automated changelog generation from conventional commits awaits release tag workflow.', 'Add changelog verification to release pipeline.'),
     'fin.econ.binary-asset-and-cache-hygiene': gap((hasGitignore && !has('docs', 'site', 'assets') && !has('docs', 'site', 'downloads', 'agentic-scorecard-offline-kit.zip')) ? 8.6 : 6.2, 'Verified canonical docs/assets/, zero committed offline ZIPs, and git-ignored .repo-scoring/ in .gitignore.', 'Add automated max-binary-file-size PR guard in CI.', 'Block oversized binary commits automatically in structural linter.'),
     'fin.roi.dependency-and-dead-code-control': gap((has('pyproject.toml') && has('package.json')) ? 8.7 : 6.8, 'Verified zero third-party runtime dependencies in pyproject.toml and package.json.', 'Add unused-export detection for JS and Python helper modules.', 'Wire unused-symbol check into structural lint.'),
     'cs.docs.cli-and-api-reference-accuracy': gap(has('docs', 'CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md') ? 8.2 : 6.7, 'Verified CLI flags and YAML config guide in docs/CONFIGURATION_DIALS_AND_ORCHESTRATION_GUIDE.md and README.md.', 'Auto-generate CLI flag reference table directly from argparse definitions.', 'Add doc-command smoke test checking README examples.'),
+    'cs.docs.copywriting-and-anti-slop-clarity': evalCopywritingClarity(has, gap),
     'ai.ops.context-budget-and-fallback-resilience': gap(hasOpsTpl ? 6.6 : 6.0, 'Verified chunked full-content scanner in src/python/agentic_scorecard/chunk_scanner.py with 0 dropped lines.', 'Live inference latency, retry rate, and fallback telemetry require external runtime feeds.', 'Connect live inference telemetry into operational adapters.'),
     'habits.h1.blast-radius-isolation': gap(hasGitignore ? 8.5 : 6.8, 'Verified read-only target probes in src/python/agentic_scorecard/probes.py and git-ignored .repo-scoring/ in .gitignore.', 'Runtime sandbox isolation is enforced via Docker :ro mounts when containerized.', 'Document read-only filesystem checks for local agent execution.'),
     'habits.h2.ci-workflow-signal-integration': gap(hasCi ? 8.4 : 6.5, 'Verified structured JSON outputs and automated CI checks in .github/workflows/ci.yml.', 'PR comment summary annotation posting remains optional.', 'Enable structured PR summary annotations in GitHub Actions.'),

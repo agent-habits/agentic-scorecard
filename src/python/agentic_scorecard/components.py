@@ -228,10 +228,15 @@ def evaluate_components_and_anomalies(
             matched_tests = 1
         has_docs = any(f.suffix.lower() in {".md", ".rst"} for f in files) or any("doc" in t for t in tags)
 
+        site_audit = None
         if rel == "rubrics" and (root / "rubrics" / "registry.yaml").is_file():
             from .rubric_linter import score_rubric_corpus
             raw_sc = float(score_rubric_corpus(root)["score"])
             tags = sorted(set(tags) | {"rubric-corpus"})
+        elif ("docs-site" in tags or rel in ("docs/site", "site")) and (root / rel / "index.html").is_file():
+            from .ui_auditor import audit_static_docs_site_surface
+            site_audit = audit_static_docs_site_surface((root / rel / "index.html").read_text(encoding="utf-8", errors="ignore"), f"{rel}/index.html", site_dir=(root / rel))
+            raw_sc, tags = float(site_audit["score"]), sorted(set(tags) | {"docs-site", "ui-web"})
         elif code_files:
             size_score = max(2.0, 9.2 - (len(oversized) / len(code_files)) * 6.0)
             syntax_score = max(1.0, 9.5 - syntax_err * 3.5)
@@ -261,6 +266,8 @@ def evaluate_components_and_anomalies(
             anomalies.append({"code": "NO_MATCHING_TESTS", "severity": "warning", "componentId": spec["id"], "message": f"`{rel}` has {len(code_files)} code files with 0 matching tests.", "recommendation": f"Add unit/smoke tests targeting `{rel}`."})
         if oversized:
             anomalies.append({"code": "OVERSIZED_COMPONENT_FILE", "severity": "warning", "componentId": spec["id"], "message": f"`{oversized[0]['file']}` has {oversized[0]['lines']} lines (> {oversized[0]['limit']}).", "recommendation": "Split oversized module along cohesive responsibilities."})
+        if site_audit and site_audit["passedChecks"] < site_audit["totalChecks"]:
+            anomalies.append({"code": "DOCS_SITE_QUALITY_GAP", "severity": "warning", "componentId": spec["id"], "message": f"`{rel}/index.html` passed {site_audit['passedChecks']}/{site_audit['totalChecks']} docs-site checks.", "recommendation": site_audit["improvements"][0]})
         if maturity == "production" and score < 5.5:
             anomalies.append({"code": "MATURITY_MISMATCH", "severity": "warning", "componentId": spec["id"], "message": f"Production component `{rel}` scored {score}/10 (< 5.5).", "recommendation": "Either raise test/SRP health or mark maturity as `beta`/`experimental`."})
 

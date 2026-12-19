@@ -1,15 +1,15 @@
 # Evaluation Plan Lock (`docs/EVALUATION_PLAN_LOCK.md`)
 
-> **Tier:** `comprehensive` · **Track:** `internal` · **Fingerprint:** `f067eeb9d9a241b60af77f07de8b6bcf8c0ac613e6119d613cd71200e1476fc9`
-> **Included Criteria:** **77** · **Excluded by Tier/Scope:** **6**
+> **Tier:** `comprehensive` · **Track:** `internal` · **Fingerprint:** `3fb5801852a547b3ed0827f899f035ddad567eeb64734dbebcb33a743392ec76`
+> **Included Criteria:** **79** · **Excluded by Tier/Scope:** **6**
 
 ## 1. Source Markdown Corpus Hashes
 
 | Source File | Origin | SHA-256 (16-char) | Bytes |
 |:--- |:---: |:--- |:---: |
-| `rubrics/registry.yaml` | `core` | `2e044475b592e38d` | 8986 |
+| `rubrics/registry.yaml` | `core` | `9d4937c4245631dc` | 8987 |
 | `rubrics/calibration.yaml` | `core` | `2d8afb3be59c911b` | 1932 |
-| `rubrics/tiers/full-catalog.manifest.yaml` | `core` | `0b5b18032f32feb4` | 20722 |
+| `rubrics/tiers/full-catalog.manifest.yaml` | `core` | `734a8585d2dfef8a` | 20994 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml` | `core` | `54888b16e3fb3743` | 2705 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.yaml` | `core` | `01980e3228ce2446` | 2701 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.lsp-isp-dip.interface-decoupling.yaml` | `core` | `56ab0fe8795b8339` | 2698 |
@@ -43,6 +43,7 @@
 | `rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.resil.graceful-degradation-and-timeouts.yaml` | `core` | `15a2e56f16f00e99` | 2005 |
 | `rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.interactive-governance-dashboard.yaml` | `core` | `9c9fae70e67f38a5` | 2781 |
 | `rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.responsive-and-print-fidelity.yaml` | `core` | `269d073e2ea1bbe6` | 1971 |
+| `rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.public-docs-site-and-brand-fidelity.yaml` | `core` | `15fbf4d45ce60f52` | 3012 |
 | `rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.wcag-semantics-and-contrast.yaml` | `core` | `874614e0249a68e1` | 2723 |
 | `rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.keyboard-and-aria-semantics.yaml` | `core` | `e34ed51392d1eddb` | 1930 |
 | `rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.progressive-disclosure-and-evidence-clarity.yaml` | `core` | `673c9eee832272c9` | 2577 |
@@ -68,6 +69,7 @@
 | `rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.community-and-ci-templates.yaml` | `core` | `296539784c9e0afd` | 2522 |
 | `rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.troubleshooting-and-wiki-completeness.yaml` | `core` | `2c4b52d99447fe62` | 2583 |
 | `rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.cli-and-api-reference-accuracy.yaml` | `core` | `44975f957cc2329e` | 1999 |
+| `rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.copywriting-and-anti-slop-clarity.yaml` | `core` | `a7687f2e45d6412f` | 3038 |
 | `rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.polyglot-packaging-and-plugin-kit.yaml` | `core` | `a14fa5d206e1051d` | 2607 |
 | `rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.extensible-user-rubric-hooks.yaml` | `core` | `68f0b2e47138cfa1` | 2756 |
 | `rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.ops.external-adoption-and-issue-velocity.yaml` | `core` | `7f6253de0f9550ea` | 2623 |
@@ -196,6 +198,7 @@
 | `rel.resil.graceful-degradation-and-timeouts` | `reliability` | no | Audits full bounded timeouts & graceful degradation with strict evidence verification. |
 | `ux.vis.interactive-governance-dashboard` | `user-experience` | no | Evaluates multi-modal report clarity across Markdown registers, standalone HTML dashboards, static adoption src/portal (`docs/site/index.html`), and interactive filtering/trend charts. |
 | `ux.vis.responsive-and-print-fidelity` | `user-experience` | no | Audits full responsive layout & print/pdf report fidelity with strict evidence verification. |
+| `ux.vis.public-docs-site-and-brand-fidelity` | `user-experience` | no | Audits all 12 static docs site UX, accessibility, SEO, brand parity, and interactive explorer checks. |
 | `ux.a11y.wcag-semantics-and-contrast` | `user-experience` | no | Audits WCAG semantics across HTML dashboard and docs/site src/portal plus automated contrast/axe-core headless verification readiness. |
 | `ux.a11y.keyboard-and-aria-semantics` | `user-experience` | no | Audits full keyboard navigation & focus management with strict evidence verification. |
 | `ux.ia.progressive-disclosure-and-evidence-clarity` | `user-experience` | no | Evaluates L1 summary -> top detractors/nextSteps -> L2/L3/L4 collapsible drilldowns across Markdown, HTML, and live Ollama reports. |
@@ -221,6 +224,7 @@
 | `cs.examples.community-and-ci-templates` | `customer-success` | no | Evaluates community contribution workflows alongside public registry publication readiness. |
 | `cs.docs.troubleshooting-and-wiki-completeness` | `customer-success` | no | Audits wiki breadth, troubleshooting coverage, synchronized Agent Habits badges, and live src/portal/artifact freshness. |
 | `cs.docs.cli-and-api-reference-accuracy` | `customer-success` | no | Audits full cli & api reference accuracy with strict evidence verification. |
+| `cs.docs.copywriting-and-anti-slop-clarity` | `customer-success` | no | Audits all 6 copywriting clarity checks including concise hero thesis, plain-language mechanism verbs, and codified editorial rules. |
 | `cs.adopt.polyglot-packaging-and-plugin-kit` | `customer-success` | no | Verifies drop-in plugin installation tests (`install_plugin_to_repo`), CLI bundle export, and external-repo Ollama plugin scoring readiness. |
 | `cs.adopt.extensible-user-rubric-hooks` | `customer-success` | no | Verifies Markdown extension attachment directives (`parentDisciplineId`, `parentDomainId`, `parentCategoryId`), `customComponents`, custom probe hooks (`custom_hooks`/`customHooks`), and `examples/custom-rubric-extension/`. |
 | `ai.gov.agent-instructions-and-skills` | `ai-agent-development` | YES | Audits complete agent customization ecosystem (`AGENTS.md`, skills, rules, `agents/*.md`, portable bundles, and `plugin.json` bundling). |

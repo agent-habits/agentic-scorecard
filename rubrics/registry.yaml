@@ -6,7 +6,7 @@ registryVersion: 1.2.0
 frameworkVersion: 1.0.0
 calibrationPath: rubrics/calibration.yaml
 disciplineCount: 20
-totalCriteriaCount: 149
+totalCriteriaCount: 151
 disciplines:
   - id: engineering-design
     title: "Engineering Design & Architecture"
@@ -71,7 +71,7 @@ disciplines:
       - ux.accessibility-and-inclusivity
       - ux.information-architecture
       - ux.developer-ergonomics
-    criteriaCount: 9
+    criteriaCount: 10
   - id: product
     title: "Product Vision, Agent Habits & Lifecycle Governance"
     weight: 1.3
@@ -116,7 +116,7 @@ disciplines:
       - cs.onboarding-and-examples
       - cs.documentation-and-handbooks
       - cs.adoption-and-release-channels
-    criteriaCount: 7
+    criteriaCount: 8
   - id: ai-agent-development
     title: "AI & Agentic Development Governance"
     weight: 1.4

@@ -1,0 +1,51 @@
+# Criterion Definition: ux.vis.public-docs-site-and-brand-fidelity
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
+
+id: ux.vis.public-docs-site-and-brand-fidelity
+title: "Public Static Docs Site, Brand Identity & Interactive Explorer"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:ux.vis.public-docs-site-and-brand-fidelity"
+origin: core
+sourceDoc: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.public-docs-site-and-brand-fidelity.yaml
+persona:
+  role: Static Docs Site & Brand Identity Lead
+  personality: Evidence-driven, editorial, and uncompromising on brand consistency and accessibility.
+  expertise:
+    - Design System Parity
+    - Static Documentation Portals
+    - SEO & Social Metadata
+    - WCAG 2.2 Accessibility
+docsToFollow:
+  - docs/BRAND_IDENTITY.md
+  - docs/AGENT_HABITS_CROSSLINKS.md
+  - src/node/reporters/static-site-generator.mjs
+bestPractices:
+  - Publish static docs sites as documentation and adoption landing pages with verified local assets, dual themes, SEO/OG metadata, and consistent ecosystem branding.
+considerations:
+  - "Static GitHub Pages sites should showcase documentation, interactive catalog exploration, and local portal screenshots rather than dumping live self-scores."
+evaluationMethods:
+  - Deterministic 12-point `audit_static_docs_site_surface` check covering landmarks, skip/focus, ARIA, mobile nav, dual theme, OG/Twitter meta, print CSS, inline SVG visuals, interactive search, image viewer, local asset integrity, and docs-site hygiene.
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: "Verifies public static docs site presence, hygiene, metadata, and asset integrity via deterministic audit."
+  comprehensive: "Audits all 12 static docs site UX, accessibility, SEO, brand parity, and interactive explorer checks."
+slotAnchors:
+  msp: Docs site renders cleanly with semantic landmarks, mobile viewport, and valid local links.
+  benchmark: Passes >= 10/12 UX, a11y, SEO/OG, dual-theme, interactive catalog, and asset-integrity checks with zero self-score dump.
+  aaa: Passes 12/12 checks plus automated CI headless contrast and light/dark visual regression diffs.
+  low: Static site is missing, broken, leaks raw markdown/self-score dumps, or fails relative asset resolution.
+  high: "Verified 12/12 docs-site surface checks with editorial brand parity, interactive visuals, and zero broken local assets."
+industryStandards:
+  - WCAG 2.2 Level AA
+  - OpenGraph / Social Metadata
+  - Editorial Brand Consistency
+improvementPlaybook:
+  - "Step 1: Audit `docs/site/index.html` with `audit_static_docs_site_surface()` to clear any missing landmark, meta, or asset checks"
+  - "Step 2: Align tokens, typography, and layout with ecosystem brand identity and verify desktop/mobile/dark screenshots"
+  - "Step 3: Add headless axe-core contrast and visual regression diff checks to PR CI"
