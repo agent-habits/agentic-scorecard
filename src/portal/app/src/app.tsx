@@ -7,10 +7,13 @@ import { AppShell } from './components/AppShell';
 import { CriterionDetailPage } from './pages/CriterionDetailPage';
 import { FindingsPage } from './pages/FindingsPage';
 import { GatesPage } from './pages/GatesPage';
-import { OverviewPage, SectionPlaceholder } from './pages/OverviewPage';
+import { HabitsPage } from './pages/HabitsPage';
+import { OverviewPage } from './pages/OverviewPage';
+import { PolicyPage } from './pages/PolicyPage';
 import { RepoDetailPage } from './pages/RepoDetailPage';
 import { AddRepoPage, ReposPage } from './pages/ReposPage';
 import { ScansPage } from './pages/ScansPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 function ShellRouter(): JSX.Element {
   const loc = useLocation();
@@ -60,9 +63,12 @@ function ShellRouter(): JSX.Element {
         <Route path="/scans" component={() => <ScansPage />} />
         <Route path="/gates/:gateId" component={({ gateId }: { gateId?: string }) => <GatesPage gateId={decodeURIComponent(gateId ?? '')} />} />
         <Route path="/gates" component={() => <GatesPage />} />
-        <Route path="/policy" component={() => <SectionPlaceholder title="Policy" question="What rules apply, and how are they tuned?" note="Hierarchical 21-discipline / 169-criterion catalog connected to /api/v1/policy/catalog." />} />
-        <Route path="/habits" component={() => <SectionPlaceholder title="Agent Habits" question="How well do my repos practise the seven habits?" note="Seven Habits matrix connected to /api/v1/habits." />} />
-        <Route path="/settings/:section" component={() => <SectionPlaceholder title="Settings" question="How are providers, workspaces, and exports configured?" note="Providers, workspaces, integrations, offline ZIP exports, and diagnostics." />} />
+        <Route path="/policy/criteria/:criterionId" component={({ criterionId }: { criterionId?: string }) => <PolicyPage criterionId={decodeURIComponent(criterionId ?? '')} />} />
+        <Route path="/policy" component={() => <PolicyPage />} />
+        <Route path="/habits/:habitId" component={({ habitId }: { habitId?: string }) => <HabitsPage habitId={decodeURIComponent(habitId ?? '')} />} />
+        <Route path="/habits" component={() => <HabitsPage />} />
+        <Route path="/settings/:section" component={({ section }: { section?: string }) => <SettingsPage section={section} />} />
+        <Route path="/settings" component={() => <SettingsPage section="providers" />} />
         <Route default component={OverviewPage} />
       </Router>
     </AppShell>
