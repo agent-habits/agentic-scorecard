@@ -150,7 +150,7 @@ def run_python_structural_and_lint_audit(target_dir: str | Path = ".") -> Dict[s
             elif fname.endswith(".json"):
                 json_files_checked += 1
                 json_limit = int(cfg["standards"].get("maxJsonBytes", 350 * 1024))
-                if byte_size > json_limit:
+                if fname != "package-lock.json" and byte_size > json_limit:
                     size_violations.append({"file": rel, "bytes": byte_size, "limitBytes": json_limit})
                 try:
                     raw_txt = fpath.read_text(encoding="utf-8-sig")

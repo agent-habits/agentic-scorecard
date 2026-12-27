@@ -1,5 +1,5 @@
 node_modules/
-dist/
+/dist/
 build/
 *.egg-info/
 __pycache__/
@@ -15,3 +15,5 @@ tmp/
 .tmp/
 .repo-scoring/
 coverage/
+playwright-report/
+test-results/

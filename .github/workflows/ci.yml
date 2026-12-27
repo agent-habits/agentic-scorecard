@@ -99,3 +99,27 @@ jobs:
           path: |
             docs/site/
             .repo-scoring/reports/
+
+  portal-build:
+    name: Portal App Build, Unit Tests, Budget & Dist Drift Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+          cache-dependency-path: "src/portal/app/package-lock.json"
+
+      - name: Install, Test, Build & Check Budget
+        working-directory: src/portal/app
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Verify Committed src/portal/dist Matches Build Output
+        run: git diff --exit-code src/portal/dist
