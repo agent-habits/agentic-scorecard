@@ -261,7 +261,7 @@ def render_interactive_html_report(dossier: Dict[str, Any], markdown_text: str =
   <h3>Directory Authored/Repo Coverage (%)</h3>{_svg_bars(cov.get('directoryBreakdown', [])[:10], 'directory', 'coveragePercentage', 100.0)}
   <h3>Full-Content Code &amp; Security Hotspots</h3><table><thead><tr><th>File</th><th>Kind</th><th>Lines</th><th>Chunks</th><th>Funcs</th><th>TODOs</th><th>Bare Except</th><th>Sec Flags</th></tr></thead><tbody>{hotspot_rows}</tbody></table>
   <h3>Oversized Source Files (&gt; Hard Limit)</h3><table><thead><tr><th>File</th><th>Lines</th><th>Limit</th></tr></thead><tbody>{line_rows}</tbody></table>
-  {comp_html}
+  {comp_html}{__import__("agentic_scorecard.telemetry_adapters", fromlist=["render_content_roster_html"]).render_content_roster_html(dossier.get("contentRoster"), _esc)}
 </section>
 <section id="t4" class="tab-panel">
   <h2>Live Local LLM Audit &amp; Ollama Model Advisor</h2>{live_html}

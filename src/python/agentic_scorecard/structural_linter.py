@@ -225,28 +225,51 @@ def _cyclomatic_complexity(func_node: ast.AST) -> int:
 
 
 def analyze_python_complexity_and_cycles(target_dir: str | Path = ".", max_complexity: int = 20) -> Dict[str, Any]:
-    """: Pure-Python AST cyclomatic complexity and module import-cycle analyzer.
-    """
-    pkg_dir = Path(target_dir).resolve() / "src" / "python" / "agentic_scorecard"
-    if not pkg_dir.exists():
+    """Pure-Python AST cyclomatic complexity and module import-cycle analyzer (self & external repos)."""
+    root = Path(target_dir).resolve()
+    pkg_dir = root / "src" / "python" / "agentic_scorecard"
+    if pkg_dir.exists():
+        py_files = sorted(pkg_dir.glob("*.py"))
+        base_dir = pkg_dir
+    else:
+        cfg = load_repo_config(root)
+        ign = set(IGNORED_DIRS) | set(cfg.get("ignoreDirs") or [])
+        excl = list(cfg.get("excludePaths") or [])
+        py_files = []
+        for dp, dns, fns in os.walk(root):
+            dns[:] = sorted(d for d in dns if d not in ign and not d.endswith(".egg-info"))
+            for fn in sorted(fns):
+                if not fn.endswith(".py"):
+                    continue
+                fp = Path(dp) / fn
+                rel = str(fp.relative_to(root)).replace("\\", "/")
+                if "/tests/" in f"/{rel.lower()}" or "/test/" in f"/{rel.lower()}" or fn.startswith("test_") or fn.endswith("_test.py"):
+                    continue
+                if excl and should_exclude_relpath(rel, excl):
+                    continue
+                py_files.append(fp)
+        base_dir = root
+    if not py_files:
         return {"passed": True, "modulesAnalyzed": 0, "maxFunctionComplexity": 0, "maxFunctionName": "none", "highComplexityFunctions": [], "importCycles": []}
 
     graph: Dict[str, List[str]] = {}
     high_complexity: List[Dict[str, Any]] = []
-    max_cc = 0
-    max_fn = "none"
-
-    for py_file in sorted(pkg_dir.glob("*.py")):
-        mod_name = py_file.stem
-        tree = ast.parse(py_file.read_text(encoding="utf-8", errors="ignore"), filename=py_file.name)
+    max_cc, max_fn = 0, "none"
+    for py_file in py_files:
+        label = str(py_file.relative_to(base_dir)).replace("\\", "/")
+        mod_name = py_file.stem if base_dir == pkg_dir else label.replace("/", ".")[:-3]
+        try:
+            tree = ast.parse(py_file.read_text(encoding="utf-8", errors="ignore"), filename=label)
+        except SyntaxError:
+            continue
         deps: List[str] = []
         for node in ast.walk(tree):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 cc = _cyclomatic_complexity(node)
                 if cc > max_cc:
-                    max_cc, max_fn = cc, f"{py_file.name}:{node.name}"
+                    max_cc, max_fn = cc, f"{label}:{node.name}"
                 if cc > max_complexity:
-                    high_complexity.append({"file": py_file.name, "function": node.name, "complexity": cc, "limit": max_complexity})
+                    high_complexity.append({"file": label, "function": node.name, "complexity": cc, "limit": max_complexity})
             elif isinstance(node, ast.ImportFrom) and node.level >= 1 and node.module:
                 deps.append(node.module.split(".")[0])
         graph[mod_name] = sorted(set(d for d in deps if d != mod_name))
@@ -254,28 +277,35 @@ def analyze_python_complexity_and_cycles(target_dir: str | Path = ".", max_compl
     cycles: List[List[str]] = []
     state: Dict[str, int] = {}
     stack: List[str] = []
-
     def _dfs(u: str) -> None:
-        state[u] = 1
-        stack.append(u)
+        state[u] = 1; stack.append(u)
         for v in graph.get(u, []):
             if state.get(v, 0) == 1:
-                idx = stack.index(v)
-                cycles.append(stack[idx:] + [v])
+                cycles.append(stack[stack.index(v):] + [v])
             elif state.get(v, 0) == 0 and v in graph:
                 _dfs(v)
-        stack.pop()
-        state[u] = 2
-
+        stack.pop(); state[u] = 2
     for mod in graph:
         if state.get(mod, 0) == 0:
             _dfs(mod)
+    return {"passed": not high_complexity and not cycles, "modulesAnalyzed": len(graph), "maxFunctionComplexity": max_cc, "maxFunctionName": max_fn, "highComplexityFunctions": high_complexity, "importCycles": cycles}
 
+
+def analyze_polyglot_complexity_and_cycles(target_dir: str | Path = ".", cfg: Dict[str, Any] | None = None, max_complexity: int = 20) -> Dict[str, Any]:
+    """Combines Python AST and JS/TS ESM complexity & import-cycle analysis into one unified payload."""
+    from .js_static_analyzer import analyze_js_esm_complexity_and_cycles
+    py_res = analyze_python_complexity_and_cycles(target_dir, max_complexity=max_complexity)
+    js_res = analyze_js_esm_complexity_and_cycles(target_dir, cfg=cfg, max_complexity=max_complexity)
+    max_src = py_res if py_res["maxFunctionComplexity"] >= js_res["maxFunctionComplexity"] else js_res
+    high_cc = py_res["highComplexityFunctions"] + js_res["highComplexityFunctions"]
+    cycles = py_res["importCycles"] + js_res["importCycles"]
     return {
-        "passed": len(high_complexity) == 0 and len(cycles) == 0,
-        "modulesAnalyzed": len(graph),
-        "maxFunctionComplexity": max_cc,
-        "maxFunctionName": max_fn,
-        "highComplexityFunctions": high_complexity,
+        "passed": (not high_cc) and (not cycles),
+        "modulesAnalyzed": py_res["modulesAnalyzed"] + js_res["modulesAnalyzed"],
+        "pythonModules": py_res["modulesAnalyzed"],
+        "jsModules": js_res["modulesAnalyzed"],
+        "maxFunctionComplexity": max_src["maxFunctionComplexity"],
+        "maxFunctionName": max_src["maxFunctionName"],
+        "highComplexityFunctions": high_cc,
         "importCycles": cycles,
     }

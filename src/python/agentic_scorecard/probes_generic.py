@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 from typing import Any, Dict, List
 
+from .js_static_analyzer import scan_static_external_cdn_links
 from .repo_config import DEFAULT_IGNORE_DIRS, detect_repo_profile
 from .repo_hygiene import build_repo_org_probe
 from .ui_auditor import audit_copywriting_clarity, audit_static_docs_site_surface
@@ -129,8 +130,27 @@ def run_generic_external_probes(
             has_fuzz = True
 
     ast_res = srp_info.get("astSummary") or {}
+    mods_analyzed = int(ast_res.get("modulesAnalyzed", 0))
+    py_mods = int(ast_res.get("pythonModules", mods_analyzed))
+    js_mods = int(ast_res.get("jsModules", 0))
     max_cc = int(ast_res.get("maxFunctionComplexity", 0))
+    max_fn = str(ast_res.get("maxFunctionName", "none"))
     cycles = len(ast_res.get("importCycles") or [])
+    cdn_res = scan_static_external_cdn_links(root, cfg=cfg)
+    cdn_cnt = int(cdn_res["externalLinksCount"])
+    has_runtime_deps = False
+    for mf in (root / "package.json", eff / "package.json"):
+        if mf.is_file():
+            try:
+                if json.loads(mf.read_text(encoding="utf-8-sig", errors="ignore")).get("dependencies"):
+                    has_runtime_deps = True
+            except (OSError, json.JSONDecodeError, ValueError):
+                pass
+    for mf in (root / "pyproject.toml", eff / "pyproject.toml"):
+        if mf.is_file():
+            ptxt = mf.read_text(encoding="utf-8", errors="ignore")
+            if "dependencies = [" in ptxt and "dependencies = []" not in ptxt:
+                has_runtime_deps = True
     over_600 = srp_info.get("over_600", [])
     largest_line = f"{srp_info['max_file']} ({srp_info['max_lines']} lines)"
     srp_eval = srp_info["srp_eval"]
@@ -142,7 +162,11 @@ def run_generic_external_probes(
         "eng.solid.ocp.declarative-extensibility": _ev(8.4 if cfg["configFound"] else 7.4, f"Verified modular config/policy layers across {src_dirs}; repo-score.config.json present={cfg['configFound']}.", "Missing root `repo-score.config.json` defining per-module standards and exclude rules.", "Add the suggested `repo-score.config.json` to codify repository standards."),
         "eng.solid.lsp-isp-dip.interface-decoupling": _ev(8.3 if has("backend", "app", "llm", "base.py") or len(prof["sourceDirs"]) >= 2 else 7.4, f"Inspected module boundaries across {len(prof['sourceDirs'])} source directory tree(s) ({src_dirs}).", "Interface contracts between modules rely on convention rather than explicit protocol/contract tests.", "Enforce abstract interfaces and contract tests between service & UI boundaries."),
         "eng.schemas.contract-integrity": _ev(8.4 if has_models else 7.0, f"Detected structured schema/model definitions in {prof['repoName']} ({len(prof['staticAnalyzers'])} config artifact(s)).", "Schema migration & payload boundary checks can be hardened with strict schema version tests.", "Add schema compatibility regression tests in tests/."),
-        "eng.schemas.zero-dependency-purity": _ev(7.8, f"Inspected dependency manifests ({', '.join([a for a in prof['staticAnalyzers'] if a in ('pyproject.toml', 'package.json')] or ['requirements.txt'])} ; total config artifacts={analyzers_cnt}) across {prof['repoName']}.", "Application uses framework dependencies; ensure lockfiles & dependency vulnerability audits run in CI.", "Pin transitive dependencies with hash lockfiles and automated dependency scanning."),
+        "eng.schemas.zero-dependency-purity": (
+            _ev(6.6, f"Detected {cdn_cnt} external runtime CDN link(s) across {cdn_res['filesScanned']} HTML/CSS file(s) (e.g., {cdn_res['findings'][0]['file']}: {cdn_res['findings'][0]['url']}).", f"Static HTML/CSS references {cdn_cnt} external CDN runtime asset(s).", "Vendor or remove external CDN runtime `<script>`/`<link>`/`@import` URLs for offline purity.", severity="major" if cdn_cnt >= 3 else "minor")
+            if cdn_cnt > 0
+            else _ev(8.6 if not has_runtime_deps else 7.8, f"Scanned {cdn_res['filesScanned']} HTML/CSS file(s) (0 external CDN runtime links; runtimeDepsDeclared={has_runtime_deps}; configs={analyzers_cnt}).", "Runtime manifest dependencies present; keep lockfiles & vulnerability audits enforced in CI." if has_runtime_deps else "Zero external runtime deps and zero CDN links verified; keep CI check active to prevent regressions.", "Pin transitive dependencies with hash lockfiles and automated dependency scanning." if has_runtime_deps else "Maintain automated zero-CDN/zero-dependency check in CI.")
+        ),
         "eng.ddd.bounded-contexts-and-language": _ev(8.2 if len(prof["sourceDirs"]) >= 2 else 7.4, f"Domain boundaries split across top-level layers ({src_dirs}) and docs ({len(prof['agentDocs'])} doc locations).", "Ubiquitous domain glossary & bounded-context boundary checks are manual.", "Document core domain glossary terms and validate context boundaries in tests."),
         "eng.ddd.pure-core-vs-io-isolation": _ev(7.2 if len(over_600) > 0 else 8.4, f"Largest module {largest_line}; evaluated separation of domain logic vs API/DB handlers.", f"Large entrypoint/view files mix routing/UI state with business rules (`over_600={len(over_600)}`).", f"Extract pure domain functions out of {srp_info['max_file']} into cohesive sub-modules."),
         "eng.perf.complexity-and-latency-budgets": _ev(7.8 if max_cc <= 20 else 7.0, f"AST scan checked Python modules (max McCabe complexity {max_cc}, files scanned={srp_info['code_count']}).", "No automated latency regression benchmark threshold enforced in CI.", "Add API/render latency budget checks in CI performance tests."),
@@ -158,7 +182,7 @@ def run_generic_external_probes(
         "qual.chaos.seeded-property-fuzzing": _ev(8.4 if has_fuzz else 6.6, f"Scanned {tests_cnt} test file(s) for seeded fuzz/property tests (found={has_fuzz}; {test_sample}).", "No seeded property-based or fuzz testing suite detected yet.", "Add seeded `hypothesis` or `random.Random(42)` property tests in `tests/`."),
         "qual.chaos.regression-and-tier-differentiation": _ev(7.8 if has_ops_ci else 6.8, f"CI workflows ({ci_str}) execute regression checks across {tests_cnt} test file(s).", "No automated PR score non-regression gate comparing branch against `main` baseline.", "Integrate `repo-scoring` PR non-regression check into `.github/workflows/ci.yml`."),
         "qual.static.analyzer-adoption-and-outcomes": _ev(static_info["computedCriterionScore"], f"Discovered {analyzers_cnt} static analyzer/linter configs ({', '.join(prof['staticAnalyzers'][:5])}); {srp_info['code_count']} code files scanned.", "External static checks pass config presence, while strict CI lint failure gates & SRP ceilings have gaps.", "Enforce ruff/mypy/eslint with zero warnings + SRP limits in `.github/workflows/ci.yml`."),
-        "qual.static.ast-complexity-and-cycles": _ev(7.8 if cycles == 0 and max_cc <= 25 else 7.0, f"AST analyzer inspected Python modules (cycles={cycles}, max McCabe complexity={max_cc}).", "High function complexity or large controller modules increase maintenance cost.", "Refactor complex functions > 20 McCabe complexity into smaller helpers."),
+        "qual.static.ast-complexity-and-cycles": _ev(8.4 if (mods_analyzed > 0 and cycles == 0 and max_cc <= 20) else 7.8 if (cycles == 0 and max_cc <= 25) else 6.4 if cycles > 0 else 7.0, f"Polyglot analyzer inspected {mods_analyzed} module(s) (py={py_mods}, js/ts={js_mods}, cycles={cycles}, max McCabe={max_cc} at {max_fn}).", f"Found {cycles} import cycle(s) across analyzed modules." if cycles > 0 else f"Peak function complexity ({max_cc} at {max_fn}) exceeds 20." if max_cc > 20 else "Consider adding per-module complexity ceilings in CI.", "Break circular ESM/Python imports into acyclic dependency layers." if cycles > 0 else f"Refactor complex function `{max_fn}` ({max_cc} > 20) into smaller helpers." if max_cc > 20 else "Maintain complexity ceiling checks across PRs."),
         "rel.obs.longitudinal-trend-tracking": _ev(7.0, f"Checked history & CI artifact tracking in {prof['repoName']} ({len(ci_files)} workflow(s)).", "Lacks persistent longitudinal score/quality history tracking across commits & PRs.", "Connect `repo-scoring` longitudinal history DB/artifact snapshots in CI."),
         "rel.obs.actionable-diagnostics": _ev(8.2 if has("backend", "app", "errors.py") or has("backend", "app", "logging.py") else 7.2, f"Inspected structured error/logging modules and {len(prof['agentDocs'])} documentation directory(ies).", "Structured diagnostics could emit unified machine-readable remediation hints.", "Standardize structured error codes and remediation hints across backend/frontend."),
         "rel.obs.sre-latency-and-coverage-telemetry": _ev(7.6 if has("backend", "app", "logging.py") else 6.8, f"Evaluated logging & coverage signals across {srp_info['code_count']} authored files.", "Automated latency histograms and per-PR test/file coverage telemetry are not exported.", "Add per-endpoint latency metrics and test coverage thresholds in CI."),
