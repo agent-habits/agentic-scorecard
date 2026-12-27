@@ -30,7 +30,7 @@
     {"id": "src/node/probes", "path": "src/node/probes", "maturity": "production", "tags": ["core-engine", "probes"], "scoreIndependently": true, "allowScoreDip": false},
     {"id": "src/node/reporters", "path": "src/node/reporters", "maturity": "production", "tags": ["core-engine", "reporters"], "scoreIndependently": true, "allowScoreDip": false},
     {"id": "src/node/bin", "path": "src/node/bin", "maturity": "production", "tags": ["cli"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "src/portal", "path": "src/portal", "maturity": "beta", "tags": ["ui-web", "command-center", "portal"], "scoreIndependently": true, "allowScoreDip": true},
+    {"id": "src/portal", "path": "src/portal", "maturity": "production", "tags": ["ui-web", "command-center", "portal"], "scoreIndependently": true, "allowScoreDip": false},
     {"id": "src/scripts", "path": "src/scripts", "maturity": "production", "tags": ["scripts", "automation"], "scoreIndependently": true, "allowScoreDip": false},
     {"id": "docs", "path": "docs", "maturity": "production", "tags": ["docs", "governance"], "scoreIndependently": true, "allowScoreDip": false},
     {"id": "docs/site", "path": "docs/site", "maturity": "production", "tags": ["ui-web", "docs-site"], "scoreIndependently": true, "allowScoreDip": false},

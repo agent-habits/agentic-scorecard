@@ -1,6 +1,6 @@
 {
   "name": "@agent-habits/agentic-scorecard",
-  "version": "1.0.0",
+  "version": "0.1.0-alpha.1",
   "description": "A 4-level hierarchical governance and scoring framework (Disciplines -> Domains -> Categories -> Criteria) for Human-Above-the-Loop agentic development.",
   "type": "module",
   "main": "src/node/index.mjs",

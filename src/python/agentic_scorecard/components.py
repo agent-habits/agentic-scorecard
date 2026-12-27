@@ -228,7 +228,7 @@ def evaluate_components_and_anomalies(
             matched_tests = 1
         has_docs = any(f.suffix.lower() in {".md", ".rst"} for f in files) or any("doc" in t for t in tags)
 
-        site_audit = None
+        site_audit = portal_audit = None
         if rel == "rubrics" and (root / "rubrics" / "registry.yaml").is_file():
             from .rubric_linter import score_rubric_corpus
             raw_sc = float(score_rubric_corpus(root)["score"])
@@ -237,6 +237,10 @@ def evaluate_components_and_anomalies(
             from .ui_auditor import audit_static_docs_site_surface
             site_audit = audit_static_docs_site_surface((root / rel / "index.html").read_text(encoding="utf-8", errors="ignore"), f"{rel}/index.html", site_dir=(root / rel))
             raw_sc, tags = float(site_audit["score"]), sorted(set(tags) | {"docs-site", "ui-web"})
+        elif ("portal" in tags or rel in ("src/portal", "portal")) and (root / rel / "assets").is_dir():
+            from .ui_auditor import audit_portal_component
+            portal_audit = audit_portal_component(root)
+            raw_sc, tags = float(portal_audit["score"]), sorted(set(tags) | {"portal", "ui-web"})
         elif code_files:
             size_score = max(2.0, 9.2 - (len(oversized) / len(code_files)) * 6.0)
             syntax_score = max(1.0, 9.5 - syntax_err * 3.5)
@@ -268,8 +272,15 @@ def evaluate_components_and_anomalies(
             anomalies.append({"code": "OVERSIZED_COMPONENT_FILE", "severity": "warning", "componentId": spec["id"], "message": f"`{oversized[0]['file']}` has {oversized[0]['lines']} lines (> {oversized[0]['limit']}).", "recommendation": "Split oversized module along cohesive responsibilities."})
         if site_audit and site_audit["passedChecks"] < site_audit["totalChecks"]:
             anomalies.append({"code": "DOCS_SITE_QUALITY_GAP", "severity": "warning", "componentId": spec["id"], "message": f"`{rel}/index.html` passed {site_audit['passedChecks']}/{site_audit['totalChecks']} docs-site checks.", "recommendation": site_audit["improvements"][0]})
-        if maturity == "production" and score < 5.5:
-            anomalies.append({"code": "MATURITY_MISMATCH", "severity": "warning", "componentId": spec["id"], "message": f"Production component `{rel}` scored {score}/10 (< 5.5).", "recommendation": "Either raise test/SRP health or mark maturity as `beta`/`experimental`."})
+        if portal_audit and portal_audit["passedChecks"] < portal_audit["totalChecks"]:
+            anomalies.append({"code": "PORTAL_QUALITY_GAP", "severity": "warning", "componentId": spec["id"], "message": f"`{rel}` passed {portal_audit['passedChecks']}/{portal_audit['totalChecks']} portal checks.", "recommendation": portal_audit["improvements"][0]})
+        has_gap = bool((site_audit and site_audit["passedChecks"] < site_audit["totalChecks"]) or (portal_audit and portal_audit["passedChecks"] < portal_audit["totalChecks"]))
+        if maturity == "production" and (score < 7.5 or has_gap):
+            anomalies.append({"code": "MATURITY_MISMATCH", "severity": "warning", "componentId": spec["id"], "message": f"Production component `{rel}` scored {score}/10 (requires >= 7.5 and passing surface audit).", "recommendation": "Fix failing checks/tests or downgrade maturity to `beta`/`experimental`."})
+        elif maturity == "beta" and (score < 5.0 or (portal_audit and portal_audit["missingAssets"])):
+            anomalies.append({"code": "MATURITY_MISMATCH", "severity": "warning", "componentId": spec["id"], "message": f"Beta component `{rel}` scored {score}/10 (< 5.0 or missing assets).", "recommendation": "Fix broken assets/tests or mark maturity as `experimental`."})
+        elif maturity in ("beta", "experimental") and not has_gap and ((maturity == "beta" and score >= 8.0) or (maturity == "experimental" and score >= 7.0)):
+            anomalies.append({"code": "MATURITY_READY_TO_PROMOTE", "severity": "info", "componentId": spec["id"], "message": f"`{rel}` ({maturity}) scored {score}/10 with passing checks.", "recommendation": "Consider promoting maturity level in `agentic-scorecard.config.json`."})
 
     avg_score = round(sum(c["score"] for c in components) / max(len(components), 1), 2)
     dip_components: List[Dict[str, Any]] = []

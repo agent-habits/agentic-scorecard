@@ -1,4 +1,13 @@
-"""One-Command Cross-Platform Docker Compose Bootstrapper."""
+"""One-Command Cross-Platform Docker Compose Bootstrapper.
+
+Purpose:
+  Starts, inspects, or tears down the local Agentic Scorecard Docker stack
+  (`scoring-service` portal + API, `scoring-db` volume, and optional bundled
+  `llm-runtime` Ollama container) across Windows, macOS, and Linux.
+
+Outputs:
+  Executes `docker compose` (or prints the exact command/env with `--dry-run`).
+"""
 
 from __future__ import annotations
 
@@ -17,7 +26,18 @@ from agentic_scorecard.docker_stack import build_compose_command, detect_host_ha
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Bootstrap local Docker Compose llm-runtime, scoring-service & scoring-db.")
+    parser = argparse.ArgumentParser(
+        description="Bootstrap local Docker Compose llm-runtime, scoring-service & scoring-db.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Examples (Windows PowerShell, CMD, macOS, Linux):\n"
+            "  python scorecard.py docker --target . --mode byo-host\n"
+            "  python scorecard.py docker --target . --mode byo-host --port 8766 --api-port 8781\n"
+            "  python scorecard.py docker --target . --mode bundled-llm\n"
+            "  python scorecard.py docker --target . --dry-run\n"
+            "  python scorecard.py docker --action down\n"
+        ),
+    )
     parser.add_argument("--target", default=str(ROOT_DIR), help="Target repository directory to mount:ro")
     parser.add_argument("--mode", default="auto", choices=["auto", "bundled-llm", "byo-host"])
     parser.add_argument("--gpu", default="auto", choices=["auto", "nvidia", "cpu"])

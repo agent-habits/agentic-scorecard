@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 _IGNORE_MD_DIRS = {
-    ".git", "private", ".repo-scoring", "node_modules", ".venv", "venv",
+    ".git", "private", ".repo-scoring", ".tmp", "node_modules", ".venv", "venv",
     "__pycache__", "dist", "build", "playwright-report", "test-results",
 }
 _GEN_MD_PREFIXES = (".repo-scoring/", "docs/site/")

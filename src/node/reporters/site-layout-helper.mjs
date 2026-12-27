@@ -4,6 +4,8 @@
  * Mirrors https://agent-habits.github.io/ ("The Standard") 1:1.
  */
 
+import { FRAMEWORK_VERSION } from '../core/version.mjs';
+
 export const REPO_URL = 'https://github.com/agent-habits/agentic-scorecard';
 export const SITE_URL = 'https://agent-habits.github.io/agentic-scorecard/';
 export const WIKI_URL = `${REPO_URL}/blob/main/docs/wiki`;
@@ -78,7 +80,13 @@ export function renderSiteHeader(activePage = 'home') {
       </div>
     </div>
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">${mobileHtml}</nav>
-  </header>`;
+  </header>
+  <div class="alpha-banner" role="note" aria-label="Early Preview status">
+    <div class="alpha-banner-inner">
+      <strong class="alpha-tag">Early Preview &middot; Alpha v${FRAMEWORK_VERSION}</strong>
+      <span>Active early development &mdash; rubrics, CLI flags, schemas, and the local portal are still evolving and may change between releases.</span>
+    </div>
+  </div>`;
 }
 
 export function renderSiteFooter(activePage = 'home') {
@@ -97,7 +105,7 @@ export function renderSiteFooter(activePage = 'home') {
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; MIT License</p>
+        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v${FRAMEWORK_VERSION} (Early Preview / Alpha) &middot; MIT License</p>
         <a href="#top" class="kicker">Back to top &uarr;</a>
       </div>
     </div>

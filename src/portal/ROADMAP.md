@@ -2,9 +2,9 @@
 
 This roadmap defines the product UI/UX trajectory for **`Agentic Scorecard`** across its **Command Center Portal** (`src/portal/`), **5-Tab Governance Report** (`html_report.py`), and **Static Docs Site** (`docs/site/`).
 
-## Completed Phases (` –`)
+## Completed Phases (1–5)
 
-- **Phase 1 — Brand Identity & Obsidian Command Center**: Standalone `Agentic Scorecard` hexagon mark (`docs/assets/brand/agentic-scorecard-mark.svg`), Obsidian Graphite (`#090b0e`) + Precision Teal (`#2dd4bf`) dual-theme tokens, 6-view console rail, `Ctrl+K` Command Palette, Slide-Over Inspector Drawer, and 21/21 component coverage.
+- **Phase 1 — Brand Identity & Obsidian Command Center**: Standalone `Agentic Scorecard` hexagon mark (`docs/assets/brand/agentic-scorecard-mark.svg`), Obsidian Graphite (`#090b0e`) + Precision Teal (`#2dd4bf`) dual-theme tokens, 8-view console rail, `Ctrl+K` Command Palette, Slide-Over Inspector Drawer, and 21/21 component coverage.
 - **Phase 2 — Deep-Link Shell Navigation**: `#view=...&repo=...` URL hash persistence in Command Center + `#tab=t1..t5` sync in 5-Tab Reports.
 - **Phase 3 — SQLite Run Criterion Diff**: `GET /api/run-diff?repo=<name>` & Inspector `Run Diff` view showing improved/regressed criteria and quiet version-migration notes.
 - **Phase 4 — Brand Badge Exporter & Headless CDP Interactive QA**: `--export-badge` SVG posture badge generator and `--audit-ui-e2e` zero-dependency 14-point headless Chrome click-through UX experience scorer (`10.00 / 10`).

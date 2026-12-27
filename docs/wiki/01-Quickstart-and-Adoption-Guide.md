@@ -10,18 +10,18 @@
 
 ### Method A: Web Command Center & Scan Manager (`--serve-portal`)
 
-Launch the interactive local portal to register workspaces, switch dark/light themes, check Ollama connectivity, inspect rubrics/diffs, and trigger static or live LLM scans from your browser:
+Launch the interactive local portal to register workspaces, switch dark/light themes, check Ollama connectivity, inspect rubrics/diffs, and trigger static or live LLM scans from your browser (works identically on Windows PowerShell, macOS, and Linux):
 
-```bash
-PYTHONPATH=src/python python -m agentic_scorecard --serve-portal . --port 8765
+```text
+python scorecard.py --serve-portal . --port 8765
 ```
 
 ### Method B: Direct Python or Node CLI Scan
 
-```bash
+```text
 # 1. Python primary engine ($0 static scan or live BYO-LLM scan)
-PYTHONPATH=src/python python -m agentic_scorecard --target /path/to/your-repo --profile standard --static-only
-PYTHONPATH=src/python python -m agentic_scorecard --target /path/to/your-repo --profile comprehensive --llm-live
+python scorecard.py --target /path/to/your-repo --profile standard --static-only
+python scorecard.py --target /path/to/your-repo --profile comprehensive --llm-live
 
 # 2. Companion Node.js CLI
 node src/node/bin/agentic-scorecard.mjs --target . --profile lite --no-write
@@ -32,15 +32,18 @@ node src/node/bin/agentic-scorecard.mjs --target . --profile comprehensive
 
 Deploy `scoring-service` (mounts target repo `:ro`), SQLite WAL `scoring-db`, and optional containerized Hugging Face GGUF / Ollama runtime (`llm-runtime`):
 
-```powershell
-.\src\scripts\deploy_local_stack.ps1 -Target /path/to/your-repo -Mode bundled-llm
+```text
+# Portal + API using host Ollama or static checks (zero LLM container)
+python scorecard.py docker --target /path/to/your-repo --mode byo-host
+
+# Portal + API + bundled Ollama LLM container
+python scorecard.py docker --target /path/to/your-repo --mode bundled-llm
+
+# Stop containers
+python scorecard.py docker --action down
 ```
 
-```bash
-./src/scripts/deploy_local_stack.sh --target /path/to/your-repo --mode byo-host
-```
-
-See [`docker/README.md`](../../docker/README.md) and [`.env.example`](../../.env.example) for LM Studio, OpenAI-compatible, Anthropic, and Gemini BYO presets.
+Optional shell wrappers are also available (`.\src\scripts\deploy_local_stack.ps1` on PowerShell, `./src/scripts/deploy_local_stack.sh` on bash). See [`docker/README.md`](../../docker/README.md) and [`.env.example`](../../.env.example) for LM Studio, OpenAI-compatible, Anthropic, and Gemini BYO presets.
 
 ### Method D: Drop-In Root `agentic-scorecard.config.json` & Subdirectory `.repo-score.json`
 
@@ -70,8 +73,8 @@ Add an `agentic-scorecard.config.json` at your repo root to tune strictness, hor
 
 Install `.agents/skills/agentic-scorecard/SKILL.md`, `.agents/rules/`, and `.env.example` into any repo in one command:
 
-```bash
-PYTHONPATH=src/python python -m agentic_scorecard --install-plugin /path/to/your-repo
+```text
+python scorecard.py --install-plugin /path/to/your-repo
 ```
 
 And gate Pull Requests in `.github/workflows/agentic-scorecard.yml`:

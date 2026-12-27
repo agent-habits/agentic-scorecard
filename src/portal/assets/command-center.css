@@ -103,10 +103,10 @@ aside.drawer.open{transform:translateX(0);}
 pre.gate-md{background:var(--bg);border:1px solid var(--bd);border-radius:7px;padding:10px;font:11.5px/1.45 ui-monospace,monospace;overflow:auto;max-height:220px;white-space:pre-wrap;}
 @media(max-width:960px){.shell{grid-template-columns:1fr;}aside.rail{position:static;height:auto;border-right:none;border-bottom:1px solid var(--bd);}.rail-nav{flex-direction:row;flex-wrap:wrap;}.rail-btn{width:auto;}.split{grid-template-columns:1fr;}}
 .scan-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.scan-bar input{flex:1;min-width:200px}
-.ws-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.ws-chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg-elev);border:1px solid var(--bd);border-radius:99px;padding:2px 8px;font-size:11.5px}.ws-rm{background:none;border:0;color:var(--fg-dim);cursor:pointer;padding:0 2px;font-size:13px;line-height:1}
+.ws-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.ws-chip{display:inline-flex;align-items:center;gap:4px;background:var(--elev);border:1px solid var(--bd);border-radius:99px;padding:2px 8px;font-size:11.5px}.ws-rm{background:none;border:0;color:var(--fg-dim);cursor:pointer;padding:0 2px;font-size:13px;line-height:1}
 .scan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;align-items:end;margin-bottom:8px}
 .scan-field{display:flex;flex-direction:column;gap:4px;min-width:0}.scan-field label{font-size:11px;color:var(--fg-mut);text-transform:uppercase;letter-spacing:.4px}.scan-field input,.scan-field select{width:100%;max-width:100%;min-width:0}
-.scan-status{padding:7px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg-elev);font-size:11.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scan-status{padding:7px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--elev);font-size:11.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .workbench-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
 .wb-field{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--fg-mut);text-transform:uppercase}
 .wb-field input,.wb-field select{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;font-size:12.5px}

@@ -12,8 +12,11 @@ from agentic_scorecard import (
     compute_run_diff_from_db,
     export_repo_scoring_badge,
     generate_target_repo_feedback_report,
+    render_feedback_report_markdown,
+    render_interactive_html_report,
     render_repo_scoring_badge_svg,
     run_interactive_ui_clickthrough_audit,
+    write_feedback_report_bundle,
 )
 
 
@@ -62,7 +65,9 @@ class TestUiClickthroughDiffAndBadge(unittest.TestCase):
             (repo / "src").mkdir(parents=True)
             (repo / "README.md").write_text("# E2E\n", encoding="utf-8")
             (repo / "src" / "main.py").write_text("def ok():\n    return 1\n", encoding="utf-8")
-            generate_target_repo_feedback_report(repo, save_to_db=True, include_ops_live=False)
+            dossier = generate_target_repo_feedback_report(repo, save_to_db=True, include_ops_live=False)
+            md_txt = render_feedback_report_markdown(dossier)
+            write_feedback_report_bundle(dossier, md_txt, render_interactive_html_report(dossier, markdown_text=md_txt))
             out_dir = Path(tmp) / "shots"
             res = run_interactive_ui_clickthrough_audit([repo], out_dir=out_dir)
             self.assertEqual(res["passedChecks"], res["totalChecks"], msg=json.dumps(res, indent=2))

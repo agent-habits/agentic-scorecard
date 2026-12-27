@@ -12,8 +12,8 @@ COPY --chown=scorer:scorer rubrics ./rubrics
 COPY --chown=scorer:scorer .agents ./.agents
 COPY --chown=scorer:scorer docs/assets ./docs/assets
 COPY --chown=scorer:scorer docs/templates ./docs/templates
-COPY --chown=scorer:scorer docs/site/downloads ./docs/site/downloads
-COPY --chown=scorer:scorer agentic-scorecard.config.json pyproject.toml README.md ./
+COPY --chown=scorer:scorer docs/site ./docs/site
+COPY --chown=scorer:scorer agentic-scorecard.config.json pyproject.toml README.md scorecard.py ./
 
 ENV PYTHONPATH=/app/src/python \
     PYTHONDONTWRITEBYTECODE=1 \

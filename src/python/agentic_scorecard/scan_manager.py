@@ -24,6 +24,7 @@ from .feedback_report import (
 )
 from .html_report import render_interactive_html_report
 from .model_advisor import advise_models_from_catalog, query_ollama_installed_models
+from .repo_config import ensure_repo_scoring_workspace
 
 VALID_PROFILES = ("lite", "standard", "comprehensive", "full-catalog")
 VALID_MODES = ("static", "live-ollama")
@@ -42,7 +43,7 @@ def _normalize_ollama_url(raw_url: Optional[str]) -> str:
 
 
 def _describe_workspace(slug: str, root: Path) -> Dict[str, Any]:
-    rep_file = root / ".repo-scoring" / "reports" / f"{root.name}-feedback-report.json"
+    rep_file = Path(ensure_repo_scoring_workspace(root)["reportsDir"]) / f"{root.name}-feedback-report.json"
     info: Dict[str, Any] = {
         "name": slug,
         "repoName": root.name,
@@ -117,7 +118,7 @@ class WorkspaceRegistry:
 
     def get_reports_dir(self, name: str) -> Optional[Path]:
         root = self.get_path(name)
-        return (root / ".repo-scoring" / "reports").resolve() if root is not None else None
+        return Path(ensure_repo_scoring_workspace(root)["reportsDir"]).resolve() if root is not None else None
 
     def paths(self) -> List[Path]:
         with self._lock:

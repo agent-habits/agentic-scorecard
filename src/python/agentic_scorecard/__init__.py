@@ -51,7 +51,7 @@ from .score_store import SQLiteScoreStore, resolve_db_path
 from .badge_and_e2e import export_repo_scoring_badge, render_repo_scoring_badge_svg, run_interactive_ui_clickthrough_audit
 from .service_api import compute_run_diff_from_db, create_scoring_api_server, evaluate_pr_non_regression_gate, query_portfolio_from_db, query_repo_components_from_db, serve_scoring_api
 from .ops_connectors import collect_live_operational_evidence, parse_github_remote
-from .ui_auditor import audit_command_center_surface, audit_copywriting_clarity, audit_static_docs_site_surface, audit_ui_surface_quality
+from .ui_auditor import audit_command_center_surface, audit_copywriting_clarity, audit_css_variables, audit_portal_assets, audit_portal_component, audit_static_docs_site_surface, audit_ui_surface_quality
 from .chunk_scanner import build_full_repo_chunks, run_multipass_full_content_scan
 from .model_advisor import recommend_ollama_models, route_models_for_repo, select_dynamic_model_route
 from .offline_bundle import build_offline_markdown_zip
@@ -70,7 +70,7 @@ from .rubric_linter import lint_rubric_corpus, score_rubric_corpus, validate_ext
 from .operational_adapters import ingest_local_operational_feeds, write_operational_feed_template
 from .rubric_compiler import audit_evaluation_plan_lock, build_evaluation_plan_lock, compile_rubrics_from_source, compute_canonical_rubric_fingerprint, merge_rubric_extensions, parse_rubric_markdown
 
-__version__ = "1.0.0"
+__version__ = "0.1.0-alpha.1"
 FRAMEWORK_NAME = "@agent-habits/agentic-scorecard"
 PRIMARY_LANGUAGE = "python"
 AGENT_HABITS_FAMILY = "agent-habits"

@@ -300,6 +300,11 @@
     .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); flex-wrap: wrap; }
     .copyright-text { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--ink-3); margin: 0; }
 
+    /* Early Preview / Alpha notice bar */
+    .alpha-banner { background: var(--paper-2); border-bottom: 1px solid var(--rule); padding: 0.5rem 1.5rem; font-size: 0.8rem; color: var(--ink-2); }
+    .alpha-banner-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; }
+    .alpha-tag { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--seal); white-space: nowrap; }
+
     @media (max-width: 960px) {
       .desktop-nav { display: none; }
       .mobile-toggle-btn { display: inline-flex; }
@@ -328,7 +333,7 @@
       html { scroll-behavior: auto; }
     }
     @media print {
-      .site-header, .filter-strip, .copy-btn, #theme-toggle-btn, .skip-link, dialog.lightbox, .schematic-controls { display: none !important; }
+      .site-header, .alpha-banner, .filter-strip, .copy-btn, #theme-toggle-btn, .skip-link, dialog.lightbox, .schematic-controls { display: none !important; }
       body { background: #fff; color: #000; }
       .front-section { padding: 1.4rem 0; break-inside: avoid; }
     }
@@ -357,10 +362,17 @@
     </div>
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"><a href="#philosophy" class="mobile-nav-link">Philosophy</a><a href="#architecture" class="mobile-nav-link">How It Works</a><a href="#portal" class="mobile-nav-link">Portal</a><a href="#agent-habits-review" class="mobile-nav-link">7 Habits</a><a href="rubrics.html" class="mobile-nav-link">Rubrics & Tiers</a><a href="agent-quickstart.html" class="mobile-nav-link">For Agents</a></nav>
   </header>
+  <div class="alpha-banner" role="note" aria-label="Early Preview status">
+    <div class="alpha-banner-inner">
+      <strong class="alpha-tag">Early Preview &middot; Alpha v0.1.0-alpha.1</strong>
+      <span>Active early development &mdash; rubrics, CLI flags, schemas, and the local portal are still evolving and may change between releases.</span>
+    </div>
+  </div>
   <main id="main-content">
     <section class="title-page">
       <div class="container title-grid">
         <div class="title-meta">
+          <span class="kicker" style="color:var(--seal)">Early Preview &middot; Alpha</span>
           <span class="kicker">Agent Habits Extension</span>
           <span class="kicker muted">Human-Above-the-Loop</span>
           <span class="kicker muted">Schema v1.2.0 &middot; MIT</span>
@@ -742,26 +754,16 @@
           </p>
         </header>
         <div>
-          <span class="qs-label">1. Python Primary CLI (Zero Dependencies)</span><div class="code-copy-box"><pre><code>git clone https://github.com/agent-habits/agentic-scorecard.git
-PYTHONPATH=agentic-scorecard/src/python \
-  python -m agentic_scorecard --target . --feedback-report
+          <span class="qs-label">1. Python Primary CLI (Windows, macOS, Linux)</span><div class="code-copy-box"><pre><code>git clone https://github.com/agent-habits/agentic-scorecard.git
+python agentic-scorecard/scorecard.py --target . --feedback-report</code></pre><button type="button" class="copy-btn">Copy</button></div>
+          <span class="qs-label">2. Local Web Command Center &amp; 5-Tab Report</span><div class="code-copy-box"><pre><code>python agentic-scorecard/scorecard.py --serve-portal . --port 8765</code></pre><button type="button" class="copy-btn">Copy</button></div>
+          <span class="qs-label">3. Docker Local Server (Portal + API + Optional Bundled Ollama)</span><div class="code-copy-box"><pre><code># Using host Ollama or static checks (http://127.0.0.1:8765/):
+python agentic-scorecard/scorecard.py docker --target . --mode byo-host
 
-# Or install editable inside any virtualenv:
-pip install -e ./agentic-scorecard
-agentic-scorecard --target . --profile standard</code></pre><button type="button" class="copy-btn">Copy</button></div>
-          <span class="qs-label">2. Local Web Command Center &amp; 5-Tab Report</span><div class="code-copy-box"><pre><code>PYTHONPATH=agentic-scorecard/src/python \
-  python -m agentic_scorecard \
-  --serve-portal /path/to/your-repo --port 8765</code></pre><button type="button" class="copy-btn">Copy</button></div>
-          <span class="qs-label">3. Companion Node.js CLI &amp; GitHub Actions Gate</span><div class="code-copy-box"><pre><code>node agentic-scorecard/src/node/bin/agentic-scorecard.mjs \
-  --target . --mode once --profile standard
-# Or add action.yml / .github/workflows/ci.yml for PR gates.</code></pre><button type="button" class="copy-btn">Copy</button></div>
-          <span class="qs-label">4. Docker Compose Stack &amp; Air-Gapped Offline ZIP</span><div class="code-copy-box"><pre><code># Local Docker stack (bundled Ollama or BYO-LLM):
-./agentic-scorecard/src/scripts/deploy_local_stack.sh \
-  --target /path/to/your-repo --mode bundled-llm
-
-# On-demand SHA-256 verified offline bundle:
-PYTHONPATH=agentic-scorecard/src/python \
-  python -m agentic_scorecard --export-zip --zip-tier standard</code></pre><button type="button" class="copy-btn">Copy</button></div>
+# Or with a bundled Ollama container:
+python agentic-scorecard/scorecard.py docker --target . --mode bundled-llm</code></pre><button type="button" class="copy-btn">Copy</button></div>
+          <span class="qs-label">4. Companion Node.js CLI &amp; Air-Gapped Offline ZIP</span><div class="code-copy-box"><pre><code>node agentic-scorecard/src/node/bin/agentic-scorecard.mjs --target . --mode once --profile standard
+python agentic-scorecard/scorecard.py --export-zip --zip-tier standard</code></pre><button type="button" class="copy-btn">Copy</button></div>
         </div>
       </div>
     </section>
@@ -844,7 +846,7 @@ PYTHONPATH=agentic-scorecard/src/python \
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; MIT License</p>
+        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v0.1.0-alpha.1 (Early Preview / Alpha) &middot; MIT License</p>
         <a href="#top" class="kicker">Back to top &uarr;</a>
       </div>
     </div>

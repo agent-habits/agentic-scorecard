@@ -11,6 +11,7 @@ from __future__ import annotations
 import fnmatch
 import json
 import os
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
@@ -80,40 +81,37 @@ def ensure_repo_scoring_workspace(
 ) -> Dict[str, str]:
     """Ensures `<target_repo>/.repo-scoring/` holds DB, reports & temp files with Git ignore protection."""
     root = Path(target_dir).resolve()
-    ws = root / ".repo-scoring"
-    reports_dir = ws / "reports"
-    tmp_dir = ws / "tmp"
-    reports_dir.mkdir(parents=True, exist_ok=True)
-    tmp_dir.mkdir(parents=True, exist_ok=True)
-    ws_gi = ws / ".gitignore"
-    if not ws_gi.exists():
-        ws_gi.write_text("*\n!config.json\n!.gitignore\n", encoding="utf-8")
-
+    ws, reports_dir, tmp_dir = root / ".repo-scoring", root / ".repo-scoring" / "reports", root / ".repo-scoring" / "tmp"
+    try:
+        reports_dir.mkdir(parents=True, exist_ok=True)
+        tmp_dir.mkdir(parents=True, exist_ok=True)
+        probe = tmp_dir / ".write_probe"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink(missing_ok=True)
+        if not (ws / ".gitignore").exists():
+            (ws / ".gitignore").write_text("*\n!config.json\n!.gitignore\n", encoding="utf-8")
+    except OSError:
+        base = Path(os.environ["REPO_SCORE_DB_PATH"]).parent if os.environ.get("REPO_SCORE_DB_PATH") else Path(tempfile.gettempdir()) / "agentic-scorecard"
+        ws = base / "workspaces" / (root.name or "target")
+        reports_dir, tmp_dir = ws / "reports", ws / "tmp"
+        reports_dir.mkdir(parents=True, exist_ok=True)
+        tmp_dir.mkdir(parents=True, exist_ok=True)
+        return {"workspaceDir": str(ws).replace("\\", "/"), "dbPath": str(ws / "scores.db").replace("\\", "/"), "reportsDir": str(reports_dir).replace("\\", "/"), "tmpDir": str(tmp_dir).replace("\\", "/"), "gitignoreStatus": "readonly_target_fallback"}
     status = "root_gitignore"
     if not check_gitignore_covers_workspace(root):
         if update_gitignore:
             root_gi = root / ".gitignore"
             existing = root_gi.read_text(encoding="utf-8", errors="ignore") if root_gi.is_file() else ""
-            sep = "" if not existing or existing.endswith("\n") else "\n"
-            root_gi.write_text(f"{existing}{sep}.repo-scoring/\n", encoding="utf-8")
-            status = "root_gitignore"
+            root_gi.write_text(f"{existing}{'' if not existing or existing.endswith(chr(10)) else chr(10)}.repo-scoring/\n", encoding="utf-8")
         elif ensure_local_git_exclude and (root / ".git" / "info").is_dir():
             excl = root / ".git" / "info" / "exclude"
             existing = excl.read_text(encoding="utf-8", errors="ignore") if excl.is_file() else ""
             if ".repo-scoring" not in existing:
-                sep = "" if not existing or existing.endswith("\n") else "\n"
-                excl.write_text(f"{existing}{sep}.repo-scoring/\n", encoding="utf-8")
+                excl.write_text(f"{existing}{'' if not existing or existing.endswith(chr(10)) else chr(10)}.repo-scoring/\n", encoding="utf-8")
             status = "local_git_exclude"
         else:
             status = "workspace_gitignore_only"
-
-    return {
-        "workspaceDir": str(ws).replace("\\", "/"),
-        "dbPath": str(ws / "scores.db").replace("\\", "/"),
-        "reportsDir": str(reports_dir).replace("\\", "/"),
-        "tmpDir": str(tmp_dir).replace("\\", "/"),
-        "gitignoreStatus": status,
-    }
+    return {"workspaceDir": str(ws).replace("\\", "/"), "dbPath": str(ws / "scores.db").replace("\\", "/"), "reportsDir": str(reports_dir).replace("\\", "/"), "tmpDir": str(tmp_dir).replace("\\", "/"), "gitignoreStatus": status}
 
 
 def load_repo_config(target_dir: str | Path = ".") -> Dict[str, Any]:

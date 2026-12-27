@@ -145,7 +145,7 @@ class PublicDocsAndExamplesTests(unittest.TestCase):
         broken: list[str] = []
         for p in sorted(ROOT_DIR.rglob("*.md")):
             rel = str(p.relative_to(ROOT_DIR)).replace("\\", "/")
-            if rel.startswith((".git/", ".repo-scoring/", "private/", "node_modules/", "docs/site/downloads/")):
+            if rel.startswith((".git/", ".repo-scoring/", ".tmp/", "private/", "node_modules/", "docs/site/downloads/")):
                 continue
             txt = re.sub(fence + r"[\s\S]*?" + fence, "", p.read_text(encoding="utf-8", errors="ignore"))
             for m in link_re.finditer(txt):
@@ -189,6 +189,28 @@ class PublicDocsAndExamplesTests(unittest.TestCase):
         self.assertGreaterEqual(site_comp["score"], 8.0)
         oversized_site = [a for a in comp_audit["anomalies"] if a["code"] == "OVERSIZED_COMPONENT_FILE" and a["componentId"] in ("docs/site", "docs")]
         self.assertEqual(oversized_site, [])
+
+    def test_06_cross_platform_scorecard_launcher_and_ps1_wrapper(self) -> None:
+        import shutil
+        import subprocess
+        import sys
+
+        launcher = ROOT_DIR / "scorecard.py"
+        self.assertTrue(launcher.is_file(), "Missing root launcher: scorecard.py")
+        for args in (
+            ["--help"],
+            ["docker", "--target", str(ROOT_DIR), "--mode", "byo-host", "--dry-run"],
+            ["docker", "--target", str(ROOT_DIR), "--mode", "bundled-llm", "--dry-run"],
+        ):
+            p = subprocess.run([sys.executable, str(launcher), *args], capture_output=True, text=True, check=False)
+            self.assertEqual(p.returncode, 0, f"scorecard.py {args} failed: {p.stderr}")
+        if sys.platform == "win32" and shutil.which("powershell"):
+            ps1 = ROOT_DIR / "src" / "scripts" / "deploy_local_stack.ps1"
+            p = subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps1), "-Target", str(ROOT_DIR), "-Mode", "bundled-llm", "-DryRun"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p.returncode, 0, f"deploy_local_stack.ps1 failed: {p.stderr}")
 
 
 if __name__ == "__main__":
