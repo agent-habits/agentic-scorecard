@@ -1,0 +1,50 @@
+# Criterion Definition: game.design.emergent-synergy-and-deduction
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: game.design.emergent-synergy-and-deduction
+title: Emergent Mechanic Synergy & Deduction Over Fetch Chores
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.design.emergent-synergy-and-deduction.yaml
+component: extended-gameplay
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Checks whether mechanics compose into meaningful player choices rather than repetitive single-key fetch chores.
+  comprehensive: Audits combinatorial rule interactions, multi-solution puzzles, deduction depth, and anti-chore design constraints.
+persona:
+  role: "Emergent Systems & Puzzle Depth Judge"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Multiplicative Systems Design
+    - Puzzle Deduction Theory
+    - Anti-Chore Mechanics
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - Combine a compact set of crisp verbs into surprising cross-interactions instead of adding shallow one-off keys.
+  - Penalize linear fetch chores lacking meaningful state tradeoffs or deduction.
+considerations:
+  - Telemetry adapters can score rule-interaction density directly from authored level/mechanics matrices.
+evaluationMethods:
+  - Inspect rule/entity interaction matrices, solver branching tests, and optional synergy telemetry.
+slotAnchors:
+  msp: Core mechanics behave consistently and occasionally combine inside late stages.
+  benchmark: Multiple mechanics interact cleanly to create genuine tactical or deductive decisions.
+  aaa: Rich multiplicative rule matrix producing emergent solutions, aha-moment twists, and zero padded fetch chores.
+  low: Endless color-matched key-to-door errands where each mechanic works only in isolation.
+  high: Orthogonal verbs interacting predictably across puzzles, verified via interaction tests and telemetry.
+industryStandards:
+  - Multiplicative Gameplay Design (Systemic Sandbox Principles)
+  - Information-Driven Puzzle & Deduction Design
+improvementPlaybook:
+  - "Step 1: Document a verb-by-entity interaction matrix highlighting compound behaviors"
+  - "Step 2: Replace isolated fetch-and-deliver beats with layered mechanic combinations"
+  - "Step 3: Add regression tests locking each compound interaction rule"

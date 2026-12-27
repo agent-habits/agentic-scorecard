@@ -45,3 +45,4 @@ categories:
     criteriaIds:
       - game.save.deterministic-state-and-recovery
       - game.prog.onboarding-and-difficulty-curve
+      - game.prog.mastery-rewards-and-replayability

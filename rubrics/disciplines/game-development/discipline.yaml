@@ -1,0 +1,49 @@
+# Discipline Definition: game-development
+# Edit domainIds or defaults, then run: python scorecard.py --compile-rubrics
+
+id: game-development
+title: "Game Development, Simulation, Editors & Asset Pipelines"
+weight: 1.2
+scope: extended
+origin: extended
+tiers:
+  - lite
+  - standard
+  - comprehensive
+sourceDoc: rubrics/disciplines/game-development/discipline.yaml
+persona:
+  role: "Principal Game Engine & Tools Architect"
+  personality: Methodical, determinism-obsessed, allergic to frame-rate coupling, silent data corruption, and brittle content pipelines.
+  expertise:
+    - Deterministic Simulation & PRNG Replay
+    - In-Engine Authoring & Validator Tools
+    - State Replication & Multiplayer Sync
+    - Asset Compilation & Hash Manifests
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - Isolate fixed-timestep simulation logic from rendering and input side effects.
+  - Ship schema-validated authoring editors, autofix validators, and reproducible asset manifests.
+considerations:
+  - "Applicable when evaluating games, interactive engines, level editors, or virtual tabletops (`--disciplines game-development`)."
+evaluationMethods:
+  - "Deterministic replay & state-machine unit tests"
+  - "Editor validator, manifest hash & modding schema inspection"
+industryStandards:
+  - Fixed-Timestep Game Loop Architecture (Glenn Fiedler)
+  - Deterministic Lockstep & PRNG Replay Verification
+  - Content-Addressed Asset Pipeline Manifests
+improvementPlaybook:
+  - "Step 1: Decouple pure simulation FSM and seeded PRNG from rendering loops"
+  - "Step 2: Add automated editor validators and safe serialization round-trip checks"
+  - "Step 3: Compile content bundles with SHA-256 hash manifests and fallback renderers"
+actionItemTemplates:
+  - "[P1] Add deterministic PRNG replay regression tests for core simulation loops"
+  - "[P2] Add automated asset manifest & modding schema validation in CI"
+agentInstructions: Cite exact simulation loops, editor validators, sync handlers, and bundle manifests; propose deterministic testable fixes.
+domainIds:
+  - gamedev.state-and-simulation
+  - gamedev.level-and-world-editors
+  - gamedev.multiplayer-and-table-sync
+  - gamedev.asset-and-modding-pipeline

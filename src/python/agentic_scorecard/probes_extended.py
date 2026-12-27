@@ -11,6 +11,7 @@ from .repo_config import DEFAULT_DATA_DIRS, DEFAULT_IGNORE_DIRS, detect_repo_pro
 from .structural_linter import analyze_python_complexity_and_cycles
 
 _GAME_RE = re.compile(r"(?:^|/)(?:levels|games)/|\bmaze\.html$|\bplay\.tsx$|gamescreen|campaign-|gamevalidator|\bquestlet|opensource-questspec|(?<![a-z])editor\.html$")
+_GAMEDEV_RE = re.compile(r"(?<![a-z])editor\.html$|/editor/|/engine/|replay|compile-levels|/multiplayer/|/netcode/|/levels/")
 _NARR_RE = re.compile(r"world-builder|timelinepanel|entityregistry|questspec|worldtwopager|/lore/|/narrative/|(?<![a-z])lore\b")
 _ART_RE = re.compile(r"art-catalog|mapcanvas|\bshader\b|/audio/|/sound/")
 _SCI_RE = re.compile(r"/experiments?/|/ablation|/datasets?/")
@@ -42,7 +43,7 @@ def run_extended_probes(root: Path, has: Any, probes: Dict[str, Dict[str, Any]])
     has_tracemalloc = has("src", "python", "agentic_scorecard", "sre_observability.py") and ("tracemalloc" in (root / "src" / "python" / "agentic_scorecard" / "sre_observability.py").read_text(encoding="utf-8", errors="ignore"))
     has_debate = has("src", "python", "agentic_scorecard", "debate_engine.py")
 
-    ext_domain = _gap(7.8 if (has("rubrics", "registry.yaml") or has("rubrics", "registry.json")) else 7.5 if has("docs", "DISCIPLINE_AND_DOMAIN_CATALOG.md") else 6.8, "Verified hierarchical 20-discipline YAML registry under rubrics/disciplines/ and rubrics/tiers/.", "Extended industry tracks await domain-specific automated simulation fixtures.", "Add automated domain simulation fixtures under examples/.")
+    ext_domain = _gap(7.8 if (has("rubrics", "registry.yaml") or has("rubrics", "registry.json")) else 7.5 if has("docs", "DISCIPLINE_AND_DOMAIN_CATALOG.md") else 6.8, "Verified hierarchical 21-discipline YAML registry under rubrics/disciplines/ and rubrics/tiers/.", "Extended industry tracks await domain-specific automated simulation fixtures.", "Add automated domain simulation fixtures under examples/.")
 
     out = {
         "eng.solid.lsp-isp-dip.interface-decoupling": _gap(8.5 if has("src", "python", "agentic_scorecard", "engine.py") else 7.0, "Core rollup engine (src/python/agentic_scorecard/engine.py & src/node/core/rollup-engine.mjs) runs pure in-memory without HTTP or CLI subprocess coupling.", "Node companion and Python primary adapters share manual contract alignment rather than generated IDL/schema bindings.", "Add automated cross-runtime interface contract fuzzing."),
@@ -97,12 +98,13 @@ def run_extended_probes(root: Path, has: Any, probes: Dict[str, Dict[str, Any]])
 
 
 def detect_repo_archetypes(target_dir: str | Path, prof: Dict[str, Any] | None = None) -> Dict[str, Any]:
-    """Auto-detects repo archetypes across all 20 disciplines cleanly."""
+    """Auto-detects repo archetypes across all 21 disciplines cleanly."""
     root = Path(target_dir).resolve()
     info = prof or detect_repo_profile(root)
     svg_cnt, yaml_cnt, css_cnt, md_cnt, ipynb_cnt = 0, 0, 0, 0, 0
     rel_paths: List[str] = []
     game_hits: List[str] = []
+    gamedev_hits: List[str] = []
     narr_hits: List[str] = []
     art_hits: List[str] = []
     sci_hits: List[str] = []
@@ -131,6 +133,8 @@ def detect_repo_archetypes(target_dir: str | Path, prof: Dict[str, Any] | None =
                 ipynb_cnt += 1
             if _GAME_RE.search(low) and len(game_hits) < 6:
                 game_hits.append(rel)
+            if _GAMEDEV_RE.search(low) and len(gamedev_hits) < 6:
+                gamedev_hits.append(rel)
             if (_NARR_RE.search(low) or (low.startswith("games/") and low.endswith(".yaml"))) and len(narr_hits) < 6:
                 narr_hits.append(rel)
             if _ART_RE.search(low) and len(art_hits) < 6:
@@ -145,6 +149,10 @@ def detect_repo_archetypes(target_dir: str | Path, prof: Dict[str, Any] | None =
     if game_hits:
         ext.append("gameplay-mechanics")
         archetypes.append("game-interactive")
+    if gamedev_hits:
+        ext.append("game-development")
+        if "game-interactive" not in archetypes:
+            archetypes.append("game-interactive")
     if narr_hits:
         ext.append("narrative-writing")
         archetypes.append("worldbuilding-narrative")
@@ -171,7 +179,7 @@ def detect_repo_archetypes(target_dir: str | Path, prof: Dict[str, Any] | None =
         "recommendedExtendedDisciplines": ext,
         "signals": {
             "svgCount": svg_cnt, "yamlContentCount": yaml_cnt, "cssCount": css_cnt, "mdCount": md_cnt,
-            "gameSample": game_hits[:3], "narrativeSample": narr_hits[:3], "artSample": art_hits[:3],
+            "gameSample": game_hits[:3], "gamedevSample": gamedev_hits[:3], "narrativeSample": narr_hits[:3], "artSample": art_hits[:3],
             **ind["signals"],
         },
     }
@@ -199,10 +207,18 @@ def run_extended_discipline_probes(target_dir: str | Path, prof: Dict[str, Any] 
         "game.sys.balance-and-agency": _gap(g_sc, f"Inspected gameplay system modules ({gs}) across {tests_cnt} test file(s).", "Automated difficulty-curve & win-rate telemetry simulations can expand in CI.", "Add automated seed-based playtest balance checks in tests/."),
         "game.feel.tactile-juice-and-audio-feedback": _gap(round(max(6.8, g_sc - 0.2), 2), f"Checked interactive controls & feedback cues ({gs}; audio/css count={sig['cssCount']}).", "Frame-timing & audio-feedback assertions are primarily manual playtests.", "Add automated UI feedback state assertions in browser/unit tests."),
         "game.level.kishotenketsu-and-zero-bypass": _gap(round(max(6.8, g_sc - 0.1), 2), f"Evaluated level progression & validator src/scripts ({gs}; yaml specs={sig['yamlContentCount']}).", "Solvability invariants should run across every level/quest file on PRs.", "Run level/quest solvability validation across all content files in CI."),
+        "game.spatial.topology-and-flow": _gap(round(max(6.8, g_sc - 0.1), 2), f"Evaluated spatial flow/loop signals ({gs}; tests={tests_cnt}).", "Measure junction density, dead-end ratios, and loopback shortcuts in validators.", "Export spatial graph-topology metrics via `telemetryAdapters`."),
+        "game.spatial.verticality-and-sightlines": _gap(round(max(6.8, g_sc - 0.3), 2), f"Checked multi-elevation/sightline signals ({gs}).", "Verify landmark framing and elevation visibility across authored scenes.", "Document landmark sightlines and elevation layers in level metadata."),
+        "game.design.secrets-and-discovery": _gap(round(max(6.8, g_sc - 0.3), 2), f"Checked optional/secret discovery patterns ({gs}).", "Separate optional secret reachability from critical-path validation.", "Tag optional secrets with observable visual/audio clues and verify reachability."),
+        "game.design.emergent-synergy-and-deduction": _gap(round(max(6.8, g_sc - 0.2), 2), f"Inspected mechanic interaction/deduction cues ({gs}; tests={tests_cnt}).", "Expand compound verb-interaction tests to prevent shallow fetch chores.", "Maintain a verb-by-entity interaction matrix locked by unit tests."),
+        "game.balance.tension-and-hazard-rhythm": _gap(round(max(6.8, g_sc - 0.2), 2), f"Evaluated hazard cadence & tension signals ({gs}).", "Verify explicit telegraph, active, and recovery windows for hazards.", "Balance pressure spikes with readable breather beats in pacing configs."),
+        "game.prog.mastery-rewards-and-replayability": _gap(round(max(6.8, g_sc - 0.2), 2), f"Checked mastery/replay/medal signals ({gs}; yaml={sig['yamlContentCount']}).", "Persist par medals, personal bests, or codex unlocks with schema versioning.", "Add automated unit tests covering mastery threshold and unlock persistence."),
         "writ.craft.prose-and-narrative-cohesion": _gap(n_sc, f"Scanned {sig['mdCount']} markdown & {sig['yamlContentCount']} YAML spec file(s) ({ns}).", "Automated tone/terminology consistency linting across specs is manual.", "Add automated lore & terminology lint checks across narrative assets."),
+        "writ.craft.voice-charm-and-personality": _gap(round(max(6.8, n_sc - 0.2), 2), f"Inspected authorial voice & microcopy surfaces ({ns}; md={sig['mdCount']}).", "Keep tone consistent and free of generic boilerplate across screens.", "Add concise sounds-like / never-sounds-like guidance to docs/."),
         "writ.world.diegetic-lore-and-consistency": _gap(round(max(6.8, n_sc - 0.1), 2), f"Inspected worldbuilding & quest registry files ({ns}; tests={tests_cnt}).", "Cross-entity reference validation benefits from strict schema CI checks.", "Validate cross-references between entities, timelines, and quests in tests."),
         "writ.edit.typographic-and-terminology-rigor": _gap(round(max(6.8, n_sc - 0.2), 2), f"Verified structured docs & specs ({sig['mdCount']} md files, {tests_cnt} test file(s)).", "Automated spell/glossary checks are not yet enforced on markdown/YAML PRs.", "Add glossary and broken-link checks in `.github/workflows/`."),
         "art.aesth.visual-and-acoustic-harmony": _gap(a_sc, f"Detected {sig['svgCount']} SVG asset(s) & {sig['cssCount']} stylesheet(s) ({ars}).", "Visual regression snapshots across viewports await CI visual diffing.", "Add Playwright visual snapshot checks for key views."),
+        "art.aesth.signifier-clarity-and-noise-restraint": _gap(round(max(6.8, a_sc - 0.2), 2), f"Checked figure-ground & token restraint signals ({ars}; css={sig['cssCount']}).", "Keep decorative background contrast muted relative to interactive signifiers.", "Audit non-text contrast and silhouette clarity under grayscale preview."),
         "art.depth.lighting-and-shader-craft": _gap(round(max(6.8, a_sc - 0.3), 2), f"Evaluated rendering/canvas surfaces ({ars}; svgCount={sig['svgCount']}).", "Canvas/render layer FPS and contrast budgets are verified manually.", "Track canvas render frame-time budgets in performance tests."),
         "art.audio.procedural-soundscape-hygiene": _gap(round(max(6.8, a_sc - 0.4), 2), f"Checked media/audio/styling assets ({sig['svgCount']} svg, {sig['cssCount']} css; tests={tests_cnt}).", "Audio clipping/mute toggle safety relies on manual interactive checks.", "Add automated state tests for audio mute and asset loading."),
         "sci.repro.empirical-reproducibility": _gap(7.0, f"Checked reproducibility artifacts across {tests_cnt} tests and {info.get('repoName')} manifests.", "No formal Jupyter/seed experiment reproduction pipeline detected.", "Record deterministic seeds for stochastic simulations."),
@@ -212,7 +228,22 @@ def run_extended_discipline_probes(target_dir: str | Path, prof: Dict[str, Any] 
         "acad.cite.primary-source-verification": _gap(7.2, f"Verified documentation references across {sig['mdCount']} markdown file(s).", "Automated external link verification can be added to docs CI.", "Run markdown link checker in CI."),
         "acad.ped.diagrams-and-threats-to-validity": _gap(7.2, f"Evaluated visual/doc assets ({sig['svgCount']} svg, {sig['mdCount']} md file(s)).", "Architecture diagrams & limitations docs can be expanded in README/docs.", "Include explicit architecture/limitations sections in docs/."),
     }
+    gd_hits = sig.get("gamedevSample") or []
+    gd_has = "game-development" in arch["recommendedExtendedDisciplines"]
+    gd_sc = 8.4 if (gd_has and tests_cnt >= 20) else 7.8 if gd_has else 7.0
+    gd_ev = ", ".join(gd_hits) or gs
+    out.update({
+        "gamedev.sim.deterministic-fsm-and-prng-replay": _gap(gd_sc, f"Inspected simulation/replay modules ({gd_ev}; tests={tests_cnt}).", "Add seeded PRNG replay checksum tests to lock simulation determinism.", "Add golden input-log replay tests in CI."),
+        "gamedev.sim.collision-and-frame-loop-isolation": _gap(round(max(6.8, gd_sc - 0.1), 2), f"Checked engine loop/collision separation ({gd_ev}).", "Verify fixed-timestep tick() runs headless with zero DOM coupling.", "Extract pure tick(state, input, dt) simulation handlers."),
+        "gamedev.editor.in-engine-authoring-and-validators": _gap(gd_sc if any("editor" in h.lower() for h in gd_hits) else round(max(6.8, gd_sc - 0.3), 2), f"Scanned authoring/editor modules ({gd_ev}).", "Share deterministic CI validators directly inside in-engine editors.", "Wire live inline validator overlays into editor views."),
+        "gamedev.editor.autofix-and-serialization-integrity": _gap(round(max(6.8, gd_sc - 0.2), 2), f"Checked serialization/validator artifacts ({gd_ev}; yaml={sig['yamlContentCount']}).", "Verify lossless load->save->load round-trip serialization tests.", "Enforce canonical key ordering and schemaVersion on export."),
+        "gamedev.sync.state-replication-and-conflict-resolution": _gap(7.8 if any(k in " ".join(gd_hits).lower() for k in ("sync", "multiplayer", "netcode")) else 7.0, f"Inspected sync/replication surfaces ({gd_ev}).", "Add idempotent sequence-ID reconciliation tests if multiplayer is active.", "Tag replicated mutations with monotonic sequence IDs."),
+        "gamedev.sync.turn-handoff-and-reconnect-resilience": _gap(7.6 if any(k in " ".join(gd_hits).lower() for k in ("sync", "multiplayer", "netcode")) else 7.0, f"Checked session recovery/handoff hooks ({gd_ev}).", "Verify reconnect/backoff flows for active multi-client sessions.", "Persist recoverable turn snapshots after every move."),
+        "gamedev.pipe.compiled-bundles-and-hash-manifests": _gap(8.3 if (gd_has and any("level" in h.lower() or "compile" in h.lower() for h in gd_hits)) else 7.2, f"Inspected bundle compiler & manifest artifacts ({gd_ev}).", "Enforce SHA-256 checksum manifest drift validation in PR CI.", "Verify compiled bundle hashes against sources in CI."),
+        "gamedev.pipe.modding-schemas-and-graphic-fallbacks": _gap(round(max(6.8, gd_sc - 0.2), 2), f"Checked asset schemas & fallback hooks ({gd_ev}; svg={sig['svgCount']}).", "Test missing-asset fallback rendering and invalid mod rejection.", "Validate custom/mod packs against JSON Schema before loading."),
+    })
     out.update(run_industry_discipline_probes(root, info, gap_fn=_gap))
     from .probes_expansion import run_expansion_discipline_probes
-    out.update(run_expansion_discipline_probes(root, lambda *parts: (root.joinpath(*parts)).exists(), gap_fn=_gap))
+    for k, v in run_expansion_discipline_probes(root, lambda *parts: (root.joinpath(*parts)).exists(), gap_fn=_gap).items():
+        out.setdefault(k, v)
     return out

@@ -1,8 +1,12 @@
-"""Deterministic Static Probes for the Expanded 20-Discipline / 68-Domain / 149-Criterion Rubric."""
+"""Deterministic Static Probes for the Expanded 21-Discipline / 72-Domain / 169-Criterion Rubric."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any, Callable, Dict
+
+from .js_static_analyzer import scan_static_external_cdn_links
+from .repo_config import DEFAULT_IGNORE_DIRS
 
 
 def _gap(score: float, ev: str, det: str, nxt: str) -> Dict[str, Any]:
@@ -12,6 +16,40 @@ def _gap(score: float, ev: str, det: str, nxt: str) -> Dict[str, Any]:
         "detractors": [det] if score < 9.0 else [],
         "nextSteps": [{"action": nxt, "expectedDelta": round(min(0.6, 9.5 - score), 2), "targetScore": min(9.5, round(score + 0.6, 2))}] if score < 9.0 else [],
     }
+
+
+def evaluate_zero_cdn_and_multi_input(root: Path, mk: Callable[..., Dict[str, Any]], cfg: Dict[str, Any] | None = None) -> Dict[str, Dict[str, Any]]:
+    """Shared deterministic probes for zero-CDN runtime purity and multi-input safety."""
+    cdn = scan_static_external_cdn_links(root, cfg=cfg)
+    cdn_cnt = int(cdn["externalLinksCount"])
+    scanned = int(cdn["filesScanned"])
+    if cdn_cnt > 0:
+        sample = f"{cdn['findings'][0]['file']}: {cdn['findings'][0]['url']}"
+        zero_cdn = mk(6.4 if cdn_cnt >= 3 else 6.8, f"Found {cdn_cnt} external runtime CDN link(s) across {scanned} HTML/CSS file(s) (e.g., {sample}).", f"Static HTML/CSS references {cdn_cnt} external CDN runtime asset(s).", "Vendor or remove external CDN `<script>`/`<link>`/`@import` URLs for offline purity.")
+    else:
+        zero_cdn = mk(8.8 if scanned > 0 else 8.2, f"Scanned {scanned} HTML/CSS file(s): 0 external runtime CDN links detected.", "Maintain automated zero-CDN verification in PR CI." if scanned > 0 else "No HTML/CSS runtime surfaces detected; keep check active when adding web assets.", "Keep zero-CDN static check enforced in `.github/workflows/ci.yml`.")
+    kb = pt = gp = pd_raw = safe_area = 0
+    seen = 0
+    for dp, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in DEFAULT_IGNORE_DIRS and not d.endswith(".egg-info")]
+        for fn in files:
+            if not fn.lower().endswith((".js", ".mjs", ".ts", ".tsx", ".css")) or seen >= 180:
+                continue
+            seen += 1
+            txt = (Path(dp) / fn).read_text(encoding="utf-8", errors="ignore").lower()
+            kb += int("keydown" in txt or "keyup" in txt)
+            pt += int("pointerdown" in txt or "touchstart" in txt or "mousedown" in txt)
+            gp += int("gamepadconnected" in txt or "getgamepads" in txt)
+            pd_raw += int("preventdefault()" in txt)
+            safe_area += int("safe-area-inset" in txt)
+    if kb and (pt or gp):
+        sc = 8.6 if (safe_area or gp) else 8.2
+        inp = mk(sc, f"Multi-input parity detected across {seen} UI/script file(s) (keyboard={kb}, pointer/touch={pt}, gamepad={gp}, safeArea={safe_area}, preventDefault={pd_raw}).", "Verify global `keydown` listeners guard text inputs and browser-reserved shortcuts.", "Add automated keyboard + touch + safe-area viewport regression tests.")
+    elif kb or pt:
+        inp = mk(7.8 if safe_area else 7.4, f"Detected partial input handling across {seen} UI/script file(s) (keyboard={kb}, pointer/touch={pt}, gamepad={gp}, safeArea={safe_area}).", "Ensure interactive controls support both keyboard and pointer/touch parity cleanly.", "Add `env(safe-area-inset-*)` and matching keyboard/pointer handlers where interactive.")
+    else:
+        inp = mk(8.0, f"Scanned {seen} UI/script file(s); headless/CLI repo with no conflicting global hotkeys detected.", "Keep shortcut safety checks active if adding interactive browser UI.", "Enforce context-guarded `preventDefault()` if browser hotkeys are introduced.")
+    return {"eng.schemas.zero-cdn-offline-purity": zero_cdn, "ux.input.multi-input-and-hotkey-safety": inp}
 
 
 def run_expansion_discipline_probes(
@@ -78,6 +116,7 @@ def run_expansion_discipline_probes(
         "habits.h5.system-health-and-handoff-clarity": mk(8.2 if has("src", "python", "agentic_scorecard", "portal_views.py") else 6.8, "Verified single-score rollups, jargon-free UI, and portable backlog exports in src/python/agentic_scorecard/portal_views.py.", "Longitudinal team-wide cycle-time correlation requires external ticket feeds.", "Connect ticket lead-time telemetry via operational adapters."),
         "habits.h6.schema-enforced-playbooks": mk(8.6 if (has_yaml_rubrics and has_lock_yaml) else 6.8, "Verified commented YAML rubric corpus in rubrics/registry.yaml, linter in src/python/agentic_scorecard/rubric_linter.py, and rubrics/evaluation-plan.lock.yaml.", "Add pre-commit hook template invoking --lint-rubrics automatically.", "Ship optional pre-commit hook configuration for adopters."),
     }
+    core_exp.update(evaluate_zero_cdn_and_multi_input(root, mk))
 
     ext_score = 7.8 if has_yaml_rubrics else 7.0
     ext_keys = (
@@ -92,6 +131,10 @@ def run_expansion_discipline_probes(
         "mobile.perf.battery-and-cold-start-budget", "mobile.sec.permissions-and-secure-storage", "mobile.a11y.dynamic-type-and-screen-reader",
         "music.dsp.denormal-and-sample-rate-resilience", "music.mix.phase-coherence-and-mono-compatibility", "music.prod.sample-licensing-and-metadata-tags",
         "dataml.pipe.schema-evolution-and-backfills", "dataml.eval.slice-fairness-and-calibration", "dataml.serve.latency-slas-and-shadow-rollouts",
+        "gamedev.sim.deterministic-fsm-and-prng-replay", "gamedev.sim.collision-and-frame-loop-isolation", "gamedev.editor.in-engine-authoring-and-validators", "gamedev.editor.autofix-and-serialization-integrity",
+        "gamedev.sync.state-replication-and-conflict-resolution", "gamedev.sync.turn-handoff-and-reconnect-resilience", "gamedev.pipe.compiled-bundles-and-hash-manifests", "gamedev.pipe.modding-schemas-and-graphic-fallbacks",
+        "game.spatial.topology-and-flow", "game.spatial.verticality-and-sightlines", "game.design.secrets-and-discovery", "game.design.emergent-synergy-and-deduction",
+        "game.balance.tension-and-hazard-rhythm", "game.prog.mastery-rewards-and-replayability", "art.aesth.signifier-clarity-and-noise-restraint", "writ.craft.voice-charm-and-personality",
     )
     for cid in ext_keys:
         if cid == "saas.ops.runbooks-and-alert-hygiene":

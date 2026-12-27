@@ -1,4 +1,4 @@
-"""CLI runner for 20-Discipline Rubric Corpus & Tier Audit."""
+"""CLI runner for 21-Discipline Rubric Corpus & Tier Audit."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from agentic_scorecard.rubric_auditor import (  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Audit all 20 rubric disciplines and 4 tier profiles.")
+    parser = argparse.ArgumentParser(description="Audit all 21 rubric disciplines and 4 tier profiles.")
     parser.add_argument("--target", default=str(ROOT_DIR), help="Repository root containing rubrics/source/")
     parser.add_argument("--write-doc", action="store_true", help="Write docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md")
     parser.add_argument("--json", action="store_true", help="Print full JSON report")

@@ -1,0 +1,50 @@
+# Criterion Definition: game.spatial.topology-and-flow
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: game.spatial.topology-and-flow
+title: Quantitative Spatial Topology, Loops & Flow Graph Discipline
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.spatial.topology-and-flow.yaml
+component: extended-gameplay
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Checks whether levels provide meaningful branching, loops, or spatial flow metrics rather than single dead-end corridors.
+  comprehensive: Audits cyclomatic graph metrics (junction ratio, loopback shortcuts, dead-end budget, and backtrack penalty) across level packs.
+persona:
+  role: "Spatial Topology & Graph-Flow Architect"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Graph Topology & Loop Design
+    - Backtrack Mitigation
+    - Spatial Pacing Metrics
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - Measure dead-end ratios, branching factor, and loopback shortcuts per authored map or level.
+  - Replace tedious linear backtracking with rewarding unlockable return loops.
+considerations:
+  - Telemetry adapters can feed exact graph-topology metrics into this criterion automatically.
+evaluationMethods:
+  - Inspect spatial graph validators, level JSON manifests, and optional `telemetryAdapters` flow metrics.
+slotAnchors:
+  msp: Playable spaces connect cleanly without excessive empty corridors or unfair dead ends.
+  benchmark: Maps intentionally combine branching choices, shortcuts, and bounded backtracking measured in validators.
+  aaa: Automated graph-topology telemetry verifies junction density, loopbacks, pacing beats, and optimal route variety across 100% of levels.
+  low: Single-file hallways or sprawling unguided dead ends forcing repetitive empty backtracking.
+  high: Graph-validated spaces featuring purposeful loops, flanking routes, and measured flow metrics per chapter.
+industryStandards:
+  - Spatial Graph Theory & Cyclomatic Level Metrics
+  - Metroidvania / Soulsborne Loopback Shortcut Design Patterns
+improvementPlaybook:
+  - "Step 1: Compute node degree, dead-end ratio, and cycle count inside your level validator"
+  - "Step 2: Add unlockable loopback shortcuts eliminating long post-objective backtracks"
+  - "Step 3: Export topology summaries via `telemetryAdapters` for longitudinal tracking"

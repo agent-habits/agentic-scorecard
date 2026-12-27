@@ -1,0 +1,47 @@
+# Criterion Definition: gamedev.editor.in-engine-authoring-and-validators
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvementPlaybook.
+
+id: gamedev.editor.in-engine-authoring-and-validators
+title: "In-Engine Authoring Tools & Real-Time Validators"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:game-development-catalog"
+origin: extended
+sourceDoc: rubrics/disciplines/game-development/domains/gamedev.level-and-world-editors/criteria/gamedev.editor.in-engine-authoring-and-validators.yaml
+component: extended-gamedev
+tierEvaluation:
+  lite: Verifies baseline structural existence and non-crashing defaults.
+  standard: Checks deterministic tests, validation hooks, and safe runtime separation.
+  comprehensive: Audits full automated CI enforcement, checksums, fault recovery, and zero-drift guarantees.
+persona:
+  role: "Tools & Level Pipeline Lead"
+  personality: "Authors get instant structural feedback before broken content reaches players."
+  expertise:
+    - "In-Engine Authoring Tools & Real-Time Validators"
+    - Game Engineering Governance
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - "Pair in-engine authoring views with deterministic validators reusing runtime solver rules."
+considerations:
+  - "Single-source validation prevents editor-vs-runtime rule divergence."
+evaluationMethods:
+  - "Inspect editor modules, validator hooks, and shared runtime validation rules."
+slotAnchors:
+  msp: "Authors can create, preview, and validate content without hand-editing raw JSON."
+  benchmark: "Real-time inline validator catches unreachable tiles, bad refs, and schema errors."
+  aaa: "Editor shares 100% of CI validator rules with live overlays and jump-to-issue navigation."
+  low: "Content authored blindly in text files with errors discovered only at runtime."
+  high: "Embedded editor executing shared deterministic validators with inline diagnostics."
+industryStandards:
+  - "Shared Editor-Runtime Validation Contracts"
+  - "Zero-Defect Content Authoring"
+improvementPlaybook:
+  - "Step 1: Share core schema and reachability validators between editor and CI"
+  - "Step 2: Surface clickable error overlays inside the authoring canvas"

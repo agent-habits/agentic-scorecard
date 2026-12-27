@@ -1,0 +1,51 @@
+# Domain Definition: gamedev.multiplayer-and-table-sync
+# Groups related categories and criteriaIds under this discipline.
+
+id: gamedev.multiplayer-and-table-sync
+title: "Multiplayer State Replication & Turn Synchronization"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/game-development/domains/gamedev.multiplayer-and-table-sync/domain.yaml
+persona:
+  role: "Game Development Systems Lead"
+  personality: Pragmatic, determinism-first, and intolerant of silent asset or state drift.
+  expertise:
+    - "Multiplayer State Replication & Turn Synchronization"
+    - Automated Verification
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Keep runtime subsystems testable headless and validate content pipelines in CI.
+considerations:
+  - Evaluate applicability relative to game engine, editor, sync, or bundle scope.
+evaluationMethods:
+  - Static structure, manifest, and deterministic unit/simulation test inspection.
+categories:
+  - id: gamedev.sync.netcode
+    title: "Replication, Conflict Resolution & Reconnect Safety"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: "Game Architecture Assessor"
+      personality: Concise, evidence-backed, and anti-inflationary.
+      expertise:
+        - "Replication, Conflict Resolution & Reconnect Safety"
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - Verify concrete invariants across simulation, tooling, and content pipelines.
+    considerations:
+      - Avoid penalizing pure single-player titles for absent multiplayer features unless declared.
+    evaluationMethods:
+      - Automated deterministic probe and test inspection
+    criteriaIds:
+      - gamedev.sync.state-replication-and-conflict-resolution
+      - gamedev.sync.turn-handoff-and-reconnect-resilience

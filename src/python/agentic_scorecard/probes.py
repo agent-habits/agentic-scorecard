@@ -70,6 +70,8 @@ def run_all_probes(target_dir: str | Path = ".", custom_hooks: Dict[str, Any] | 
         }
         ext_base = run_generic_external_probes(root, cfg, srp_info, static_info)
         ext_base.update(run_extended_discipline_probes(root))
+        from .probes_expansion import evaluate_zero_cdn_and_multi_input
+        ext_base.update(evaluate_zero_cdn_and_multi_input(root, lambda sc, ev, det, nxt: {"score": float(sc), "evidence": [ev], "detractors": [{"severity": "minor", "issue": det, "impactPoints": round(10.0 - sc, 2)}], "nextSteps": [{"action": nxt, "expectedDelta": round(10.0 - sc, 2), "targetScore": 10.0}]}, cfg=cfg))
         ext_base.update(evaluate_telemetry_adapters(root, cfg)["probeOverrides"])
         for cid, hook in (custom_hooks or {}).items():
             ext_base[cid] = hook(root) if callable(hook) else hook

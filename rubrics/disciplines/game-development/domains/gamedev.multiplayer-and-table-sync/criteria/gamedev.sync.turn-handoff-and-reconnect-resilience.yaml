@@ -1,0 +1,46 @@
+# Criterion Definition: gamedev.sync.turn-handoff-and-reconnect-resilience
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvementPlaybook.
+
+id: gamedev.sync.turn-handoff-and-reconnect-resilience
+title: "Turn Handoff, Lobby Recovery & Reconnect Resilience"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:game-development-catalog"
+origin: extended
+sourceDoc: rubrics/disciplines/game-development/domains/gamedev.multiplayer-and-table-sync/criteria/gamedev.sync.turn-handoff-and-reconnect-resilience.yaml
+component: extended-gamedev
+tierEvaluation:
+  lite: Verifies baseline structural existence and non-crashing defaults.
+  standard: Checks deterministic tests, validation hooks, and safe runtime separation.
+  comprehensive: Audits full automated CI enforcement, checksums, fault recovery, and zero-drift guarantees.
+persona:
+  role: "Session Reliability Engineer"
+  personality: "Transient disconnects never strand a match or lose player progress."
+  expertise:
+    - "Turn Handoff, Lobby Recovery & Reconnect Resilience"
+    - Game Engineering Governance
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - "Persist recoverable session snapshots with explicit timeout, retry, and host-handoff states."
+considerations:
+  - "Clean reconnect UX keeps table and co-op sessions resilient on flaky connections."
+evaluationMethods:
+  - "Inspect disconnect handlers, reconnect backoff, and session snapshot persistence."
+slotAnchors:
+  msp: "Disconnected players can rejoin active sessions and receive current state."
+  benchmark: "Bounded retry backoff, host migration or pause state, and clear status UI."
+  aaa: "Automated fault-injection tests verify mid-turn disconnect and state recovery."
+  low: "Any network drop permanently ends the session or freezes turn controls."
+  high: "Snapshot-backed reconnect flow tested with simulated mid-session disconnects."
+industryStandards:
+  - "Graceful Reconnect & Session Recovery"
+  - "Explicit Network State Machines"
+improvementPlaybook:
+  - "Step 1: Persist authoritative turn snapshot locally/server-side after every step"
+  - "Step 2: Add disconnect/rejoin state tests verifying clean turn resumption"

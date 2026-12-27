@@ -53,3 +53,4 @@ categories:
       - eng.schemas.contract-integrity
       - eng.schemas.zero-dependency-purity
       - eng.schemas.fail-safe-error-contracts
+      - eng.schemas.zero-cdn-offline-purity

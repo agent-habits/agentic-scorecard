@@ -49,3 +49,6 @@ categories:
     criteriaIds:
       - game.level.kishotenketsu-and-zero-bypass
       - game.level.readability-and-navigation
+      - game.spatial.topology-and-flow
+      - game.spatial.verticality-and-sightlines
+      - game.design.secrets-and-discovery

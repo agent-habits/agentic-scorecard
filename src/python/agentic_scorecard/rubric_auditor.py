@@ -1,7 +1,7 @@
 """
 Multi-Discipline Rubric Corpus & Tier Experience Auditor.
 
-Audits all 20 disciplines compiled from `rubrics/source/disciplines/*.md` for
+Audits all 21 disciplines compiled from `rubrics/disciplines/` YAML corpus for
 criteria specificity, probe linkage, 10-slot anchors, industry playbooks, and
 strict tier monotonicity across `lite`, `standard`, `comprehensive`, and `full-catalog`.
 """
@@ -25,7 +25,7 @@ def _criteria_in(pack: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def audit_rubric_corpus_and_tiers(repo_root: str | Path = ".") -> Dict[str, Any]:
-    """Audits all 20 disciplines, criterion depth, and 4-tier progression."""
+    """Audits all 21 disciplines, criterion depth, and 4-tier progression."""
     root = Path(repo_root).resolve()
     compiled = compile_rubrics_from_source(root, write_presets=False)
     lite_c = _criteria_in(compiled["litePack"])
@@ -82,7 +82,7 @@ def audit_rubric_corpus_and_tiers(repo_root: str | Path = ".") -> Dict[str, Any]
 
     monotonic = len(lite_c) < len(std_c) < len(comp_c) < len(full_c)
     passed = (
-        len(full_discs) == 20
+        len(full_discs) == 21
         and monotonic
         and len(disc_gaps) == 0
         and len(crit_gaps) == 0
@@ -92,7 +92,7 @@ def audit_rubric_corpus_and_tiers(repo_root: str | Path = ".") -> Dict[str, Any]
         {"profile": "lite", "disciplines": len(compiled["litePack"]["disciplines"]), "criteria": len(lite_c), "useCase": "Rapid $0 baseline PR/prototype check (core gatekeepers only)."},
         {"profile": "standard", "disciplines": len(compiled["standardPack"]["disciplines"]), "criteria": len(std_c), "useCase": "Balanced sprint check across architecture, tests, and workflows."},
         {"profile": "comprehensive", "disciplines": len(compiled["comprehensivePack"]["disciplines"]), "criteria": len(comp_c), "useCase": "Full 9-discipline software & Agent Habits governance audit."},
-        {"profile": "full-catalog", "disciplines": len(full_discs), "criteria": len(full_c), "useCase": "All 20 core + industry disciplines (Security, SaaS, SDK, Mobile, Game, ML, Science, etc.)."},
+        {"profile": "full-catalog", "disciplines": len(full_discs), "criteria": len(full_c), "useCase": "All 21 core + industry disciplines (Security, SaaS, SDK, Mobile, Game, GameDev, ML, Science, etc.)."},
     ]
     return {
         "auditId": "bl110-rubric-corpus-and-tier-audit",
@@ -118,9 +118,9 @@ def render_rubric_corpus_audit_markdown(audit: Dict[str, Any]) -> str:
         f"| `{d['id']}` | `{d['scope']}` | {d['domainsCount']} | {d['criteriaCount']} | {d['standardsCount']} std / {d['playbookStepsCount']} steps | {'Yes' if d['hasAgentInstructions'] else 'No'} |"
         for d in audit["perDisciplineSummary"]
     )
-    return f"""# 20-Discipline Rubric Corpus & Tier Experience Audit
+    return f"""# 21-Discipline Rubric Corpus & Tier Experience Audit
 
-> **Verdict:** `{'PASS' if audit['passed'] else 'NEEDS_WORK'}` · **Disciplines:** `{audit['disciplineCount']}/20` · **Total Criteria:** `{audit['totalCriteria']}` · **Monotonic Tiers:** `{audit['monotonicTiers']}` · **Gaps:** `{len(audit['disciplineGaps'])}` discipline / `{len(audit['criterionGaps'])}` criterion
+> **Verdict:** `{'PASS' if audit['passed'] else 'NEEDS_WORK'}` · **Disciplines:** `{audit['disciplineCount']}/21` · **Total Criteria:** `{audit['totalCriteria']}` · **Monotonic Tiers:** `{audit['monotonicTiers']}` · **Gaps:** `{len(audit['disciplineGaps'])}` discipline / `{len(audit['criterionGaps'])}` criterion
 
 ---
 
@@ -140,7 +140,7 @@ python -m agentic_scorecard --target /path/to/repo --profile full-catalog
 
 ---
 
-## 2. All 20 Disciplines Coverage Matrix
+## 2. All 21 Disciplines Coverage Matrix
 
 | Discipline ID | Scope | Domains | Criteria | Standards & Playbook Depth | Agent Instructions |
 |:--- |:---: |:---: |:---: |:---: |:---: |

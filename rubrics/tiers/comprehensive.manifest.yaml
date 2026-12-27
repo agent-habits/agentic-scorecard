@@ -6,7 +6,7 @@ name: Agent Habits Comprehensive Governance Rubric
 profile: comprehensive
 schemaVersion: 1.2.0
 version: 1.0.0
-rubricFingerprint: 6686426cbfd93b621641b565f6cd7f1b3232c783ea507c4694c7fcf56490af18
+rubricFingerprint: 4306352774d6986676c53bedb4fdecbcb0c3288885485aafd03709df5c2fad51
 disciplineIds:
   - engineering-design
   - quality
@@ -18,7 +18,7 @@ disciplineIds:
   - ai-agent-development
   - agent-habits
 disciplineCount: 9
-criteriaCount: 85
+criteriaCount: 87
 criteriaPaths:
   - rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
   - rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.yaml
@@ -27,6 +27,7 @@ criteriaPaths:
   - rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.contract-integrity.yaml
   - rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-dependency-purity.yaml
   - rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.fail-safe-error-contracts.yaml
+  - rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-cdn-offline-purity.yaml
   - rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.bounded-contexts-and-language.yaml
   - rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.pure-core-vs-io-isolation.yaml
   - rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.modularity-and-layering.yaml
@@ -56,6 +57,7 @@ criteriaPaths:
   - rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.public-docs-site-and-brand-fidelity.yaml
   - rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.wcag-semantics-and-contrast.yaml
   - rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.keyboard-and-aria-semantics.yaml
+  - rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.input.multi-input-and-hotkey-safety.yaml
   - rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.progressive-disclosure-and-evidence-clarity.yaml
   - rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.empty-error-and-loading-states.yaml
   - rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cli-workflow-ergonomics.yaml

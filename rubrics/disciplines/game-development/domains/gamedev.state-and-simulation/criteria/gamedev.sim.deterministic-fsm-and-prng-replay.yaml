@@ -1,0 +1,48 @@
+# Criterion Definition: gamedev.sim.deterministic-fsm-and-prng-replay
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvementPlaybook.
+
+id: gamedev.sim.deterministic-fsm-and-prng-replay
+title: "Deterministic State Machines & Seeded PRNG Replay"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:game-development-catalog"
+origin: extended
+sourceDoc: rubrics/disciplines/game-development/domains/gamedev.state-and-simulation/criteria/gamedev.sim.deterministic-fsm-and-prng-replay.yaml
+component: extended-gamedev
+tierEvaluation:
+  lite: Verifies baseline structural existence and non-crashing defaults.
+  standard: Checks deterministic tests, validation hooks, and safe runtime separation.
+  comprehensive: Audits full automated CI enforcement, checksums, fault recovery, and zero-drift guarantees.
+persona:
+  role: "Game Simulation Engineer"
+  personality: "Every gameplay run reproduces identically from a seed and input log."
+  expertise:
+    - "Deterministic State Machines & Seeded PRNG Replay"
+    - Game Engineering Governance
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - "Seeded PRNG and finite-state transitions remain pure and serializable without wall-clock randomness."
+considerations:
+  - "Deterministic simulation replays catch regressions faster than manual playtesting."
+evaluationMethods:
+  - "Inspect PRNG seeding, replay logs, and FSM transition tests."
+slotAnchors:
+  msp: "Game state uses explicit states with no unseeded randomness crashing replays."
+  benchmark: "Seeded PRNG and input-log replay tests verify identical final state snapshots."
+  aaa: "CI replays golden input logs across platforms asserting bit-for-bit state checksums."
+  low: "Core logic calls Date.now() or Math.random() directly with ad-hoc mutable flags."
+  high: "Pure seeded FSM with automated replay checksum tests executed in CI."
+industryStandards:
+  - "Deterministic Lockstep Replay Verification"
+  - "Finite State Machine Modeling"
+improvementPlaybook:
+  - "Step 1: Route all randomness through an injectable seeded PRNG"
+  - "Step 2: Capture input logs and assert deterministic state checksums in unit tests"

@@ -26,7 +26,7 @@ export function runRubricCompilerAndExtensionsTests() {
   const { comprehensivePack, standardPack, litePack, fullCatalogPack } = compiled;
 
   assert.equal(comprehensivePack.disciplines.length, 9);
-  assert.equal(fullCatalogPack.disciplines.length, 20);
+  assert.equal(fullCatalogPack.disciplines.length, 21);
 
   for (const pack of [comprehensivePack, standardPack, litePack, fullCatalogPack]) {
     const val = validateRubricPack(pack);
