@@ -1,11 +1,30 @@
 import type { JSX } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
 import { LocationProvider, Route, Router, useLocation } from 'preact-iso';
+import { apiClient } from './api/client';
+import type { RepoListItem } from './api/types';
 import { AppShell } from './components/AppShell';
+import { FindingsPage } from './pages/FindingsPage';
 import { OverviewPage, SectionPlaceholder } from './pages/OverviewPage';
 
 function ShellRouter(): JSX.Element {
   const loc = useLocation();
   const path = loc.path || '/';
+  const [openHigh, setOpenHigh] = useState(0);
+  const [scanRunning, setScanRunning] = useState(false);
+
+  useEffect(() => {
+    apiClient.portfolio()
+      .then((pf) => {
+        const repos = (pf.repos ?? []) as unknown as RepoListItem[];
+        setOpenHigh(repos.reduce((acc, r) => acc + (r.highOrCriticalFindings || 0), 0));
+      })
+      .catch(() => undefined);
+    apiClient.scans()
+      .then((sc) => setScanRunning((sc.jobs ?? []).some((j) => j.status === 'running' || j.status === 'queued')))
+      .catch(() => undefined);
+  }, [path]);
+
   const crumb =
     path === '/' ? 'Overview'
       : path.startsWith('/findings') ? 'Findings'
@@ -18,10 +37,17 @@ function ShellRouter(): JSX.Element {
                     : 'Overview';
 
   return (
-    <AppShell currentPath={path} crumbLabel={crumb} onNavigate={(href) => loc.route(href)}>
+    <AppShell
+      currentPath={path}
+      crumbLabel={crumb}
+      openFindingsCount={openHigh}
+      scanRunning={scanRunning}
+      onNavigate={(href) => loc.route(href)}
+    >
       <Router>
         <Route path="/" component={OverviewPage} />
-        <Route path="/findings" component={() => <SectionPlaceholder title="Findings" question="What should I fix next?" note="Full faceted findings queue with bulk export and triage actions connects to /api/v1/findings." />} />
+        <Route path="/findings/:findingId" component={({ findingId }: { findingId?: string }) => <FindingsPage findingId={findingId} />} />
+        <Route path="/findings" component={() => <FindingsPage />} />
         <Route path="/repos" component={() => <SectionPlaceholder title="Repositories" question="Which repos am I tracking, and how healthy is each?" note="Tracked repositories directory connected to /api/v1/repos." />} />
         <Route path="/repos/new" component={() => <SectionPlaceholder title="Add repository" question="Which local directory should be tracked?" note="Register a repository path and preview detected project configuration." />} />
         <Route path="/repos/:repo" component={() => <SectionPlaceholder title="Repository" question="How healthy is this repository?" note="Six-tab repository scorecard, findings, components, history, and config workbench." />} />

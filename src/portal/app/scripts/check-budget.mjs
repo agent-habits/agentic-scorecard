@@ -31,6 +31,10 @@ let fontsRaw = 0;
 const cdnHits = [];
 
 for (const fp of walk(distDir)) {
+  if (/\.(?:html|css|js|json|txt)$/i.test(fp)) {
+    const raw = fs.readFileSync(fp, 'utf8');
+    if (raw.includes('\r\n')) fs.writeFileSync(fp, raw.replace(/\r\n/g, '\n'), 'utf8');
+  }
   const buf = fs.readFileSync(fp);
   const rel = path.relative(distDir, fp).replace(/\\/g, '/');
   if (fp.endsWith('.js')) {
