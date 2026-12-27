@@ -270,7 +270,9 @@ def audit_portal_component(repo_root: str | Path) -> Dict[str, Any]:
     css_txt = css_path.read_text(encoding="utf-8", errors="ignore") if css_path.is_file() else ""
     ui_py = root / "src/python/agentic_scorecard/portal_ui.py"
     ui_txt = ui_py.read_text(encoding="utf-8", errors="ignore") if ui_py.is_file() else ""
-    srv_py = root / "src/python/agentic_scorecard/portfolio_portal.py"
+    srv_py = root / "src/python/agentic_scorecard/portal_server.py"
+    if not srv_py.is_file():
+        srv_py = root / "src/python/agentic_scorecard/portfolio_portal.py"
     srv_txt = srv_py.read_text(encoding="utf-8", errors="ignore") if srv_py.is_file() else ""
     readme_p = root / "src/portal/README.md"
     readme_txt = readme_p.read_text(encoding="utf-8", errors="ignore") if readme_p.is_file() else ""

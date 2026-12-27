@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-habits.github.io/agentic-scorecard/api-schema/health.schema.json",
+  "title": "API v1 Health Response",
+  "allOf": [{ "$ref": "envelope.schema.json" }],
+  "type": "object",
+  "required": ["status", "portalVersion", "rubricFingerprint", "workspaces"],
+  "properties": {
+    "status": { "type": "string", "enum": ["ok", "degraded"] },
+    "portalVersion": { "type": "string" },
+    "portalMode": { "type": "string", "enum": ["legacy", "next"] },
+    "rubricFingerprint": { "type": "string" },
+    "buildId": { "type": "string" },
+    "workspaces": { "type": "integer", "minimum": 0 },
+    "distReady": { "type": "boolean" }
+  }
+}

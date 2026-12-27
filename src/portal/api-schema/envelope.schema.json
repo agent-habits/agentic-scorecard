@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-habits.github.io/agentic-scorecard/api-schema/envelope.schema.json",
+  "title": "API v1 Response Envelope",
+  "type": "object",
+  "required": ["apiVersion", "generatedAt", "source"],
+  "properties": {
+    "apiVersion": { "type": "string", "const": "1.0" },
+    "generatedAt": { "type": "string" },
+    "source": { "type": "string", "enum": ["saved-run", "live", "cache"] }
+  }
+}

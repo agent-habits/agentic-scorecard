@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.init_workspace:
         print(json.dumps(ensure_repo_scoring_workspace(args.target, update_gitignore=True), indent=2)); return 0
     if args.serve_portal:
-        serve_multi_repo_portal([p.strip() for p in args.serve_portal.split(",") if p.strip()], port=args.port); return 0
+        serve_multi_repo_portal([p.strip() for p in args.serve_portal.split(",") if p.strip()], port=args.port, portal_mode=args.portal); return 0
     if args.serve_report:
         serve_report_directory(args.serve_report, port=args.port); return 0
     if args.serve_api:
