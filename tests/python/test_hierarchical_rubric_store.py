@@ -17,8 +17,8 @@ class TestHierarchicalRubricStore(unittest.TestCase):
         self.assertFalse((ROOT_DIR / "rubrics" / "presets").exists(), "Monolithic rubrics/presets/ must be removed")
         self.assertFalse((ROOT_DIR / "rubrics" / "source" / "disciplines").exists(), "Large source MD slabs must be removed")
         reg = RubricStore(ROOT_DIR).registry()
-        self.assertEqual(reg["disciplineCount"], 20)
-        self.assertEqual(reg["totalCriteriaCount"], 151)
+        self.assertEqual(reg["disciplineCount"], 21)
+        self.assertEqual(reg["totalCriteriaCount"], 169)
 
         all_files = list((ROOT_DIR / "rubrics" / "disciplines").rglob("*.yaml"))
         self.assertGreaterEqual(len(all_files), 140)
@@ -55,7 +55,7 @@ class TestHierarchicalRubricStore(unittest.TestCase):
             p2 = store.load_tier_pack("comprehensive", use_disk_cache=True)
             self.assertEqual(store.stats["diskCacheHits"], 1)
             self.assertEqual(compute_canonical_rubric_fingerprint(p1), compute_canonical_rubric_fingerprint(p2))
-            self.assertEqual(len(compile_rubrics_from_source(ROOT_DIR, write_presets=False)["fullCatalogPack"]["disciplines"]), 20)
+            self.assertEqual(len(compile_rubrics_from_source(ROOT_DIR, write_presets=False)["fullCatalogPack"]["disciplines"]), 21)
 
     def test_04_yaml_extension_manifest_merging(self) -> None:
         ext = ROOT_DIR / "examples" / "custom-rubric-extension" / "extension.manifest.yaml"

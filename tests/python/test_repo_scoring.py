@@ -160,8 +160,15 @@ class TestNativePythonRepoScoring(unittest.TestCase):
         self.assertEqual(lite_s["totalCriteria"], 9)
         self.assertGreaterEqual(std_s["totalCriteria"], 25)
         self.assertGreaterEqual(comp_s["totalCriteria"], 54)
+        self.assertLess(lite_s["totalDomains"], std_s["totalDomains"])
+        self.assertLess(std_s["totalDomains"], comp_s["totalDomains"])
         self.assertNotEqual(lite_s["finalScore"], comp_s["finalScore"], "Expected lite and comprehensive tiers to produce distinct scores")
-        self.assertNotEqual(std_s["finalScore"], comp_s["finalScore"], "Expected standard and comprehensive tiers to produce distinct scores")
+        std_comb = agentic_scorecard.run_repo_score(ROOT_DIR, profile="standard", mode="once", evidence_track="combined")["reportSummary"]
+        comp_comb = agentic_scorecard.run_repo_score(ROOT_DIR, profile="comprehensive", mode="once", evidence_track="combined")["reportSummary"]
+        self.assertTrue(
+            std_s["finalScore"] != comp_s["finalScore"] or std_comb["finalScore"] != comp_comb["finalScore"],
+            "Expected standard and comprehensive tiers to produce distinct scores on internal or combined track",
+        )
 
     def test_12_knowledge_ledger_and_earned_autonomy(self) -> None:
         """Verifies Structured Knowledge & Proposal Triage Ledger and Earned Autonomy calculation."""

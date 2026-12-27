@@ -4,8 +4,8 @@
 lockId: agentic-scorecard-evaluation-plan-lock
 tier: comprehensive
 evidenceTrack: internal
-rubricFingerprint: 3fb5801852a547b3ed0827f899f035ddad567eeb64734dbebcb33a743392ec76
-includedCount: 79
+rubricFingerprint: eeb8e02514ab7b006b0b3f9b8d427f15121c6c86575ae2b6a294637ae10596ee
+includedCount: 81
 excludedCount: 6
 includedCriteria:
   - id: eng.solid.srp.file-cohesion
@@ -84,6 +84,17 @@ includedCriteria:
     tiers:
       - comprehensive
     activeTierEvaluation: "Audits full fail-safe validation & typed error contracts with strict evidence verification."
+  - id: eng.schemas.zero-cdn-offline-purity
+    disciplineId: engineering-design
+    domainId: eng.contracts-and-schemas
+    categoryId: eng.schemas.validation-and-purity
+    probeId: "probe:zero-cdn-offline-purity"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Verifies zero third-party runtime font/script/stylesheet CDN dependencies, local asset vendoring, and strict offline execution guarantees.
   - id: eng.ddd.bounded-contexts-and-language
     disciplineId: engineering-design
     domainId: eng.domain-driven-design
@@ -382,6 +393,16 @@ includedCriteria:
     tiers:
       - comprehensive
     activeTierEvaluation: "Audits full keyboard navigation & focus management with strict evidence verification."
+  - id: ux.input.multi-input-and-hotkey-safety
+    disciplineId: user-experience
+    domainId: ux.accessibility-and-inclusivity
+    categoryId: ux.a11y.wcag-and-semantics
+    probeId: "probe:multi-input-hotkey-safety"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: Audits keyboard, pointer/touch, and optional gamepad parity, browser-reserved shortcut safety, and mobile touch-overlay layout clearance.
   - id: ux.ia.progressive-disclosure-and-evidence-clarity
     disciplineId: user-experience
     domainId: ux.information-architecture
@@ -862,16 +883,16 @@ excludedByTierOrScopeIds:
   - habits.ops.runtime-decision-auditability
 sourceManifest:
   - path: rubrics/registry.yaml
-    sha256: 9d4937c4245631dc470eb8d1d7aa03c101d6a6ff3274f2b1481daaf7185c7330
-    bytes: 8987
+    sha256: f457f8638dc918871524393ae071cb10a2d4a0e4d1f75e85c2520cf94bab3b83
+    bytes: 9456
     origin: core
   - path: rubrics/calibration.yaml
     sha256: 2d8afb3be59c911b71a41a7d727a7eaf292b9ab5026571e18db0bc2f89f3c621
     bytes: 1932
     origin: core
   - path: rubrics/tiers/full-catalog.manifest.yaml
-    sha256: 734a8585d2dfef8a3b30d1c0055dd266487acb9d13fcd1d3bc639ec5afe4f5a8
-    bytes: 20994
+    sha256: f64d542e73f96a0faf481045039f0011f093ee92edf544ca1af1f664dc95e6c7
+    bytes: 23517
     origin: core
   - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
     sha256: 54888b16e3fb3743bb4ca2925e0e344e110fcac80c97aa5e6258e1bdbd1db9e3
@@ -900,6 +921,10 @@ sourceManifest:
   - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.fail-safe-error-contracts.yaml
     sha256: 13fb3984abc8713075aa5fc130e9705f423cf11f3e9b845645016cf92a22c115
     bytes: 1982
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-cdn-offline-purity.yaml
+    sha256: 2a08c4da52af7b800faed94754389c48e9ce056291b1ac962b13831eb2ba2b40
+    bytes: 2701
     origin: core
   - path: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.bounded-contexts-and-language.yaml
     sha256: 68dfbb12de39c3eb256886459ca738a8313c9d16987c61f495fc343ab8e3a2d6
@@ -1016,6 +1041,10 @@ sourceManifest:
   - path: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.keyboard-and-aria-semantics.yaml
     sha256: e34ed51392d1eddb33ea8f7072baef10d2f0e7c7a1b42bc8e6e54e25098c7d8f
     bytes: 1930
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.input.multi-input-and-hotkey-safety.yaml
+    sha256: 33e42d7ca78c9c556c513f8a32222027447629d000ffb05b1cbe9a181340ee7e
+    bytes: 2910
     origin: core
   - path: rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.progressive-disclosure-and-evidence-clarity.yaml
     sha256: 673c9eee832272c97ca3ed037e4625c509da24ce99a95d06e59bbac646ba9edf
@@ -1221,6 +1250,14 @@ sourceManifest:
     sha256: 1551232856f3707d19ad26052aefaf75eefa4ed807afb996d1d324c04c1ca734
     bytes: 2414
     origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.design.emergent-synergy-and-deduction.yaml
+    sha256: 79e3021849c7138898872141a9535e59621de1c22f37afea4b6aeeb8cb5b806f
+    bytes: 2673
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.balance.tension-and-hazard-rhythm.yaml
+    sha256: f547375583e008daf5a5434220b13011b1acffb7485394a97ab2869af6eb99c7
+    bytes: 2640
+    origin: core
   - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.kishotenketsu-and-zero-bypass.yaml
     sha256: ca033d1e08ded632933c011b7597bb12368c25e82fad604b7d872e292e9a6484
     bytes: 2522
@@ -1228,6 +1265,18 @@ sourceManifest:
   - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.readability-and-navigation.yaml
     sha256: 91cd56a6815602ce79d287ff0c0ac6df5ad033c6c04a4bb9f7185d60cc4e9b32
     bytes: 1959
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.spatial.topology-and-flow.yaml
+    sha256: 37512f500b7eca3f7fd7556d53f3a3a11e2371f290934eb0ab6a7bcabd4754c2
+    bytes: 2735
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.spatial.verticality-and-sightlines.yaml
+    sha256: 783c9435148c97b9e1859426c922bccdc9d37cbd1cdf7bba1a204b1d3cb17760
+    bytes: 2656
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.design.secrets-and-discovery.yaml
+    sha256: 1765ee1dfcf0ef0b4de3e1736648cdc1d3fa5e633dad6a3e79151a2b4893004c
+    bytes: 2663
     origin: core
   - path: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.save.deterministic-state-and-recovery.yaml
     sha256: 03f61d65d5123838b3a64a7c3c69539ce193b914d7febf8846bf89017a3b36e5
@@ -1237,6 +1286,10 @@ sourceManifest:
     sha256: 569feda8445d1a9f9044ca2978a7a39e5354ae9e338b9ecd6b2fa1fc2fd6629f
     bytes: 1939
     origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.prog.mastery-rewards-and-replayability.yaml
+    sha256: 742e3b75f16d0cf9db2e4219b4c225f36014d08b63188e995b590c2afde6e841
+    bytes: 2680
+    origin: core
   - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.craft.prose-and-narrative-cohesion.yaml
     sha256: e06beebab0f2ac980ec61cad22c8458d93706360e6b86b1df8f1f7dff3934f65
     bytes: 2535
@@ -1244,6 +1297,10 @@ sourceManifest:
   - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.world.diegetic-lore-and-consistency.yaml
     sha256: 656eef10cd35c8a46d8e8111ad640651cc94a9a3229b782efd1c2b27ce537710
     bytes: 2379
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.craft.voice-charm-and-personality.yaml
+    sha256: 3ff5be219f19560d78b5a33d70b48a8b29dabb7f65d2f483f7e840d4e75f8c4d
+    bytes: 2670
     origin: core
   - path: rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/criteria/writ.edit.typographic-and-terminology-rigor.yaml
     sha256: 6cb071379e7a766c7a12104b791935538f0ef165fd6c98c9236c74b87ed94b95
@@ -1268,6 +1325,10 @@ sourceManifest:
   - path: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.typography-and-color-contrast.yaml
     sha256: 7a22fb6244846ccec7efbf04136ab130bcb4df18c0ed39fa8da9c6cc1d9776e8
     bytes: 1954
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.signifier-clarity-and-noise-restraint.yaml
+    sha256: 26ab327d3ea7cdba6e77af9517299e9cf875888897c652682f7efdd4e85b2e9f
+    bytes: 2676
     origin: core
   - path: rubrics/disciplines/artistic-audiovisual/domains/art.depth-and-acoustic-craft/criteria/art.depth.lighting-and-shader-craft.yaml
     sha256: a5e675dc8b325aff62db1dced5096df6866aed37f0923e49f5c518f795cc7afb
@@ -1476,6 +1537,38 @@ sourceManifest:
   - path: rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.serve.latency-slas-and-shadow-rollouts.yaml
     sha256: 0860a00bffcddd0731e81c08f7e0921dd4f9d6a62ca8991e4eb5e5bbf0e6f9c5
     bytes: 1979
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.state-and-simulation/criteria/gamedev.sim.deterministic-fsm-and-prng-replay.yaml
+    sha256: d0a8fa019f9832a280e8e42e4e4482585d3a93cb2713f3196a3b563d04671be5
+    bytes: 2302
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.state-and-simulation/criteria/gamedev.sim.collision-and-frame-loop-isolation.yaml
+    sha256: e59f92f4c81c0413921d4ec9d76d10a8030a0ada37b0f5c7abe1a20f7c7acd7c
+    bytes: 2315
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.level-and-world-editors/criteria/gamedev.editor.in-engine-authoring-and-validators.yaml
+    sha256: bcaa248519bb9c21c18d36ff6ccd72c8f20346b698794a67b75ab7ce9ee7eb02
+    bytes: 2336
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.level-and-world-editors/criteria/gamedev.editor.autofix-and-serialization-integrity.yaml
+    sha256: 2a1b32372492546d9c4b9de33ed269a3e74ea742c2878769c10255535821e697
+    bytes: 2318
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.multiplayer-and-table-sync/criteria/gamedev.sync.state-replication-and-conflict-resolution.yaml
+    sha256: 8f288ec4057e035ff281d384f44c637f247b75e8734fce4d11808a95c87b52c2
+    bytes: 2338
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.multiplayer-and-table-sync/criteria/gamedev.sync.turn-handoff-and-reconnect-resilience.yaml
+    sha256: 25143316349648301d5ddefb0d7c9590f597d2db95675ee64dc703f7851e7416
+    bytes: 2314
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.asset-and-modding-pipeline/criteria/gamedev.pipe.compiled-bundles-and-hash-manifests.yaml
+    sha256: ffe649367a757156e453c847c726604c0c38bc36121711dabacc97a8602d2be3
+    bytes: 2308
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.asset-and-modding-pipeline/criteria/gamedev.pipe.modding-schemas-and-graphic-fallbacks.yaml
+    sha256: 6a55183889ff9d59aa5103a4014dce7d1c7a2ec100bda023ba31ff8ca4fc5660
+    bytes: 2344
     origin: core
 customExtensionsApplied: []
 customComponents: []

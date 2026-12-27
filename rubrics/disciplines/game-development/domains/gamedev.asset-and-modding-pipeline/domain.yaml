@@ -1,0 +1,51 @@
+# Domain Definition: gamedev.asset-and-modding-pipeline
+# Groups related categories and criteriaIds under this discipline.
+
+id: gamedev.asset-and-modding-pipeline
+title: "Asset Compilation, Hash Manifests & Modding Safety"
+weight: 1.0
+tiers:
+  - lite
+  - standard
+  - comprehensive
+origin: extended
+sourceDoc: rubrics/disciplines/game-development/domains/gamedev.asset-and-modding-pipeline/domain.yaml
+persona:
+  role: "Game Development Systems Lead"
+  personality: Pragmatic, determinism-first, and intolerant of silent asset or state drift.
+  expertise:
+    - "Asset Compilation, Hash Manifests & Modding Safety"
+    - Automated Verification
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+bestPractices:
+  - Keep runtime subsystems testable headless and validate content pipelines in CI.
+considerations:
+  - Evaluate applicability relative to game engine, editor, sync, or bundle scope.
+evaluationMethods:
+  - Static structure, manifest, and deterministic unit/simulation test inspection.
+categories:
+  - id: gamedev.pipe.bundles
+    title: "Compiled Bundles, Integrity Manifests & Fallbacks"
+    weight: 1.0
+    tiers:
+      - lite
+      - standard
+      - comprehensive
+    origin: extended
+    persona:
+      role: "Game Architecture Assessor"
+      personality: Concise, evidence-backed, and anti-inflationary.
+      expertise:
+        - "Compiled Bundles, Integrity Manifests & Fallbacks"
+    docsToFollow:
+      - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    bestPractices:
+      - Verify concrete invariants across simulation, tooling, and content pipelines.
+    considerations:
+      - Avoid penalizing pure single-player titles for absent multiplayer features unless declared.
+    evaluationMethods:
+      - Automated deterministic probe and test inspection
+    criteriaIds:
+      - gamedev.pipe.compiled-bundles-and-hash-manifests
+      - gamedev.pipe.modding-schemas-and-graphic-fallbacks

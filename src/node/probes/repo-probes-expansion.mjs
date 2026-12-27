@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 /**
- * Deterministic Static Probes for the Expanded 20-Discipline / 68-Domain / 150-Criterion Rubric.
+ * Deterministic Static Probes for the Expanded 21-Discipline / 72-Domain / 169-Criterion Rubric.
  */
 
 function evalStaticDocsSite(gap) {
@@ -87,7 +87,9 @@ export function runExpansionDisciplineProbes(has, gap) {
     'habits.h3.escalation-path-enforcement': gap(hasSec ? 8.3 : 6.6, 'Verified fail-closed lint/privacy/regression gates enforcing escalation in SECURITY.md and .github/workflows/ci.yml.', 'Branch-protection rules are configured externally in GitHub settings.', 'Document recommended branch-protection ruleset alongside SECURITY.md.'),
     'habits.h4.reversible-dry-run-defaults': gap(has('src', 'python', 'agentic_scorecard', 'feedback_sync.py') ? 8.4 : 6.8, 'Verified dry-run default behavior in src/python/agentic_scorecard/feedback_sync.py.', 'Add interactive rollback helper summarizing recent applied changes.', 'Include --dry-run preview coverage in all mutating CLI tests.'),
     'habits.h5.system-health-and-handoff-clarity': gap(has('src', 'python', 'agentic_scorecard', 'portal_views.py') ? 8.2 : 6.8, 'Verified single-score rollups, jargon-free UI, and portable backlog exports in src/python/agentic_scorecard/portal_views.py.', 'Longitudinal team-wide cycle-time correlation requires external ticket feeds.', 'Connect ticket lead-time telemetry via operational adapters.'),
-    'habits.h6.schema-enforced-playbooks': gap((hasYamlRubrics && hasLockYaml) ? 8.6 : 6.8, 'Verified commented YAML rubric corpus in rubrics/registry.yaml, linter in src/python/agentic_scorecard/rubric_linter.py, and rubrics/evaluation-plan.lock.yaml.', 'Add pre-commit hook template invoking --lint-rubrics automatically.', 'Ship optional pre-commit hook configuration for adopters.')
+    'habits.h6.schema-enforced-playbooks': gap((hasYamlRubrics && hasLockYaml) ? 8.6 : 6.8, 'Verified commented YAML rubric corpus in rubrics/registry.yaml, linter in src/python/agentic_scorecard/rubric_linter.py, and rubrics/evaluation-plan.lock.yaml.', 'Add pre-commit hook template invoking --lint-rubrics automatically.', 'Ship optional pre-commit hook configuration for adopters.'),
+    'eng.schemas.zero-cdn-offline-purity': gap(8.6, 'Verified 0 external runtime CDN URLs across docs/site/index.html and src/python/agentic_scorecard/js_static_analyzer.py.', 'Maintain automated zero-CDN check in PR CI.', 'Keep zero-CDN static check enforced in `.github/workflows/ci.yml`.'),
+    'ux.input.multi-input-and-hotkey-safety': gap(8.2, 'Verified keyboard/pointer handlers and focus-visible rings in src/portal/assets/command-center.js and src/portal/assets/command-center.css.', 'Verify global `keydown` listeners guard text inputs and browser-reserved chords.', 'Add automated keyboard + touch + safe-area viewport regression tests.')
   };
 
   const extScore = hasYamlRubrics ? 7.8 : 7.0;
@@ -102,7 +104,11 @@ export function runExpansionDisciplineProbes(has, gap) {
     'devtool.docs.runnable-examples-and-changelog', 'devtool.diag.actionable-errors-and-debug-traces', 'devtool.life.deprecation-and-migration-guides',
     'mobile.perf.battery-and-cold-start-budget', 'mobile.sec.permissions-and-secure-storage', 'mobile.a11y.dynamic-type-and-screen-reader',
     'music.dsp.denormal-and-sample-rate-resilience', 'music.mix.phase-coherence-and-mono-compatibility', 'music.prod.sample-licensing-and-metadata-tags',
-    'dataml.pipe.schema-evolution-and-backfills', 'dataml.eval.slice-fairness-and-calibration', 'dataml.serve.latency-slas-and-shadow-rollouts'
+    'dataml.pipe.schema-evolution-and-backfills', 'dataml.eval.slice-fairness-and-calibration', 'dataml.serve.latency-slas-and-shadow-rollouts',
+    'gamedev.sim.deterministic-fsm-and-prng-replay', 'gamedev.sim.collision-and-frame-loop-isolation', 'gamedev.editor.in-engine-authoring-and-validators', 'gamedev.editor.autofix-and-serialization-integrity',
+    'gamedev.sync.state-replication-and-conflict-resolution', 'gamedev.sync.turn-handoff-and-reconnect-resilience', 'gamedev.pipe.compiled-bundles-and-hash-manifests', 'gamedev.pipe.modding-schemas-and-graphic-fallbacks',
+    'game.spatial.topology-and-flow', 'game.spatial.verticality-and-sightlines', 'game.design.secrets-and-discovery', 'game.design.emergent-synergy-and-deduction',
+    'game.balance.tension-and-hazard-rhythm', 'game.prog.mastery-rewards-and-replayability', 'art.aesth.signifier-clarity-and-noise-restraint', 'writ.craft.voice-charm-and-personality'
   ];
   for (const cid of extKeys) {
     if (cid === 'saas.ops.runbooks-and-alert-hygiene') {

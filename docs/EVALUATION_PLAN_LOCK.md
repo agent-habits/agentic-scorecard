@@ -1,15 +1,15 @@
 # Evaluation Plan Lock (`docs/EVALUATION_PLAN_LOCK.md`)
 
-> **Tier:** `comprehensive` · **Track:** `internal` · **Fingerprint:** `3fb5801852a547b3ed0827f899f035ddad567eeb64734dbebcb33a743392ec76`
-> **Included Criteria:** **79** · **Excluded by Tier/Scope:** **6**
+> **Tier:** `comprehensive` · **Track:** `internal` · **Fingerprint:** `eeb8e02514ab7b006b0b3f9b8d427f15121c6c86575ae2b6a294637ae10596ee`
+> **Included Criteria:** **81** · **Excluded by Tier/Scope:** **6**
 
 ## 1. Source Markdown Corpus Hashes
 
 | Source File | Origin | SHA-256 (16-char) | Bytes |
 |:--- |:---: |:--- |:---: |
-| `rubrics/registry.yaml` | `core` | `9d4937c4245631dc` | 8987 |
+| `rubrics/registry.yaml` | `core` | `f457f8638dc91887` | 9456 |
 | `rubrics/calibration.yaml` | `core` | `2d8afb3be59c911b` | 1932 |
-| `rubrics/tiers/full-catalog.manifest.yaml` | `core` | `734a8585d2dfef8a` | 20994 |
+| `rubrics/tiers/full-catalog.manifest.yaml` | `core` | `f64d542e73f96a0f` | 23517 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml` | `core` | `54888b16e3fb3743` | 2705 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.yaml` | `core` | `01980e3228ce2446` | 2701 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.lsp-isp-dip.interface-decoupling.yaml` | `core` | `56ab0fe8795b8339` | 2698 |
@@ -17,6 +17,7 @@
 | `rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.contract-integrity.yaml` | `core` | `e3b71977cedde5a1` | 2433 |
 | `rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-dependency-purity.yaml` | `core` | `790443b4cd58895e` | 2465 |
 | `rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.fail-safe-error-contracts.yaml` | `core` | `13fb3984abc87130` | 1982 |
+| `rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-cdn-offline-purity.yaml` | `core` | `2a08c4da52af7b80` | 2701 |
 | `rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.bounded-contexts-and-language.yaml` | `core` | `68dfbb12de39c3eb` | 2674 |
 | `rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.pure-core-vs-io-isolation.yaml` | `core` | `a90fd607bcdd885f` | 2468 |
 | `rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.modularity-and-layering.yaml` | `core` | `839cac990bb9ba93` | 1915 |
@@ -46,6 +47,7 @@
 | `rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.public-docs-site-and-brand-fidelity.yaml` | `core` | `15fbf4d45ce60f52` | 3012 |
 | `rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.wcag-semantics-and-contrast.yaml` | `core` | `874614e0249a68e1` | 2723 |
 | `rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.keyboard-and-aria-semantics.yaml` | `core` | `e34ed51392d1eddb` | 1930 |
+| `rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.input.multi-input-and-hotkey-safety.yaml` | `core` | `33e42d7ca78c9c55` | 2910 |
 | `rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.progressive-disclosure-and-evidence-clarity.yaml` | `core` | `673c9eee832272c9` | 2577 |
 | `rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.empty-error-and-loading-states.yaml` | `core` | `a98b5f759cf98009` | 1945 |
 | `rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cli-workflow-ergonomics.yaml` | `core` | `1eef7278f2dc3a35` | 2683 |
@@ -97,18 +99,26 @@
 | `rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.ops.runtime-decision-auditability.yaml` | `core` | `3202e161c18f7a21` | 2855 |
 | `rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.sys.balance-and-agency.yaml` | `core` | `e7804207f8a51fe2` | 2539 |
 | `rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.feel.tactile-juice-and-audio-feedback.yaml` | `core` | `1551232856f3707d` | 2414 |
+| `rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.design.emergent-synergy-and-deduction.yaml` | `core` | `79e3021849c71388` | 2673 |
+| `rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.balance.tension-and-hazard-rhythm.yaml` | `core` | `f547375583e008da` | 2640 |
 | `rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.kishotenketsu-and-zero-bypass.yaml` | `core` | `ca033d1e08ded632` | 2522 |
 | `rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.readability-and-navigation.yaml` | `core` | `91cd56a6815602ce` | 1959 |
+| `rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.spatial.topology-and-flow.yaml` | `core` | `37512f500b7eca3f` | 2735 |
+| `rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.spatial.verticality-and-sightlines.yaml` | `core` | `783c9435148c97b9` | 2656 |
+| `rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.design.secrets-and-discovery.yaml` | `core` | `1765ee1dfcf0ef0b` | 2663 |
 | `rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.save.deterministic-state-and-recovery.yaml` | `core` | `03f61d65d5123838` | 1939 |
 | `rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.prog.onboarding-and-difficulty-curve.yaml` | `core` | `569feda8445d1a9f` | 1939 |
+| `rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.prog.mastery-rewards-and-replayability.yaml` | `core` | `742e3b75f16d0cf9` | 2680 |
 | `rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.craft.prose-and-narrative-cohesion.yaml` | `core` | `e06beebab0f2ac98` | 2535 |
 | `rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.world.diegetic-lore-and-consistency.yaml` | `core` | `656eef10cd35c8a4` | 2379 |
+| `rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.craft.voice-charm-and-personality.yaml` | `core` | `3ff5be219f19560d` | 2670 |
 | `rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/criteria/writ.edit.typographic-and-terminology-rigor.yaml` | `core` | `6cb071379e7a766c` | 2339 |
 | `rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/criteria/writ.edit.style-guide-and-glossary-consistency.yaml` | `core` | `65ff12963e48fc87` | 1995 |
 | `rubrics/disciplines/narrative-writing/domains/writ.accessibility-and-localization/criteria/writ.l10n.i18n-and-string-externalization.yaml` | `core` | `01311a00aec051c9` | 1942 |
 | `rubrics/disciplines/narrative-writing/domains/writ.accessibility-and-localization/criteria/writ.a11y.reading-level-and-inclusive-tone.yaml` | `core` | `94d639cd218d015b` | 1977 |
 | `rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.visual-and-acoustic-harmony.yaml` | `core` | `9c77d038aaf9c389` | 2476 |
 | `rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.typography-and-color-contrast.yaml` | `core` | `7a22fb6244846cce` | 1954 |
+| `rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.signifier-clarity-and-noise-restraint.yaml` | `core` | `26ab327d3ea7cdba` | 2676 |
 | `rubrics/disciplines/artistic-audiovisual/domains/art.depth-and-acoustic-craft/criteria/art.depth.lighting-and-shader-craft.yaml` | `core` | `a5e675dc8b325aff` | 2403 |
 | `rubrics/disciplines/artistic-audiovisual/domains/art.depth-and-acoustic-craft/criteria/art.audio.procedural-soundscape-hygiene.yaml` | `core` | `f2e0f2641307915c` | 2407 |
 | `rubrics/disciplines/artistic-audiovisual/domains/art.asset-pipeline-and-motion/criteria/art.pipe.asset-budget-and-optimization.yaml` | `core` | `afbf997261c81893` | 1915 |
@@ -161,6 +171,14 @@
 | `rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.slice-fairness-and-calibration.yaml` | `core` | `2a1a7a3ffd5d4cb0` | 1939 |
 | `rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.gov.model-cards-and-reproducible-seeds.yaml` | `core` | `8413b708d0ec7a42` | 2306 |
 | `rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.serve.latency-slas-and-shadow-rollouts.yaml` | `core` | `0860a00bffcddd07` | 1979 |
+| `rubrics/disciplines/game-development/domains/gamedev.state-and-simulation/criteria/gamedev.sim.deterministic-fsm-and-prng-replay.yaml` | `core` | `d0a8fa019f9832a2` | 2302 |
+| `rubrics/disciplines/game-development/domains/gamedev.state-and-simulation/criteria/gamedev.sim.collision-and-frame-loop-isolation.yaml` | `core` | `e59f92f4c81c0413` | 2315 |
+| `rubrics/disciplines/game-development/domains/gamedev.level-and-world-editors/criteria/gamedev.editor.in-engine-authoring-and-validators.yaml` | `core` | `bcaa248519bb9c21` | 2336 |
+| `rubrics/disciplines/game-development/domains/gamedev.level-and-world-editors/criteria/gamedev.editor.autofix-and-serialization-integrity.yaml` | `core` | `2a1b32372492546d` | 2318 |
+| `rubrics/disciplines/game-development/domains/gamedev.multiplayer-and-table-sync/criteria/gamedev.sync.state-replication-and-conflict-resolution.yaml` | `core` | `8f288ec4057e035f` | 2338 |
+| `rubrics/disciplines/game-development/domains/gamedev.multiplayer-and-table-sync/criteria/gamedev.sync.turn-handoff-and-reconnect-resilience.yaml` | `core` | `2514331634964830` | 2314 |
+| `rubrics/disciplines/game-development/domains/gamedev.asset-and-modding-pipeline/criteria/gamedev.pipe.compiled-bundles-and-hash-manifests.yaml` | `core` | `ffe649367a757156` | 2308 |
+| `rubrics/disciplines/game-development/domains/gamedev.asset-and-modding-pipeline/criteria/gamedev.pipe.modding-schemas-and-graphic-fallbacks.yaml` | `core` | `6a55183889ff9d59` | 2344 |
 
 ## 2. Locked Criteria & Per-Tier Evaluation Directives
 
@@ -173,6 +191,7 @@
 | `eng.schemas.contract-integrity` | `engineering-design` | YES | Verifies formal Draft 2020-12 JSON schemas cover tiers, tierEvaluation, customComponents, and pass both positive preset checks and negative rejection fixtures. |
 | `eng.schemas.zero-dependency-purity` | `engineering-design` | no | Audits both manifests and source imports to confirm 100% Python 3.9+ stdlib and Node.js >= 18 ESM purity plus lockfile/SBOM supply-chain hygiene. |
 | `eng.schemas.fail-safe-error-contracts` | `engineering-design` | no | Audits full fail-safe validation & typed error contracts with strict evidence verification. |
+| `eng.schemas.zero-cdn-offline-purity` | `engineering-design` | no | Verifies zero third-party runtime font/script/stylesheet CDN dependencies, local asset vendoring, and strict offline execution guarantees. |
 | `eng.ddd.bounded-contexts-and-language` | `engineering-design` | no | Audits terminology parity across `rubrics/source/`, `src/python/agentic_scorecard/`, `src/node/core/`, schemas, and reports, flagging any drifted field names or legacy aliases. |
 | `eng.ddd.pure-core-vs-io-isolation` | `engineering-design` | no | Verifies that pure scoring math (`engine.py`, `rollup-engine.mjs`) executes deterministically in-memory on dictionaries/objects without performing filesystem walks or HTTP calls. |
 | `eng.ddd.modularity-and-layering` | `engineering-design` | no | Audits full explicit module layering & acyclic dependencies with strict evidence verification. |
@@ -201,6 +220,7 @@
 | `ux.vis.public-docs-site-and-brand-fidelity` | `user-experience` | no | Audits all 12 static docs site UX, accessibility, SEO, brand parity, and interactive explorer checks. |
 | `ux.a11y.wcag-semantics-and-contrast` | `user-experience` | no | Audits WCAG semantics across HTML dashboard and docs/site src/portal plus automated contrast/axe-core headless verification readiness. |
 | `ux.a11y.keyboard-and-aria-semantics` | `user-experience` | no | Audits full keyboard navigation & focus management with strict evidence verification. |
+| `ux.input.multi-input-and-hotkey-safety` | `user-experience` | no | Audits keyboard, pointer/touch, and optional gamepad parity, browser-reserved shortcut safety, and mobile touch-overlay layout clearance. |
 | `ux.ia.progressive-disclosure-and-evidence-clarity` | `user-experience` | no | Evaluates L1 summary -> top detractors/nextSteps -> L2/L3/L4 collapsible drilldowns across Markdown, HTML, and live Ollama reports. |
 | `ux.ia.empty-error-and-loading-states` | `user-experience` | no | Audits full clear empty, error & loading states with strict evidence verification. |
 | `ux.dx.cli-workflow-ergonomics` | `user-experience` | no | Evaluates CLI completeness (`--compile-rubrics`, `--lock-plan`, `--audit-plan`, `--sre-report`, `--llm-live`, `--plugin-score`) plus CI `action.yml` PR-comment automation readiness. |

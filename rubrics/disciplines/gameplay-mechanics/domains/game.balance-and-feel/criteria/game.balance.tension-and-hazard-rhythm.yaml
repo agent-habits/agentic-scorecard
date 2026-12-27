@@ -1,0 +1,49 @@
+# Criterion Definition: game.balance.tension-and-hazard-rhythm
+# Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
+
+id: game.balance.tension-and-hazard-rhythm
+title: Tension, Suspense, Hazard Cadence & Stealth/Evasion Rhythm
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:domain-catalog-coverage"
+origin: extended
+sourceDoc: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.balance.tension-and-hazard-rhythm.yaml
+component: extended-gameplay
+tierEvaluation:
+  lite: Omitted in lite tier.
+  standard: Omitted in standard tier.
+  comprehensive: Evaluates tension-release pacing, hazard telegraph fairness, evasion/stealth affordances, and safe-zone breathers.
+persona:
+  role: "Pacing, Tension & Encounter Fairness Director"
+  personality: Unsparing, evidence-driven, anti-inflationary, and constructive.
+  expertise:
+    - Tension-Release Curves
+    - Hazard Telegraphing & Recovery
+    - Stealth & Evasion Mechanics
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - Alternate high-tension hazards with readable recovery breathers so stress sustains engagement without fatigue.
+  - Telegraph every lethal hazard with advance visual/audio timing cues before damage frames trigger.
+considerations:
+  - Purely cozy/zen titles can score via calm-cadence pacing and predictable interaction rhythm.
+evaluationMethods:
+  - Review hazard timing tables, safe-zone spacing, telegraph state machines, and optional pacing telemetry.
+slotAnchors:
+  msp: Hazards are distinguishable and reset cleanly without unfair instant-death loops.
+  benchmark: Encounters balance challenge spikes with readable telegraph cues and recovery beats.
+  aaa: Crafted tension-release arcs, fair coyote/recovery frames, and responsive stealth/evasion readability across all modes.
+  low: Untelegraphed instant-kill traps, relentless monotone danger, or zero breathing room between spikes.
+  high: Parameterized hazard cadences with explicit telegraph windows, fair escape windows, and breather beats.
+industryStandards:
+  - Csikszentmihalyi Flow Channel & Tension-Release Pacing
+  - Fair Hazard Telegraphing & Recovery Frame Standards
+improvementPlaybook:
+  - "Step 1: Define explicit telegraph, active, and recovery durations for every hazard"
+  - "Step 2: Alternate pressure zones with safe orientation breathers in level layouts"
+  - "Step 3: Test hazard timing fairness deterministically with fixed-timestep simulation checks"

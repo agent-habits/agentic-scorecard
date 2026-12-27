@@ -28,7 +28,7 @@ class TestMultiIndustryPlaybooksAndExtensibility(unittest.TestCase):
     def test_01_all_20_disciplines_have_playbooks_and_industry_probes_pass_audit(self) -> None:
         compiled = compile_rubrics_from_source(ROOT, write_presets=False)
         full = compiled["fullCatalogPack"]
-        self.assertEqual(len(full["disciplines"]), 20)
+        self.assertEqual(len(full["disciplines"]), 21)
         for d in full["disciplines"]:
             self.assertTrue(d.get("industryStandards"), f"{d['id']} missing industryStandards")
             self.assertTrue(d.get("improvementPlaybook"), f"{d['id']} missing improvementPlaybook")

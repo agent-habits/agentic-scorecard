@@ -1,0 +1,47 @@
+# Criterion Definition: gamedev.pipe.modding-schemas-and-graphic-fallbacks
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvementPlaybook.
+
+id: gamedev.pipe.modding-schemas-and-graphic-fallbacks
+title: "Modding Schema Safety & Graceful Graphic Fallbacks"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:game-development-catalog"
+origin: extended
+sourceDoc: rubrics/disciplines/game-development/domains/gamedev.asset-and-modding-pipeline/criteria/gamedev.pipe.modding-schemas-and-graphic-fallbacks.yaml
+component: extended-gamedev
+tierEvaluation:
+  lite: Verifies baseline structural existence and non-crashing defaults.
+  standard: Checks deterministic tests, validation hooks, and safe runtime separation.
+  comprehensive: Audits full automated CI enforcement, checksums, fault recovery, and zero-drift guarantees.
+persona:
+  role: "Extensibility & Runtime Safety Lead"
+  personality: "Missing textures, audio files, or invalid community mods never crash the runtime."
+  expertise:
+    - "Modding Schema Safety & Graceful Graphic Fallbacks"
+    - Game Engineering Governance
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - "Validate external/mod content strictly against JSON schemas and render deterministic fallbacks."
+considerations:
+  - "Safe fallbacks keep games playable on low-power devices or incomplete mod packs."
+evaluationMethods:
+  - "Inspect schema validators for external assets and missing-asset fallback paths."
+slotAnchors:
+  msp: "Missing image/sound assets log a warning and fall back to safe placeholders."
+  benchmark: "Formal JSON schema validates custom/mod packs with actionable error messages."
+  aaa: "Sandboxed mod loader with schema checks, asset budgets, and automated fallback tests."
+  low: "One missing sprite or malformed mod field crashes the render loop."
+  high: "Schema-gated mod loader plus tested placeholder rendering for missing assets."
+industryStandards:
+  - "Fail-Safe Asset Loading"
+  - "JSON Schema Draft 2020-12 Mod Validation"
+improvementPlaybook:
+  - "Step 1: Validate custom packs against a formal schema before activation"
+  - "Step 2: Add unit tests confirming missing sprites/audio trigger safe fallbacks"

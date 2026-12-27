@@ -54,3 +54,4 @@ categories:
     criteriaIds:
       - ux.a11y.wcag-semantics-and-contrast
       - ux.a11y.keyboard-and-aria-semantics
+      - ux.input.multi-input-and-hotkey-safety

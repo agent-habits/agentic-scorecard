@@ -9,14 +9,14 @@
 [![Practices Agent Habits](docs/assets/badges/practices-agent-habits.svg)](https://agent-habits.github.io)
 [![Status: Early Preview (Alpha)](https://img.shields.io/badge/Status-Early%20Preview%20%C2%B7%20Alpha%20(v0.1.0--alpha.1)-d29922)](docs/VISION_AND_ORIGIN.md)
 [![Self-Score: 7.14 / 10.00 (B-Tier)](https://img.shields.io/badge/Self--Score-7.14%2F10.00%20(B--Tier)-2dd4bf)](docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md)
-[![Offline Kit: 20 Disciplines / 151 Criteria](https://img.shields.io/badge/Rubrics-20%20Disciplines%20%2F%20151%20Criteria-0f766e)](docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md)
+[![Rubrics: 21 Disciplines / 169 Criteria](https://img.shields.io/badge/Rubrics-21%20Disciplines%20%2F%20169%20Criteria-0f766e)](docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3fb950)](LICENSE)
 
 [Quickstart](#1-quickstart-start-in-every-mode-windows-macos-linux) &bull;
 [Air-Gapped ZIP](#air-gapped-offline-markdown-zip-kit) &bull;
 [Channels](#2-optional-distribution-channels) &bull;
 [Command Center](#3-unified-command-center-posture-workbench--5-tab-report) &bull;
-[Rubric Tiers](#4-4-level--4-tier-rubric-9--48--85--151-criteria-across-20-disciplines) &bull;
+[Rubric Tiers](#4-4-level--4-tier-rubric-9--49--87--169-criteria-across-21-disciplines) &bull;
 [Self-Config](#repository-self-configuration-agentic-scorecardconfigjson) &bull;
 [Docs](docs/FRAMEWORK_ARCHITECTURE.md)
 
@@ -58,7 +58,7 @@ See [docker/README.md](docker/README.md) for GPU acceleration, Hugging Face GGUF
 
 ### Air-Gapped Offline Markdown `.zip` Kit
 
-For locked-down enterprise or on-premises networks with no access to GitHub, npm, or PyPI, generate an on-demand SHA-256 verified Markdown bundle (`20` discipline rubrics, `.agents/` skills & governance rules, config templates, and offline guide) into `.repo-scoring/exports/` with configurable tier, discipline, and section toggles:
+For locked-down enterprise or on-premises networks with no access to GitHub, npm, or PyPI, generate an on-demand SHA-256 verified Markdown bundle (`21` discipline rubrics, `.agents/` skills & governance rules, config templates, and offline guide) into `.repo-scoring/exports/` with configurable tier, discipline, and section toggles:
 
 ```text
 python scorecard.py --export-zip
@@ -85,7 +85,7 @@ Also downloadable and configurable directly from the Command Center **Integratio
 
 ## 3. Unified Command Center, Posture Workbench & 5-Tab Report
 
-All web surfaces share a unified **Obsidian Graphite & Precision Teal** interface, hexagon emblem, and live `.repo-scoring/` SQLite telemetry. The interactive workbench lets reviewers inspect all `151` criteria, inspect suggested remediation patches, triage component anomalies directly into `agentic-scorecard.config.json`, and trigger immediate rescans — while the core Python and Node CLIs remain 100% functional headless without any UI.
+All web surfaces share a unified **Obsidian Graphite & Precision Teal** interface, hexagon emblem, and live `.repo-scoring/` SQLite telemetry. The interactive workbench lets reviewers inspect all `169` criteria, inspect suggested remediation patches, triage component anomalies directly into `agentic-scorecard.config.json`, and trigger immediate rescans — while the core Python and Node CLIs remain 100% functional headless without any UI.
 
 | Command Center Overview | Rubrics, Policy & Diff Studio |
 | :---: | :---: |
@@ -103,16 +103,16 @@ See all 11 self-scored screenshots and E2E browser checks in [docs/assets/README
 
 ---
 
-## 4. 4-Level & 4-Tier Rubric (`9 / 48 / 85 / 151` Criteria across `20` Disciplines)
+## 4. 4-Level & 4-Tier Rubric (`9 / 49 / 87 / 169` Criteria across `21` Disciplines)
 
 Every criterion belongs to a four-level YAML taxonomy (`Disciplines -> Domains -> Categories -> Criteria`), inherits chair personas and best practices downward, passes automated YAML/schema/link linting (`--lint-rubrics --check`), and locks cleanly against drift (`--audit-plan rubrics/evaluation-plan.lock.yaml`).
 
 | Tier Profile | Criteria Count | Scope & Intended Cadence |
 | --- | :---: | --- |
 | **`lite`** | `9` | Fast PR-diff structural, hygiene, test, and security gatekeepers |
-| **`standard`** | `48` | Default single-repo governance scorecard across 9 core disciplines |
-| **`comprehensive`** | `85` | Full engineering, UX, product, FinOps, AI agent & 7-Habit audit |
-| **`full-catalog`** | `151` (`20` disciplines / `68` domains) | Includes 11 extended domain packs (every discipline >= 2 domains & >= 2 criteria/domain) |
+| **`standard`** | `49` | Default single-repo governance scorecard across 9 core disciplines |
+| **`comprehensive`** | `87` | Full engineering, UX, product, FinOps, AI agent & 7-Habit audit |
+| **`full-catalog`** | `169` (`21` disciplines / `72` domains) | Includes 12 extended domain packs (every discipline >= 2 domains & >= 2 criteria/domain) |
 
 ### Repository Self-Configuration (`agentic-scorecard.config.json`)
 

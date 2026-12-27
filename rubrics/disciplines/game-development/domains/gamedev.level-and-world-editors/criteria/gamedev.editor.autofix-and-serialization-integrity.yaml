@@ -1,0 +1,46 @@
+# Criterion Definition: gamedev.editor.autofix-and-serialization-integrity
+# Defines tier eligibility, evidenceSource, slotAnchors, and improvementPlaybook.
+
+id: gamedev.editor.autofix-and-serialization-integrity
+title: "Editor Autofix & Lossless Serialization Round-Trips"
+weight: 1.0
+tiers:
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.0
+evidenceSource: internal-repo
+probeId: "probe:game-development-catalog"
+origin: extended
+sourceDoc: rubrics/disciplines/game-development/domains/gamedev.level-and-world-editors/criteria/gamedev.editor.autofix-and-serialization-integrity.yaml
+component: extended-gamedev
+tierEvaluation:
+  lite: Verifies baseline structural existence and non-crashing defaults.
+  standard: Checks deterministic tests, validation hooks, and safe runtime separation.
+  comprehensive: Audits full automated CI enforcement, checksums, fault recovery, and zero-drift guarantees.
+persona:
+  role: "Content Serialization Architect"
+  personality: "Save/load cycles never silently drop fields, corrupt undo stacks, or break schemas."
+  expertise:
+    - "Editor Autofix & Lossless Serialization Round-Trips"
+    - Game Engineering Governance
+docsToFollow:
+  - docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+  - examples/game-and-interactive-app/README.md
+bestPractices:
+  - "Provide deterministic JSON serialization, schema migration, and safe autofix previews."
+considerations:
+  - "Round-trip fidelity guarantees edited levels diff cleanly in Git."
+evaluationMethods:
+  - "Check save/export handlers, autofix utilities, and round-trip serialization tests."
+slotAnchors:
+  msp: "Exported files match runtime schema without data loss across save/reload."
+  benchmark: "Stable key ordering, undo/redo history, and unit-tested lossless round-trips."
+  aaa: "Versioned migration pipeline plus one-click previewed autofix repairing legacy content."
+  low: "Export randomly reorders keys or silently strips unknown metadata fields."
+  high: "Canonical key-ordered export with versioned migrations and round-trip CI tests."
+industryStandards:
+  - "Canonical Deterministic Serialization"
+  - "Schema-Versioned Content Migrations"
+improvementPlaybook:
+  - "Step 1: Enforce canonical JSON key ordering and schemaVersion on export"
+  - "Step 2: Add load->save->load round-trip equality tests for sample assets"
