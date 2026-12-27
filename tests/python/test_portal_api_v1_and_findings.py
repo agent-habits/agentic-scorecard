@@ -225,18 +225,29 @@ class TestPortalApiV1AndFindings(unittest.TestCase):
                 srv.shutdown()
                 srv.server_close()
 
-            # Verify fail-loud HTTP 500 in --portal next when src/portal/dist/index.html is absent
+            # Verify --portal next serves committed dist/ (SPA fallback + /assets/*) or fails loud with HTTP 500
             next_srv = agentic_scorecard.create_portal_server([repo], port=0, portal_mode="next")
             nt = threading.Thread(target=next_srv.serve_forever, daemon=True)
             nt.start()
             try:
                 dist_idx = ROOT_DIR / "src" / "portal" / "dist" / "index.html"
+                nbase = f"http://127.0.0.1:{next_srv.server_address[1]}"
                 if not dist_idx.is_file():
                     with self.assertRaises(urllib.error.HTTPError) as ctx:
-                        urllib.request.urlopen(f"http://127.0.0.1:{next_srv.server_address[1]}/", timeout=10)
+                        urllib.request.urlopen(f"{nbase}/", timeout=10)
                     self.assertEqual(ctx.exception.code, 500)
-                    body = ctx.exception.read().decode("utf-8")
-                    self.assertIn("npm run build", body)
+                    self.assertIn("npm run build", ctx.exception.read().decode("utf-8"))
+                else:
+                    for route in ("/", "/findings", "/scans"):
+                        with urllib.request.urlopen(f"{nbase}{route}", timeout=10) as r:
+                            self.assertEqual(r.status, 200)
+                            html_txt = r.read().decode("utf-8")
+                            self.assertIn('id="app"', html_txt)
+                    assets_dir = ROOT_DIR / "src" / "portal" / "dist" / "assets"
+                    js_file = next(p for p in assets_dir.iterdir() if p.suffix == ".js")
+                    with urllib.request.urlopen(f"{nbase}/assets/{js_file.name}", timeout=10) as r:
+                        self.assertEqual(r.status, 200)
+                        self.assertIn("javascript", r.headers.get("Content-Type", ""))
             finally:
                 next_srv.shutdown()
                 next_srv.server_close()

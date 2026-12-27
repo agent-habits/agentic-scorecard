@@ -1,0 +1,29 @@
+{
+  "name": "@agent-habits/agentic-scorecard-portal",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "Single-pane-of-glass governance console UI (Vite + Preact + TypeScript, zero runtime deps).",
+  "scripts": {
+    "dev": "vite",
+    "gen:types": "node scripts/gen-api-types.mjs",
+    "vendor:fonts": "node scripts/vendor-fonts.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/check-budget.mjs",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.1.1",
+    "@fontsource/ibm-plex-sans": "^5.1.1",
+    "@fontsource/source-serif-4": "^5.1.1",
+    "@preact/preset-vite": "^2.9.3",
+    "@preact/signals": "^1.3.1",
+    "jsdom": "^25.0.1",
+    "preact": "^10.25.4",
+    "preact-iso": "^2.9.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vitest": "^2.1.8"
+  }
+}

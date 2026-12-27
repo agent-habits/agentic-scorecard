@@ -169,6 +169,11 @@ def create_portal_server(repo_paths: List[str | Path], host: str = "127.0.0.1", 
                 code, ctype, data = wb_get
                 self._send_bytes(code, ctype, data, filename="agentic-scorecard-offline-kit.zip" if ctype == "application/zip" else None)
                 return
+            if mode == "next" and path.startswith("/assets/"):
+                cand = (dist_dir / path.lstrip("/")).resolve()
+                if cand.is_relative_to(dist_dir) and cand.is_file():
+                    self._send_bytes(200, _asset_ctype(cand.suffix), cand.read_bytes())
+                    return
             for prefix, base in (("/portal-assets/", portal_assets_dir), ("/assets/", docs_assets_dir), ("/site/", site_dir)):
                 if path.startswith(prefix):
                     rel = path[len(prefix):] or "index.html"
