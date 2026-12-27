@@ -89,3 +89,5 @@ def run_interactive_ui_clickthrough_audit(
         if httpd is not None:
             httpd.shutdown()
             httpd.server_close()
+        if th is not None:
+            th.join(timeout=5)

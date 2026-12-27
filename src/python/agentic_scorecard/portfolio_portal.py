@@ -24,6 +24,7 @@ from .html_report import render_interactive_html_report
 from .model_advisor import route_models_for_repo
 from .portal_ui import render_portfolio_portal_html
 from .posture_workbench import handle_workbench_get, handle_workbench_post
+from .repo_config import ensure_repo_scoring_workspace
 from .scan_manager import PortalScanManager, WorkspaceRegistry, inspect_ollama_status
 from .service_api import compute_run_diff_from_db, evaluate_pr_non_regression_gate
 from .ui_auditor import audit_static_docs_site_surface
@@ -94,7 +95,7 @@ def load_portfolio_entries(repo_paths: List[str | Path]) -> List[Dict[str, Any]]
     entries: List[Dict[str, Any]] = []
     for rp in repo_paths:
         root = Path(rp).resolve()
-        rep_dir = root / ".repo-scoring" / "reports"
+        rep_dir = Path(ensure_repo_scoring_workspace(root)["reportsDir"])
         jf = rep_dir / f"{root.name}-feedback-report.json"
         dossier: Dict[str, Any] = json.loads(jf.read_text(encoding="utf-8")) if jf.is_file() else generate_target_repo_feedback_report(root)
         if not jf.is_file():
@@ -142,6 +143,11 @@ def create_portal_server(repo_paths: List[str | Path], host: str = "127.0.0.1", 
                 svg_b = icon_p.read_bytes() if icon_p.is_file() else b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"/>'
                 self._send_bytes(200, "image/svg+xml; charset=utf-8", svg_b)
                 return
+            if path == "/api/health":
+                names = ("command-center.css", "command-center.js", "command-center-workbench.js")
+                a_sizes = {fn: (portal_assets_dir / fn).stat().st_size for fn in names if (portal_assets_dir / fn).is_file()}
+                self._send_json(200 if len(a_sizes) == len(names) else 500, {"status": "ok" if len(a_sizes) == len(names) else "degraded", "portalViews": 8, "workspaces": len(registry.paths()), "assets": a_sizes})
+                return
             if path == "/api/portfolio":
                 payload = [{"repoName": e["dossier"]["repoName"], "summary": e["dossier"]["comprehensiveReport"]["summary"], "componentAudit": {"componentCount": (e["dossier"].get("componentAudit") or {}).get("componentCount", 0), "anomalyCount": (e["dossier"].get("componentAudit") or {}).get("anomalyCount", 0)}, "versionMetadata": e["dossier"].get("versionMetadata"), "prRegressionCheck": e["dossier"].get("prRegressionCheck"), "liveOperationalEvidence": e["dossier"].get("liveOperationalEvidence")} for e in load_portfolio_entries(registry.paths())]
                 self._send_json(200, payload)
@@ -178,7 +184,7 @@ def create_portal_server(repo_paths: List[str | Path], host: str = "127.0.0.1", 
                 if r_root is None:
                     self.send_error(404, "Unknown repo")
                     return
-                self._send_json(200, compute_run_diff_from_db(r_root / ".repo-scoring" / "scores.db", r_root.name))
+                self._send_json(200, compute_run_diff_from_db(ensure_repo_scoring_workspace(r_root)["dbPath"], r_root.name))
                 return
             wb_get = handle_workbench_get(path, qs, registry)
             if wb_get is not None:
@@ -278,7 +284,7 @@ def create_portal_server(repo_paths: List[str | Path], host: str = "127.0.0.1", 
                 return
             if route == "/api/pr-gate":
                 dossier = generate_target_repo_feedback_report(r_root, profile="comprehensive", include_live_llm=False, save_to_db=False, include_ops_live=False)
-                gate = evaluate_pr_non_regression_gate(dossier, db_path=r_root / ".repo-scoring" / "scores.db", base_branch=str(req.get("baseBranch") or "main"), min_score=float(req.get("minScore") or 6.5))
+                gate = evaluate_pr_non_regression_gate(dossier, db_path=ensure_repo_scoring_workspace(r_root)["dbPath"], base_branch=str(req.get("baseBranch") or "main"), min_score=float(req.get("minScore") or 6.5))
                 self._send_json(200, gate)
                 return
             if route == "/api/sync-plan":
@@ -298,6 +304,9 @@ def create_portal_server(repo_paths: List[str | Path], host: str = "127.0.0.1", 
 
 def serve_multi_repo_portal(repo_paths: List[str | Path], port: int = 8765) -> None:
     """Serves the interactive Multi-Repo Visual Portal & live `/api/*` endpoints from `<repo>/.repo-scoring/`."""
-    with create_portal_server(repo_paths, port=port) as httpd:
-        print(f"Serving Multi-Repo Visual Portal at http://127.0.0.1:{port}/ (Ctrl+C to stop)")
-        httpd.serve_forever()
+    try:
+        with create_portal_server(repo_paths, port=port) as httpd:
+            print(f"[portal] Command Center: http://127.0.0.1:{port}/ | Health: http://127.0.0.1:{port}/api/health (Ctrl+C to stop)")
+            httpd.serve_forever()
+    except OSError as exc:
+        raise RuntimeError(f"Cannot bind portal to port {port} ({exc}). Stop any existing process on :{port} or re-run with `--port {port + 1}`.") from exc

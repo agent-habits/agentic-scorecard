@@ -26,7 +26,8 @@ def resolve_db_path(db_path: str | Path | None = None, target_dir: str | Path | 
     if db_path:
         p = Path(db_path).expanduser().resolve()
     else:
-        p = (Path(target_dir or ".").resolve() / ".repo-scoring" / "scores.db").resolve()
+        from .repo_config import ensure_repo_scoring_workspace
+        p = Path(ensure_repo_scoring_workspace(target_dir or ".")["dbPath"]).resolve()
     p.parent.mkdir(parents=True, exist_ok=True)
     return p
 

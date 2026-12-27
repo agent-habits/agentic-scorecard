@@ -89,6 +89,7 @@ ${renderPageHead({ title: 'Agentic Scorecard — Agentic Systems Habits', descri
     <section class="title-page">
       <div class="container title-grid">
         <div class="title-meta">
+          <span class="kicker" style="color:var(--seal)">Early Preview &middot; Alpha</span>
           <span class="kicker">Agent Habits Extension</span>
           <span class="kicker muted">Human-Above-the-Loop</span>
           <span class="kicker muted">Schema v${escapeHtml(schemaVer)} &middot; MIT</span>
@@ -127,10 +128,10 @@ ${renderPageHead({ title: 'Agentic Scorecard — Agentic Systems Habits', descri
           </p>
         </header>
         <div>
-          ${renderCodeBlock('1. Python Primary CLI (Zero Dependencies)', `git clone ${REPO_URL}.git\nPYTHONPATH=agentic-scorecard/src/python \\\n  python -m agentic_scorecard --target . --feedback-report\n\n# Or install editable inside any virtualenv:\npip install -e ./agentic-scorecard\nagentic-scorecard --target . --profile standard`)}
-          ${renderCodeBlock('2. Local Web Command Center & 5-Tab Report', `PYTHONPATH=agentic-scorecard/src/python \\\n  python -m agentic_scorecard \\\n  --serve-portal /path/to/your-repo --port 8765`)}
-          ${renderCodeBlock('3. Companion Node.js CLI & GitHub Actions Gate', `node agentic-scorecard/src/node/bin/agentic-scorecard.mjs \\\n  --target . --mode once --profile standard\n# Or add action.yml / .github/workflows/ci.yml for PR gates.`)}
-          ${renderCodeBlock('4. Docker Compose Stack & Air-Gapped Offline ZIP', `# Local Docker stack (bundled Ollama or BYO-LLM):\n./agentic-scorecard/src/scripts/deploy_local_stack.sh \\\n  --target /path/to/your-repo --mode bundled-llm\n\n# On-demand SHA-256 verified offline bundle:\nPYTHONPATH=agentic-scorecard/src/python \\\n  python -m agentic_scorecard --export-zip --zip-tier standard`)}
+          ${renderCodeBlock('1. Python Primary CLI (Windows, macOS, Linux)', `git clone ${REPO_URL}.git\npython agentic-scorecard/scorecard.py --target . --feedback-report`)}
+          ${renderCodeBlock('2. Local Web Command Center & 5-Tab Report', `python agentic-scorecard/scorecard.py --serve-portal . --port 8765`)}
+          ${renderCodeBlock('3. Docker Local Server (Portal + API + Optional Bundled Ollama)', `# Using host Ollama or static checks (http://127.0.0.1:8765/):\npython agentic-scorecard/scorecard.py docker --target . --mode byo-host\n\n# Or with a bundled Ollama container:\npython agentic-scorecard/scorecard.py docker --target . --mode bundled-llm`)}
+          ${renderCodeBlock('4. Companion Node.js CLI & Air-Gapped Offline ZIP', `node agentic-scorecard/src/node/bin/agentic-scorecard.mjs --target . --mode once --profile standard\npython agentic-scorecard/scorecard.py --export-zip --zip-tier standard`)}
         </div>
       </div>
     </section>

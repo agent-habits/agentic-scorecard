@@ -1,54 +1,61 @@
 # Docker Compose Self-Provisioned Runtime
 
-Run `Agentic Scorecard` locally as a self-contained three-part container stack mounting your target repository **read-only** (`:ro`):
+Run `Agentic Scorecard` locally as a self-contained container stack that mounts your target repository **read-only** (`:ro`) and serves:
 
-* **`llm-runtime`** (`profiles: ["bundled-llm"]`): Pulls Ollama or Hugging Face GGUF models (`hf.co/<org>/<repo>:Q4_K_M`) into persistent `llm_model_cache` with optional NVIDIA GPU reservation (`docker-compose.gpu.yml`).
-* **`scoring-service`**: Mounts the target repository read-only at `/workspace/target:ro` and serves the **Command Center Portal** (`http://127.0.0.1:8765/`) + **Scoring API** (`http://127.0.0.1:8780/v1/health`).
-* **`scoring-db`**: Persists longitudinal SQLite WAL runs in `scoring_db_data` (with an optional `postgres-db` Compose profile).
+- **Command Center Portal:** `http://127.0.0.1:8765/`
+- **Scoring API Health:** `http://127.0.0.1:8780/v1/health`
+- **SQLite Persistence:** `scoring_db_data` volume (with optional `postgres-db` Compose profile)
+- **Optional Bundled Ollama:** `llm-runtime` (`profiles: ["bundled-llm"]`) pulling Ollama or Hugging Face GGUF models (`hf.co/<org>/<repo>:Q4_K_M`) into persistent `llm_model_cache`
 
----
+## Copy-Paste Commands (Windows, macOS, Linux)
 
-## Mode A: Bundled Container LLM (`bundled-llm`)
+Run from the root of `agentic-scorecard`. No `PYTHONPATH=`, `.sh`, or `.ps1` wrapper required:
 
-Ideal when the host does not have Ollama installed or needs repeatable Hugging Face GGUF models pulled automatically:
+```text
+# 1. Start Portal + API (uses host Ollama if running, or static checks with zero LLM setup)
+python scorecard.py docker --target . --mode byo-host
 
-```powershell
-# Windows PowerShell (auto-detects NVIDIA GPU vs CPU container profile)
-.\src\scripts\deploy_local_stack.ps1 -Target /path/to/your-repo -Mode bundled-llm
+# 2. Start Portal + API + bundled Ollama LLM container (auto-detects NVIDIA GPU vs CPU)
+python scorecard.py docker --target . --mode bundled-llm
+
+# 3. Check container status or stop everything
+python scorecard.py docker --action status
+python scorecard.py docker --action down
+
+# 4. Preview the resolved Docker Compose command and env without starting anything
+python scorecard.py docker --target . --mode byo-host --dry-run --json
 ```
 
-```bash
-# Linux / macOS with explicit Hugging Face GGUF pull
-python src/scripts/deploy_local_stack.py --target /path/to/your-repo --mode bundled-llm \
-  --primary-model hf.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M
+Target a different repository by passing its path to `--target`:
+
+```text
+python scorecard.py docker --target /path/to/your-repo --mode byo-host
 ```
 
----
+Or invoke Docker Compose directly (no Python needed on the host):
 
-## Mode B: Bring-Your-Own Host / Remote LLM (`byo-host`)
-
-Connect the containerized Command Center to Ollama on host (`host.docker.internal:11434`, recommended on Apple Silicon Metal), **LM Studio** (`http://host.docker.internal:1234/v1/chat/completions`), vLLM, OpenAI-compatible, Anthropic, or Gemini endpoints configured in `.env`:
-
-```bash
-# Linux / macOS using host Ollama / LM Studio
-./src/scripts/deploy_local_stack.sh --target /path/to/your-repo --mode byo-host
-
-# Direct docker compose override pointing at host LM Studio
-REPO_SCORE_LLM_PROVIDER=openai-compatible \
-REPO_SCORE_LLM_BASE_URL=http://host.docker.internal:1234/v1/chat/completions \
-REPO_SCORE_PRIMARY_MODEL=qwen2.5-coder-7b-instruct \
-TARGET_REPO_PATH=/path/to/your-repo \
-docker compose -f docker/docker-compose.yml up -d scoring-service
+```text
+docker compose -f docker/docker-compose.yml up -d --build
+docker compose -f docker/docker-compose.yml down
 ```
 
-Preview the exact generated Compose command & resolved env without invoking Docker:
+## Optional Shell Wrappers
 
-```bash
-python src/scripts/deploy_local_stack.py --target /path/to/your-repo --dry-run --json
+- **Windows PowerShell:** `.\src\scripts\deploy_local_stack.ps1 -Target . -Mode bundled-llm` (stop with `-Action down`)
+- **Linux / macOS:** `./src/scripts/deploy_local_stack.sh --target . --mode bundled-llm`
+
+## Custom Models & Bring-Your-Own Endpoints
+
+Pass a Hugging Face GGUF tag in `bundled-llm` mode:
+
+```text
+python scorecard.py docker --target . --mode bundled-llm --primary-model hf.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M
 ```
+
+Connect to host Ollama (`host.docker.internal:11434`, recommended on Apple Silicon Metal), **LM Studio** (`http://host.docker.internal:1234/v1/chat/completions`), vLLM, Anthropic, or Gemini using environment variables (or `.env`):
 
 | Environment Variable | Default | Purpose |
-|:--- |:--- |:--- |
+| :--- | :--- | :--- |
 | `TARGET_REPO_PATH` | `..` | Target repository mounted read-only (`/workspace/target:ro`) |
 | `REPO_SCORE_LLM_PROVIDER` | `ollama-local` | `ollama-local`, `openai-compatible`, `anthropic`, or `gemini` |
 | `REPO_SCORE_LLM_BASE_URL` | `http://host.docker.internal:11434/api/chat` | Model chat/completions URL (`llm-runtime:11434` in `bundled-llm`) |

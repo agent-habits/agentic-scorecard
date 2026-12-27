@@ -37,8 +37,7 @@ jobs:
       - name: Run Agentic Scorecard
         run: |
           git clone --depth 1 ${REPO_URL}.git /tmp/agentic-scorecard
-          PYTHONPATH=/tmp/agentic-scorecard/src/python \\
-            python -m agentic_scorecard --target . --profile standard --check`;
+          python /tmp/agentic-scorecard/scorecard.py --target . --profile standard --check`;
   const desc = 'Step-by-step instructions and safety constraints for AI coding agents implementing Agentic Scorecard in any repository.';
 
   return `<!doctype html>
@@ -101,10 +100,10 @@ ${renderPageHead({ title: 'Agent Quickstart — Agentic Scorecard', description:
         </header>
         <div>
           ${renderCodeBlock('Step 1 — Verify Runtime & Fetch Agentic Scorecard', `python3 --version   # Python >= 3.9 (zero external packages required)\ngit clone --depth 1 ${REPO_URL}.git /tmp/agentic-scorecard`, esc)}
-          ${renderCodeBlock('Step 2 — Run a Read-Only Baseline Scan', `PYTHONPATH=/tmp/agentic-scorecard/src/python \\\n  python3 -m agentic_scorecard --target . --feedback-report`, esc)}
+          ${renderCodeBlock('Step 2 — Run a Read-Only Baseline Scan', `python /tmp/agentic-scorecard/scorecard.py --target . --feedback-report`, esc)}
           ${renderCodeBlock('Step 3 — Add agentic-scorecard.config.json & Ignore Workspace', `# Save as agentic-scorecard.config.json in the target repo root:\n${starterConfig}\n\n# Ensure .gitignore contains:\n.repo-scoring/`, esc)}
           ${renderCodeBlock('Step 4 — Add a PR Gate (.github/workflows/agentic-scorecard.yml)', ciWorkflow, esc)}
-          ${renderCodeBlock('Step 5 (Optional) — Launch Local Portal or Docker Stack', `# Interactive browser dashboard on localhost:\nPYTHONPATH=/tmp/agentic-scorecard/src/python \\\n  python3 -m agentic_scorecard --serve-portal . --port 8765\n\n# Or self-hosted Docker Compose with bundled local Ollama:\n/tmp/agentic-scorecard/src/scripts/deploy_local_stack.sh --target . --mode bundled-llm`, esc)}
+          ${renderCodeBlock('Step 5 (Optional) — Launch Local Portal or Docker Stack', `# Interactive browser dashboard on localhost (Windows, macOS, Linux):\npython /tmp/agentic-scorecard/scorecard.py --serve-portal . --port 8765\n\n# Or self-hosted Docker Compose (byo-host or bundled-llm):\npython /tmp/agentic-scorecard/scorecard.py docker --target . --mode byo-host`, esc)}
           <div class="callout">
             <div class="callout-title">Step 6 &mdash; Hand-Off Checklist for Human Review</div>
             <p>

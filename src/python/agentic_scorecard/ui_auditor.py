@@ -225,3 +225,80 @@ def audit_copywriting_clarity(
         "slopHits": slop_hits, "heroWordCount": hero_words,
         "checks": checks, "improvements": improvements,
     }
+
+
+_REQUIRED_PORTAL_ASSETS = (
+    "src/portal/assets/command-center.css",
+    "src/portal/assets/command-center.js",
+    "src/portal/assets/command-center-workbench.js",
+    "docs/assets/brand/agentic-scorecard-mark.svg",
+)
+_CSS_VAR_DEF_RE = re.compile(r"(--[a-z0-9-]+)\s*:", re.I)
+_CSS_VAR_USE_RE = re.compile(r"var\(\s*(--[a-z0-9-]+)", re.I)
+
+
+def audit_css_variables(css_text: str) -> Dict[str, Any]:
+    """Verifies every `var(--token)` usage in CSS is defined in `:root` / `[data-theme]` blocks."""
+    defined = set(_CSS_VAR_DEF_RE.findall(css_text or ""))
+    used = set(_CSS_VAR_USE_RE.findall(css_text or ""))
+    undefined = sorted(used - defined)
+    return {"passed": not undefined, "definedCount": len(defined), "usedCount": len(used), "undefinedVars": undefined}
+
+
+def audit_portal_assets(repo_root: str | Path) -> Dict[str, Any]:
+    """Checks required portal CSS/JS/SVG files exist, are non-empty, and pass CSS token integrity."""
+    root = Path(repo_root).resolve()
+    missing: List[str] = []
+    sizes: Dict[str, int] = {}
+    for rel in _REQUIRED_PORTAL_ASSETS:
+        fp = root / rel
+        sz = fp.stat().st_size if fp.is_file() else 0
+        sizes[rel] = sz
+        if sz <= 200:
+            missing.append(rel)
+    css_path = root / "src/portal/assets/command-center.css"
+    css_text = css_path.read_text(encoding="utf-8", errors="ignore") if css_path.is_file() else ""
+    css_audit = audit_css_variables(css_text)
+    return {"passed": (not missing) and css_audit["passed"], "missingAssets": missing, "assetSizes": sizes, "cssAudit": css_audit}
+
+
+def audit_portal_component(repo_root: str | Path) -> Dict[str, Any]:
+    """Scores the `src/portal` Command Center sub-project on real assets, CSS tokens, fail-loud loader & docs."""
+    root = Path(repo_root).resolve()
+    assets = audit_portal_assets(root)
+    css_path = root / "src/portal/assets/command-center.css"
+    css_txt = css_path.read_text(encoding="utf-8", errors="ignore") if css_path.is_file() else ""
+    ui_py = root / "src/python/agentic_scorecard/portal_ui.py"
+    ui_txt = ui_py.read_text(encoding="utf-8", errors="ignore") if ui_py.is_file() else ""
+    srv_py = root / "src/python/agentic_scorecard/portfolio_portal.py"
+    srv_txt = srv_py.read_text(encoding="utf-8", errors="ignore") if srv_py.is_file() else ""
+    readme_p = root / "src/portal/README.md"
+    readme_txt = readme_p.read_text(encoding="utf-8", errors="ignore") if readme_p.is_file() else ""
+    roadmap_ok = (root / "src/portal/ROADMAP.md").is_file()
+    checks = [
+        ("portal-assets-present", "All Required Portal CSS/JS/SVG Assets Present (>200B)", not assets["missingAssets"]),
+        ("portal-css-tokens-valid", "Zero Undefined CSS Custom Properties (`var(--...)`)", assets["cssAudit"]["passed"]),
+        ("portal-css-layout-rules", "Core Layout, Print & Focus-Visible CSS Rules", all(t in css_txt for t in (".shell", ".rail", ".view.active", "@media print", ":focus-visible"))),
+        ("portal-fail-loud-loader", "Fail-Loud Asset Loader (No Silent Fallback CSS/JS)", "_FALLBACK_CSS" not in ui_txt and "FileNotFoundError" in ui_txt),
+        ("portal-health-endpoint", "Portal `/api/health` Diagnostics Endpoint", "/api/health" in srv_txt),
+        ("portal-eight-views-docs", "Portal README Documents 8 Views & `/api/health`", "8" in readme_txt and "/api/health" in readme_txt and "Rubrics" in readme_txt and "Integrations" in readme_txt),
+        ("portal-roadmap-present", "Portal Roadmap Maintained (`src/portal/ROADMAP.md`)", roadmap_ok),
+        ("portal-zero-cdn-css", "Zero External CDN Requests in Portal Stylesheet", "http://" not in css_txt and "https://" not in css_txt),
+    ]
+    rows = [{"id": cid, "label": label, "passed": bool(ok)} for cid, label, ok in checks]
+    improvements = [f"Fix portal check `{label}` in `src/portal`." for _, label, ok in checks if not ok]
+    if assets["cssAudit"]["undefinedVars"]:
+        improvements.append(f"Define or replace undefined CSS variables: {', '.join(assets['cssAudit']['undefinedVars'])}.")
+    if assets["missingAssets"]:
+        improvements.append(f"Restore missing/empty portal assets: {', '.join(assets['missingAssets'])}.")
+    ok_cnt = sum(1 for r in rows if r["passed"])
+    raw_score = 2.0 + (ok_cnt / len(rows)) * 8.0
+    if assets["missingAssets"] or not assets["cssAudit"]["passed"]:
+        raw_score = min(raw_score, 5.5)
+    score = round(raw_score, 2)
+    grade = "A+" if score >= 9.5 else "A" if score >= 8.5 else "B" if score >= 7.0 else "C"
+    return {
+        "surface": "src/portal", "score": score, "grade": grade, "passedChecks": ok_cnt, "totalChecks": len(rows),
+        "undefinedCssVars": assets["cssAudit"]["undefinedVars"], "missingAssets": assets["missingAssets"],
+        "assetSizes": assets["assetSizes"], "checks": rows, "improvements": improvements,
+    }

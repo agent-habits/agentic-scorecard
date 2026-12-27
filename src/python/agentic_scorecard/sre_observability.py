@@ -100,6 +100,8 @@ def run_sre_observed_evaluation(
     target_dir: str | Path,
     rubric_pack: Dict[str, Any],
     profile: str = "comprehensive",
+    precomputed_probes: Dict[str, Any] | None = None,
+    precomputed_lint: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     """Runs an instrumented 4-level evaluation recording per-phase SRE latency & coverage metrics."""
     root = Path(target_dir).resolve()
@@ -111,13 +113,13 @@ def run_sre_observed_evaluation(
     inventory = _collect_repo_coverage_inventory(root)
     t1 = time.perf_counter()
 
-    probes = run_all_probes(root)
+    probes = precomputed_probes if precomputed_probes is not None else run_all_probes(root)
     t2 = time.perf_counter()
 
     static_rep = discover_and_evaluate_static_analyzers(root, probes)
     t3 = time.perf_counter()
 
-    lint_rep = run_python_structural_and_lint_audit(root)
+    lint_rep = precomputed_lint if precomputed_lint is not None else run_python_structural_and_lint_audit(root)
     t4 = time.perf_counter()
 
     scoped = filter_rubric_by_evidence_track(filter_rubric_by_scope_and_depth(rubric_pack, depth=profile), "internal")

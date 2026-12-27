@@ -95,6 +95,7 @@ def generate_target_repo_feedback_report(
     """Runs calibrated multi-tier, full-content chunk scan, SRE, linter, hooks, SQLite & optional live LLM."""
     root = Path(target_dir).resolve()
     ws, cfg, comp_pack = ensure_repo_scoring_workspace(root), load_repo_config(root), _load_preset("comprehensive")
+    eff_db = db_path or ws["dbPath"]
     eff_strict = str(strictness or cfg.get("scoringStrictness") or "enterprise-strict")
     eff_horizon = str(horizon or cfg.get("planningHorizon") or "next-step")
     tier_summaries, comp_report, comp_pack_used, comp_ov_summary = {}, {}, comp_pack, {}
@@ -117,9 +118,9 @@ def generate_target_repo_feedback_report(
             comp_report, comp_pack_used, comp_ov_summary = rep, cal_scoped, ov_summary
 
     pack = _load_preset(profile if profile != "full-catalog" else "comprehensive")
-    full_scan = run_multipass_full_content_scan(root, profile=profile, scan_strategy=scan_strategy, db_path=db_path)
-    sre_report = run_sre_observed_evaluation(root, pack, profile=profile if profile != "full-catalog" else "comprehensive")
+    full_scan = run_multipass_full_content_scan(root, profile=profile, scan_strategy=scan_strategy, db_path=eff_db)
     lint_report = run_python_structural_and_lint_audit(root)
+    sre_report = run_sre_observed_evaluation(root, pack, profile=profile if profile != "full-catalog" else "comprehensive", precomputed_probes=probes, precomputed_lint=lint_report)
     suggestion = suggest_repo_config_and_integrations(root)
     model_advisor = recommend_ollama_models()
     ops_live = collect_live_operational_evidence(root) if include_ops_live else {"connected": False, "authSource": "skipped"}
@@ -130,7 +131,7 @@ def generate_target_repo_feedback_report(
     llm_ovr = llm_overrides or {}
     live_report = (
         run_unified_live_model_scoring(
-            root, pack, profile=profile, max_batches=max_batches, write_report=False, db_path=db_path,
+            root, pack, profile=profile, max_batches=max_batches, write_report=False, db_path=eff_db,
             primary_model=llm_ovr.get("primaryModel"), adversarial_model=llm_ovr.get("adversarialModel"), base_url=llm_ovr.get("ollamaUrl"),
         )
         if include_live_llm
@@ -163,7 +164,7 @@ def generate_target_repo_feedback_report(
         "improvementItems": improvement_items, "configAndIntegrationSuggestions": suggestion,
     }
     if save_to_db:
-        store = SQLiteScoreStore(db_path, target_dir=root)
+        store = SQLiteScoreStore(eff_db, target_dir=root)
         run_id = store.save_full_run(root, dossier, scan_strategy=full_scan["strategy"])
         eff_score = float((live_report or {}).get("scores", {}).get("hybridCompositeScore") or comp_report["summary"]["finalScore"])
         crit_map = {cr["id"]: float(cr["score"]) for d in scorecard["disciplines"] for dom in d["domains"] for cat in dom["categories"] for cr in cat["criteria"]}

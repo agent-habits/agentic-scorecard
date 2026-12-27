@@ -283,6 +283,11 @@ export function renderStandardSiteStyles() {
     .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); flex-wrap: wrap; }
     .copyright-text { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--ink-3); margin: 0; }
 
+    /* Early Preview / Alpha notice bar */
+    .alpha-banner { background: var(--paper-2); border-bottom: 1px solid var(--rule); padding: 0.5rem 1.5rem; font-size: 0.8rem; color: var(--ink-2); }
+    .alpha-banner-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; }
+    .alpha-tag { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--seal); white-space: nowrap; }
+
     @media (max-width: 960px) {
       .desktop-nav { display: none; }
       .mobile-toggle-btn { display: inline-flex; }
@@ -311,7 +316,7 @@ export function renderStandardSiteStyles() {
       html { scroll-behavior: auto; }
     }
     @media print {
-      .site-header, .filter-strip, .copy-btn, #theme-toggle-btn, .skip-link, dialog.lightbox, .schematic-controls { display: none !important; }
+      .site-header, .alpha-banner, .filter-strip, .copy-btn, #theme-toggle-btn, .skip-link, dialog.lightbox, .schematic-controls { display: none !important; }
       body { background: #fff; color: #000; }
       .front-section { padding: 1.4rem 0; break-inside: avoid; }
     }

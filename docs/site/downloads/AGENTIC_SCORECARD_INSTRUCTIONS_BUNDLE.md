@@ -1,4 +1,4 @@
-# Agentic Scorecard — @agent-habits/agentic-scorecard (v1.0.0) — Downloadable Master Agent Instruction Set Bundle
+# Agentic Scorecard — @agent-habits/agentic-scorecard (v0.1.0-alpha.1) — Downloadable Master Agent Instruction Set Bundle
 
 > **Purpose:** Drop this single file into your repository or AI Coding Agent context window (or unpack its sections into `AGENTS.md`, `.agents/skills/agentic-scorecard/SKILL.md`, `.agents/rules/agentic-scorecard-governance.md`, and `agentic-scorecard.config.json`) to enforce 4-Level Human-Above-the-Loop Governance.  
 > **Source Repository:** https://github.com/agent-habits/agentic-scorecard
@@ -236,7 +236,7 @@ This repository is governed by **Agentic Scorecard** (`@agent-habits/agentic-sco
     {"id": "src/node/probes", "path": "src/node/probes", "maturity": "production", "tags": ["core-engine", "probes"], "scoreIndependently": true, "allowScoreDip": false},
     {"id": "src/node/reporters", "path": "src/node/reporters", "maturity": "production", "tags": ["core-engine", "reporters"], "scoreIndependently": true, "allowScoreDip": false},
     {"id": "src/node/bin", "path": "src/node/bin", "maturity": "production", "tags": ["cli"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "src/portal", "path": "src/portal", "maturity": "beta", "tags": ["ui-web", "command-center", "portal"], "scoreIndependently": true, "allowScoreDip": true},
+    {"id": "src/portal", "path": "src/portal", "maturity": "production", "tags": ["ui-web", "command-center", "portal"], "scoreIndependently": true, "allowScoreDip": false},
     {"id": "src/scripts", "path": "src/scripts", "maturity": "production", "tags": ["scripts", "automation"], "scoreIndependently": true, "allowScoreDip": false},
     {"id": "docs", "path": "docs", "maturity": "production", "tags": ["docs", "governance"], "scoreIndependently": true, "allowScoreDip": false},
     {"id": "docs/site", "path": "docs/site", "maturity": "production", "tags": ["ui-web", "docs-site"], "scoreIndependently": true, "allowScoreDip": false},
@@ -299,6 +299,14 @@ This repository is governed by **Agentic Scorecard** (`@agent-habits/agentic-sco
       "maxFileLines": 350,
       "requiredDocs": ["src/portal/README.md", "src/portal/ROADMAP.md", "docs/BRAND_IDENTITY.md"],
       "customInstructions": "Portal assets must remain zero-CDN, dual-theme, <= 350 lines, and pass all Command Center UX checks."
+    },
+    {
+      "id": "docs/site",
+      "path": "docs/site",
+      "ownerRole": "Static Docs Site & Brand Identity Lead",
+      "maxFileLines": 2000,
+      "requiredDocs": ["docs/BRAND_IDENTITY.md", "docs/AGENT_HABITS_CROSSLINKS.md"],
+      "customInstructions": "Static GitHub Pages site must mirror Agent Habits Standard visual identity, pass all 12 docs-site UX/SEO/a11y/asset checks, and remain generated from <= 350-line reporter modules."
     },
     {
       "id": "tests",

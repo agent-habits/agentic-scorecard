@@ -1,8 +1,15 @@
 """
 Command Center Interactive Multi-Repo Governance Portal Renderer.
 
-Renders the Obsidian Security Console / Parchment Engineering Ledger src/portal reading assets
-from `src/portal/assets/` and embedding sanitized JSON telemetry with zero external CDN requests.
+Purpose:
+  Renders the standalone zero-CDN 8-view Obsidian/Light Governance Portal HTML,
+  inlining CSS/JS from `src/portal/assets/` and the brand SVG from `docs/assets/brand/`.
+
+Architecture:
+  - Fails loudly with `FileNotFoundError` if any required portal asset is missing or
+    empty (never masks broken styling behind a minimal fallback stylesheet).
+  - Embeds sanitized JSON telemetry in `<script id="portal-data">` and self-audits
+    both baseline UX (`8` checks) and Command Center UX (`12` checks) before returning.
 """
 
 from __future__ import annotations
@@ -17,17 +24,28 @@ from .ui_auditor import audit_command_center_surface, audit_ui_surface_quality
 from .workbench_views import render_integrations_hub_view, render_rubric_studio_view
 
 _ROOT = Path(__file__).resolve().parents[3]
-_FALLBACK_CSS = "body{background:#090b0e;color:#e6edf3;font:14px system-ui;}"
-_FALLBACK_JS = "function toggleTheme(){}function openInspector(){}function filterCards(){}function sortCards(){}"
+
+
+def _portal_version() -> str:
+    from . import __version__
+
+    return __version__
 
 
 def _esc(val: Any) -> str:
     return html.escape(str(val if val is not None else ""), quote=True)
 
 
-def _read_portal_asset(filename: str, fallback: str) -> str:
-    p = _ROOT / "src/portal" / "assets" / filename
-    return p.read_text(encoding="utf-8") if p.is_file() else fallback
+def _read_portal_asset(filename: str) -> str:
+    p = _ROOT / "src" / "portal" / "assets" / filename
+    if not p.is_file():
+        raise FileNotFoundError(
+            f"Missing required portal asset: {p}. Run from the repository root or reinstall the package."
+        )
+    content = p.read_text(encoding="utf-8")
+    if not content.strip():
+        raise FileNotFoundError(f"Required portal asset is empty: {p}.")
+    return content
 
 
 def _read_brand_mark() -> str:
@@ -94,13 +112,14 @@ def render_portfolio_portal_html(entries: List[Dict[str, Any]], site_audit: Dict
         + render_rubric_studio_view(dossiers)
         + render_integrations_hub_view(dossiers)
     )
-    css_txt = _read_portal_asset("command-center.css", _FALLBACK_CSS)
-    wb_js = _read_portal_asset("command-center-workbench.js", "")
-    js_txt = (_read_portal_asset("command-center.js", _FALLBACK_JS) + "\n" + wb_js).replace("</script>", "<\\/script>")
+    css_txt = _read_portal_asset("command-center.css")
+    wb_js = _read_portal_asset("command-center-workbench.js")
+    js_txt = (_read_portal_asset("command-center.js") + "\n" + wb_js).replace("</script>", "<\\/script>")
     brand_svg = _read_brand_mark()
     payload_json = _build_portal_payload(dossiers)
+    p_ver = _portal_version()
 
-    page = f"""<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    page = f"""<!DOCTYPE html><html lang="en" data-theme="dark" data-portal-version="{_esc(p_ver)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agentic Scorecard Command Center — Agent Habits Governance Workspace Portal</title><link rel="icon" type="image/svg+xml" href="/favicon.ico"/><style>{css_txt}</style></head><body>
 <div class="shell">
   <aside class="rail" aria-label="Command Center sidebar navigation">
