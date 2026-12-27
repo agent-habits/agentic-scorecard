@@ -89,9 +89,12 @@ export const apiClient = {
       body: JSON.stringify({ format, ids }),
     }),
   scans: () => requestJson<ApiEnvelope & { jobs: ScanJob[] }>('/api/v1/scans'),
+  scanDetail: (id: string) => requestJson<ScanJob & ApiEnvelope>(`/api/v1/scans/${enc(id)}`),
+  cancelScan: (id: string) => requestJson<ScanJob & ApiEnvelope>(`/api/v1/scans/${enc(id)}`, { method: 'DELETE' }),
   startScan: (payload: Record<string, unknown>) =>
     requestJson<ScanJob & ApiEnvelope>('/api/v1/scans', { method: 'POST', body: JSON.stringify(payload) }),
   gates: () => requestJson<ApiEnvelope & { gates: GateRunResponse[] }>('/api/v1/gates'),
+  gateDetail: (id: string) => requestJson<GateRunResponse>(`/api/v1/gates/${enc(id)}`),
   runGate: (repo: string, baseBranch = 'main', minScore = 6.5) =>
     requestJson<GateRunResponse>('/api/v1/gates', {
       method: 'POST',
@@ -99,9 +102,14 @@ export const apiClient = {
     }),
   policyCatalog: (tier = 'full-catalog') =>
     requestJson<PolicyCatalogResponse>(`/api/v1/policy/catalog?tier=${enc(tier)}`),
+  policyCriterion: (criterionId: string) =>
+    requestJson<ApiEnvelope & { criterionId: string; disciplineId: string; result: Record<string, unknown> | null; definition: Record<string, unknown> | null }>(
+      `/api/v1/policy/criteria/${enc(criterionId)}`,
+    ),
   habits: () =>
-    requestJson<ApiEnvelope & { habits: Array<{ habitId: string; title: string; repos: Record<string, number | null> }>; repoCount: number }>('/api/v1/habits'),
+    requestJson<ApiEnvelope & { habits: Array<{ habitId: string; title: string; description?: string; url?: string; needsOperationalData?: boolean; criteriaCount?: number; repos: Record<string, number | null> }>; repoCount: number }>('/api/v1/habits'),
   providers: () => requestJson<ApiEnvelope & Record<string, unknown>>('/api/v1/settings/providers'),
+  integrations: () => requestJson<ApiEnvelope & { integrations: Array<Record<string, unknown>>; activeCount?: number; configurableCount?: number; comingSoonCount?: number }>('/api/v1/settings/integrations'),
   saveProviders: (body: Record<string, unknown>) =>
     requestJson<ApiEnvelope & Record<string, unknown>>('/api/v1/settings/providers', {
       method: 'PUT',
