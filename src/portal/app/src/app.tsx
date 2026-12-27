@@ -4,8 +4,11 @@ import { LocationProvider, Route, Router, useLocation } from 'preact-iso';
 import { apiClient } from './api/client';
 import type { RepoListItem } from './api/types';
 import { AppShell } from './components/AppShell';
+import { CriterionDetailPage } from './pages/CriterionDetailPage';
 import { FindingsPage } from './pages/FindingsPage';
 import { OverviewPage, SectionPlaceholder } from './pages/OverviewPage';
+import { RepoDetailPage } from './pages/RepoDetailPage';
+import { AddRepoPage, ReposPage } from './pages/ReposPage';
 
 function ShellRouter(): JSX.Element {
   const loc = useLocation();
@@ -37,20 +40,20 @@ function ShellRouter(): JSX.Element {
                     : 'Overview';
 
   return (
-    <AppShell
-      currentPath={path}
-      crumbLabel={crumb}
-      openFindingsCount={openHigh}
-      scanRunning={scanRunning}
-      onNavigate={(href) => loc.route(href)}
-    >
+    <AppShell currentPath={path} crumbLabel={crumb} openFindingsCount={openHigh} scanRunning={scanRunning} onNavigate={(href) => loc.route(href)}>
       <Router>
         <Route path="/" component={OverviewPage} />
         <Route path="/findings/:findingId" component={({ findingId }: { findingId?: string }) => <FindingsPage findingId={findingId} />} />
         <Route path="/findings" component={() => <FindingsPage />} />
-        <Route path="/repos" component={() => <SectionPlaceholder title="Repositories" question="Which repos am I tracking, and how healthy is each?" note="Tracked repositories directory connected to /api/v1/repos." />} />
-        <Route path="/repos/new" component={() => <SectionPlaceholder title="Add repository" question="Which local directory should be tracked?" note="Register a repository path and preview detected project configuration." />} />
-        <Route path="/repos/:repo" component={() => <SectionPlaceholder title="Repository" question="How healthy is this repository?" note="Six-tab repository scorecard, findings, components, history, and config workbench." />} />
+        <Route path="/repos/new" component={AddRepoPage} />
+        <Route path="/repos/:repo/scorecard/:criterionId" component={({ repo, criterionId }: { repo?: string; criterionId?: string }) => <CriterionDetailPage repo={decodeURIComponent(repo ?? '')} criterionId={decodeURIComponent(criterionId ?? '')} />} />
+        <Route path="/repos/:repo/scorecard" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="scorecard" />} />
+        <Route path="/repos/:repo/findings" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="findings" />} />
+        <Route path="/repos/:repo/components" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="components" />} />
+        <Route path="/repos/:repo/history" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="history" />} />
+        <Route path="/repos/:repo/config" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="config" />} />
+        <Route path="/repos/:repo" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="summary" />} />
+        <Route path="/repos" component={ReposPage} />
         <Route path="/scans" component={() => <SectionPlaceholder title="Scans" question="What ran, what is running, and how did it go?" note="Scan launcher and live Server-Sent Events timeline connected to /api/v1/scans." />} />
         <Route path="/gates" component={() => <SectionPlaceholder title="Gates" question="Did this change regress?" note="PR gate console with live-vs-saved separation connected to /api/v1/gates." />} />
         <Route path="/policy" component={() => <SectionPlaceholder title="Policy" question="What rules apply, and how are they tuned?" note="Hierarchical 21-discipline / 169-criterion catalog connected to /api/v1/policy/catalog." />} />
