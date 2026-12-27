@@ -17,6 +17,22 @@ _FENCE_RE = re.compile(r"^(\s{0,3})(`{3,}|~{3,})(.*)$")
 _LIST_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+\S")
 _LIST_CONT_RE = re.compile(r"^\s{2,}\S")
 _SCRATCH_FILE_RE = re.compile(r"^(?:output\.txt|tmp[-_.].*|.*\.(?:log|tmp|bak|swp))$", re.I)
+STATIC_WEB_ROOT_DIRS = {
+    "css", "js", "assets", "images", "img", "fonts", "levels", "styles", "media", "static", "public",
+}
+
+
+def detect_static_web_root(target_dir: str | Path = ".") -> Dict[str, Any]:
+    """Detects zero-build static web / GitHub Pages roots so asset/style/script dirs aren't flagged as clutter."""
+    root = Path(target_dir).resolve()
+    signals: List[str] = []
+    if (root / "CNAME").is_file():
+        signals.append("CNAME")
+    if (root / "index.html").is_file():
+        signals.append("index.html")
+    matched_dirs = sorted(d for d in STATIC_WEB_ROOT_DIRS if (root / d).is_dir())
+    is_static = bool(signals and len(matched_dirs) >= 2)
+    return {"isStaticWebRoot": is_static, "signals": signals + [f"{d}/" for d in matched_dirs]}
 
 
 def _is_list_or_cont(line: str) -> bool:
@@ -104,9 +120,11 @@ def audit_repo_organization(target_dir: str | Path = ".") -> Dict[str, Any]:
         return {"passed": False, "topLevelDirs": [], "violations": [{"code": "MISSING_ROOT", "detail": "Target directory does not exist."}]}
     top_dirs = sorted(p.name for p in root.iterdir() if p.is_dir() and p.name not in _PUBLIC_IGNORE_ORG and not p.name.endswith(".egg-info"))
     top_files = sorted(p.name for p in root.iterdir() if p.is_file())
+    static_web = detect_static_web_root(root)
+    effective_dirs = [d for d in top_dirs if not (static_web["isStaticWebRoot"] and d in STATIC_WEB_ROOT_DIRS)]
     violations: List[Dict[str, str]] = []
-    if len(top_dirs) > 12:
-        violations.append({"code": "TOO_MANY_ROOT_DIRS", "detail": f"Found {len(top_dirs)} top-level dirs (> 12 limit): {', '.join(top_dirs)}"})
+    if len(effective_dirs) > 12:
+        violations.append({"code": "TOO_MANY_ROOT_DIRS", "detail": f"Found {len(effective_dirs)} non-static top-level dirs (> 12 limit): {', '.join(effective_dirs)}"})
     if (root / ".agents").is_dir():
         for dup in ("skills", "rules", "agents"):
             if (root / dup).is_dir():
@@ -119,6 +137,8 @@ def audit_repo_organization(target_dir: str | Path = ".") -> Dict[str, Any]:
     return {
         "passed": len(violations) == 0,
         "topLevelDirCount": len(top_dirs),
+        "effectiveRootDirCount": len(effective_dirs),
+        "isStaticWebRoot": static_web["isStaticWebRoot"],
         "topLevelDirs": top_dirs,
         "hasEditorConfig": (root / ".editorconfig").is_file(),
         "hasMarkdownLintConfig": (root / ".markdownlint.json").is_file(),
@@ -127,30 +147,39 @@ def audit_repo_organization(target_dir: str | Path = ".") -> Dict[str, Any]:
     }
 
 
-def build_repo_org_probe(target_dir: str | Path, pre_org: Optional[Dict[str, Any]] = None, pre_md: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def build_repo_org_probe(
+    target_dir: str | Path,
+    pre_org: Optional[Dict[str, Any]] = None,
+    pre_md: Optional[Dict[str, Any]] = None,
+    strict_markdown: bool = True,
+) -> Dict[str, Any]:
     """Computes calibrated `eng.org.repo-organization-and-hygiene` probe result cleanly."""
     org = pre_org if pre_org is not None else audit_repo_organization(target_dir)
     md = pre_md if pre_md is not None else lint_markdown_files(target_dir)
+    eff_cnt = int(org.get("effectiveRootDirCount", org["topLevelDirCount"]))
+    is_static = bool(org.get("isStaticWebRoot"))
     score = 9.0
     detractors, next_steps = [], []
-    if not org["passed"] or org["topLevelDirCount"] > 10:
-        pen = round(min(3.5, 0.8 * max(1, org["violationCount"]) + (0.6 if org["topLevelDirCount"] > 12 else 0.0)), 2)
+    if not org["passed"] or eff_cnt > 10:
+        pen = round(min(3.5, 0.8 * max(1, org["violationCount"]) + (0.6 if eff_cnt > 12 else 0.0)), 2)
         score = max(3.0, round(score - pen, 2))
-        issue = org["violations"][0]["detail"] if org["violations"] else f"Root directory has {org['topLevelDirCount']} top-level directories."
+        issue = org["violations"][0]["detail"] if org["violations"] else f"Root directory has {eff_cnt} non-static top-level directories."
         detractors.append({"severity": "major" if org["violationCount"] else "minor", "issue": issue, "impactPoints": round(10.0 - score, 2)})
-        next_steps.append({"action": "Consolidate root layout <= 10 public dirs and remove duplicate agent-kit or scratch roots.", "expectedDelta": round(10.0 - score, 2), "targetScore": 9.5})
-    if not md["passed"]:
+        next_steps.append({"action": "Consolidate non-static root layout <= 10 public dirs and remove duplicate agent-kit or scratch roots.", "expectedDelta": round(10.0 - score, 2), "targetScore": 9.5})
+    if strict_markdown and not md["passed"]:
         md_pen = round(min(2.2, 0.15 * md["violationCount"] + 0.4), 2)
         score = max(3.5, round(score - md_pen, 2))
         sample = md["violations"][0]
         detractors.append({"severity": "minor", "issue": f"{md['violationCount']} Markdown lint issue(s) (e.g., {sample['file']}:{sample['line']} {sample['rule']}).", "impactPoints": md_pen})
         next_steps.append({"action": "Run `lint_markdown_files` / `.markdownlint.json` checks to normalize LF headings, fences, and blank lines.", "expectedDelta": md_pen, "targetScore": 9.5})
     if not detractors:
-        detractors.append({"severity": "minor", "issue": f"Root layout ({org['topLevelDirCount']} dirs) and {md['filesScanned']} Markdown file(s) pass hygiene checks; editor extension pre-commit automation remains optional.", "impactPoints": 1.0})
+        note = "static web root layout" if is_static else "compact root layout"
+        md_note = f"{md['violationCount']} lint violation(s)" if strict_markdown else f"strict markdownlint config absent ({md['violationCount']} advisory note(s))"
+        detractors.append({"severity": "minor", "issue": f"Verified {note} ({eff_cnt} non-static / {org['topLevelDirCount']} total dirs) and {md['filesScanned']} Markdown file(s) ({md_note}); pre-commit automation remains optional.", "impactPoints": 1.0})
         next_steps.append({"action": "Enforce markdownlint & root hygiene automatically in pre-commit hooks.", "expectedDelta": 1.0, "targetScore": 10.0})
     return {
         "score": round(score, 2),
-        "evidence": [f"Verified compact root layout ({org['topLevelDirCount']} dirs: {', '.join(org['topLevelDirs'][:8])}), .editorconfig={org['hasEditorConfig']}, and {md['filesScanned']} Markdown file(s) with {md['violationCount']} lint violation(s)."],
+        "evidence": [f"Verified root layout ({eff_cnt} non-static / {org['topLevelDirCount']} total dirs, isStaticWebRoot={is_static}: {', '.join(org['topLevelDirs'][:8])}), .editorconfig={org['hasEditorConfig']}, and {md['filesScanned']} Markdown file(s) with {md['violationCount']} lint violation(s) (strict={strict_markdown})."],
         "detractors": detractors,
         "nextSteps": next_steps,
     }

@@ -20,6 +20,7 @@ import re
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
+from .component_scoring import EXTENDED_TAG_RULES, score_non_code_component
 from .repo_config import (
     DEFAULT_IGNORE_DIRS,
     load_repo_config,
@@ -91,7 +92,7 @@ def auto_tag_component(rel_path: str, files: List[Path], declared_tags: List[str
         ("generated-reports", ("/reports/", "/playwright-report/", "/coverage/")),
         ("game-interactive", ("/game", "/games/", "/levels/", "/maze/")),
         ("core-engine", ("/core", "/engine", "/python/", "/src/", "/lib/", "/packages/")),
-    )
+    ) + EXTENDED_TAG_RULES
     for tag, needles in rules:
         if any(n in low for n in needles):
             tags.add(tag)
@@ -128,7 +129,7 @@ def _discover_component_specs(root: Path, eff_root: Path, cfg: Dict[str, Any]) -
     specs: Dict[str, Dict[str, Any]] = {}
     arch_entries, arch_files = parse_architecture_components(root, eff_root, cfg)
     ignore = set(DEFAULT_IGNORE_DIRS) | set(cfg.get("ignoreDirs") or [])
-    wrapper_names = {"src", "python", "packages", "apps", "services"}
+    wrapper_names = {"src", "python", "packages", "apps", "services", "js"}
 
     def _merge(entry: Dict[str, Any], from_cfg: bool = False, from_arch: bool = False) -> None:
         raw_p = str(entry.get("path") or "").strip("/")
@@ -248,7 +249,7 @@ def evaluate_components_and_anomalies(
             doc_score = 8.2 if has_docs else 4.8
             raw_sc = 0.25 * size_score + 0.25 * syntax_score + 0.35 * test_score + 0.15 * doc_score
         else:
-            raw_sc = 7.8 if has_docs else 5.2
+            raw_sc = score_non_code_component(rel, files, tags, matched_tests, has_docs, root)
         score = round(min(cap, max(1.0, raw_sc)), 2)
 
         categorized = bool(spec.get("declaredInConfig") or spec.get("declaredInArchitecture"))
