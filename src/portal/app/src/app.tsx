@@ -6,9 +6,11 @@ import type { RepoListItem } from './api/types';
 import { AppShell } from './components/AppShell';
 import { CriterionDetailPage } from './pages/CriterionDetailPage';
 import { FindingsPage } from './pages/FindingsPage';
+import { GatesPage } from './pages/GatesPage';
 import { OverviewPage, SectionPlaceholder } from './pages/OverviewPage';
 import { RepoDetailPage } from './pages/RepoDetailPage';
 import { AddRepoPage, ReposPage } from './pages/ReposPage';
+import { ScansPage } from './pages/ScansPage';
 
 function ShellRouter(): JSX.Element {
   const loc = useLocation();
@@ -54,8 +56,10 @@ function ShellRouter(): JSX.Element {
         <Route path="/repos/:repo/config" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="config" />} />
         <Route path="/repos/:repo" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="summary" />} />
         <Route path="/repos" component={ReposPage} />
-        <Route path="/scans" component={() => <SectionPlaceholder title="Scans" question="What ran, what is running, and how did it go?" note="Scan launcher and live Server-Sent Events timeline connected to /api/v1/scans." />} />
-        <Route path="/gates" component={() => <SectionPlaceholder title="Gates" question="Did this change regress?" note="PR gate console with live-vs-saved separation connected to /api/v1/gates." />} />
+        <Route path="/scans/:scanId" component={({ scanId }: { scanId?: string }) => <ScansPage scanId={decodeURIComponent(scanId ?? '')} />} />
+        <Route path="/scans" component={() => <ScansPage />} />
+        <Route path="/gates/:gateId" component={({ gateId }: { gateId?: string }) => <GatesPage gateId={decodeURIComponent(gateId ?? '')} />} />
+        <Route path="/gates" component={() => <GatesPage />} />
         <Route path="/policy" component={() => <SectionPlaceholder title="Policy" question="What rules apply, and how are they tuned?" note="Hierarchical 21-discipline / 169-criterion catalog connected to /api/v1/policy/catalog." />} />
         <Route path="/habits" component={() => <SectionPlaceholder title="Agent Habits" question="How well do my repos practise the seven habits?" note="Seven Habits matrix connected to /api/v1/habits." />} />
         <Route path="/settings/:section" component={() => <SectionPlaceholder title="Settings" question="How are providers, workspaces, and exports configured?" note="Providers, workspaces, integrations, offline ZIP exports, and diagnostics." />} />

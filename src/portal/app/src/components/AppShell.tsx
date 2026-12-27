@@ -123,6 +123,11 @@ export function AppShell({
           <button type="button" class="btn sm ghost topbar-menu" onClick={() => setMobileOpen(true)} aria-label="Open navigation">☰</button>
           <Breadcrumb items={[{ label: 'Agentic Scorecard', href: '/' }, { label: crumbLabel }]} />
           <div class="topbar-right">
+            {scanRunning && (
+              <a class="badge tone-advisory" href="/scans" aria-label="View running scans">
+                <span>Scan running</span>
+              </a>
+            )}
             <button type="button" class="btn sm ghost" onClick={() => setPaletteOpen(true)} aria-label="Open command palette">
               <span>Search</span>
               <span class="kbd">Ctrl+K</span>
