@@ -36,7 +36,8 @@ from .extensibility import apply_local_rubric_overrides, enrich_improvement_item
 from .components import evaluate_components_and_anomalies, parse_architecture_components
 from .versioning import build_version_envelope, compare_versioned_runs, format_subtle_trend_note, migrate_config_dict, migrate_score_snapshot
 from .provenance import audit_collaborative_loop, build_assessment_provenance_ledger, evaluate_workspace_portfolio, generate_mvp_improvement_proposals
-from .structural_linter import run_python_structural_and_lint_audit
+from .js_static_analyzer import analyze_js_esm_complexity_and_cycles, scan_static_external_cdn_links
+from .structural_linter import analyze_polyglot_complexity_and_cycles, run_python_structural_and_lint_audit
 from .knowledge import build_knowledge_and_proposal_ledger, compute_earned_autonomy_profile, render_knowledge_register_markdown
 from .sre_observability import render_sre_observability_markdown, run_sre_observed_evaluation
 from .orchestrator import DEFAULT_ORCHESTRATION_KNOBS, SUPPORTED_PROVIDERS, build_provider_envelope, plan_llm_context_batches
@@ -69,6 +70,7 @@ from .yaml_codec import dumps_yaml, lint_yaml_text, loads_yaml
 from .rubric_linter import lint_rubric_corpus, score_rubric_corpus, validate_extension_manifest
 from .operational_adapters import ingest_local_operational_feeds, write_operational_feed_template
 from .rubric_compiler import audit_evaluation_plan_lock, build_evaluation_plan_lock, compile_rubrics_from_source, compute_canonical_rubric_fingerprint, merge_rubric_extensions, parse_rubric_markdown
+from .telemetry_adapters import evaluate_telemetry_adapters, load_content_roster
 
 __version__ = "0.1.0-alpha.1"
 FRAMEWORK_NAME = "@agent-habits/agentic-scorecard"
@@ -277,7 +279,7 @@ __all__ = [
     "filter_rubric_by_scope_and_depth", "filter_rubric_by_evidence_track", "resolve_sliding_scale_gear",
     "build_assessment_provenance_ledger", "audit_collaborative_loop", "generate_mvp_improvement_proposals",
     "evaluate_workspace_portfolio", "export_instruction_bundle", "install_plugin_to_repo", "score_repo_as_plugin_with_ollama",
-    "run_python_structural_and_lint_audit", "build_knowledge_and_proposal_ledger", "compute_earned_autonomy_profile", "render_knowledge_register_markdown",
+    "run_python_structural_and_lint_audit", "analyze_js_esm_complexity_and_cycles", "analyze_polyglot_complexity_and_cycles", "scan_static_external_cdn_links", "build_knowledge_and_proposal_ledger", "compute_earned_autonomy_profile", "render_knowledge_register_markdown",
     "run_sre_observed_evaluation", "render_sre_observability_markdown",
     "DEFAULT_ORCHESTRATION_KNOBS", "SUPPORTED_PROVIDERS", "plan_llm_context_batches", "build_provider_envelope",
     "run_unified_live_model_scoring", "render_live_ollama_report_markdown",
@@ -300,6 +302,6 @@ __all__ = [
     "TenantGovernanceStore", "mint_oidc_workload_token", "verify_oidc_workload_token",
     "audit_rubric_corpus_and_tiers", "render_rubric_corpus_audit_markdown",
     "evaluate_components_and_anomalies", "parse_architecture_components",
-    "build_version_envelope", "compare_versioned_runs", "format_subtle_trend_note", "migrate_config_dict", "migrate_score_snapshot",
+    "build_version_envelope", "compare_versioned_runs", "format_subtle_trend_note", "migrate_config_dict", "migrate_score_snapshot", "evaluate_telemetry_adapters", "load_content_roster",
     "dogfood_with_live_llm", "run_repo_score", "run_static_score",
 ]

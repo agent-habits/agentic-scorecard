@@ -25,7 +25,8 @@ from .probes_extended import run_extended_discipline_probes, run_extended_probes
 from .probes_generic import discover_external_static_analyzers, run_generic_external_probes
 from .repo_config import DEFAULT_IGNORE_DIRS, is_self_repo, load_repo_config
 from .repo_hygiene import build_repo_org_probe
-from .structural_linter import analyze_python_complexity_and_cycles
+from .structural_linter import analyze_polyglot_complexity_and_cycles
+from .telemetry_adapters import evaluate_telemetry_adapters
 
 IGNORED_DIRS = DEFAULT_IGNORE_DIRS
 
@@ -65,10 +66,11 @@ def run_all_probes(target_dir: str | Path = ".", custom_hooks: Dict[str, Any] | 
             "excluded_count": len(excl),
             "max_file": srp["max_file"],
             "max_lines": srp["max_lines"],
-            "astSummary": analyze_python_complexity_and_cycles(root, max_complexity=20),
+            "astSummary": analyze_polyglot_complexity_and_cycles(root, cfg=cfg, max_complexity=20),
         }
         ext_base = run_generic_external_probes(root, cfg, srp_info, static_info)
         ext_base.update(run_extended_discipline_probes(root))
+        ext_base.update(evaluate_telemetry_adapters(root, cfg)["probeOverrides"])
         for cid, hook in (custom_hooks or {}).items():
             ext_base[cid] = hook(root) if callable(hook) else hook
         return ext_base

@@ -31,6 +31,7 @@ from .rubric_store import RubricStore
 from .score_store import SQLiteScoreStore
 from .sre_observability import run_sre_observed_evaluation
 from .structural_linter import run_python_structural_and_lint_audit
+from .telemetry_adapters import evaluate_telemetry_adapters, load_content_roster, render_content_roster_markdown
 from .versioning import build_version_envelope, format_subtle_trend_note
 
 
@@ -161,6 +162,7 @@ def generate_target_repo_feedback_report(
         "fullContentScan": full_scan, "modelAdvisor": model_advisor,
         "sreObservability": {"throughputMetrics": sre_report["throughputMetrics"], "latencyMetrics": sre_report["latencyMetrics"], "coverage": {k: v for k, v in sre_report["coverage"].items() if k != "evaluatedFilesSample"}},
         "structuralLint": lint_report, "liveOperationalEvidence": ops_live, "liveLlmEvaluation": live_report,
+        "telemetryAdapters": {k: v for k, v in evaluate_telemetry_adapters(root, cfg).items() if k != "probeOverrides"}, "contentRoster": load_content_roster(root, cfg),
         "improvementItems": improvement_items, "configAndIntegrationSuggestions": suggestion,
     }
     if save_to_db:
@@ -177,9 +179,7 @@ def generate_target_repo_feedback_report(
             intentional_dip_components=comp_audit.get("intentionalDipComponents"), current_disciplines=disc_map,
         )
     else:
-        dossier["sqliteRunId"] = None
-        dossier["historyRuns"] = []
-        dossier["prRegressionCheck"] = {"baselineFound": False, "comparability": "STANDALONE", "status": "SKIPPED"}
+        dossier["sqliteRunId"], dossier["historyRuns"], dossier["prRegressionCheck"] = None, [], {"baselineFound": False, "comparability": "STANDALONE", "status": "SKIPPED"}
     return dossier
 
 
@@ -190,10 +190,7 @@ def render_feedback_report_markdown(dossier: Dict[str, Any]) -> str:
     full, adv, ops = dossier.get("fullContentScan") or {}, dossier.get("modelAdvisor") or {}, dossier.get("liveOperationalEvidence") or {}
     ci_ops, base = ops.get("ciActions") or {}, dossier.get("prRegressionCheck") or {}
 
-    tier_rows = "\n".join(
-        f"| `{t}` | {tiers[t]['totalCriteria']} | **{tiers[t]['finalScore']:.2f} / 10** ({tiers[t]['tier']}) | `{tiers[t]['gateAction']}` | {tiers[t]['adversarialChallengesCount']} |"
-        for t in ("lite", "standard", "comprehensive") if t in tiers
-    )
+    tier_rows = "\n".join(f"| `{t}` | {tiers[t]['totalCriteria']} | **{tiers[t]['finalScore']:.2f} / 10** ({tiers[t]['tier']}) | `{tiers[t]['gateAction']}` | {tiers[t]['adversarialChallengesCount']} |" for t in ("lite", "standard", "comprehensive") if t in tiers)
     disc_rows = "\n".join(f"| `{d['id']}` | {d['title']} | **{d.get('presentScore', d['score']):.2f} / 10** | **{d.get('futureScore', d['score']):.2f} / 10** | `+{d.get('potentialDelta', 0.0):.2f}` |" for d in comp["disciplines"])
     gk_list = "\n".join(f"- {g}" for g in (comp["summary"].get("failedGatekeepers") or [])) or "- None (all gatekeepers passed)"
     line_rows = "\n".join(f"| `{v['file']}` | {v['lines']} | {v['limit']} |" for v in (lint["violations"].get("lineViolations") or [])) or "| *(none)* | — | — |"
@@ -208,10 +205,7 @@ def render_feedback_report_markdown(dossier: Dict[str, Any]) -> str:
     if live:
         tel = live["llmHealthTelemetry"]
         sc = live["scores"]
-        batch_rows = "\n".join(
-            f"| `{b['batchId']}` | `{b['group']}` | {len(b['filesEvaluated'])} | **{b['calibratedBatchScore']:.2f}** | `{(b.get('adversarialProsecutor') or {}).get('verdict', 'CONFIRMED')}` | `{b['telemetry']['primaryDoneReason']}` / `{b['telemetry']['prosecutorDoneReason']}` | {b['telemetry']['primaryPromptTokens'] + b['telemetry']['prosecutorPromptTokens']} / {b['telemetry']['primaryOutputTokens'] + b['telemetry']['prosecutorOutputTokens']} | `{b['inferenceMs']} ms` |"
-            for b in live["batchReviews"]
-        )
+        batch_rows = "\n".join(f"| `{b['batchId']}` | `{b['group']}` | {len(b['filesEvaluated'])} | **{b['calibratedBatchScore']:.2f}** | `{(b.get('adversarialProsecutor') or {}).get('verdict', 'CONFIRMED')}` | `{b['telemetry']['primaryDoneReason']}` / `{b['telemetry']['prosecutorDoneReason']}` | {b['telemetry']['primaryPromptTokens'] + b['telemetry']['prosecutorPromptTokens']} / {b['telemetry']['primaryOutputTokens'] + b['telemetry']['prosecutorOutputTokens']} | `{b['inferenceMs']} ms` |" for b in live["batchReviews"])
         live_sec = f"""## 4. Local LLM Execution & Limit Health Audit (`{tel['limitsCheckVerdict']}`)
 
 * **Provider & Models:** `{live['provider']}` · Primary: `{live['primaryModel']}` · Adversarial: `{live['adversarialModel']}`
@@ -268,6 +262,7 @@ def render_feedback_report_markdown(dossier: Dict[str, Any]) -> str:
 {line_rows}
 
 {comp_md}
+{render_content_roster_markdown(dossier.get("contentRoster"))}
 
 ---
 

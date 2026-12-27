@@ -1,0 +1,54 @@
+{
+  "description": "Operational telemetryAdapters & contentRoster example payloads for agentic-scorecard.config.json",
+  "configSnippet": {
+    "telemetryAdapters": [
+      {
+        "id": "domain-metrics",
+        "path": ".scorecard/telemetry/domain-metrics.json",
+        "criteriaMap": {
+          "game.level.kishotenketsu-and-zero-bypass": {
+            "scoreField": "summary.solvabilityScore",
+            "evidenceTemplate": "Verified {summary.totalLevels} levels ({summary.solvableCount} solvable, avg par ratio {summary.avgParRatio}).",
+            "detractorsField": "detractors",
+            "nextStepsField": "nextSteps"
+          }
+        }
+      }
+    ],
+    "contentRoster": {
+      "id": "levels",
+      "title": "Playable Levels Roster",
+      "telemetryPath": ".scorecard/telemetry/level-roster.json",
+      "minPassScore": 6.5
+    }
+  },
+  "sampleTelemetryPayload": {
+    "summary": {
+      "totalLevels": 12,
+      "solvableCount": 12,
+      "solvabilityScore": 8.4,
+      "avgParRatio": 1.15
+    },
+    "detractors": [
+      "Two late-chapter stages lack optional hint signifiers."
+    ],
+    "nextSteps": [
+      "Add environmental hint signifiers before final lock doors."
+    ]
+  },
+  "sampleRosterPayload": {
+    "artifacts": [
+      {
+        "artifactId": "lvl-01",
+        "title": "Courtyard Entry",
+        "group": "Chapter 1",
+        "score": 8.6,
+        "metrics": {
+          "solvable": true,
+          "parSteps": 14
+        },
+        "detractors": []
+      }
+    ]
+  }
+}

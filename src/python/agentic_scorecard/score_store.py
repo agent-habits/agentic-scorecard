@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
+from .telemetry_adapters import persist_artifact_scores_sqlite
 from .versioning import compare_versioned_runs
 
 
@@ -130,6 +131,7 @@ class SQLiteScoreStore:
                     tags_json TEXT,
                     PRIMARY KEY (run_id, component_id)
                 );
+                CREATE TABLE IF NOT EXISTS artifact_scores (run_id TEXT NOT NULL, roster_id TEXT NOT NULL, artifact_id TEXT NOT NULL, title TEXT, score REAL NOT NULL, passed INTEGER DEFAULT 1, metrics_json TEXT, PRIMARY KEY (run_id, roster_id, artifact_id));
                 CREATE TABLE IF NOT EXISTS schema_migrations (
                     version INTEGER PRIMARY KEY,
                     applied_at TEXT NOT NULL,
@@ -142,6 +144,7 @@ class SQLiteScoreStore:
                 if col_name not in cols:
                     c.execute(f"ALTER TABLE runs ADD COLUMN {col_name} {col_type}")
             c.execute("INSERT OR IGNORE INTO schema_migrations (version, applied_at, note) VALUES (?, ?, ?)", (2, _utc_now(), "v2 version envelope + component_scores"))
+            c.execute("INSERT OR IGNORE INTO schema_migrations (version, applied_at, note) VALUES (?, ?, ?)", (3, _utc_now(), "v3 artifact_scores content roster"))
 
     @staticmethod
     def make_cache_key(file_sha256: str, chunk_index: int, model: str, pass_mode: str) -> str:
@@ -245,6 +248,7 @@ class SQLiteScoreStore:
                             c.execute("INSERT OR REPLACE INTO criterion_scores (run_id, criterion_id, discipline_id, score, is_gatekeeper) VALUES (?, ?, ?, ?, ?)", (run_id, cr["id"], d["id"], float(cr.get("score", 0.0)), 1 if cr.get("isGatekeeper") else 0))
             for cm in (dossier.get("componentAudit") or {}).get("components") or []:
                 c.execute("INSERT OR REPLACE INTO component_scores (run_id, component_id, path, maturity, score, allow_score_dip, tags_json) VALUES (?, ?, ?, ?, ?, ?, ?)", (run_id, cm["id"], cm["path"], cm.get("maturity", "unclassified"), float(cm.get("score", 0.0)), 1 if cm.get("allowScoreDip") else 0, json.dumps(cm.get("tags") or [])))
+            persist_artifact_scores_sqlite(c, run_id, dossier.get("contentRoster"))
         return run_id
 
     def get_repo_history(self, repo_name_or_path: str, limit: int = 30) -> List[Dict[str, Any]]:
