@@ -267,10 +267,21 @@ def build_policy_catalog_v1(tier: str = "full-catalog", repo_root: Optional[Path
 
 
 def build_habits_matrix_v1(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Builds `GET /api/v1/habits` Seven Habits x repos matrix."""
+    """Builds `GET /api/v1/habits` Seven Habits x repos matrix with attribution & ops flags."""
+    descriptions = {
+        "habits.h1-clearly-bounded-role": "Agents operate within clearly bounded scope, role, and blast radius.",
+        "habits.h2-embedded-in-workflows": "Agents plug into deterministic repo workflows, PR checks, and CI signals.",
+        "habits.h3-explicit-constraints": "Explicit written guardrails, permission boundaries, and lint gates constrain agents.",
+        "habits.h4-defers-irreversibility": "Irreversible or high-risk actions defer to human sign-off or dry-run previews.",
+        "habits.h5-optimizes-for-system-outcomes": "Agents optimize for whole-system outcomes rather than local patch speed.",
+        "habits.h6-progress-through-structure": "Progress compounds through versioned schemas, playbooks, and structured records.",
+        "habits.h7-visible-accountability": "Every score, decision, and change remains traceable and auditable over time.",
+    }
+    ops_habits = {"habits.h5-optimizes-for-system-outcomes", "habits.h7-visible-accountability"}
     rows: List[Dict[str, Any]] = []
     for hid, htitle in HABIT_TITLES:
         by_repo: Dict[str, Optional[float]] = {}
+        crit_cnt = 0
         for entry in entries:
             d = entry["dossier"]
             slug = str(entry.get("slug") or d.get("repoName") or entry["root"].name)
@@ -280,6 +291,15 @@ def build_habits_matrix_v1(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
                     for dom in disc.get("domains") or []:
                         if dom.get("id") == hid:
                             score = round(float(dom.get("score") or 0.0), 2)
+                            crit_cnt = max(crit_cnt, sum(len(cat.get("criteria") or []) for cat in dom.get("categories") or []))
             by_repo[slug] = score
-        rows.append({"habitId": hid, "title": htitle, "repos": by_repo})
+        rows.append({
+            "habitId": hid,
+            "title": htitle,
+            "description": descriptions.get(hid, ""),
+            "url": "https://agent-habits.github.io",
+            "needsOperationalData": hid in ops_habits,
+            "criteriaCount": crit_cnt or 2,
+            "repos": by_repo,
+        })
     return envelope({"habits": rows, "repoCount": len(entries)}, source="saved-run")

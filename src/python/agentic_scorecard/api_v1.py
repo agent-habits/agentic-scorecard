@@ -192,6 +192,11 @@ class ApiV1Router:
             return _json_resp(200, build_habits_matrix_v1(_all_entries(self.registry, self.load_entries)))
         if parts == ["settings", "providers"]:
             return _json_resp(200, envelope(dict(self._providers), source="live"))
+        if parts == ["settings", "integrations"]:
+            from .posture_workbench import build_integrations_and_stubs_catalog
+            paths = self.registry.paths()
+            cat = build_integrations_and_stubs_catalog(paths[0]) if paths else {"integrations": [], "activeCount": 0, "configurableCount": 0, "comingSoonCount": 0}
+            return _json_resp(200, envelope(cat, source="live"))
         if parts == ["exports", "offline-zip"]:
             tier = (qs.get("tier") or ["full-catalog"])[0]
             paths = self.registry.paths()

@@ -214,9 +214,14 @@ class TestPortalApiV1AndFindings(unittest.TestCase):
 
                 st, hab = _http_json(f"{base}/api/v1/habits")
                 self.assertEqual(st, 200); self.assertEqual(len(hab["habits"]), 7)
+                self.assertIn("description", hab["habits"][0])
+                self.assertIn("needsOperationalData", hab["habits"][0])
 
                 st, prv = _http_json(f"{base}/api/v1/settings/providers")
                 self.assertEqual(st, 200); self.assertIn("provider", prv)
+
+                st, integ = _http_json(f"{base}/api/v1/settings/integrations")
+                self.assertEqual(st, 200); self.assertIn("integrations", integ)
 
                 with urllib.request.urlopen(f"{base}/api/v1/exports/offline-zip?tier=lite", timeout=15) as r:
                     self.assertEqual(r.headers.get("Content-Type"), "application/zip")
