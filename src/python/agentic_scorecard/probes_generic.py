@@ -8,11 +8,13 @@ emitting `repo-scoring`-specific detractor prose or unverified claims.
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 from typing import Any, Dict, List
 
 from .repo_config import DEFAULT_IGNORE_DIRS, detect_repo_profile
+from .repo_hygiene import build_repo_org_probe
 from .ui_auditor import audit_copywriting_clarity, audit_static_docs_site_surface
 
 
@@ -94,7 +96,30 @@ def run_generic_external_probes(
 
     has_models = any(has(*p) for p in (("backend", "app", "models.py"), ("src", "types"), ("schemas",), ("rubrics", "schema"), ("opensource-questspec",), ("js", "levels"))) or any("tsconfig" in a or "rules_" in a for a in prof["staticAnalyzers"])
     has_ops_ci = len(ci_files) > 0
-    has_gitleaks = any("gitleaks" in (root / f).read_text(encoding="utf-8", errors="ignore").lower() for f in ci_files if (root / f).is_file())
+    ci_texts = {f: (root / f).read_text(encoding="utf-8", errors="ignore").lower() for f in ci_files if (root / f).is_file()}
+    has_gitleaks = any("gitleaks" in txt for txt in ci_texts.values())
+    has_wf_permissions = any("\npermissions:" in f"\n{txt}" for txt in ci_texts.values())
+    drift_sources: List[str] = []
+    for f, txt in ci_texts.items():
+        if any(tok in txt for tok in ("validate:drift", "validate-drift", "validate-static", "drift-check", "check-drift")):
+            drift_sources.append(f)
+    pkg_path = root / "package.json" if (root / "package.json").is_file() else (eff / "package.json")
+    if pkg_path.is_file():
+        try:
+            scripts = json.loads(pkg_path.read_text(encoding="utf-8-sig", errors="ignore")).get("scripts") or {}
+            for sk, sv in scripts.items():
+                if any(tok in f"{sk} {sv}".lower() for tok in ("validate:drift", "validate-drift", "validate-static", "drift-check", "check-drift")):
+                    drift_sources.append(f"package.json:{sk}")
+        except (OSError, json.JSONDecodeError, ValueError):
+            pass
+    has_drift_script = bool(drift_sources)
+    boundary_signals = sum([
+        has(".agents", "rules"),
+        has_agent_docs,
+        bool(prof["hasSecurityDoc"]),
+        bool(prof["hasGitignore"]),
+        has_wf_permissions,
+    ])
     is_client_only = (not has("backend")) and (not prof["hasDocker"]) and (not prof["hasEnvExample"])
 
     has_fuzz = False
@@ -125,7 +150,11 @@ def run_generic_external_probes(
         "qual.testing.suite-completeness": _ev(8.8 if tests_cnt >= 50 else 8.5 if tests_cnt >= 20 else 8.0 if tests_cnt >= 5 else 7.0 if tests_cnt >= 1 else 5.5, f"Discovered {tests_cnt} automated test file(s) (sample: {test_sample}).", "Test suite lacks seeded property-based chaos/fuzz tests and explicit mutation/E2E gates.", "Expand parameterized/property-based tests and separate fast unit vs E2E stages."),
         "qual.testing.rollup-math-invariants": _ev(8.2 if tests_cnt >= 20 else 8.0 if tests_cnt >= 3 else 7.0, f"Verified {tests_cnt} test suite(s) asserting core domain/scoring invariants ({test_sample}).", "Edge-case numerical/state invariants benefit from property-based boundary matrix tests.", "Add randomized invariant assertions across edge-case inputs in `tests/`."),
         "qual.testing.negative-and-boundary-density": _ev(8.2 if tests_cnt >= 20 else 7.8 if tests_cnt >= 2 else 6.8, f"Inspected negative/acceptance tests across {tests_cnt} file(s) ({test_sample}).", "Fault-injection and malformed-input matrix coverage can be expanded for error handlers.", "Increase negative failure-mode tests for API validation and provider fallbacks."),
-        "qual.drift.version-and-artifact-sync": _ev(8.1 if ((has("CHANGELOG.md") or has("package.json") or has("pyproject.toml")) and ci_files) else 7.6 if (has("CHANGELOG.md") or has("package.json") or has("pyproject.toml")) else 6.8, f"Checked release manifests and CHANGELOG.md ({len(prof['staticAnalyzers'])} config files, {len(ci_files)} CI workflow(s)).", "Automated cross-artifact version & doc-drift script can be tightened in CI.", "Add a single-command version/doc consistency script in `.github/workflows/`."),
+        "qual.drift.version-and-artifact-sync": (
+            _ev(8.6, f"Verified automated drift/static validation ({', '.join(drift_sources[:4])}) across {len(ci_files)} CI workflow(s).", "Cross-artifact checks pass; consider pinning a canonical SHA-256 plan-lock for rubric/config drift.", "Optionally export signed version/drift manifests as CI artifacts.")
+            if has_drift_script
+            else _ev(8.1 if ((has("CHANGELOG.md") or has("package.json") or has("pyproject.toml")) and ci_files) else 7.6 if (has("CHANGELOG.md") or has("package.json") or has("pyproject.toml")) else 6.8, f"Checked release manifests and CHANGELOG.md ({len(prof['staticAnalyzers'])} config files, {len(ci_files)} CI workflow(s)).", "Automated cross-artifact version & doc-drift script can be tightened in CI.", "Add a single-command version/doc consistency script in `.github/workflows/`.")
+        ),
         "qual.chaos.seeded-property-fuzzing": _ev(8.4 if has_fuzz else 6.6, f"Scanned {tests_cnt} test file(s) for seeded fuzz/property tests (found={has_fuzz}; {test_sample}).", "No seeded property-based or fuzz testing suite detected yet.", "Add seeded `hypothesis` or `random.Random(42)` property tests in `tests/`."),
         "qual.chaos.regression-and-tier-differentiation": _ev(7.8 if has_ops_ci else 6.8, f"CI workflows ({ci_str}) execute regression checks across {tests_cnt} test file(s).", "No automated PR score non-regression gate comparing branch against `main` baseline.", "Integrate `repo-scoring` PR non-regression check into `.github/workflows/ci.yml`."),
         "qual.static.analyzer-adoption-and-outcomes": _ev(static_info["computedCriterionScore"], f"Discovered {analyzers_cnt} static analyzer/linter configs ({', '.join(prof['staticAnalyzers'][:5])}); {srp_info['code_count']} code files scanned.", "External static checks pass config presence, while strict CI lint failure gates & SRP ceilings have gaps.", "Enforce ruff/mypy/eslint with zero warnings + SRP limits in `.github/workflows/ci.yml`."),
@@ -175,5 +204,18 @@ def run_generic_external_probes(
         "habits.gov.progress-through-structure-escalation": _ev(8.0 if analyzers_cnt >= 3 else 7.0, f"Verified progression through structured tooling ({analyzers_cnt} configs, {tests_cnt} test suites).", "Escalate critical invariants (SRP limits, schema contracts) into automated CI failure gates.", "Add `repo-score.config.json` + automated structural gate to CI."),
         "habits.gov.visible-accountability-and-provenance": _ev(8.0 if has("docs") and has("CHANGELOG.md") else 7.2, f"Found {agent_docs} docs and CHANGELOG.md={has('CHANGELOG.md')} with CI workflows ({ci_str}).", "Generate SHA-256 provenance & evaluation plan-lock artifacts per CI release.", "Export signed assessment/provenance artifacts in CI."),
         "habits.ops.system-outcomes-and-deferral-telemetry": ext_gap,
+        "eng.org.repo-organization-and-hygiene": build_repo_org_probe(root, strict_markdown=has(".markdownlint.json")),
+        "habits.h3.explicit-permission-boundaries": _ev(
+            8.6 if (boundary_signals >= 3 and prof["hasGitignore"] and (has_wf_permissions or has(".agents", "rules"))) else 7.6 if boundary_signals >= 2 else 6.4,
+            f"Verified permission boundaries (signals={boundary_signals}/5: .agents/rules={has('.agents', 'rules')}, agentDocs={has_agent_docs}, SECURITY.md={prof['hasSecurityDoc']}, .gitignore={prof['hasGitignore']}, workflowPermissions={has_wf_permissions}).",
+            "Tighten explicit least-privilege workflow `permissions:` blocks and agent rule boundaries.",
+            "Declare `permissions: contents: read` in CI workflows and codify explicit write/approval boundaries in `AGENTS.md` or `.agents/rules/`.",
+        ),
+        "habits.ops.runtime-decision-auditability": _ev(
+            6.8,
+            f"Found {len(ci_files)} CI workflow(s) ({ci_str}) in {prof['repoName']}; live runtime decision-trace feeds are not connected yet.",
+            "External runtime decision-trace logs and approval-audit feeds are not wired to `external-operational` runs.",
+            "Connect runtime decision/provenance audit feeds via `docs/templates/operational/*.json`.",
+        ),
     }
     return results

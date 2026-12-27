@@ -259,6 +259,8 @@ def suggest_repo_config_and_integrations(target_dir: str | Path = ".") -> Dict[s
         excludes.append("legacy/**")
     if (root / "js" / "levels").is_dir():
         excludes.append("js/levels/**")
+    if (root / "js" / "stories").is_dir() and any(p.is_file() and (p.stat().st_size > 65536 or len(p.read_text(encoding="utf-8", errors="ignore").splitlines()) > 1000) for p in (root / "js" / "stories").rglob("*")):
+        excludes.append("js/stories/**")
     if not excludes:
         excludes = list(DEFAULT_EXCLUDE_GLOBS)
 

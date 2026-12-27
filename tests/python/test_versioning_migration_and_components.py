@@ -144,6 +144,55 @@ class TestVersioningMigrationAndComponents(unittest.TestCase):
             for jargon in ("enterprise-strict", "next-step", "quarterly", "aaa-north-star"):
                 self.assertNotIn(jargon, visible_html)
 
+    def test_05_non_code_component_scoring_js_wrapper_and_story_exclude(self) -> None:
+        from agentic_scorecard import suggest_repo_config_and_integrations
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".github" / "workflows").mkdir(parents=True)
+            (root / ".github" / "workflows" / "ci.yml").write_text(
+                "name: CI\non:\n  push:\n    branches: [main]\n",
+                encoding="utf-8",
+            )
+            (root / "assets").mkdir()
+            (root / "assets" / "manifest.json").write_text('{"version": "1.0"}\n', encoding="utf-8")
+            (root / "assets" / "logo.svg").write_text("<svg/>\n", encoding="utf-8")
+            (root / "broken_cfg").mkdir()
+            (root / "broken_cfg" / "bad.json").write_text("{not-valid-json", encoding="utf-8")
+            (root / "css").mkdir()
+            (root / "css" / "main.css").write_text("body{color:#000}\n", encoding="utf-8")
+            for sub in ("core", "editor", "entities", "stories"):
+                (root / "js" / sub).mkdir(parents=True)
+                (root / "js" / sub / f"{sub}.js").write_text("export const x = 1;\n", encoding="utf-8")
+            (root / "js" / "stories" / "compiled.js").write_text("// data\n" * 1050, encoding="utf-8")
+            (root / "tests").mkdir()
+            (root / "tests" / "test_assets.py").write_text("def test_assets():\n    assert True\n", encoding="utf-8")
+
+            cfg = {
+                "isSelfRepo": False,
+                "ignoreDirs": [],
+                "excludePaths": [],
+                "components": [
+                    {"id": "gh", "path": ".github", "maturity": "production", "tags": ["infra-ci"], "scoreIndependently": True, "allowScoreDip": False},
+                    {"id": "assets", "path": "assets", "maturity": "production", "tags": ["assets"], "scoreIndependently": True, "allowScoreDip": False},
+                ],
+            }
+            audit = evaluate_components_and_anomalies(root, cfg)
+            by_path = {c["path"]: c for c in audit["components"]}
+            self.assertGreaterEqual(by_path[".github"]["score"], 7.6, msg=by_path[".github"])
+            self.assertGreaterEqual(by_path["assets"]["score"], 7.6, msg=by_path["assets"])
+            self.assertLess(by_path["broken_cfg"]["score"], 6.0, msg=by_path["broken_cfg"])
+            mismatches = [a for a in audit["anomalies"] if a["code"] == "MATURITY_MISMATCH" and a["componentId"] in ("gh", "assets")]
+            self.assertEqual(mismatches, [], msg=mismatches)
+
+            for sub, expected_tag in (("editor", "editor-studio"), ("entities", "core-engine"), ("stories", "worldbuilding-narrative")):
+                self.assertIn(f"js/{sub}", by_path)
+                self.assertIn(expected_tag, by_path[f"js/{sub}"]["tags"])
+            self.assertIn("styles", by_path["css"]["tags"])
+
+            sug = suggest_repo_config_and_integrations(root)
+            self.assertIn("js/stories/**", sug["suggestedConfig"]["excludePaths"])
+
 
 if __name__ == "__main__":
     unittest.main()

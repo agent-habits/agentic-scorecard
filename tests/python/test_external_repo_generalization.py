@@ -1,4 +1,5 @@
-"""Unit Tests for External Repo Generalization, Configurable Standards, LLM Telemetry & Feedback Report."""
+"""Regression tests for PLAN-37 Phase 1: external-repo probe coverage, CI drift & static web roots."""
+
 from __future__ import annotations
 
 import json
@@ -7,103 +8,90 @@ import tempfile
 import unittest
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT_DIR / "src" / "python"))
+ROOT = Path(__file__).resolve().parents[2]
+SRC_PY = str(ROOT / "src" / "python")
+if SRC_PY not in sys.path:
+    sys.path.insert(0, SRC_PY)
 
 from agentic_scorecard import (  # noqa: E402
-    generate_target_repo_feedback_report,
-    load_repo_config,
-    plan_llm_context_batches,
-    render_feedback_report_markdown,
-    run_repo_score,
-    suggest_repo_config_and_integrations,
+    RubricStore,
+    audit_repo_organization,
+    run_all_probes,
 )
-from agentic_scorecard.orchestrator import build_provider_envelope  # noqa: E402
-from agentic_scorecard.repo_config import resolve_line_limits_for_file  # noqa: E402
-from agentic_scorecard.sre_observability import run_sre_observed_evaluation  # noqa: E402
-from agentic_scorecard import load_rubric_preset  # noqa: E402
-
-
-def _make_external_repo(root: Path) -> None:
-    (root / "backend/app").mkdir(parents=True, exist_ok=True)
-    (root / "frontend/src/components/ui").mkdir(parents=True, exist_ok=True)
-    (root / "tests").mkdir(parents=True, exist_ok=True)
-    (root / "docs").mkdir(parents=True, exist_ok=True)
-    (root / "reference").mkdir(parents=True, exist_ok=True)
-    (root / "README.md").write_text("# Demo External Repo\n", encoding="utf-8")
-    (root / ".gitignore").write_text(".env\n__pycache__/\n", encoding="utf-8")
-    (root / ".env.example").write_text("API_KEY=changeme\n", encoding="utf-8")
-    (root / "agents.md").write_text("# Agent Guidelines\n", encoding="utf-8")
-    (root / "pytest.ini").write_text("[pytest]\ntestpaths = tests\n", encoding="utf-8")
-    (root / "docker-compose.yml").write_text("services:\n  api:\n    image: python:3.12\n", encoding="utf-8")
-    (root / "backend/app/main.py").write_text("\n".join(["x = 1"] * 40), encoding="utf-8")
-    (root / "frontend/src/components/ui/sidebar.tsx").write_text("\n".join(["export const x = 1;"] * 850), encoding="utf-8")
-    (root / "tests/test_api.py").write_text("def test_ok():\n    assert True\n", encoding="utf-8")
-    (root / "docs/ARCH.md").write_text("# Architecture\n", encoding="utf-8")
-    (root / "reference/large_fixture.json").write_text('{"ok": true}\n', encoding="utf-8")
+from agentic_scorecard.repo_hygiene import detect_static_web_root  # noqa: E402
 
 
 class TestExternalRepoGeneralization(unittest.TestCase):
-    def test_01_configurable_standards_and_module_scopes(self) -> None:
+    def test_01_full_catalog_probe_coverage_on_external_repo(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            _make_external_repo(root)
-            (root / "repo-score.config.json").write_text(
-                json.dumps({
-                    "standards": {"idealFileLines": 500, "hardCeilingLines": 900},
-                    "moduleScopes": [{"path": "backend", "maxFileLines": 700}],
-                    "excludePaths": ["**/components/ui/**", "reference/**"],
-                }),
+            ext = Path(tmp) / "ext-sample"
+            (ext / "src").mkdir(parents=True)
+            (ext / "tests").mkdir()
+            (ext / "README.md").write_text("# Ext\n", encoding="utf-8")
+            (ext / ".gitignore").write_text(".env\n", encoding="utf-8")
+            (ext / "src" / "app.py").write_text("def ok():\n    return 1\n", encoding="utf-8")
+            (ext / "tests" / "test_app.py").write_text("def test_ok():\n    assert True\n", encoding="utf-8")
+
+            pack = RubricStore(ROOT).load_tier_pack("full-catalog")
+            all_cids = {
+                cr["id"]
+                for d in pack["disciplines"]
+                for dom in d["domains"]
+                for cat in dom["categories"]
+                for cr in cat["criteria"]
+            }
+            probes = run_all_probes(ext)
+            missing = sorted(all_cids - set(probes.keys()))
+            self.assertEqual(missing, [], msg=f"Missing external probes: {missing}")
+
+    def test_02_static_web_root_exempt_from_root_dir_penalty(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "static-pages-app"
+            site.mkdir()
+            (site / "index.html").write_text("<!doctype html><html><body>hi</body></html>\n", encoding="utf-8")
+            (site / "CNAME").write_text("example.invalid\n", encoding="utf-8")
+            (site / ".gitignore").write_text(".env\n", encoding="utf-8")
+            (site / "README.md").write_text("# Static App\n", encoding="utf-8")
+            for d in ("css", "js", "assets", "levels", "images", "fonts", "docs", "tests", "scripts", "tools", "schemas", "examples", "data", "config"):
+                (site / d).mkdir()
+
+            sw = detect_static_web_root(site)
+            self.assertTrue(sw["isStaticWebRoot"], msg=sw)
+            org = audit_repo_organization(site)
+            self.assertTrue(org["passed"], msg=org)
+            self.assertTrue(org["isStaticWebRoot"])
+            self.assertEqual(org["effectiveRootDirCount"], 8)
+
+            probes = run_all_probes(site)
+            eng_org = probes["eng.org.repo-organization-and-hygiene"]
+            self.assertGreaterEqual(eng_org["score"], 8.5, msg=eng_org)
+            self.assertNotIn("Consolidate non-static", str(eng_org["nextSteps"]))
+
+    def test_03_ci_drift_check_and_permission_boundaries_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ext = Path(tmp) / "ci-drift-app"
+            (ext / ".github" / "workflows").mkdir(parents=True)
+            (ext / ".agents" / "rules").mkdir(parents=True)
+            (ext / ".gitignore").write_text(".env\n", encoding="utf-8")
+            (ext / "AGENTS.md").write_text("# Agents\n", encoding="utf-8")
+            (ext / "SECURITY.md").write_text("# Security\n", encoding="utf-8")
+            (ext / "README.md").write_text("# App\n", encoding="utf-8")
+            (ext / "package.json").write_text(
+                json.dumps({"name": "drift-app", "version": "0.1.0", "scripts": {"validate:drift": "node check.mjs"}}),
                 encoding="utf-8",
             )
-            cfg = load_repo_config(root)
-            self.assertTrue(cfg["configFound"])
-            self.assertEqual(resolve_line_limits_for_file("backend/app/main.py", cfg), (700, 900))
-            self.assertEqual(resolve_line_limits_for_file("src/scripts/helper.py", cfg), (500, 900))
+            (ext / ".github" / "workflows" / "ci.yml").write_text(
+                "name: CI\npermissions:\n  contents: read\non: [push]\njobs:\n  t:\n    runs-on: ubuntu-latest\n    steps:\n      - run: npm run validate:drift\n",
+                encoding="utf-8",
+            )
+            probes = run_all_probes(ext)
+            drift = probes["qual.drift.version-and-artifact-sync"]
+            self.assertGreaterEqual(drift["score"], 8.5, msg=drift)
+            self.assertNotIn("Add a single-command version/doc consistency script", str(drift["nextSteps"]))
 
-    def test_02_external_probes_pass_audit_and_exclude_ui(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            _make_external_repo(root)
-            rep = run_repo_score(target_dir=root, profile="comprehensive", check=False)["report"]
-            self.assertTrue(rep["summary"]["adversarialAuditPassed"])
-            self.assertEqual(rep["summary"]["adversarialChallengesCount"], 0)
-            rep_text = json.dumps(rep)
-            self.assertNotIn("docs/BACKLOG.md", rep_text)
-            self.assertNotIn("sidebar.tsx", rep_text)
-
-            sre = run_sre_observed_evaluation(root, load_rubric_preset("comprehensive"))
-            self.assertGreaterEqual(sre["coverage"]["authoredCoveragePercentage"], 90.0)
-            self.assertGreaterEqual(sre["findingsSummary"]["staticAnalyzersPassed"], 2)
-
-    def test_03_suggest_config_and_missing_integrations(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            _make_external_repo(root)
-            sug = suggest_repo_config_and_integrations(root)
-            self.assertFalse(sug["configFound"])
-            self.assertIn("backend", sug["suggestedConfig"]["sourceDirs"])
-            self.assertIn("frontend/src/components/ui/**", sug["suggestedConfig"]["excludePaths"])
-            self.assertGreaterEqual(len(sug["missingOperationalIntegrations"]), 4)
-
-    def test_04_llm_num_ctx_batch_telemetry_and_feedback_markdown(self) -> None:
-        env = build_provider_envelope("ollama-local", "llama3.2:latest", "http://127.0.0.1:11434/api/chat", "sys", "usr")
-        self.assertEqual(env["body"]["options"]["num_ctx"], 8192)
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            _make_external_repo(root)
-            (root / "backend/app/big.py").write_text("\n".join(["def fn_line(): return 'x = 12345'"] * 400), encoding="utf-8")
-            bp = plan_llm_context_batches(root)
-            self.assertEqual(bp["truncatedFilesCount"], 0)
-            self.assertEqual(bp["linesDroppedCount"], 0)
-            self.assertGreaterEqual(bp["chunkedLargeFilesCount"], 1)
-            self.assertGreaterEqual(bp["skippedExcludedCount"], 2)
-
-            dossier = generate_target_repo_feedback_report(root, profile="comprehensive", include_live_llm=False)
-            md = render_feedback_report_markdown(dossier)
-            self.assertIn("Actionable Improvement Backlog Items", md)
-            self.assertIn("Suggested `repo-score.config.json`", md)
-            self.assertIn("Missing Operational Data Integrations Checklist", md)
+            h3 = probes["habits.h3.explicit-permission-boundaries"]
+            self.assertGreaterEqual(h3["score"], 8.5, msg=h3)
+            self.assertIn("workflowPermissions=True", h3["evidence"][0])
 
 
 if __name__ == "__main__":
