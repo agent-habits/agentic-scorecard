@@ -101,6 +101,9 @@ export interface RepoListItem {
   path: string;
   verdict: VerdictInfo;
   score: number | null;
+  delta?: number | null;
+  trendScores?: number[];
+  severityCounts?: { critical: number; high: number; medium: number; low: number };
   tier?: string | null;
   lastScannedAt?: string | null;
   openFindings: number;

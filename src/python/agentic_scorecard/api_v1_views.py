@@ -86,13 +86,26 @@ def build_portfolio_v1(entries: List[Dict[str, Any]], *, min_score: float = 6.5)
             scores.append(float(verdict["score"]))
         fnds = _entry_findings(entry)
         all_findings.extend(fnds)
-        open_cnt = sum(1 for f in fnds if f["status"] == "open")
-        crit_cnt = sum(1 for f in fnds if f["status"] == "open" and f["severity"] in ("critical", "high"))
+        open_fnds = [f for f in fnds if f["status"] == "open"]
+        open_cnt = len(open_fnds)
+        crit_cnt = sum(1 for f in open_fnds if f["severity"] in ("critical", "high"))
+        sev_counts = {sev: sum(1 for f in open_fnds if f["severity"] == sev) for sev in ("critical", "high", "medium", "low")}
+        hist_scores = [
+            round(float(h.get("hybridScore") if h.get("hybridScore") is not None else h.get("staticScore")), 2)
+            for h in (d.get("historyRuns") or [])[-10:]
+            if (h.get("hybridScore") is not None or h.get("staticScore") is not None)
+        ]
+        if not hist_scores and verdict["score"] is not None:
+            hist_scores = [round(float(verdict["score"]), 2)]
+        delta = round(hist_scores[-1] - hist_scores[-2], 2) if len(hist_scores) >= 2 else None
         repos.append({
             "repoName": slug,
             "path": str(entry["root"]).replace("\\", "/"),
             "verdict": verdict,
             "score": verdict["score"],
+            "delta": delta,
+            "trendScores": hist_scores,
+            "severityCounts": sev_counts,
             "tier": csum.get("tier"),
             "lastScannedAt": last_at,
             "openFindings": open_cnt,
