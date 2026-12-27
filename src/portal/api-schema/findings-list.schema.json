@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-habits.github.io/agentic-scorecard/api-schema/findings-list.schema.json",
+  "title": "API v1 Findings List Response",
+  "allOf": [{ "$ref": "envelope.schema.json" }],
+  "type": "object",
+  "required": ["items", "total", "page", "pageSize", "facets"],
+  "properties": {
+    "items": { "type": "array", "items": { "$ref": "finding.schema.json" } },
+    "total": { "type": "integer", "minimum": 0 },
+    "page": { "type": "integer", "minimum": 1 },
+    "pageSize": { "type": "integer", "minimum": 1 },
+    "facets": {
+      "type": "object",
+      "required": ["repo", "severity", "type", "status"]
+    }
+  }
+}

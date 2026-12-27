@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-habits.github.io/agentic-scorecard/api-schema/gate-run.schema.json",
+  "title": "API v1 PR Gate Run Response",
+  "allOf": [{ "$ref": "envelope.schema.json" }],
+  "type": "object",
+  "required": ["gateId", "repoName", "verdict", "passed", "score", "minScore", "blockingReasons", "prCommentMarkdown"],
+  "properties": {
+    "gateId": { "type": "string" },
+    "repoName": { "type": "string" },
+    "verdict": { "type": "string" },
+    "passed": { "type": "boolean" },
+    "score": { "type": "number" },
+    "minScore": { "type": "number" },
+    "blockingReasons": { "type": "array", "items": { "type": "string" } },
+    "prCommentMarkdown": { "type": "string" }
+  }
+}

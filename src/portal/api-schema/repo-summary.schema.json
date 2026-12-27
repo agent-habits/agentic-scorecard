@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-habits.github.io/agentic-scorecard/api-schema/repo-summary.schema.json",
+  "title": "API v1 Repository Summary Response",
+  "allOf": [{ "$ref": "envelope.schema.json" }],
+  "type": "object",
+  "required": ["repoName", "verdict", "disciplines", "trend"],
+  "properties": {
+    "repoName": { "type": "string" },
+    "repoPath": { "type": "string" },
+    "verdict": { "type": "object" },
+    "summary": { "type": "object" },
+    "disciplines": { "type": "array", "items": { "type": "object" } },
+    "trend": { "type": "array", "items": { "type": "object" } },
+    "findingCounts": { "type": "object" }
+  }
+}

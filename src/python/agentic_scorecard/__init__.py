@@ -71,6 +71,9 @@ from .rubric_linter import lint_rubric_corpus, score_rubric_corpus, validate_ext
 from .operational_adapters import ingest_local_operational_feeds, write_operational_feed_template
 from .rubric_compiler import audit_evaluation_plan_lock, build_evaluation_plan_lock, compile_rubrics_from_source, compute_canonical_rubric_fingerprint, merge_rubric_extensions, parse_rubric_markdown
 from .telemetry_adapters import evaluate_telemetry_adapters, load_content_roster
+from .verdicts import normalize_verdict, score_band
+from .finding_state import apply_finding_triage, load_finding_states
+from .findings import compute_finding_id, export_findings, normalize_repo_findings, query_findings
 
 __version__ = "0.1.0-alpha.1"
 FRAMEWORK_NAME = "@agent-habits/agentic-scorecard"
@@ -303,5 +306,6 @@ __all__ = [
     "audit_rubric_corpus_and_tiers", "render_rubric_corpus_audit_markdown",
     "evaluate_components_and_anomalies", "parse_architecture_components",
     "build_version_envelope", "compare_versioned_runs", "format_subtle_trend_note", "migrate_config_dict", "migrate_score_snapshot", "evaluate_telemetry_adapters", "load_content_roster",
+    "normalize_verdict", "score_band", "apply_finding_triage", "load_finding_states", "compute_finding_id", "export_findings", "normalize_repo_findings", "query_findings",
     "dogfood_with_live_llm", "run_repo_score", "run_static_score",
 ]

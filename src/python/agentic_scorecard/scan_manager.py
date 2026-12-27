@@ -8,7 +8,6 @@ responsive HTML panel embedded into the Command Center Repositories view.
 
 from __future__ import annotations
 
-import html
 import json
 import threading
 import time
@@ -25,6 +24,7 @@ from .feedback_report import (
 from .html_report import render_interactive_html_report
 from .model_advisor import advise_models_from_catalog, query_ollama_installed_models
 from .repo_config import ensure_repo_scoring_workspace
+from .scan_manager_panel import render_scan_manager_panel_html
 
 VALID_PROFILES = ("lite", "standard", "comprehensive", "full-catalog")
 VALID_MODES = ("static", "live-ollama")
@@ -157,22 +157,33 @@ class PortalScanManager:
         self._jobs: Dict[str, Dict[str, Any]] = {}
         self._job_order: List[str] = []
 
+    def _record_phase(self, job_id: str, name: str, pct: int, log_line: str) -> None:
+        with self._lock:
+            job = self._jobs[job_id]
+            job["stage"] = name
+            job["progressPct"] = int(pct)
+            job["phases"].append({"name": name, "pct": int(pct), "at": _utc_now_iso()})
+            job["logs"].append(f"[{_utc_now_iso()}] {log_line}")
+            job["logs"] = job["logs"][-200:]
+
     def _run_job(self, job_id: str, root: Path, slug: str, llm_ovr: Dict[str, Any], skip_ops: bool) -> None:
         t0 = time.perf_counter()
         with self._lock:
             job = self._jobs[job_id]
+            if job.get("cancelled"):
+                return
             job["status"] = "running"
-            job["stage"] = "Scanning repository & scoring rubric"
+        self._record_phase(job_id, "Preparing scan workspace", 15, f"Scanning {slug} ({job['profile']}, {job['mode']})")
         try:
             dossier = generate_target_repo_feedback_report(
-                root,
-                profile=job["profile"],
-                include_live_llm=(job["mode"] == "live-ollama"),
-                max_batches=job["maxBatches"],
-                scan_strategy=job["scanStrategy"],
-                include_ops_live=not skip_ops,
-                llm_overrides=llm_ovr,
+                root, profile=job["profile"], include_live_llm=(job["mode"] == "live-ollama"),
+                max_batches=job["maxBatches"], scan_strategy=job["scanStrategy"],
+                include_ops_live=not skip_ops, llm_overrides=llm_ovr,
             )
+            with self._lock:
+                if self._jobs[job_id].get("cancelled"):
+                    return
+            self._record_phase(job_id, "Writing reports & SQLite snapshot", 80, "Rendering Markdown and HTML feedback reports")
             md_text = render_feedback_report_markdown(dossier)
             html_text = render_interactive_html_report(dossier, markdown_text=md_text)
             write_feedback_report_bundle(dossier, md_text, html_text)
@@ -181,28 +192,23 @@ class PortalScanManager:
             result = {
                 "finalScore": cs["finalScore"],
                 "hybridScore": (live.get("scores") or {}).get("hybridCompositeScore"),
-                "tier": cs["tier"],
-                "gateAction": cs["gateAction"],
+                "tier": cs["tier"], "gateAction": cs["gateAction"],
                 "reportUrl": f"/repos/{slug}/{root.name}-feedback-report.html",
                 "sqliteRunId": dossier.get("sqliteRunId"),
                 "llmVerdict": (live.get("llmHealthTelemetry") or {}).get("limitsCheckVerdict"),
             }
+            self._record_phase(job_id, "Completed", 100, f"Completed with score {cs['finalScore']:.2f}/10")
             with self._lock:
                 self._jobs[job_id].update({
-                    "status": "completed",
-                    "stage": "Completed",
-                    "finishedAt": _utc_now_iso(),
-                    "durationMs": round((time.perf_counter() - t0) * 1000.0, 1),
-                    "result": result,
+                    "status": "completed", "finishedAt": _utc_now_iso(),
+                    "durationMs": round((time.perf_counter() - t0) * 1000.0, 1), "result": result,
                 })
         except Exception as exc:
+            self._record_phase(job_id, "Failed", 100, f"Scan failed: {exc}")
             with self._lock:
                 self._jobs[job_id].update({
-                    "status": "failed",
-                    "stage": "Failed",
-                    "finishedAt": _utc_now_iso(),
-                    "durationMs": round((time.perf_counter() - t0) * 1000.0, 1),
-                    "error": str(exc),
+                    "status": "failed", "finishedAt": _utc_now_iso(),
+                    "durationMs": round((time.perf_counter() - t0) * 1000.0, 1), "error": str(exc),
                 })
 
     def start_scan(self, payload: Dict[str, Any]) -> Dict[str, Any]:
@@ -243,6 +249,8 @@ class PortalScanManager:
             "profile": profile, "mode": mode, "maxBatches": max_batches, "scanStrategy": strategy,
             "primaryModel": llm_ovr["primaryModel"], "adversarialModel": llm_ovr["adversarialModel"],
             "ollamaUrl": llm_ovr["ollamaUrl"], "status": "queued", "stage": "Queued",
+            "progressPct": 0, "phases": [{"name": "Queued", "pct": 0, "at": _utc_now_iso()}],
+            "logs": [f"[{_utc_now_iso()}] Queued scan {job_id} for {slug}"], "cancelled": False,
             "startedAt": _utc_now_iso(), "finishedAt": None, "durationMs": None, "result": None, "error": None,
         }
         with self._lock:
@@ -261,42 +269,38 @@ class PortalScanManager:
             job = self._jobs.get(job_id)
             return dict(job) if job is not None else None
 
+    def cancel_job(self, job_id: str) -> Optional[Dict[str, Any]]:
+        """Marks a queued/running job as cancelled."""
+        with self._lock:
+            job = self._jobs.get(job_id)
+            if job is None:
+                return None
+            if job["status"] in ("queued", "running"):
+                job["cancelled"] = True
+                job["status"] = "cancelled"
+                job["stage"] = "Cancelled"
+                job["finishedAt"] = _utc_now_iso()
+                job["logs"].append(f"[{_utc_now_iso()}] Scan cancelled by user.")
+            return dict(job)
+
+    def get_job_events(self, job_id: str) -> Optional[List[Dict[str, Any]]]:
+        """Returns structured SSE event dicts (`phase`, `log`, `done`) for `job_id`."""
+        with self._lock:
+            job = self._jobs.get(job_id)
+            if job is None:
+                return None
+            events: List[Dict[str, Any]] = []
+            for ph in job.get("phases") or []:
+                events.append({"event": "phase", "data": {"jobId": job_id, **ph}})
+            for line in job.get("logs") or []:
+                events.append({"event": "log", "data": {"jobId": job_id, "line": line}})
+            if job["status"] in ("completed", "failed", "cancelled"):
+                events.append({"event": "done", "data": {"jobId": job_id, "status": job["status"], "result": job.get("result"), "error": job.get("error")}})
+            return events
+
     def list_jobs(self, limit: int = 20) -> List[Dict[str, Any]]:
         with self._lock:
             return [dict(self._jobs[jid]) for jid in self._job_order[:limit] if jid in self._jobs]
 
 
-def render_scan_manager_panel_html(dossiers: List[Dict[str, Any]]) -> str:
-    """Renders the jargon-free Directory Registration & Local Ollama Scan Manager panel."""
-    esc = lambda v: html.escape(str(v or ""), quote=True)
-    repo_opts = "".join(f'<option value="{esc(d["repoName"])}">{esc(d["repoName"])}</option>' for d in dossiers)
-    chips = "".join(
-        f'<span class="ws-chip" data-ws="{esc(d["repoName"])}"><code>{esc(d["repoName"])}</code>'
-        f'<button type="button" class="ws-rm" title="Remove from session" aria-label="Remove {esc(d["repoName"])}" '
-        f'onclick="removeWorkspaceDir(\'{esc(d["repoName"])}\', this)">×</button></span>'
-        for d in dossiers
-    )
-    return f"""
-<div class="panel" id="scan-manager-panel" aria-label="Directory and Local Ollama Scan Manager">
-  <div class="panel-hdr">
-    <h3>Target Directory &amp; Local Ollama Scan Manager</h3>
-    <span id="ollama-status-pill" class="pill mut">Ollama: Not Checked</span>
-  </div>
-  <div class="scan-bar">
-    <input id="ws-path-input" type="text" aria-label="Target repository directory path" placeholder="Enter local directory path to add and scan..."/>
-    <button id="btn-add-ws" type="button" class="btn xs" onclick="addWorkspaceDir(this)">+ Add Directory</button>
-    <button id="btn-check-ollama" type="button" class="btn xs ghost" onclick="checkOllamaModels(this)">Check Ollama Models</button>
-  </div>
-  <div id="ws-chip-list" class="ws-chips">{chips}</div>
-  <div class="scan-grid">
-    <div class="scan-field"><label for="scan-repo-sel">Target Workspace</label><select id="scan-repo-sel">{repo_opts}</select></div>
-    <div class="scan-field"><label for="scan-profile">Depth Profile</label><select id="scan-profile"><option value="comprehensive" selected>comprehensive</option><option value="standard">standard</option><option value="lite">lite</option><option value="full-catalog">full-catalog</option></select></div>
-    <div class="scan-field"><label for="scan-mode">Execution Mode</label><select id="scan-mode"><option value="static" selected>Static Fast ($0)</option><option value="live-ollama">Live Local Ollama</option></select></div>
-    <div class="scan-field"><label for="scan-batches">Batch Budget</label><select id="scan-batches"><option value="4" selected>4 batches</option><option value="2">2 batches</option><option value="8">8 batches</option><option value="all">Full Repo (all)</option></select></div>
-    <div class="scan-field"><label for="scan-ollama-url">Ollama Endpoint</label><input id="scan-ollama-url" type="text" value="http://127.0.0.1:11434" aria-label="Ollama base URL"/></div>
-    <div class="scan-field"><label for="scan-primary-model">Chair Model</label><select id="scan-primary-model"><option value="">Auto (.env / Recommended)</option><option value="qwen2.5-coder:14b">qwen2.5-coder:14b</option><option value="qwen2.5-coder:7b">qwen2.5-coder:7b</option></select></div>
-    <div class="scan-field"><label for="scan-adv-model">Prosecutor Model</label><select id="scan-adv-model"><option value="">Auto (Cross-Family)</option><option value="gemma4:latest">gemma4:latest</option><option value="deepseek-r1:8b">deepseek-r1:8b</option></select></div>
-    <div class="scan-field scan-go"><label>&nbsp;</label><button id="btn-launch-scan" type="button" class="btn" onclick="launchManagedScan(this)">▶ Launch Scan</button></div>
-  </div>
-  <div id="scan-job-status" class="scan-status muted mono" aria-live="polite">Ready to register any local directory and trigger a Static or Live Ollama scan.</div>
-</div>"""
+__all__ = ["PortalScanManager", "WorkspaceRegistry", "inspect_ollama_status", "render_scan_manager_panel_html"]

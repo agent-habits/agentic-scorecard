@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-habits.github.io/agentic-scorecard/api-schema/scan-job.schema.json",
+  "title": "API v1 Scan Job",
+  "type": "object",
+  "required": ["jobId", "repo", "profile", "mode", "status", "progressPct", "phases", "logs"],
+  "properties": {
+    "jobId": { "type": "string" },
+    "repo": { "type": "string" },
+    "profile": { "type": "string" },
+    "mode": { "type": "string" },
+    "status": { "type": "string", "enum": ["queued", "running", "completed", "failed", "cancelled"] },
+    "progressPct": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "phases": { "type": "array", "items": { "type": "object" } },
+    "logs": { "type": "array", "items": { "type": "string" } },
+    "cancelled": { "type": "boolean" }
+  }
+}

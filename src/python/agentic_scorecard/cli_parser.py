@@ -79,6 +79,7 @@ def build_cli_parser(version: str) -> argparse.ArgumentParser:
     # 3. Web Command Center Portal & Local API
     web = parser.add_argument_group("3. Web Command Center Portal & Local API")
     web.add_argument("--serve-portal", metavar="PATHS", help="Serve Multi-Repo Visual Portfolio Portal for comma-separated repo paths")
+    web.add_argument("--portal", default="legacy", choices=["legacy", "next"], help="Portal UI shell mode ('legacy' built-in HTML or 'next' Vite/Preact dist/)")
     web.add_argument("--serve-self", action="store_true", help="After --feedback-report, launch interactive local src/portal for --target")
     web.add_argument("--serve-api", action="store_true", help="Serve local SQLite Scoring Query & PR Gate HTTP API")
     web.add_argument("--serve-report", metavar="DIR", help="Serve generated HTML/MD reports locally on 127.0.0.1")
