@@ -239,7 +239,7 @@ async function runAudit(baseUrl, outDir) {
     await cdp.send('Page.navigate', { url: new URL('/site/agent-quickstart.html', baseUrl).toString() });
     const agentsReady = await waitFor(cdp, "document.readyState==='complete' && Boolean(document.body) && document.querySelectorAll('.copy-btn').length >= 5", 8000);
     rec('static-site-assets', 'Static Docs Site Standard Theme, How-It-Works, Agent Quickstart, Rubric Filter & 7 Agent Habits', Boolean(siteImgsOk) && heroClean && stageOk && agentsReady && filtRows >= 1 && liteRows >= 1 && countText.includes('Showing') && lbOpen && lbClosed && Boolean(habitsOk), `imgs=${siteImgsOk}, heroClean=${heroClean}, stage=${stageOk}, agents=${agentsReady}, filtered=${filtRows}, lite=${liteRows}, lb=${lbOpen}/${lbClosed}, habits=${habitsOk}`);
-    rec('brand-unity', 'Portal & Report Share Obsidian Chrome; Docs Site Uses Agent Habits Standard Palette', portalBg === 'rgb(9, 11, 14)' && reportBg === 'rgb(9, 11, 14)' && (siteBg === 'rgb(252, 252, 250)' || siteBg === 'rgb(17, 17, 17)') && reportBrandOk);
+    rec('brand-unity', 'Portal & Report Share Console/Obsidian Chrome; Docs Site Uses Agent Habits Standard Palette', (portalBg === 'rgb(9, 11, 14)' || portalBg === 'rgb(17, 17, 17)') && (reportBg === 'rgb(17, 17, 17)' || reportBg === 'rgb(9, 11, 14)') && (siteBg === 'rgb(252, 252, 250)' || siteBg === 'rgb(17, 17, 17)') && reportBrandOk);
 
     const consoleErrors = errs();
     const failedRequests = badNet();

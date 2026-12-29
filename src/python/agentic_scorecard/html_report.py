@@ -26,7 +26,7 @@ def _esc(val: Any) -> str:
 
 
 def _score_color(score: float) -> str:
-    return "#3fb950" if score >= 8.0 else "#d29922" if score >= 6.5 else "#f85149"
+    return "var(--ok)" if score >= 8.0 else "var(--warn)" if score >= 6.5 else "var(--bad)"
 
 
 def _brand_svg(repo_root: Path) -> str:
@@ -41,11 +41,11 @@ def _svg_gauge(score: float, label: str = "Score") -> str:
     col = _score_color(score)
     return (
         f'<svg viewBox="0 0 110 110" width="110" height="110" aria-label="{_esc(label)} {score:.2f} out of 10">'
-        f'<circle cx="55" cy="55" r="42" fill="none" stroke="#1e293b" stroke-width="10"/>'
+        f'<circle cx="55" cy="55" r="42" fill="none" stroke="var(--bd)" stroke-width="10"/>'
         f'<circle cx="55" cy="55" r="42" fill="none" stroke="{col}" stroke-width="10" stroke-linecap="round" '
         f'stroke-dasharray="{dash} {circ:.1f}" transform="rotate(-90 55 55)"/>'
-        f'<text x="55" y="54" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">{score:.2f}</text>'
-        f'<text x="55" y="72" text-anchor="middle" fill="#94a3b8" font-size="10">{_esc(label)} / 10</text></svg>'
+        f'<text x="55" y="54" text-anchor="middle" fill="var(--fg)" font-size="20" font-weight="700">{score:.2f}</text>'
+        f'<text x="55" y="72" text-anchor="middle" fill="var(--mut)" font-size="10">{_esc(label)} / 10</text></svg>'
     )
 
 
@@ -59,10 +59,10 @@ def _svg_bars(rows: List[Dict[str, Any]], label_key: str, val_key: str, max_val:
         col = _score_color(val if max_val == 10.0 else (val / 10.0))
         lbl = _esc(str(r.get(label_key, ""))[:26])
         parts.append(
-            f'<text x="4" y="{y + 14}" fill="#cbd5e1" font-size="12" font-family="ui-monospace,monospace">{lbl}</text>'
-            f'<rect x="210" y="{y + 2}" width="340" height="16" rx="4" fill="#1e293b"/>'
-            f'<rect x="210" y="{y + 2}" width="{w:.1f}" height="16" rx="4" fill="{col}"/>'
-            f'<text x="560" y="{y + 14}" fill="#f8fafc" font-size="12" font-weight="600">{val:.2f}{"%" if max_val == 100.0 else ""}</text>'
+            f'<text x="4" y="{y + 14}" fill="var(--fg-2, var(--fg))" font-size="12" font-family="ui-monospace,monospace">{lbl}</text>'
+            f'<rect x="210" y="{y + 2}" width="340" height="16" rx="3" fill="var(--elev)"/>'
+            f'<rect x="210" y="{y + 2}" width="{w:.1f}" height="16" rx="3" fill="{col}"/>'
+            f'<text x="560" y="{y + 14}" fill="var(--fg)" font-size="12" font-weight="600">{val:.2f}{"%" if max_val == 100.0 else ""}</text>'
         )
     parts.append("</svg>")
     return "".join(parts)
@@ -82,15 +82,15 @@ def _svg_trend(history: List[Dict[str, Any]]) -> str:
         coords_static.append(f"{x:.1f},{ys:.1f}")
         coords_hyb.append(f"{x:.1f},{yh:.1f}")
         lbl = _esc((r.get("commitSha") or r.get("runId", ""))[:7])
-        dots.append(f'<circle cx="{x:.1f}" cy="{yh:.1f}" r="4.5" fill="#38bdf8"/><text x="{x:.1f}" y="156" text-anchor="middle" fill="#94a3b8" font-size="10">{lbl}</text>')
+        dots.append(f'<circle cx="{x:.1f}" cy="{yh:.1f}" r="4.5" fill="var(--acc)"/><text x="{x:.1f}" y="156" text-anchor="middle" fill="var(--mut)" font-size="10">{lbl}</text>')
     return (
         f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Longitudinal score progression chart">'
-        '<line x1="40" y1="30" x2="600" y2="30" stroke="#334155" stroke-dasharray="3"/>'
-        '<line x1="40" y1="82" x2="600" y2="82" stroke="#334155" stroke-dasharray="3"/>'
-        '<line x1="40" y1="135" x2="600" y2="135" stroke="#475569"/>'
-        '<text x="8" y="34" fill="#64748b" font-size="10">10</text><text x="8" y="86" fill="#64748b" font-size="10">5</text><text x="8" y="138" fill="#64748b" font-size="10">0</text>'
-        + (f'<polyline fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4" points="{" ".join(coords_static)}"/>' if n > 1 else "")
-        + (f'<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="{" ".join(coords_hyb)}"/>' if n > 1 else "")
+        '<line x1="40" y1="30" x2="600" y2="30" stroke="var(--bd)" stroke-dasharray="3"/>'
+        '<line x1="40" y1="82" x2="600" y2="82" stroke="var(--bd)" stroke-dasharray="3"/>'
+        '<line x1="40" y1="135" x2="600" y2="135" stroke="var(--bd-strong, var(--bd))"/>'
+        '<text x="8" y="34" fill="var(--mut)" font-size="10">10</text><text x="8" y="86" fill="var(--mut)" font-size="10">5</text><text x="8" y="138" fill="var(--mut)" font-size="10">0</text>'
+        + (f'<polyline fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4" points="{" ".join(coords_static)}"/>' if n > 1 else "")
+        + (f'<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="{" ".join(coords_hyb)}"/>' if n > 1 else "")
         + "".join(dots)
         + "</svg>"
     )
@@ -181,9 +181,9 @@ def render_interactive_html_report(dossier: Dict[str, Any], markdown_text: str =
     ci_act = ops.get("ciActions") or {}
     ci_kpi = f"{ci_act.get('passRatePct')}% ({ci_act.get('runsSampled', 0)} runs)" if ops.get("connected") else _esc(ops.get("authSource", "local-git-only"))
     css = (
-        ":root{--bg:#090b0e;--rail:#0c0f14;--card:#0f1318;--elev:#151a22;--bd:#222933;--fg:#e6edf3;--mut:#8b949e;--acc:#2dd4bf;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--glow:radial-gradient(900px 260px at 45% -40px,rgba(45,212,191,.10),transparent 70%);}"
-        "[data-theme='light']{--bg:#f6f8fa;--rail:#ffffff;--card:#ffffff;--elev:#f0f3f6;--bd:#d0d7de;--fg:#1f2328;--mut:#57606a;--acc:#0f766e;--ok:#1a7f37;--warn:#9a6700;--bad:#cf222e;--glow:radial-gradient(900px 260px at 45% -40px,rgba(15,118,110,.07),transparent 70%);}"
-        "*{box-sizing:border-box;}body{margin:0;background:var(--bg);background-image:var(--glow);background-attachment:fixed;color:var(--fg);font:13.5px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;}"
+        ":root{--bg:#111111;--rail:#111111;--card:#1a1a19;--elev:#242423;--bd:#2e2e2c;--bd-strong:#4a4a46;--fg:#ecebe6;--fg-2:#c9c8c1;--mut:#a09f97;--acc:#d9727f;--ok:#57ab5a;--warn:#d4a72c;--bad:#f47067;}"
+        "[data-theme='light']{--bg:#fcfcfa;--rail:#ffffff;--card:#ffffff;--elev:#f3f3ef;--bd:#d9d9d2;--bd-strong:#6b6b66;--fg:#141414;--fg-2:#333331;--mut:#6b6b66;--acc:#8a1c2e;--ok:#1a7f37;--warn:#9a6700;--bad:#cf222e;}"
+        "*{box-sizing:border-box;}body{margin:0;background:var(--bg);color:var(--fg);font:13.5px/1.5 'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;}"
         ":focus-visible{outline:2px solid var(--acc);outline-offset:2px;}"
         "nav.cmdbar{position:sticky;top:0;z-index:30;height:52px;background:color-mix(in srgb,var(--rail) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;}"
         ".brand-row{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13.5px;}.brand-row svg{width:28px;height:28px;display:block;}"
@@ -192,14 +192,14 @@ def render_interactive_html_report(dossier: Dict[str, Any], markdown_text: str =
         ".kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0;}"
         ".card{background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:12px 14px;position:relative;overflow:hidden;}.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);}.card small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;}.card b{font-size:17px;}"
         ".tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}button{background:var(--elev);color:var(--fg);border:1px solid var(--bd);padding:7px 13px;border-radius:7px;cursor:pointer;font-weight:600;font-size:12.5px;}"
-        "button.active,button:hover{border-color:var(--acc);color:var(--acc);}.btn-pri{background:#0f766e;color:#fff;border-color:transparent;}.tab-panel{display:none;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px;}.tab-panel.active{display:block;}"
+        "button.active,button:hover{border-color:var(--acc);color:var(--acc);}.btn-pri{background:var(--acc);color:var(--bg);border-color:transparent;}.tab-panel{display:none;background:var(--card);border:1px solid var(--bd);border-radius:4px;padding:18px;}.tab-panel.active{display:block;}"
         "table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px;}th,td{border-bottom:1px solid var(--bd);padding:8px;text-align:left;}th{color:var(--mut);background:var(--elev);}"
-        ".pill{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;}.ok{background:rgba(63,185,80,.14);color:var(--ok);}.warn{background:rgba(210,153,34,.16);color:var(--warn);}.bad{background:rgba(248,81,73,.16);color:var(--bad);}"
-        ".eco{background:rgba(45,212,191,.12);color:var(--acc);border:1px solid rgba(45,212,191,.3);}"
+        ".pill{padding:2px 8px;border-radius:2px;font-size:11px;font-weight:700;}.ok{background:rgba(87,171,90,.14);color:var(--ok);}.warn{background:rgba(212,167,44,.16);color:var(--warn);}.bad{background:rgba(244,112,103,.16);color:var(--bad);}"
+        ".eco{background:rgba(217,114,127,.12);color:var(--acc);border:1px solid rgba(217,114,127,.3);}"
         ".P0{background:#7f1d1d;color:#fecaca;}.P1{background:#78350f;color:#fde68a;}.P2{background:#115e59;color:#99f6e4;}"
-        "pre{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow:auto;font-size:12px;}.muted{color:var(--mut);}"
-        "details{border:1px solid var(--bd);border-radius:8px;padding:10px;margin:8px 0;background:var(--elev);}"
-        "@media print{nav.cmdbar,.no-print,.tabs{display:none!important;}body{background:#fff;color:#111;} .tab-panel{display:block!important;background:#fff;border:1px solid #cbd5e1;margin-bottom:14px;} .card,details{background:#fff;border-color:#cbd5e1;color:#111;}}"
+        "pre{background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:12px;overflow:auto;font-size:12px;}.muted{color:var(--mut);}"
+        "details{border:1px solid var(--bd);border-radius:4px;padding:10px;margin:8px 0;background:var(--elev);}"
+        "@media print{nav.cmdbar,.no-print,.tabs{display:none!important;}body{background:#fff;color:#111;--bg:#fff;--card:#fff;--elev:#f3f3ef;--bd:#d9d9d2;--bd-strong:#6b6b66;--fg:#141414;--fg-2:#333331;--mut:#555;--acc:#8a1c2e;--ok:#1a7f37;--warn:#9a6700;--bad:#cf222e;} .tab-panel{display:block!important;background:#fff;border:1px solid #cbd5e1;margin-bottom:14px;} .card,details{background:#fff;border-color:#cbd5e1;color:#111;}}"
     )
     brand_mark = _brand_svg(Path(__file__).resolve().parents[3])
     return f"""<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

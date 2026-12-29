@@ -86,7 +86,7 @@ export function PolicyPage({ criterionId }: { criterionId?: string }): JSX.Eleme
       />
       {error && <ErrorPanel message={error} />}
       <div class="panel" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', padding: '12px 14px' }}>
-        <Select id="policy-tier" value={tier} onChange={setTier} options={[
+        <Select id="policy-tier" ariaLabel="Select evaluation tier" value={tier} onChange={setTier} options={[
           { value: 'full-catalog', label: 'Tier: full-catalog' },
           { value: 'comprehensive', label: 'Tier: comprehensive' },
           { value: 'standard', label: 'Tier: standard' },

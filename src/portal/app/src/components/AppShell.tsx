@@ -124,13 +124,13 @@ export function AppShell({
           <Breadcrumb items={[{ label: 'Agentic Scorecard', href: '/' }, { label: crumbLabel }]} />
           <div class="topbar-right">
             {scanRunning && (
-              <a class="badge tone-advisory" href="/scans" aria-label="View running scans">
+              <a class="badge tone-advisory" href="/scans" aria-label="Scan running — view active scans">
                 <span>Scan running</span>
               </a>
             )}
-            <button type="button" class="btn sm ghost" onClick={() => setPaletteOpen(true)} aria-label="Open command palette">
+            <button type="button" class="btn sm ghost" onClick={() => setPaletteOpen(true)} title="Open command palette (Ctrl+K)">
               <span>Search</span>
-              <span class="kbd">Ctrl+K</span>
+              <span class="kbd" aria-hidden="true">Ctrl+K</span>
             </button>
             <button type="button" class="btn sm ghost" onClick={toggleTheme} aria-label="Toggle Console or Paper theme">
               {themeSignal.value === 'console' ? 'Paper' : 'Console'}
