@@ -18,6 +18,7 @@ from typing import Any, Dict, List
 from .calibration import prepare_calibrated_evaluation
 from .chunk_scanner import run_multipass_full_content_scan
 from .components import evaluate_components_and_anomalies, render_components_markdown_section
+from .discovery import filter_pack_by_discovery, resolve_or_run_discovery, summarize_discovery_ctx
 from .engine import evaluate_and_rollup, filter_rubric_by_evidence_track, filter_rubric_by_scope_and_depth
 from .extensibility import apply_local_rubric_overrides, enrich_improvement_items_with_playbooks, evaluate_declarative_probe_hooks, render_playbooks_markdown_section
 from .live_pipeline import run_unified_live_model_scoring
@@ -92,6 +93,7 @@ def generate_target_repo_feedback_report(
     max_batches: int | str = 6, scan_strategy: str | None = None, db_path: str | Path | None = None,
     save_to_db: bool = True, include_ops_live: bool = True, run_custom_hooks: bool = False,
     strictness: str | None = None, horizon: str | None = None, llm_overrides: Dict[str, Any] | None = None,
+    auto_discover: bool = True, rediscover: bool = False,
 ) -> Dict[str, Any]:
     """Runs calibrated multi-tier, full-content chunk scan, SRE, linter, hooks, SQLite & optional live LLM."""
     root = Path(target_dir).resolve()
@@ -105,13 +107,15 @@ def generate_target_repo_feedback_report(
     if hook_res["probeOverrides"]:
         probes.update(hook_res["probeOverrides"])
     arch = detect_repo_archetypes(root)
+    disc_ctx = resolve_or_run_discovery(root, auto_discover=auto_discover, rediscover=rediscover, persist_workspace=save_to_db, profile=profile)
     extra_ov = list((cfg.get("rubricOverrides") or {}).get("extraDisciplines") or [])
-    ext_discs = [] if (cfg["isSelfRepo"] and not extra_ov) else list(dict.fromkeys(arch["recommendedExtendedDisciplines"] + extra_ov))
+    ext_discs = [] if (cfg["isSelfRepo"] and not extra_ov) else list(dict.fromkeys((disc_ctx.get("extendedDisciplines") or arch["recommendedExtendedDisciplines"]) + extra_ov))
     for tier in ("lite", "standard", "comprehensive"):
         base_pack = _load_preset("full-catalog") if (tier == "comprehensive" and ext_discs) else comp_pack
         merged_pack, ov_summary = apply_local_rubric_overrides(root, base_pack, cfg)
         sel_ids = ([d["id"] for d in comp_pack["disciplines"]] + ext_discs + ov_summary["addedDisciplineIds"]) if (tier == "comprehensive" and base_pack is not comp_pack) else None
         scoped = filter_rubric_by_evidence_track(filter_rubric_by_scope_and_depth(merged_pack, depth="comprehensive" if tier == "comprehensive" else tier, disciplines=sel_ids), "internal")
+        scoped = filter_pack_by_discovery(scoped, disc_ctx) if (tier == "comprehensive" and not cfg["isSelfRepo"]) else scoped
         cal_scoped, cal_probes = prepare_calibrated_evaluation(scoped, probes, strictness=eff_strict)
         rep = evaluate_and_rollup(cal_scoped, cal_probes, {"targetRepo": {"name": root.name, "path": str(root).replace("\\", "/")}})
         tier_summaries[tier] = rep["summary"]
@@ -148,7 +152,7 @@ def generate_target_repo_feedback_report(
     dossier: Dict[str, Any] = {
         "dossierId": "repo-scoring-target-feedback-report", "versionMetadata": version_meta,
         "targetRepo": str(root).replace("\\", "/"), "repoName": root.name, "workspacePaths": ws,
-        "detectedArchetypes": arch["archetypes"], "extendedDisciplinesEvaluated": ext_discs, "componentAudit": comp_audit,
+        "detectedArchetypes": arch["archetypes"], "extendedDisciplinesEvaluated": ext_discs, "discoverySetup": summarize_discovery_ctx(disc_ctx), "componentAudit": comp_audit,
         "calibration": {"strictness": eff_strict, "horizon": eff_horizon, "horizonLabel": scorecard["horizonLabel"], "activeSprintCount": scorecard["activeSprintCount"], "horizonSummaries": scorecard["horizonSummaries"], "fullImprovementItemsCount": len(improvement_items)},
         "extensibility": {**comp_ov_summary, **{k: hook_res[k] for k in ("customHooksCount", "commandsExecuted", "commandsDeferred", "hookExecutions")}},
         "archetypeSignals": arch["signals"],

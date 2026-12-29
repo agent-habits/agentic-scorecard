@@ -46,9 +46,29 @@ node src/node/bin/agentic-scorecard.mjs --export-bundle /path/to/target-repo
 | Profile Tier | Disciplines | Criteria | Best Use Case |
 |:--- |:---: |:---: |:--- |
 | `lite` | 9 Core | 9 | Rapid `$0` baseline PR & prototype check (`< 200ms`) |
-| `standard` | 9 Core | 46 | Balanced sprint health check across architecture, tests, UX & habits |
-| `comprehensive` | 9 Core | 83 | Full software & 7-Habit Agent Habits governance audit |
-| `full-catalog` | 20 Total (68 Domains) | 149 | Core 9 + Extended 11 tracks (Security, SaaS, SDK, Mobile, Game, ML, Science) |
+| `standard` | 9 Core | 49 | Balanced sprint health check across architecture, tests, UX & habits |
+| `comprehensive` | 9 Core | 87 | Full software & 7-Habit Agent Habits governance audit |
+| `full-catalog` | 21 Total (72 Domains) | 169 | Core 9 + Extended 12 tracks (Security, SaaS, SDK, Mobile, Game Dev, ML, Science) |
+
+### Out-of-the-Box Discovery & Initialization Setup (Default Mode)
+
+Both scripts/apps and coding agents share **one canonical discovery flow** (`src/python/agentic_scorecard/discovery.py`) so logic is never duplicated:
+
+```bash
+# 1. Inspect repo type, included/excluded disciplines & domains as a Markdown agent playbook (read-only)
+python scorecard.py --discover --target . --format md
+
+# 2. Optional: commit tailored root config (refuses overwrite without --force)
+python scorecard.py --init-config --target .
+
+# 3. Run governance scoring (first run auto-discovers into git-ignored .repo-scoring/config.json)
+python scorecard.py --target . --feedback-report
+# Force re-discovery or bypass auto-discovery:
+python scorecard.py --target . --feedback-report --rediscover
+python scorecard.py --target . --feedback-report --no-discover
+```
+
+Coding agents should execute step 1, review the printed inclusions/exclusions with the user when ambiguity exists, run step 2 only if a committed root config is desired, and then run step 3. The Governance Console exposes the same flow via `POST /api/v1/repos/:repo/discover`, and the companion Node CLI automatically honors any saved `discovery` filter in `agentic-scorecard.config.json`.
 
 ---
 

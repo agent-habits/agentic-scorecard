@@ -80,7 +80,14 @@ export function applyRepoOwnerCustomizations(rubricPack, ownerConfig = {}, rootD
   const ownerDocs = ownerConfig.ownerDocsToFollow || [];
   const ownerBestPractices = ownerConfig.ownerBestPractices || [];
 
-  const customizedDisciplines = baseDisciplines.map((disc) => {
+  const disc = (ownerConfig.discovery && typeof ownerConfig.discovery === 'object') ? ownerConfig.discovery : {};
+  const incDisc = Array.isArray(disc.includedDisciplines) && disc.includedDisciplines.length > 0 ? new Set(disc.includedDisciplines) : null;
+  const excDisc = new Set(Array.isArray(disc.excludedDisciplines) ? disc.excludedDisciplines : []);
+  const excDom = new Set(Array.isArray(disc.excludedDomains) ? disc.excludedDomains : []);
+
+  const customizedDisciplines = baseDisciplines
+    .filter((discItem) => !excDisc.has(discItem.id) && (!incDisc || incDisc.has(discItem.id)))
+    .map((disc) => {
     let d = applyGuidanceOverrides(disc, {
       weight: disciplineWeights[disc.id],
       docsToFollow: ownerDocs,
@@ -88,7 +95,7 @@ export function applyRepoOwnerCustomizations(rubricPack, ownerConfig = {}, rootD
       ...(nodeOverrides[disc.id] || {})
     });
 
-    d.domains = (d.domains || []).map((dom) => {
+    d.domains = (d.domains || []).filter((dm) => !excDom.has(dm.id)).map((dom) => {
       let dm = applyGuidanceOverrides(dom, nodeOverrides[dom.id]);
       dm.categories = (dm.categories || []).map((cat) => {
         let ct = applyGuidanceOverrides(cat, nodeOverrides[cat.id]);
@@ -101,7 +108,7 @@ export function applyRepoOwnerCustomizations(rubricPack, ownerConfig = {}, rootD
     });
 
     return d;
-  });
+  }).filter((disc) => (disc.domains || []).length > 0);
 
   const out = {
     ...rubricPack,

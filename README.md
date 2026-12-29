@@ -39,7 +39,8 @@ Clone or download this repository as a ZIP archive. **Every command below uses `
 
 | Mode | Copy-Paste Command | Result |
 | --- | --- | --- |
-| **Static Score + 5-Tab Report** | `python scorecard.py --target . --feedback-report` | Full deterministic score + HTML/MD/JSON report |
+| **Discover & Init Setup** | `python scorecard.py --discover --target . --format md` | Detects repo type, disciplines/domains & drafts config (`--init-config` saves root file) |
+| **Static Score + 5-Tab Report** | `python scorecard.py --target . --feedback-report` | Auto-discovers on first run + HTML/MD/JSON report (`--rediscover` / `--no-discover`) |
 | **Local Governance Console** | `python scorecard.py --serve-portal . --port 8765` | Opens default Console/Paper SPA at `http://127.0.0.1:8765/` (`--portal legacy` deprecated) |
 | **Live LLM Score (Host Ollama / `.env`)** | `python scorecard.py --llm-live` | Scores with your local Ollama or OpenAI-compatible server |
 | **Docker Server (Portal + API)** | `python scorecard.py docker --target . --mode byo-host` | Portal `:8765`, API `:8780/v1/health`, target mounted `:ro` |

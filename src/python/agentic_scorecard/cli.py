@@ -19,16 +19,16 @@ from pathlib import Path
 
 from . import (
     __version__, apply_component_triage_action, audit_collaborative_loop, audit_evaluation_plan_lock, build_evaluation_plan_lock,
-    build_feedback_sync_plan, build_integrations_and_stubs_catalog, build_offline_markdown_zip, build_rubric_explorer_catalog, compare_versioned_runs, compile_rubrics_from_source, dogfood_with_live_llm,
+    build_feedback_sync_plan, build_integrations_and_stubs_catalog, build_offline_markdown_zip, build_rubric_explorer_catalog, compare_versioned_runs, compile_rubrics_from_source, discover_repository_setup, dogfood_with_live_llm,
     ensure_repo_scoring_workspace, evaluate_components_and_anomalies, evaluate_pr_non_regression_gate,
     evaluate_workspace_repos, export_instruction_bundle, export_repo_scoring_badge, generate_target_repo_feedback_report, get_repo_root,
     install_plugin_to_repo, lint_rubric_corpus, load_provenance_ledger, load_rubric_preset,
-    recommend_ollama_models, render_feedback_report_markdown,
+    recommend_ollama_models, render_discovery_agent_playbook, render_feedback_report_markdown,
     render_interactive_html_report, render_portable_backlog_markdown, render_portfolio_portal_html,
     render_sre_observability_markdown, route_models_for_repo, run_interactive_ui_clickthrough_audit, run_python_structural_and_lint_audit,
     run_repo_score, run_sre_observed_evaluation, run_unified_live_model_scoring, scaffold_custom_rubric_stub,
     score_repo_as_plugin_with_ollama, score_rubric_corpus, serve_multi_repo_portal, serve_report_directory, serve_scoring_api,
-    suggest_repo_config_and_integrations, write_feedback_report_bundle,
+    suggest_repo_config_and_integrations, write_discovered_config, write_feedback_report_bundle,
 )
 from .cli_parser import build_cli_parser
 
@@ -37,6 +37,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_cli_parser(__version__)
     args = parser.parse_args(argv)
 
+    if args.discover or args.init_config:
+        plan = discover_repository_setup(args.target, profile=args.profile)
+        if args.init_config:
+            plan["persisted"] = write_discovered_config(args.target, plan, target_scope="root", overwrite=args.force)
+        print(render_discovery_agent_playbook(plan) if args.output_format == "md" else json.dumps(plan, indent=2)); return 0
     if args.install_plugin:
         print(json.dumps(install_plugin_to_repo(args.install_plugin), indent=2)); return 0
     if args.export_bundle:
@@ -121,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.feedback_report:
-        dossier = generate_target_repo_feedback_report(args.target, profile=args.profile, include_live_llm=args.llm_live, max_batches=max_b, scan_strategy=args.scan_strategy, db_path=args.db_path, include_ops_live=ops_live, run_custom_hooks=args.run_custom_hooks, strictness=args.strictness, horizon=args.horizon)
+        dossier = generate_target_repo_feedback_report(args.target, profile=args.profile, include_live_llm=args.llm_live, max_batches=max_b, scan_strategy=args.scan_strategy, db_path=args.db_path, include_ops_live=ops_live, run_custom_hooks=args.run_custom_hooks, strictness=args.strictness, horizon=args.horizon, auto_discover=not args.no_discover, rediscover=args.rediscover)
         md_text = render_feedback_report_markdown(dossier)
         if args.out_dir == "-":
             print(md_text)
@@ -230,6 +235,8 @@ def main(argv: list[str] | None = None) -> int:
         check=args.check,
         extensions=ext_paths,
         strictness=args.strictness or "enterprise-strict",
+        auto_discover=not args.no_discover,
+        rediscover=args.rediscover,
     )
 
     if args.print_proposals:

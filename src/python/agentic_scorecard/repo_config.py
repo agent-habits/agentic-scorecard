@@ -141,6 +141,7 @@ def load_repo_config(target_dir: str | Path = ".") -> Dict[str, Any]:
         "commitPostureSnapshot": bool(raw.get("commitPostureSnapshot", False)),
         "postureSnapshotPath": str(raw.get("postureSnapshotPath") or ".scorecard/posture").strip("/") or ".scorecard/posture",
         "moduleScopes": list(raw.get("moduleScopes") or []),
+        "discovery": dict(raw.get("discovery") or {}),
         "llm": dict(raw.get("llm") or {}),
     }
 
