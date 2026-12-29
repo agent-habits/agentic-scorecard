@@ -39,10 +39,10 @@
 ### E. Primary Language Choice (Python) & Zero-Bloat SOLID Purity ([Architecture](docs/FRAMEWORK_ARCHITECTURE.md))
 
 * **Python is the Primary Language of Choice**: By architectural decision, **Python (`>= 3.9`, `src/python/agentic_scorecard/*.py` and `tests/python/test_repo_scoring.py`)** is the primary language and canonical native implementation of `Agentic Scorecard`, with Node.js/`npm` (`src/node/`) maintained as a synchronized polyglot companion package.
-* **Zero External Runtime Dependencies**: Both the primary Python engine (`src/python/agentic_scorecard/`) and companion Node.js engine (`src/node/`) must execute using 100% standard library modules with zero third-party runtime dependencies.
+* **Zero External Runtime Dependencies**: Both the primary Python engine (`src/python/agentic_scorecard/`) and companion Node.js engine (`src/node/`) execute using 100% standard library modules with zero third-party runtime dependencies. The Governance Console UI toolchain in `src/portal/app/package.json` may declare `devDependencies` (Vite, Preact, TypeScript, Vitest, Playwright, `@axe-core/playwright`) solely for build and verification, keeping `dependencies: {}` and producing the committed zero-runtime-dep bundle in `src/portal/dist/`.
 * **Single Responsibility Principle (SRP)**:
   * **Core engine modules (`src/python/agentic_scorecard/*.py` and `src/node/core/*.mjs`)**: $\le 320$ lines.
-  * **Ideal file length repo-wide**: $\le 350$ lines (hard ceiling: $600$ lines).
+  * **Portal TypeScript/TSX modules (`src/portal/app/src/**/*.{ts,tsx}`) and general modules repo-wide**: $\le 350$ lines (hard ceiling: $600$ lines). `src/portal/dist/` is generated build output and exempt from line caps.
 
 ### F. Mandatory Verification & Self-Scoring Dogfooding
 

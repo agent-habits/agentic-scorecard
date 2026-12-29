@@ -71,7 +71,7 @@ class ApiV1Router:
         scan_mgr: PortalScanManager,
         load_entries: Callable[[List[Path]], List[Dict[str, Any]]],
         *,
-        portal_mode: str = "legacy",
+        portal_mode: str = "next",
         dist_dir: Optional[Path] = None,
     ) -> None:
         self.registry = registry

@@ -7,7 +7,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends git \
     && chown -R scorer:scorer /data/scoring-db
 
 WORKDIR /app
-COPY --chown=scorer:scorer src ./src
+COPY --chown=scorer:scorer src/python ./src/python
+COPY --chown=scorer:scorer src/scripts ./src/scripts
+COPY --chown=scorer:scorer src/portal/dist ./src/portal/dist
+COPY --chown=scorer:scorer src/portal/api-schema ./src/portal/api-schema
+COPY --chown=scorer:scorer src/portal/assets ./src/portal/assets
+COPY --chown=scorer:scorer src/node ./src/node
 COPY --chown=scorer:scorer rubrics ./rubrics
 COPY --chown=scorer:scorer .agents ./.agents
 COPY --chown=scorer:scorer docs/assets ./docs/assets

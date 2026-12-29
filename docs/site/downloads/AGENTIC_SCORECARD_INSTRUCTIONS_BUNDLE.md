@@ -151,8 +151,9 @@ description: Enforces Human-Led Process, Multi-Dimensional Pre-PR Scoring Gates,
    - Trace architectural decisions, evaluation rules, and changes via GitHub Issues/PRs, `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/EVALUATION_PLAN_LOCK.md`, and `agentic-scorecard.config.json`.
 3. **Multi-Dimensional Collateral Impact Check**:
    - When implementing a feature task, always run `npm run score:self` (or `node src/node/bin/agentic-scorecard.mjs --mode ticket-intent --ticket <TASK-ID>`) to verify that adding the feature did not introduce collateral detractors in `security`, `reliability`, `engineering-design` (SRP file bounds `<= 350` lines), or `quality`.
-4. **Scoped Subdirectory Respect**:
-   - Honor component scopes in `agentic-scorecard.config.json` and local `.repo-score.json` bounds (e.g., `<= 320` lines for core engine modules under `src/python/agentic_scorecard/` and `src/node/core/`).
+4. **Scoped Subdirectory Respect & Frontend Build Policy**:
+   - Honor component scopes in `agentic-scorecard.config.json` and local `.repo-score.json` bounds (`<= 320` lines for core engine modules under `src/python/agentic_scorecard/` and `src/node/core/`, `<= 350` lines for `src/portal/app/src/**/*.{ts,tsx}`).
+   - Runtime packages remain zero-dependency; `src/portal/app/package.json` may hold build/test `devDependencies` (`dependencies: {}`) producing committed `src/portal/dist/` with zero CDN references.
 5. **Pre-Commit & Pre-PR Gate**:
    - Run `PYTHONPATH=src/python python -m agentic_scorecard --lint-structure --check`, `PYTHONPATH=src/python python -m agentic_scorecard --lint-rubrics --check`, `npm test`, `npm run score:self`, and `npm run validate:drift` before every commit and PR.
 ```

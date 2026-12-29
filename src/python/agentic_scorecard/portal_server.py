@@ -86,9 +86,9 @@ def _missing_dist_html() -> bytes:
     ).encode("utf-8")
 
 
-def create_portal_server(repo_paths: List[str | Path], host: str = "127.0.0.1", port: int = 8765, portal_mode: str = "legacy") -> http.server.ThreadingHTTPServer:
-    """Creates a ThreadingHTTPServer bound to `(host, port)` serving legacy or next portal + `/api/v1/*`."""
-    mode = "next" if str(portal_mode).lower() == "next" else "legacy"
+def create_portal_server(repo_paths: List[str | Path], host: str = "127.0.0.1", port: int = 8765, portal_mode: str = "next") -> http.server.ThreadingHTTPServer:
+    """Creates a ThreadingHTTPServer bound to `(host, port)` serving next (default) or legacy portal + `/api/v1/*`."""
+    mode = "legacy" if str(portal_mode).lower() == "legacy" else "next"
     registry = WorkspaceRegistry(repo_paths)
     scan_mgr = PortalScanManager(registry)
     site_dir = (_REPO_ROOT / "docs/site").resolve()
@@ -299,11 +299,13 @@ def create_portal_server(repo_paths: List[str | Path], host: str = "127.0.0.1", 
     return http.server.ThreadingHTTPServer((host, int(port)), PortalHandler)
 
 
-def serve_multi_repo_portal(repo_paths: List[str | Path], port: int = 8765, portal_mode: str = "legacy") -> None:
-    """Serves the interactive Multi-Repo Visual Portal & live `/api/v1/*` + legacy `/api/*` endpoints."""
+def serve_multi_repo_portal(repo_paths: List[str | Path], port: int = 8765, portal_mode: str = "next") -> None:
+    """Serves the interactive Multi-Repo Visual Portal & live `/api/v1/*` endpoints."""
     try:
         with create_portal_server(repo_paths, port=port, portal_mode=portal_mode) as httpd:
-            print(f"[portal] Command Center ({portal_mode}): http://127.0.0.1:{port}/ | API v1: http://127.0.0.1:{port}/api/v1/health (Ctrl+C to stop)")
+            if str(portal_mode).lower() == "legacy":
+                print("[portal] DEPRECATION: `--portal legacy` is deprecated and will be removed in the next release; omit `--portal` for the default console.")
+            print(f"[portal] Governance Console ({portal_mode}): http://127.0.0.1:{port}/ | API v1: http://127.0.0.1:{port}/api/v1/health (Ctrl+C to stop)")
             httpd.serve_forever()
     except OSError as exc:
         raise RuntimeError(f"Cannot bind portal to port {port} ({exc}). Stop any existing process on :{port} or re-run with `--port {port + 1}`.") from exc
