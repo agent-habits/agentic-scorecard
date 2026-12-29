@@ -273,9 +273,11 @@ def evaluate_components_and_anomalies(
             anomalies.append({"code": "OVERSIZED_COMPONENT_FILE", "severity": "warning", "componentId": spec["id"], "message": f"`{oversized[0]['file']}` has {oversized[0]['lines']} lines (> {oversized[0]['limit']}).", "recommendation": "Split oversized module along cohesive responsibilities."})
         if site_audit and site_audit["passedChecks"] < site_audit["totalChecks"]:
             anomalies.append({"code": "DOCS_SITE_QUALITY_GAP", "severity": "warning", "componentId": spec["id"], "message": f"`{rel}/index.html` passed {site_audit['passedChecks']}/{site_audit['totalChecks']} docs-site checks.", "recommendation": site_audit["improvements"][0]})
-        if portal_audit and portal_audit["passedChecks"] < portal_audit["totalChecks"]:
-            anomalies.append({"code": "PORTAL_QUALITY_GAP", "severity": "warning", "componentId": spec["id"], "message": f"`{rel}` passed {portal_audit['passedChecks']}/{portal_audit['totalChecks']} portal checks.", "recommendation": portal_audit["improvements"][0]})
-        has_gap = bool((site_audit and site_audit["passedChecks"] < site_audit["totalChecks"]) or (portal_audit and portal_audit["passedChecks"] < portal_audit["totalChecks"]))
+        portal_miss = set(portal_audit.get("missingEvidence") or []) if portal_audit else set()
+        portal_fails = [c for c in (portal_audit["checks"] if portal_audit else []) if not c["passed"] and not (c["id"] == "portal-playwright-axe" and "playwright-axe-report" in portal_miss)]
+        if portal_audit and portal_fails:
+            anomalies.append({"code": "PORTAL_QUALITY_GAP", "severity": "warning", "componentId": spec["id"], "message": f"`{rel}` failed {len(portal_fails)}/{portal_audit['totalChecks']} portal checks.", "recommendation": portal_audit["improvements"][0]})
+        has_gap = bool((site_audit and site_audit["passedChecks"] < site_audit["totalChecks"]) or portal_fails)
         if maturity == "production" and (score < 7.5 or has_gap):
             anomalies.append({"code": "MATURITY_MISMATCH", "severity": "warning", "componentId": spec["id"], "message": f"Production component `{rel}` scored {score}/10 (requires >= 7.5 and passing surface audit).", "recommendation": "Fix failing checks/tests or downgrade maturity to `beta`/`experimental`."})
         elif maturity == "beta" and (score < 5.0 or (portal_audit and portal_audit["missingAssets"])):

@@ -123,3 +123,35 @@ jobs:
 
       - name: Verify Committed src/portal/dist Matches Build Output
         run: git diff --exit-code src/portal/dist
+
+  portal-e2e:
+    name: Portal Playwright E2E & Axe Accessibility Gate
+    needs: [portal-build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+          cache-dependency-path: "src/portal/app/package-lock.json"
+
+      - name: Install Dependencies & Chromium
+        working-directory: src/portal/app
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Run Playwright 5-State E2E & Axe Matrix
+        working-directory: src/portal/app
+        run: npm run test:e2e
+
+      - name: Upload Portal QA Evidence Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portal-qa-evidence
+          path: src/portal/app/test-results/portal-qa.json

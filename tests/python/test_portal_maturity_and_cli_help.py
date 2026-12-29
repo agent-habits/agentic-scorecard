@@ -46,10 +46,16 @@ class TestPortalMaturityAndCliHelp(unittest.TestCase):
 
     def test_03_portal_component_audit_passes_on_repo(self) -> None:
         res = audit_portal_component(ROOT)
-        self.assertEqual(res["passedChecks"], res["totalChecks"], msg=json.dumps(res, indent=2))
         self.assertEqual(res["missingAssets"], [])
         self.assertEqual(res["undefinedCssVars"], [])
-        self.assertGreaterEqual(res["score"], 8.5)
+        self.assertEqual(res["cdnHits"], [])
+        self.assertGreaterEqual(res["apiSchemaCount"], 8)
+        static_checks = [c for c in res["checks"] if c["id"] != "portal-playwright-axe"]
+        self.assertTrue(all(c["passed"] for c in static_checks), msg=json.dumps(res, indent=2))
+        if "playwright-axe-report" in res["missingEvidence"]:
+            self.assertLessEqual(res["score"], 8.5)
+        else:
+            self.assertGreaterEqual(res["score"], 8.5)
 
     def test_04_portal_server_health_and_full_styled_html(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

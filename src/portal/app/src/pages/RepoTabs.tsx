@@ -81,7 +81,7 @@ export function RepoScorecardTab({ repo, initialDiscipline = '', threshold = 6.5
   return (
     <div>
       <div class="panel" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', padding: '12px 14px' }}>
-        <Select id="sc-disc-filter" value={discFilter} options={discOpts} onChange={setDiscFilter} />
+        <Select id="sc-disc-filter" ariaLabel="Filter by discipline" value={discFilter} options={discOpts} onChange={setDiscFilter} />
         <Toggle id="sc-below-only" label={`Below threshold only (< ${threshold.toFixed(2)})`} checked={belowOnly} onChange={setBelowOnly} />
       </div>
       {filtered.map((d) => (

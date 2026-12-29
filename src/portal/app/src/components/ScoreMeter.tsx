@@ -13,13 +13,23 @@ export function ScoreMeter({
   delta?: number | null;
   size?: 'sm' | 'md' | 'lg';
 }): JSX.Element {
+  const hasScore = score !== null && score !== undefined && !Number.isNaN(score);
   const band = scoreBand(score, threshold);
-  const pct = score === null || score === undefined ? 0 : Math.max(0, Math.min(100, (score / 10) * 100));
+  const pct = !hasScore ? 0 : Math.max(0, Math.min(100, (score / 10) * 100));
   const tickPct = Math.max(0, Math.min(100, (threshold / 10) * 100));
+  const meterLabel = hasScore ? `Score ${score.toFixed(2)} out of 10, threshold ${threshold.toFixed(2)}` : `Not scanned, threshold ${threshold.toFixed(2)}`;
   return (
     <span class={`meter ${size}`} title={`Threshold: ${threshold.toFixed(2)} / 10`}>
-      <span class="meter-track" role="meter" aria-valuemin={0} aria-valuemax={10} aria-valuenow={score ?? undefined}>
-        {score !== null && score !== undefined && <span class={`meter-fill tone-${band}`} style={{ width: `${pct}%`, display: 'block' }} />}
+      <span
+        class="meter-track"
+        role={hasScore ? 'meter' : undefined}
+        aria-label={hasScore ? meterLabel : undefined}
+        aria-hidden={hasScore ? undefined : true}
+        aria-valuemin={hasScore ? 0 : undefined}
+        aria-valuemax={hasScore ? 10 : undefined}
+        aria-valuenow={hasScore ? score : undefined}
+      >
+        {hasScore && <span class={`meter-fill tone-${band}`} style={{ width: `${pct}%`, display: 'block' }} />}
         <span class="meter-tick" style={{ left: `${tickPct}%` }} aria-hidden="true" />
       </span>
       <span class="num">{formatScore(score)}</span>

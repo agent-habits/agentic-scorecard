@@ -13,15 +13,17 @@ export function Select({
   id,
   value,
   options,
+  ariaLabel,
   onChange,
 }: {
   id: string;
   value: string;
   options: Array<{ value: string; label: string }>;
+  ariaLabel?: string;
   onChange: (value: string) => void;
 }): JSX.Element {
   return (
-    <select id={id} class="select" value={value} onChange={(e) => onChange((e.target as HTMLSelectElement).value)}>
+    <select id={id} class="select" aria-label={ariaLabel} value={value} onChange={(e) => onChange((e.target as HTMLSelectElement).value)}>
       {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
   );

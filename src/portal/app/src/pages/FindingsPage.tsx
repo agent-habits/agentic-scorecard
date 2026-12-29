@@ -151,13 +151,13 @@ export function FindingsPage({
             <FacetBar label="Filter by status" options={toFacetOpts(facets.status)} active={status} onChange={setStatus} />
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', marginTop: '8px' }}>
               <input class="input" style={{ minWidth: '240px', flex: 1 }} type="search" value={q} aria-label="Search findings" placeholder="Search title, rule, path, or remediation..." onInput={(e) => setQ((e.target as HTMLInputElement).value)} />
-              <Select id="findings-sort" value={sort} onChange={setSort} options={[
+              <Select id="findings-sort" ariaLabel="Sort findings" value={sort} onChange={setSort} options={[
                 { value: 'priority', label: 'Sort: Priority' },
                 { value: 'severity', label: 'Sort: Severity' },
                 { value: 'gain', label: 'Sort: Est. gain' },
                 { value: 'effort', label: 'Sort: Effort' },
               ]} />
-              <Select id="findings-group" value={groupBy} onChange={(v) => setGroupBy(v as GroupByKey)} options={[
+              <Select id="findings-group" ariaLabel="Group findings" value={groupBy} onChange={(v) => setGroupBy(v as GroupByKey)} options={[
                 { value: 'none', label: 'Group: None' },
                 { value: 'repo', label: 'Group: Repo' },
                 { value: 'discipline', label: 'Group: Discipline' },

@@ -263,44 +263,48 @@ def audit_portal_assets(repo_root: str | Path) -> Dict[str, Any]:
 
 
 def audit_portal_component(repo_root: str | Path) -> Dict[str, Any]:
-    """Scores the `src/portal` Command Center sub-project on real assets, CSS tokens, fail-loud loader & docs."""
+    """Scores `src/portal` honestly from real dist build, budget, schema, self-badge & Playwright/axe evidence."""
+    from .portal_auditor import audit_dist_bundle_and_cdn, find_self_score_badges, load_portal_qa_evidence
+
     root = Path(repo_root).resolve()
     assets = audit_portal_assets(root)
-    css_path = root / "src/portal/assets/command-center.css"
-    css_txt = css_path.read_text(encoding="utf-8", errors="ignore") if css_path.is_file() else ""
-    ui_py = root / "src/python/agentic_scorecard/portal_ui.py"
-    ui_txt = ui_py.read_text(encoding="utf-8", errors="ignore") if ui_py.is_file() else ""
-    srv_py = root / "src/python/agentic_scorecard/portal_server.py"
-    if not srv_py.is_file():
-        srv_py = root / "src/python/agentic_scorecard/portfolio_portal.py"
+    dist = audit_dist_bundle_and_cdn(root, audit_css_variables)
+    schema_dir = root / "src" / "portal" / "api-schema"
+    schema_count = len(list(schema_dir.glob("*.json"))) if schema_dir.is_dir() else 0
+    badge_hits = find_self_score_badges(root)
+    qa = load_portal_qa_evidence(root)
+    srv_py = root / "src" / "python" / "agentic_scorecard" / "portal_server.py"
     srv_txt = srv_py.read_text(encoding="utf-8", errors="ignore") if srv_py.is_file() else ""
-    readme_p = root / "src/portal/README.md"
-    readme_txt = readme_p.read_text(encoding="utf-8", errors="ignore") if readme_p.is_file() else ""
-    roadmap_ok = (root / "src/portal/ROADMAP.md").is_file()
+    qa_passed = bool(qa and qa.get("status") == "pass" and int(qa.get("axeSeriousCritical", 1)) == 0)
     checks = [
-        ("portal-assets-present", "All Required Portal CSS/JS/SVG Assets Present (>200B)", not assets["missingAssets"]),
-        ("portal-css-tokens-valid", "Zero Undefined CSS Custom Properties (`var(--...)`)", assets["cssAudit"]["passed"]),
-        ("portal-css-layout-rules", "Core Layout, Print & Focus-Visible CSS Rules", all(t in css_txt for t in (".shell", ".rail", ".view.active", "@media print", ":focus-visible"))),
-        ("portal-fail-loud-loader", "Fail-Loud Asset Loader (No Silent Fallback CSS/JS)", "_FALLBACK_CSS" not in ui_txt and "FileNotFoundError" in ui_txt),
-        ("portal-health-endpoint", "Portal `/api/health` Diagnostics Endpoint", "/api/health" in srv_txt),
-        ("portal-eight-views-docs", "Portal README Documents 8 Views & `/api/health`", "8" in readme_txt and "/api/health" in readme_txt and "Rubrics" in readme_txt and "Integrations" in readme_txt),
-        ("portal-roadmap-present", "Portal Roadmap Maintained (`src/portal/ROADMAP.md`)", roadmap_ok),
-        ("portal-zero-cdn-css", "Zero External CDN Requests in Portal Stylesheet", "http://" not in css_txt and "https://" not in css_txt),
+        ("portal-dist-built", "Built SPA Dist & Vite Manifest Present (`src/portal/dist/`)", dist["distPresent"]),
+        ("portal-bundle-budget", "Bundle Budget OK (JS<=120KB gz, CSS<=30KB gz, Fonts<=250KB)", dist["budgetOk"]),
+        ("portal-dist-css-tokens", "Zero Undefined CSS Custom Properties in Built Stylesheet", dist["cssAudit"]["passed"]),
+        ("portal-zero-cdn", "Zero External CDN References in Built Dist Bundle", not dist["cdnHits"]),
+        ("portal-api-schemas", "API v1 Draft 2020-12 JSON Schemas Present (>=8)", schema_count >= 8),
+        ("portal-api-v1-health", "Portal Server Exposes `/api/v1` Router & Health Endpoint", "ApiV1Router" in srv_txt and "/api/health" in srv_txt),
+        ("portal-no-self-badges", "Zero Self-Awarded UX Badges Inside Portal UI", not badge_hits),
+        ("portal-playwright-axe", "Playwright E2E & Axe Evidence (0 Serious/Critical)", qa_passed),
     ]
     rows = [{"id": cid, "label": label, "passed": bool(ok)} for cid, label, ok in checks]
+    missing_evidence = [] if qa is not None else ["playwright-axe-report"]
     improvements = [f"Fix portal check `{label}` in `src/portal`." for _, label, ok in checks if not ok]
-    if assets["cssAudit"]["undefinedVars"]:
-        improvements.append(f"Define or replace undefined CSS variables: {', '.join(assets['cssAudit']['undefinedVars'])}.")
-    if assets["missingAssets"]:
-        improvements.append(f"Restore missing/empty portal assets: {', '.join(assets['missingAssets'])}.")
+    if dist["cssAudit"]["undefinedVars"]:
+        improvements.append(f"Define or replace undefined CSS variables: {', '.join(dist['cssAudit']['undefinedVars'])}.")
+    if badge_hits:
+        improvements.append(f"Remove self-awarded UX badges from: {', '.join(badge_hits)}.")
     ok_cnt = sum(1 for r in rows if r["passed"])
     raw_score = 2.0 + (ok_cnt / len(rows)) * 8.0
-    if assets["missingAssets"] or not assets["cssAudit"]["passed"]:
+    if not dist["distPresent"] or not dist["budgetOk"] or not dist["cssAudit"]["passed"]:
         raw_score = min(raw_score, 5.5)
+    elif qa is None:
+        raw_score = min(raw_score, 8.5)
     score = round(raw_score, 2)
     grade = "A+" if score >= 9.5 else "A" if score >= 8.5 else "B" if score >= 7.0 else "C"
     return {
         "surface": "src/portal", "score": score, "grade": grade, "passedChecks": ok_cnt, "totalChecks": len(rows),
-        "undefinedCssVars": assets["cssAudit"]["undefinedVars"], "missingAssets": assets["missingAssets"],
+        "undefinedCssVars": dist["cssAudit"]["undefinedVars"], "missingAssets": [] if dist["distPresent"] else ["src/portal/dist/index.html"],
+        "missingEvidence": missing_evidence, "apiSchemaCount": schema_count, "cdnHits": dist["cdnHits"],
+        "bundleBudget": {"jsGzipBytes": dist["jsGzipBytes"], "cssGzipBytes": dist["cssGzipBytes"], "fontsBytes": dist["fontsBytes"]},
         "assetSizes": assets["assetSizes"], "checks": rows, "improvements": improvements,
     }

@@ -1,0 +1,89 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { installApiFixtures } from './portal-fixtures';
+
+const ROUTES = ['/', '/findings', '/repos', '/repos/alpha-service', '/repos/new', '/scans', '/gates', '/policy', '/habits', '/settings'];
+const THEMES = ['console', 'paper'] as const;
+const VIEWPORTS = [
+  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'mobile', width: 390, height: 844 },
+] as const;
+
+const SELF_BADGE_RE = /\b(?:Grade\s*A\+|10\/10\s*UX|UX\s*Self-Score|self-awarded)\b/i;
+
+test.describe('Portal E2E, axe accessibility & performance matrix', () => {
+  const axeViolations: Array<{ route: string; theme: string; viewport: string; id: string; impact: string }> = [];
+  let maxOverviewMs = 0;
+  let maxSwitchMs = 0;
+
+  test.beforeEach(async ({ page }) => {
+    await installApiFixtures(page);
+  });
+
+  test('Overview interactive under 1s and renders all 5 operational states', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const t0 = Date.now();
+    await page.goto('/');
+    await page.getByText('alpha-service').waitFor();
+    maxOverviewMs = Date.now() - t0;
+    expect(maxOverviewMs).toBeLessThan(1000);
+    for (const repo of ['alpha-service', 'beta-lib', 'gamma-api', 'delta-new', 'epsilon-legacy']) {
+      await expect(page.getByText(repo)).toBeVisible();
+    }
+    const bodyText = await page.locator('body').innerText();
+    expect(bodyText).not.toMatch(SELF_BADGE_RE);
+  });
+
+  for (const theme of THEMES) {
+    for (const vp of VIEWPORTS) {
+      test(`Zero serious/critical axe violations across 10 routes (${theme}, ${vp.name})`, async ({ page }) => {
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+        await page.addInitScript((t) => {
+          localStorage.setItem('asc-portal-theme', t);
+          document.documentElement.setAttribute('data-theme', t);
+        }, theme);
+        const runBad: Array<{ route: string; id: string; impact: string }> = [];
+        for (const route of ROUTES) {
+          const s0 = Date.now();
+          await page.goto(route);
+          await page.locator('main').waitFor();
+          const sw = Date.now() - s0;
+          if (sw > maxSwitchMs && route !== '/') maxSwitchMs = sw;
+          const res = await new AxeBuilder({ page }).analyze();
+          const bad = res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+          for (const v of bad) {
+            axeViolations.push({ route, theme, viewport: vp.name, id: v.id, impact: v.impact ?? 'unknown' });
+            runBad.push({ route, id: v.id, impact: v.impact ?? 'unknown' });
+          }
+        }
+        expect(runBad, `axe violations (${theme}/${vp.name}): ${JSON.stringify(runBad)}`).toEqual([]);
+      });
+    }
+  }
+
+  test.afterAll(() => {
+    const outDir = path.resolve(process.cwd(), 'test-results');
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(outDir, 'portal-qa.json'),
+      JSON.stringify(
+        {
+          status: axeViolations.length === 0 ? 'pass' : 'fail',
+          generatedAt: new Date().toISOString(),
+          routesChecked: ROUTES.length,
+          themesChecked: THEMES,
+          viewportsChecked: VIEWPORTS.map((v) => v.name),
+          axeSeriousCritical: axeViolations.length,
+          violations: axeViolations,
+          overviewLoadMs: maxOverviewMs,
+          maxRouteLoadMs: maxSwitchMs,
+        },
+        null,
+        2,
+      ) + '\n',
+      'utf8',
+    );
+  });
+});
