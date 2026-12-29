@@ -74,7 +74,7 @@ def run_interactive_ui_clickthrough_audit(
     try:
         if not url:
             paths = [Path(p).resolve() for p in (repo_paths or [Path(".").resolve()])]
-            httpd = create_portal_server(paths, port=0)
+            httpd = create_portal_server(paths, port=0, portal_mode="legacy")
             url = f"http://127.0.0.1:{httpd.server_address[1]}/"
             th = threading.Thread(target=httpd.serve_forever, daemon=True)
             th.start()

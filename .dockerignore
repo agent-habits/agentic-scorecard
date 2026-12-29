@@ -1,0 +1,15 @@
+.git
+.env
+.repo-scoring
+private
+docker-data
+local-exports
+tmp-ci-artifact
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/playwright-report
+**/test-results
+src/portal/app/node_modules
+src/portal/app/playwright-report
+src/portal/app/test-results

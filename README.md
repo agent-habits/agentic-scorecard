@@ -40,7 +40,7 @@ Clone or download this repository as a ZIP archive. **Every command below uses `
 | Mode | Copy-Paste Command | Result |
 | --- | --- | --- |
 | **Static Score + 5-Tab Report** | `python scorecard.py --target . --feedback-report` | Full deterministic score + HTML/MD/JSON report |
-| **Local Web Command Center** | `python scorecard.py --serve-portal . --port 8765` | Opens `http://127.0.0.1:8765/` |
+| **Local Governance Console** | `python scorecard.py --serve-portal . --port 8765` | Opens default Console/Paper SPA at `http://127.0.0.1:8765/` (`--portal legacy` deprecated) |
 | **Live LLM Score (Host Ollama / `.env`)** | `python scorecard.py --llm-live` | Scores with your local Ollama or OpenAI-compatible server |
 | **Docker Server (Portal + API)** | `python scorecard.py docker --target . --mode byo-host` | Portal `:8765`, API `:8780/v1/health`, target mounted `:ro` |
 | **Docker Server + Bundled Ollama** | `python scorecard.py docker --target . --mode bundled-llm` | Self-provisions Ollama LLM container + pulls model |

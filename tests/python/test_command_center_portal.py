@@ -72,8 +72,12 @@ class TestCommandCenterPortal(unittest.TestCase):
                 with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=10) as r:
                     self.assertEqual(r.status, 200)
                     body = r.read().decode("utf-8")
-                    self.assertIn("Command Center", body)
-                    self.assertIn("cc-http", body)
+                    self.assertIn("Agentic Scorecard", body)
+                    self.assertIn("/assets/", body)
+
+                with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/health", timeout=5) as r:
+                    v1_h = json.loads(r.read().decode("utf-8"))
+                    self.assertEqual(v1_h["portalMode"], "next")
 
                 with urllib.request.urlopen(f"http://127.0.0.1:{port}/portal-assets/command-center.css", timeout=5) as r:
                     self.assertEqual(r.status, 200)
@@ -103,6 +107,21 @@ class TestCommandCenterPortal(unittest.TestCase):
             finally:
                 httpd.shutdown()
                 httpd.server_close()
+
+            # Legacy deprecation window check
+            leg = create_portal_server([repo], port=0, portal_mode="legacy")
+            lport = leg.server_address[1]
+            lth = threading.Thread(target=leg.serve_forever, daemon=True)
+            lth.start()
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{lport}/", timeout=10) as r:
+                    self.assertEqual(r.status, 200)
+                    lbody = r.read().decode("utf-8")
+                    self.assertIn("Command Center", lbody)
+                    self.assertIn("cc-http", lbody)
+            finally:
+                leg.shutdown()
+                leg.server_close()
 
 
 if __name__ == "__main__":

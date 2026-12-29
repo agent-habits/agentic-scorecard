@@ -67,7 +67,7 @@ class TestPortalMaturityAndCliHelp(unittest.TestCase):
             md_txt = render_feedback_report_markdown(dossier)
             write_feedback_report_bundle(dossier, md_txt, render_interactive_html_report(dossier, markdown_text=md_txt))
 
-            httpd = create_portal_server([repo], port=0)
+            httpd = create_portal_server([repo], port=0, portal_mode="legacy")
             port = httpd.server_address[1]
             th = threading.Thread(target=httpd.serve_forever, daemon=True)
             th.start()
@@ -90,6 +90,21 @@ class TestPortalMaturityAndCliHelp(unittest.TestCase):
                 httpd.shutdown()
                 httpd.server_close()
                 th.join(timeout=5)
+
+            # Default portal mode serves the built Governance Console SPA (`next`)
+            next_srv = create_portal_server([repo], port=0)
+            nport = next_srv.server_address[1]
+            nth = threading.Thread(target=next_srv.serve_forever, daemon=True)
+            nth.start()
+            try:
+                v1_health = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{nport}/api/v1/health", timeout=10).read().decode("utf-8"))
+                self.assertEqual(v1_health["portalMode"], "next")
+                spa_html = urllib.request.urlopen(f"http://127.0.0.1:{nport}/", timeout=10).read().decode("utf-8")
+                self.assertIn("/assets/", spa_html)
+            finally:
+                next_srv.shutdown()
+                next_srv.server_close()
+                nth.join(timeout=5)
 
     def test_05_symmetric_maturity_anomalies(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
