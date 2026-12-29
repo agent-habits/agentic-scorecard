@@ -82,10 +82,13 @@ class AllModesAndChannelsE2ETests(unittest.TestCase):
             _make_sample_repo(repo)
             counts: Dict[str, int] = {}
             for tier in ("lite", "standard", "comprehensive", "full-catalog"):
-                res = agentic_scorecard.run_repo_score(repo, profile=tier, mode="once", evidence_track="combined", min_score=1.0)
+                res = agentic_scorecard.run_repo_score(repo, profile=tier, mode="once", evidence_track="combined", min_score=1.0, auto_discover=False)
                 counts[tier] = int(res["reportSummary"]["totalCriteria"])
             self.assertEqual(counts, {"lite": 9, "standard": 49, "comprehensive": 87, "full-catalog": 169})
             self.assertTrue(counts["lite"] < counts["standard"] < counts["comprehensive"] < counts["full-catalog"])
+            disc_counts = {t: int(agentic_scorecard.run_repo_score(repo, profile=t, mode="once", evidence_track="combined", min_score=1.0)["reportSummary"]["totalCriteria"]) for t in ("lite", "standard", "comprehensive", "full-catalog")}
+            self.assertEqual(disc_counts["full-catalog"], 169)
+            self.assertTrue(disc_counts["lite"] < disc_counts["standard"] < disc_counts["comprehensive"] < disc_counts["full-catalog"])
 
     def test_02_all_4_modes_once_periodic_pr_diff_and_ticket_intent(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

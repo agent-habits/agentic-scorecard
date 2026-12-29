@@ -43,6 +43,7 @@ from .sre_observability import render_sre_observability_markdown, run_sre_observ
 from .orchestrator import DEFAULT_ORCHESTRATION_KNOBS, SUPPORTED_PROVIDERS, build_provider_envelope, plan_llm_context_batches
 from .live_pipeline import render_live_ollama_report_markdown, run_unified_live_model_scoring
 from .repo_config import ensure_repo_scoring_workspace, load_repo_config, suggest_repo_config_and_integrations
+from .discovery import discover_repository_setup, filter_pack_by_discovery, render_discovery_agent_playbook, resolve_or_run_discovery, summarize_discovery_ctx, write_discovered_config
 from .repo_hygiene import audit_repo_organization, lint_markdown_files
 from .feedback_report import generate_target_repo_feedback_report, render_feedback_report_markdown, write_feedback_report_bundle
 from .feedback_sync import build_feedback_sync_plan
@@ -213,21 +214,20 @@ def run_repo_score(
     extensions: Optional[List[str | Path]] = None,
     custom_hooks: Optional[Dict[str, Any]] = None,
     strictness: str = "enterprise-strict",
+    auto_discover: bool = True,
+    rediscover: bool = False,
 ) -> Dict[str, Any]:
     """Executes the 100% Native Pure-Python 4-Level Scoring Engine against `target_dir`."""
     target = Path(target_dir).resolve()
-    cfg_file = next((target / n for n in ("agentic-scorecard.config.json", "repo-score.config.json") if (target / n).is_file()), target / "agentic-scorecard.config.json")
+    disc_ctx = resolve_or_run_discovery(target, explicit_disciplines=disciplines, explicit_domains=domains, auto_discover=auto_discover, rediscover=rediscover, persist_workspace=True, profile=profile)
+    cfg_file = next((target / n for n in ("agentic-scorecard.config.json", "repo-score.config.json", ".repo-scoring/config.json") if (target / n).is_file()), target / "agentic-scorecard.config.json")
     cfg_data = json.loads(cfg_file.read_text(encoding="utf-8")) if cfg_file.exists() else {}
-    cfg_exts = cfg_data.get("customRubricPaths", [])
-    eff_strict = str(strictness or cfg_data.get("scoringStrictness") or "enterprise-strict")
+    cfg_exts, eff_strict = cfg_data.get("customRubricPaths", []), str(strictness or cfg_data.get("scoringStrictness") or "enterprise-strict")
     ext_list = [str(Path(target, p) if not Path(p).is_absolute() else p) for p in [*cfg_exts, *(extensions or [])]]
-    if ext_list or disciplines or profile == "full-catalog":
-        compiled = compile_rubrics_from_source(get_repo_root(), extension_paths=ext_list or None)
-        base_pack = compiled["fullCatalogPack"] if (disciplines or profile == "full-catalog") else compiled["comprehensivePack"]
-    else:
-        base_pack = load_rubric_preset("comprehensive")
+    need_full = bool(disciplines or profile == "full-catalog" or disc_ctx.get("extendedDisciplines"))
+    base_pack = (compile_rubrics_from_source(get_repo_root(), extension_paths=ext_list or None)["fullCatalogPack" if need_full else "comprehensivePack"]) if (ext_list or need_full) else load_rubric_preset("comprehensive")
     scoped_pack = filter_rubric_by_scope_and_depth(base_pack, depth="comprehensive" if profile == "full-catalog" else profile, disciplines=disciplines, domains=domains)
-    active_pack = filter_rubric_by_evidence_track(scoped_pack, track=evidence_track)
+    active_pack = filter_rubric_by_evidence_track(filter_pack_by_discovery(scoped_pack, disc_ctx), track=evidence_track)
 
     probes = run_all_probes(target, custom_hooks=custom_hooks)
     cal_pack, cal_probes = prepare_calibrated_evaluation(active_pack, probes, strictness=eff_strict)
@@ -263,7 +263,7 @@ def run_repo_score(
         "staticAnalysisReport": static_report,
         "provenanceLedger": provenance_ledger,
         "collaborativeLoop": loop_audit,
-        "improvementProposals": proposals,
+        "improvementProposals": proposals, "discoverySetup": summarize_discovery_ctx(disc_ctx),
     }
 
 
@@ -289,6 +289,7 @@ __all__ = [
     "parse_rubric_markdown", "merge_rubric_extensions", "compile_rubrics_from_source", "RubricStore", "dumps_yaml", "loads_yaml", "lint_yaml_text", "lint_rubric_corpus", "score_rubric_corpus", "validate_extension_manifest",
     "build_evaluation_plan_lock", "audit_evaluation_plan_lock", "compute_canonical_rubric_fingerprint",
     "load_repo_config", "ensure_repo_scoring_workspace", "suggest_repo_config_and_integrations",
+    "discover_repository_setup", "filter_pack_by_discovery", "render_discovery_agent_playbook", "resolve_or_run_discovery", "summarize_discovery_ctx", "write_discovered_config",
     "generate_target_repo_feedback_report", "render_feedback_report_markdown", "write_feedback_report_bundle",
     "apply_local_rubric_overrides", "evaluate_declarative_probe_hooks", "enrich_improvement_items_with_playbooks", "scaffold_custom_rubric_stub",
     "build_hierarchical_scorecard", "render_portable_backlog_markdown", "render_portable_backlog_json", "render_scorecard_csv", "STRICTNESS_PRESETS", "HORIZON_PRESETS", "apply_strictness_calibration", "prepare_calibrated_evaluation",

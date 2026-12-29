@@ -174,11 +174,13 @@ class PortalScanManager:
                 return
             job["status"] = "running"
         self._record_phase(job_id, "Preparing scan workspace", 15, f"Scanning {slug} ({job['profile']}, {job['mode']})")
+        self._record_phase(job_id, "Discovery & setup", 25, f"Resolving repo type & disciplines (auto={job.get('autoDiscover', True)}, rediscover={job.get('rediscover', False)})")
         try:
             dossier = generate_target_repo_feedback_report(
                 root, profile=job["profile"], include_live_llm=(job["mode"] == "live-ollama"),
                 max_batches=job["maxBatches"], scan_strategy=job["scanStrategy"],
                 include_ops_live=not skip_ops, llm_overrides=llm_ovr,
+                auto_discover=bool(job.get("autoDiscover", True)), rediscover=bool(job.get("rediscover", False)),
             )
             with self._lock:
                 if self._jobs[job_id].get("cancelled"):
@@ -248,7 +250,7 @@ class PortalScanManager:
             "jobId": job_id, "repo": slug, "path": str(target_root).replace("\\", "/"),
             "profile": profile, "mode": mode, "maxBatches": max_batches, "scanStrategy": strategy,
             "primaryModel": llm_ovr["primaryModel"], "adversarialModel": llm_ovr["adversarialModel"],
-            "ollamaUrl": llm_ovr["ollamaUrl"], "status": "queued", "stage": "Queued",
+            "ollamaUrl": llm_ovr["ollamaUrl"], "autoDiscover": bool(payload.get("autoDiscover", True)), "rediscover": bool(payload.get("rediscover", False)), "status": "queued", "stage": "Queued",
             "progressPct": 0, "phases": [{"name": "Queued", "pct": 0, "at": _utc_now_iso()}],
             "logs": [f"[{_utc_now_iso()}] Queued scan {job_id} for {slug}"], "cancelled": False,
             "startedAt": _utc_now_iso(), "finishedAt": None, "durationMs": None, "result": None, "error": None,

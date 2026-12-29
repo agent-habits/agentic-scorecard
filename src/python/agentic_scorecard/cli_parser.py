@@ -43,6 +43,12 @@ def build_cli_parser(version: str) -> argparse.ArgumentParser:
 
     # 1. Quickstart & Core Scoring
     core = parser.add_argument_group("1. Quickstart & Core Scoring")
+    core.add_argument("--discover", action="store_true", help="Run read-only discovery/init setup detecting repo type and applicable disciplines/domains")
+    core.add_argument("--init-config", action="store_true", help="Run discovery and write tailored agentic-scorecard.config.json to target root")
+    core.add_argument("--rediscover", action="store_true", help="Force fresh discovery even when a saved config already exists")
+    core.add_argument("--no-discover", action="store_true", help="Bypass default first-run auto-discovery and evaluate fixed preset")
+    core.add_argument("--format", dest="output_format", default="json", choices=["json", "md"], help="Output format for --discover ('json' or 'md' agent playbook)")
+    core.add_argument("--force", action="store_true", help="Allow --init-config to overwrite an existing agentic-scorecard.config.json")
     core.add_argument("--self", action="store_true", help="Evaluate agentic-scorecard against itself")
     core.add_argument("--target", default=".", help="Target repository directory to evaluate")
     core.add_argument("--profile", default="comprehensive", choices=["lite", "standard", "comprehensive", "full-catalog"])

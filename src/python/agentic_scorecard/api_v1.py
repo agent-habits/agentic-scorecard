@@ -217,6 +217,14 @@ class ApiV1Router:
                 return _json_resp(201, envelope({"workspace": ws, "job": job}, source="live"))
             except ValueError as exc:
                 return _json_resp(400, envelope({"error": str(exc)}, source="live"))
+        if parts[0] == "repos" and len(parts) == 3 and parts[2] == "discover":
+            from .discovery import discover_repository_setup, write_discovered_config
+            r_root = self.registry.get_path(parts[1])
+            if r_root is None:
+                return _json_resp(404, envelope({"error": f"Unknown repository: {parts[1]}"}, source="live"))
+            plan = discover_repository_setup(r_root, profile=str(body.get("profile") or "comprehensive"))
+            persisted = write_discovered_config(r_root, plan, target_scope="root" if body.get("writeRootConfig") else "workspace", overwrite=bool(body.get("overwrite", False))) if (body.get("writeRootConfig") or body.get("persistWorkspace", False)) else None
+            return _json_resp(200, envelope({**plan, "persisted": persisted}, source="live"))
         if parts[0] == "repos" and len(parts) == 4 and parts[2] == "config" and parts[3] == "preview":
             r_root = self.registry.get_path(parts[1])
             if r_root is None:
