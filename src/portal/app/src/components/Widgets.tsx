@@ -42,7 +42,7 @@ export function EmptyState({
 
 export function Skeleton({ rows = 4 }: { rows?: number }): JSX.Element {
   return (
-    <div aria-busy="true" aria-label="Loading">
+    <div role="status" aria-busy="true" aria-label="Loading">
       {Array.from({ length: rows }).map((_, i) => (
         <div key={i} class="skeleton" style={{ marginBottom: '10px', width: `${100 - (i % 3) * 12}%` }} />
       ))}

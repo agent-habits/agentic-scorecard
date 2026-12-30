@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Finding } from '../src/api/types';
 import { buildAnchorLevels, formatDisciplineShort } from '../src/components/Charts';
-import { formatFindingType, getTypeSpecificActions, groupFindings } from '../src/lib/findings-helpers';
+import { formatEffortTier, formatFindingType, formatValueBand, getTypeSpecificActions, groupFindings } from '../src/lib/findings-helpers';
 
 const baseFinding: Finding = {
   id: 'fnd-0123456789abcdef',
@@ -37,6 +37,12 @@ describe('findings helpers & type-specific actions', () => {
     expect(groupFindings(items, 'none')).toHaveLength(1);
     expect(groupFindings(items, 'repo')).toHaveLength(2);
     expect(groupFindings(items, 'severity').map((g) => g.label)).toEqual(['High', 'Low']);
+    expect(groupFindings([{ ...baseFinding, component: 'core', directory: 'src/core', domainId: 'eng.solid', domainTitle: 'SOLID', effortTier: 'simple', valueBand: 'quick_win' }], 'component')[0].label).toBe('core');
+    expect(groupFindings([{ ...baseFinding, domainId: 'eng.solid', domainTitle: 'SOLID' }], 'domain')[0].label).toBe('SOLID');
+    expect(groupFindings([{ ...baseFinding, effortTier: 'rewrite' }], 'effort')[0].label).toBe('Complete rewrite');
+    expect(groupFindings([{ ...baseFinding, valueBand: 'quick_win' }], 'value')[0].label).toBe('Quick win');
+    expect(formatEffortTier('complicated')).toBe('Complicated fix');
+    expect(formatValueBand('high')).toBe('High value');
     expect(formatFindingType('component_anomaly')).toBe('Component anomaly');
   });
 

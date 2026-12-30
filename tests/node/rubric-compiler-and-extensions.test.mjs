@@ -39,7 +39,7 @@ export function runRubricCompilerAndExtensionsTests() {
   const compCrits = countCrits(comprehensivePack);
   const fullCrits = countCrits(fullCatalogPack);
 
-  assert.equal(liteCrits.length, 9);
+  assert.equal(liteCrits.length, 10);
   assert.ok(stdCrits.length >= 28 && stdCrits.length < compCrits.length, `Expected standard (${stdCrits.length}) between 28 and ${compCrits.length}`);
   assert.ok(compCrits.length >= 58, `Expected >= 58 comprehensive criteria, got ${compCrits.length}`);
   assert.ok(fullCrits.length >= 91, `Expected >= 91 full-catalog criteria, got ${fullCrits.length}`);

@@ -88,6 +88,7 @@ def build_cli_parser(version: str) -> argparse.ArgumentParser:
     web.add_argument("--portal", default="next", choices=["next", "legacy"], help="Portal UI shell mode ('next' default Vite/Preact console, or deprecated 'legacy' HTML)")
     web.add_argument("--serve-self", action="store_true", help="After --feedback-report, launch interactive local src/portal for --target")
     web.add_argument("--serve-api", action="store_true", help="Serve local SQLite Scoring Query & PR Gate HTTP API")
+    web.add_argument("--serve-mcp", action="store_true", help="Serve JSON-RPC 2.0 MCP server over stdio powered by connected Ollama")
     web.add_argument("--serve-report", metavar="DIR", help="Serve generated HTML/MD reports locally on 127.0.0.1")
     web.add_argument("--port", type=int, default=8765, help="Local preview HTTP port for --serve-portal / --serve-report / --serve-api")
     web.add_argument("--audit-ui-e2e", action="store_true", help="Run zero-dep headless Chrome interactive click-through UX audit across Portal, Report & Docs Site")

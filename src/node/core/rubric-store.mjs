@@ -227,7 +227,7 @@ export class RubricStore {
     return paths
       .filter((rel) => fs.existsSync(path.join(this.root, rel)))
       .map((rel) => {
-        const raw = fs.readFileSync(path.join(this.root, rel));
+        const raw = Buffer.from(fs.readFileSync(path.join(this.root, rel), 'utf8').replace(/\r\n/g, '\n'), 'utf8');
         return { path: rel, sha256: crypto.createHash('sha256').update(raw).digest('hex'), bytes: raw.length, origin: 'core' };
       });
   }

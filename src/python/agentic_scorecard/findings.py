@@ -10,11 +10,17 @@ from __future__ import annotations
 import csv
 import hashlib
 import io
+import re
 from collections import Counter
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
+
+from .finding_explainer import CLEAN_CRITERION_TITLES
+from .finding_lifecycle import reconcile_repo_findings_lifecycle
+from .findings_query import enrich_repo_findings, query_findings_extended
 
 SEVERITY_RANK: Dict[str, int] = {"critical": 4, "high": 3, "medium": 2, "low": 1}
 _EFFORT_ORDER = {"S": 1, "M": 2, "L": 3}
+_GK_PARSE_RE = re.compile(r"^([a-z][a-z0-9_.-]+)(?:\s*\(([^)]*)\))?(?::\s*scored\s*([\d.]+)\s*<\s*(?:required\s*)?([\d.]+))?", re.IGNORECASE)
 
 
 def compute_finding_id(repo: str, ftype: str, rule_id: str, path: str = "", line_bucket: int = 0) -> str:
@@ -25,21 +31,13 @@ def compute_finding_id(repo: str, ftype: str, rule_id: str, path: str = "", line
 
 
 def _severity_from_score(score: float, *, weight: float = 1.0, is_gatekeeper: bool = False) -> str:
-    if is_gatekeeper and score < 5.0:
-        return "critical"
-    if score < 5.0 or (score < 6.0 and weight >= 1.2):
-        return "high"
-    if score < 7.2:
-        return "medium"
-    return "low"
+    if is_gatekeeper and score < 5.0: return "critical"
+    if score < 5.0 or (score < 6.0 and weight >= 1.2): return "high"
+    return "medium" if score < 7.2 else "low"
 
 
 def _effort_from_gap(gap: float) -> str:
-    if gap <= 1.2:
-        return "S"
-    if gap <= 2.5:
-        return "M"
-    return "L"
+    return "S" if gap <= 1.2 else ("M" if gap <= 2.5 else "L")
 
 
 def _apply_state(item: Dict[str, Any], state_map: Dict[str, Any]) -> Dict[str, Any]:
@@ -47,6 +45,12 @@ def _apply_state(item: Dict[str, Any], state_map: Dict[str, Any]) -> Dict[str, A
     item["status"] = str(st.get("status") or "open")
     item["statusReason"] = str(st.get("reason") or "")
     return item
+
+
+def _as_str_list(val: Any, limit: int = 3) -> List[str]:
+    if isinstance(val, str): return [val.strip()] if val.strip() else []
+    if isinstance(val, (list, tuple)): return [str(x).strip() for x in val[:limit] if str(x).strip()]
+    return [str(val).strip()] if val else []
 
 
 def _base_actions(ftype: str, path: str = "") -> List[Dict[str, Any]]:
@@ -69,11 +73,7 @@ def _dedupe_component_anomalies(anomalies: List[Dict[str, Any]]) -> List[Dict[st
         normalized.append((code, comp_path, a))
     kept: List[Dict[str, Any]] = []
     for code, comp_path, a in normalized:
-        if comp_path and any(
-            oc == code and op != comp_path and op.startswith(comp_path + "/")
-            for oc, op, _ in normalized
-        ):
-            continue
+        if comp_path and any(oc == code and op != comp_path and op.startswith(comp_path + "/") for oc, op, _ in normalized): continue
         kept.append(a)
     return kept
 
@@ -127,6 +127,10 @@ def normalize_repo_findings(
     repo_slug: str,
     dossier: Dict[str, Any],
     state_map: Optional[Dict[str, Any]] = None,
+    *,
+    repo_root: Optional[Any] = None,
+    include_resolved: bool = False,
+    persist_lifecycle: bool = False,
 ) -> List[Dict[str, Any]]:
     """Normalizes all gap/failure signals inside a repo dossier into unified `Finding` items."""
     smap = dict((state_map or {}).get("states") if isinstance(state_map, dict) and "states" in state_map else (state_map or {}))
@@ -140,17 +144,49 @@ def normalize_repo_findings(
             seen_ids.add(item["id"])
             findings.append(item)
 
-    # 1. Required-check / gatekeeper failures
+    # Index criteria once so required_check failures pull real scores, evidence & repo-specific next steps.
+    crit_map: Dict[str, Tuple[str, float, Dict[str, Any]]] = {}
+    for disc in comp.get("disciplines") or []:
+        d_id, d_w = str(disc.get("id") or ""), float(disc.get("weight") or 1.0)
+        for dom in disc.get("domains") or []:
+            for cat in dom.get("categories") or []:
+                for cr in cat.get("criteria") or []:
+                    c_id = str(cr.get("id") or "")
+                    if c_id:
+                        crit_map[c_id] = (d_id, d_w, cr)
+
+    # 1. Required-check / gatekeeper failures (hydrate real repo evidence, never tautological jargon)
     for gk in summary.get("failedGatekeepers") or []:
-        rule_id = gk.get("criterionId") or gk.get("id") if isinstance(gk, dict) else str(gk)
-        sc = float(gk.get("score")) if isinstance(gk, dict) and gk.get("score") is not None else 0.0
+        if isinstance(gk, dict):
+            rule_id = str(gk.get("criterionId") or gk.get("id") or "").strip()
+            parsed_sc = float(gk["score"]) if gk.get("score") is not None else None
+            parsed_req = float(gk["minRequiredScore"]) if gk.get("minRequiredScore") is not None else None
+            parsed_title = str(gk.get("title") or "").strip()
+        else:
+            raw_gk = str(gk).strip()
+            m = _GK_PARSE_RE.match(raw_gk)
+            rule_id = m.group(1).strip() if m else raw_gk
+            parsed_title = (m.group(2) or "").strip() if m else ""
+            parsed_sc = float(m.group(3)) if (m and m.group(3)) else None
+            parsed_req = float(m.group(4)) if (m and m.group(4)) else None
+        d_id, d_w, cr = crit_map.get(rule_id, ("", 1.0, {}))
+        sc = parsed_sc if parsed_sc is not None else (float(cr["score"]) if cr.get("score") is not None else 0.0)
+        target = parsed_req if parsed_req is not None else (float(cr["minRequiredScore"]) if cr.get("minRequiredScore") is not None else 6.5)
+        title = CLEAN_CRITERION_TITLES.get(rule_id) or str(cr.get("title") or parsed_title or rule_id)
+        cr_ev = _as_str_list(cr.get("evidence"), 3)
+        raw_dets = cr.get("detractors")
+        det_list = raw_dets if isinstance(raw_dets, list) else ([raw_dets] if raw_dets else [])
+        cr_det = [d.get("issue") if isinstance(d, dict) else str(d) for d in det_list[:2]]
+        ev_out = [e for e in (cr_ev + cr_det) if e] or [f"Scored {sc:.2f}/10 vs required baseline {target:.2f} in {repo_slug}."]
+        nxt = cr.get("nextSteps") or []
+        rem = str(nxt[0].get("action") if nxt and isinstance(nxt[0], dict) else (nxt[0] if nxt else ""))
+        est_gain = round(max(0.15, max(0.4, target - sc) * (d_w / 10.0)), 2)
         _add(_make_finding(
-            repo_slug, "required_check", str(rule_id), f"Required check failed: {rule_id}",
-            severity="critical", score=sc, target_score=5.0, priority_index=10.0,
-            effort="M", estimated_gain=round(max(0.5, 5.0 - sc), 2),
-            evidence=[f"Gatekeeper criterion `{rule_id}` failed the minimum passing bar."],
-            remediation=f"Remediate gatekeeper `{rule_id}` and re-run verification.",
-            state_map=smap,
+            repo_slug, "required_check", rule_id, title,
+            severity="critical" if sc < 5.0 else "high", discipline_id=d_id,
+            score=sc, target_score=target, priority_index=round(max(7.0, (10.0 - sc) * max(1.0, d_w)), 2),
+            effort=_effort_from_gap(max(0.5, target - sc)), estimated_gain=est_gain,
+            evidence=ev_out, remediation=rem, state_map=smap,
         ))
 
     # 2. Criterion gaps + external operational gaps
@@ -170,7 +206,7 @@ def normalize_repo_findings(
                             severity="low" if sc >= 6.5 else "medium", discipline_id=did,
                             score=sc, target_score=8.5, priority_index=round(gap * dw * 0.8, 2),
                             effort="M", estimated_gain=round(gap * 0.2, 2),
-                            evidence=list(cr.get("evidence") or [])[:3],
+                            evidence=_as_str_list(cr.get("evidence"), 3),
                             remediation=f"Connect operational telemetry feed for `{cid}`.",
                             state_map=smap,
                         ))
@@ -192,7 +228,7 @@ def normalize_repo_findings(
                         priority_index=round((10.0 - sc) * dw, 2),
                         effort=_effort_from_gap(10.0 - sc),
                         estimated_gain=round(gap * (dw / 10.0), 2),
-                        evidence=(list(cr.get("evidence") or [])[:2] + detractors)[:4],
+                        evidence=(_as_str_list(cr.get("evidence"), 2) + detractors)[:4],
                         remediation=rem or f"Improve `{cid}` toward {target:.1f}/10.",
                         state_map=smap,
                     ))
@@ -231,57 +267,19 @@ def normalize_repo_findings(
                 state_map=smap,
             ))
 
+    enrich_repo_findings(findings, dossier)
+    findings = reconcile_repo_findings_lifecycle(repo_root, repo_slug, dossier, findings, include_resolved=include_resolved, persist=persist_lifecycle, state_map=state_map)
     findings.sort(key=lambda x: (-SEVERITY_RANK.get(x["severity"], 0), -x["priorityIndex"], x["id"]))
     return findings
 
 
 def query_findings(
-    findings: List[Dict[str, Any]],
-    *,
-    repo: Optional[str] = None,
-    severity: Optional[str] = None,
-    ftype: Optional[str] = None,
-    status: Optional[str] = None,
-    q: Optional[str] = None,
-    sort: str = "priority",
-    page: int = 1,
-    page_size: int = 50,
+    findings: List[Dict[str, Any]], *, repo: Optional[str] = None, severity: Optional[str] = None,
+    ftype: Optional[str] = None, status: Optional[str] = None, q: Optional[str] = None,
+    sort: str = "priority", page: int = 1, page_size: int = 50, **kwargs: Any,
 ) -> Dict[str, Any]:
     """Filters, facets, sorts, and paginates a list of normalized `Finding` records."""
-    needle = str(q or "").strip().lower()
-    matched: List[Dict[str, Any]] = []
-    for f in findings:
-        if repo and f["repo"] != repo:
-            continue
-        if severity and f["severity"] != severity:
-            continue
-        if ftype and f["type"] != ftype:
-            continue
-        if status and f["status"] != status:
-            continue
-        if needle and needle not in f"{f['id']} {f['title']} {f['ruleId']} {f['path']} {f['remediation']}".lower():
-            continue
-        matched.append(f)
-
-    facets = {
-        "repo": dict(Counter(f["repo"] for f in findings)),
-        "severity": dict(Counter(f["severity"] for f in findings)),
-        "type": dict(Counter(f["type"] for f in findings)),
-        "status": dict(Counter(f["status"] for f in findings)),
-    }
-    if sort == "severity":
-        matched.sort(key=lambda x: (-SEVERITY_RANK.get(x["severity"], 0), -x["priorityIndex"], x["id"]))
-    elif sort == "gain":
-        matched.sort(key=lambda x: (-x["estimatedGain"], -x["priorityIndex"], x["id"]))
-    elif sort == "effort":
-        matched.sort(key=lambda x: (_EFFORT_ORDER.get(x["effort"], 9), -x["priorityIndex"], x["id"]))
-    else:
-        matched.sort(key=lambda x: (-x["priorityIndex"], -SEVERITY_RANK.get(x["severity"], 0), x["id"]))
-
-    pg = max(1, int(page))
-    ps = max(1, min(200, int(page_size)))
-    start = (pg - 1) * ps
-    return {"items": matched[start:start + ps], "total": len(matched), "page": pg, "pageSize": ps, "facets": facets}
+    return query_findings_extended(findings, repo=repo, severity=severity, ftype=ftype, status=status, q=q, sort=sort, page=page, page_size=page_size, **kwargs)
 
 
 def export_findings(findings: List[Dict[str, Any]], fmt: str = "markdown") -> Any:

@@ -36,7 +36,7 @@ class TestRubricCompilerAndExtensions(unittest.TestCase):
         comp_c = count_crits(comp)
         full_c = count_crits(full)
 
-        self.assertEqual(len(lite_c), 9)
+        self.assertEqual(len(lite_c), 10)
         self.assertGreaterEqual(len(std_c), 28)
         self.assertLess(len(std_c), len(comp_c))
         self.assertGreaterEqual(len(comp_c), 58)

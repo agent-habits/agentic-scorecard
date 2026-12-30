@@ -2,7 +2,7 @@
 # Defines tier eligibility, evidenceSource, slotAnchors, and improvement playbook.
 
 id: dataml.eval.slice-fairness-and-calibration
-title: "Slice Fairness, Anti-Inflation & Calibration"
+title: "Slice Fairness & Model Calibration"
 weight: 1.0
 tiers:
   - comprehensive

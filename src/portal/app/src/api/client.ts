@@ -3,6 +3,7 @@ import type {
   Finding,
   FindingsListResponse,
   GateRunResponse,
+  HabitDetailEntry,
   HealthResponse,
   PortfolioResponse,
   RepoSummaryResponse,
@@ -41,10 +42,15 @@ export const apiClient = {
   health: () => requestJson<HealthResponse>('/api/v1/health'),
   portfolio: () => requestJson<PortfolioResponse>('/api/v1/portfolio'),
   repos: () => requestJson<ApiEnvelope & { repos: Array<Record<string, unknown>> }>('/api/v1/repos'),
-  addRepo: (path: string, scanNow = false) =>
+  discoverDir: (path: string) =>
+    requestJson<ApiEnvelope & { parentDir: string; count: number; repos: Array<{ name: string; path: string; hasExistingReport: boolean; alreadyTracked: boolean }> }>('/api/v1/repos/discover-dir', {
+      method: 'POST',
+      body: JSON.stringify({ path }),
+    }),
+  addRepo: (path: string, scanNow = false, opts?: { mode?: 'static' | 'live-ollama'; profile?: string; maxBatches?: string | number }) =>
     requestJson<ApiEnvelope & { workspace: Record<string, unknown>; job: ScanJob | null }>('/api/v1/repos', {
       method: 'POST',
-      body: JSON.stringify({ path, scanNow }),
+      body: JSON.stringify({ path, scanNow, ...(opts ?? {}) }),
     }),
   removeRepo: (repo: string) =>
     requestJson<ApiEnvelope & { removed: string; ok: boolean }>(`/api/v1/repos/${enc(repo)}`, { method: 'DELETE' }),
@@ -107,7 +113,7 @@ export const apiClient = {
       `/api/v1/policy/criteria/${enc(criterionId)}`,
     ),
   habits: () =>
-    requestJson<ApiEnvelope & { habits: Array<{ habitId: string; title: string; description?: string; url?: string; needsOperationalData?: boolean; criteriaCount?: number; repos: Record<string, number | null> }>; repoCount: number }>('/api/v1/habits'),
+    requestJson<ApiEnvelope & { habits: HabitDetailEntry[]; repoCount: number }>('/api/v1/habits'),
   providers: () => requestJson<ApiEnvelope & Record<string, unknown>>('/api/v1/settings/providers'),
   integrations: () => requestJson<ApiEnvelope & { integrations: Array<Record<string, unknown>>; activeCount?: number; configurableCount?: number; comingSoonCount?: number }>('/api/v1/settings/integrations'),
   saveProviders: (body: Record<string, unknown>) =>
@@ -120,4 +126,168 @@ export const apiClient = {
       method: 'POST',
       body: JSON.stringify(baseUrl ? { baseUrl } : {}),
     }),
+  repoHabits: (repo: string) =>
+    requestJson<ApiEnvelope & { habits: HabitDetailEntry[]; repoCount: number }>(`/api/v1/repos/${enc(repo)}/habits`),
+  governance: () => requestJson<ApiEnvelope & GovernanceSnapshot>('/api/v1/governance'),
+  governanceEffective: (repo: string) => requestJson<ApiEnvelope & EffectivePolicyResponse>(`/api/v1/governance/effective?repo=${enc(repo)}`),
+  updateOrgPolicy: (body: Record<string, unknown>) =>
+    requestJson<ApiEnvelope & { org: Record<string, unknown> }>('/api/v1/governance/org', { method: 'PUT', body: JSON.stringify(body) }),
+  upsertGroup: (body: Record<string, unknown>) =>
+    requestJson<ApiEnvelope & { group: GovernanceGroup }>('/api/v1/governance/groups', { method: 'POST', body: JSON.stringify(body) }),
+  deleteGroup: (groupId: string) =>
+    requestJson<ApiEnvelope & { removed: string; ok: boolean }>(`/api/v1/governance/groups/${enc(groupId)}`, { method: 'DELETE' }),
+  updateRepoPolicy: (repo: string, body: Record<string, unknown>) =>
+    requestJson<ApiEnvelope & { repoPolicy: Record<string, unknown>; effective: EffectivePolicyResponse }>(`/api/v1/governance/repos/${enc(repo)}`, { method: 'PUT', body: JSON.stringify(body) }),
+  addCustomPolicy: (body: Record<string, unknown>) =>
+    requestJson<ApiEnvelope & { policy: CustomPolicyItem }>('/api/v1/governance/policies', { method: 'POST', body: JSON.stringify(body) }),
+  updateCustomPolicy: (policyId: string, body: Record<string, unknown>) =>
+    requestJson<ApiEnvelope & { policy: CustomPolicyItem }>(`/api/v1/governance/policies/${enc(policyId)}`, { method: 'PUT', body: JSON.stringify(body) }),
+  deleteCustomPolicy: (policyId: string) =>
+    requestJson<ApiEnvelope & { removed: string; ok: boolean }>(`/api/v1/governance/policies/${enc(policyId)}`, { method: 'DELETE' }),
+  githubStatus: () => requestJson<ApiEnvelope & GitHubStatusResponse>('/api/v1/github/status'),
+  githubAuth: (body: Record<string, unknown>) =>
+    requestJson<ApiEnvelope & Record<string, unknown>>('/api/v1/github/auth', { method: 'POST', body: JSON.stringify(body) }),
+  repoGithub: (repo: string) => requestJson<ApiEnvelope & RepoGitHubOpsResponse>(`/api/v1/repos/${enc(repo)}/github`),
+  repoBranches: (repo: string, base?: string) =>
+    requestJson<ApiEnvelope & RepoBranchesResponse>(`/api/v1/repos/${enc(repo)}/branches${base ? `?base=${enc(base)}` : ''}`),
+  scanRepoBranch: (repo: string, body: { branch?: string; baseBranch?: string; minScore?: number; allChanged?: boolean; profile?: string }) =>
+    requestJson<ApiEnvelope & (BranchDeltaScanResult | { repoName: string; baseBranch: string; scannedCount: number; results: BranchDeltaScanResult[] })>(
+      `/api/v1/repos/${enc(repo)}/branches/scan`,
+      { method: 'POST', body: JSON.stringify(body) },
+    ),
 };
+
+export interface CustomPolicyItem {
+  id: string;
+  title: string;
+  description: string;
+  scope: 'org' | 'group' | 'repo';
+  scopeTarget: string;
+  disciplineId: string;
+  severity: 'critical' | 'high' | 'medium' | 'low';
+  rulePattern: string;
+  enabled: boolean;
+  inheritedFrom?: string;
+  effectiveEnabled?: boolean;
+  disabledByRepo?: boolean;
+}
+
+export interface GovernanceGroup {
+  id: string;
+  name: string;
+  description: string;
+  repos: string[];
+  disabledDisciplines: string[];
+  disabledCriteria: string[];
+  customPolicies: CustomPolicyItem[];
+}
+
+export interface GovernanceSnapshot {
+  org: { name: string; minimumPassScore: number; strictness: string; defaultBaseBranch?: string; decisionPolicy?: Record<string, unknown>; disabledDisciplines: string[]; disabledCriteria: string[]; customPolicies: CustomPolicyItem[] };
+  groups: Record<string, GovernanceGroup>;
+  repos: Record<string, { disabledDisciplines: string[]; enabledDisciplines: string[]; disabledCriteria: string[]; enabledCriteria: string[]; minimumPassScore: number | null; strictness: string | null; defaultBaseBranch?: string | null; disabledCustomPolicies: string[]; customPolicies: CustomPolicyItem[] }>;
+  statePath: string | null;
+  persisted: boolean;
+}
+
+export interface EffectivePolicyResponse {
+  repoName: string;
+  orgName: string;
+  groups: string[];
+  minimumPassScore: number;
+  strictness: string;
+  defaultBaseBranch?: string;
+  decisionPolicy?: Record<string, unknown>;
+  disabledDisciplines: string[];
+  disabledCriteria: string[];
+  disciplineSources: Record<string, string>;
+  criterionSources: Record<string, string>;
+  repoEnabledDisciplines: string[];
+  repoEnabledCriteria: string[];
+  customPolicies: CustomPolicyItem[];
+  localConfigPath: string | null;
+  statePath: string | null;
+}
+
+export interface GitHubStatusResponse {
+  connected: boolean;
+  authMethod: string;
+  login: string | null;
+  displayName: string | null;
+  scopes: string[];
+  ghCliInstalled: boolean;
+  tokenConfigured: boolean;
+  oauthClientIdConfigured: boolean;
+  oauthClientId: string | null;
+  rateLimitRemaining: number | null;
+  statePath: string | null;
+  error: string | null;
+}
+
+export interface LocalBranchInfo {
+  name: string;
+  isCurrent: boolean;
+  isBase: boolean;
+  commitSha: string;
+  committedAt: string;
+  subject: string;
+  aheadCount: number;
+  behindCount: number;
+  changedFilesCount: number;
+  changedFilesSample: string[];
+  dirtyCount: number;
+  hasDelta: boolean;
+}
+
+export interface RepoBranchesResponse {
+  repoRoot: string;
+  gitDir: string;
+  currentBranch: string;
+  baseBranch: string;
+  dirtyWorkingTreeCount: number;
+  branchCount: number;
+  changedBranchCount: number;
+  branches: LocalBranchInfo[];
+}
+
+export interface BranchDeltaScanResult {
+  gateId: string;
+  repoName: string;
+  branch: string;
+  baseBranch: string;
+  isCurrentBranch: boolean;
+  evaluatedViaWorktree: boolean;
+  commitSha: string;
+  aheadCount: number;
+  behindCount: number;
+  changedFilesCount: number;
+  changedFiles: string[];
+  score: number;
+  baseScore: number | null;
+  scoreDelta: number | null;
+  minScore: number;
+  verdict: string;
+  passed: boolean;
+  blockingReasons: string[];
+  changedFileFindingsCount: number;
+  changedFileFindings: Array<Record<string, unknown>>;
+  prCommentMarkdown: string;
+  evaluatedAt: string;
+}
+
+export interface RepoGitHubOpsResponse {
+  repoName: string;
+  remoteDetected: boolean;
+  githubRepo: string | null;
+  remoteUrl: string | null;
+  connected: boolean;
+  authSource: string;
+  collectedAt: string;
+  ciActions: { runsSampled: number; passRatePct: number | null; failedCount: number; latestConclusion: string | null; avgDurationSec: number | null };
+  pullRequests: { sampled: number; mergedCount: number; openCount: number };
+  issues: { openIssuesCount: number };
+  operationalScores: { ciStabilityScore: number; issueVelocityScore: number; overallOperationalScore: number };
+  recentRuns: Array<{ id: number; name: string; branch: string; event: string; status: string; conclusion: string | null; durationSec: number | null; htmlUrl: string; createdAt: string }>;
+  openPullRequests: Array<{ number: number; title: string; state: string; draft: boolean; headBranch: string; baseBranch: string; author: string; htmlUrl: string; updatedAt: string }>;
+  error: string | null;
+}

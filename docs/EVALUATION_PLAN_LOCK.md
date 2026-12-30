@@ -1,15 +1,15 @@
 # Evaluation Plan Lock (`docs/EVALUATION_PLAN_LOCK.md`)
 
-> **Tier:** `comprehensive` · **Track:** `internal` · **Fingerprint:** `eeb8e02514ab7b006b0b3f9b8d427f15121c6c86575ae2b6a294637ae10596ee`
-> **Included Criteria:** **81** · **Excluded by Tier/Scope:** **6**
+> **Tier:** `comprehensive` · **Track:** `internal` · **Fingerprint:** `3ae8acda4a39deb38c86d0556aad7a70dcdc1e50457dc5e15aac058f965bc9f0`
+> **Included Criteria:** **85** · **Excluded by Tier/Scope:** **6**
 
 ## 1. Source Markdown Corpus Hashes
 
 | Source File | Origin | SHA-256 (16-char) | Bytes |
 |:--- |:---: |:--- |:---: |
-| `rubrics/registry.yaml` | `core` | `f457f8638dc91887` | 9456 |
+| `rubrics/registry.yaml` | `core` | `fb8364488532dd3e` | 9456 |
 | `rubrics/calibration.yaml` | `core` | `2d8afb3be59c911b` | 1932 |
-| `rubrics/tiers/full-catalog.manifest.yaml` | `core` | `f64d542e73f96a0f` | 23517 |
+| `rubrics/tiers/full-catalog.manifest.yaml` | `core` | `2dbc04acf98bceab` | 24088 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml` | `core` | `54888b16e3fb3743` | 2705 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.yaml` | `core` | `01980e3228ce2446` | 2701 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.lsp-isp-dip.interface-decoupling.yaml` | `core` | `56ab0fe8795b8339` | 2698 |
@@ -27,16 +27,16 @@
 | `rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.rollup-math-invariants.yaml` | `core` | `81326445474b04d6` | 2476 |
 | `rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.negative-and-boundary-density.yaml` | `core` | `85830bd401991eb7` | 2629 |
 | `rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.e2e-and-integration-coverage.yaml` | `core` | `1d344e4faf54c19f` | 1960 |
-| `rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.version-and-artifact-sync.yaml` | `core` | `8ccb52a34c898b33` | 2454 |
+| `rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.version-and-artifact-sync.yaml` | `core` | `8c1b798b68233061` | 2439 |
 | `rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.docs-and-link-integrity.yaml` | `core` | `165e057c58b3522c` | 1918 |
 | `rubrics/disciplines/quality/domains/qual.simulation-and-chaos/criteria/qual.chaos.seeded-property-fuzzing.yaml` | `core` | `4f4f2afac9f34775` | 2316 |
 | `rubrics/disciplines/quality/domains/qual.simulation-and-chaos/criteria/qual.chaos.regression-and-tier-differentiation.yaml` | `core` | `e1a5c5e9e2b64b10` | 2475 |
 | `rubrics/disciplines/quality/domains/qual.static-analysis-and-types/criteria/qual.static.analyzer-adoption-and-outcomes.yaml` | `core` | `3f4bcd1bad7a36ca` | 2689 |
 | `rubrics/disciplines/quality/domains/qual.static-analysis-and-types/criteria/qual.static.ast-complexity-and-cycles.yaml` | `core` | `ccf126c511d61ed9` | 2578 |
 | `rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.longitudinal-trend-tracking.yaml` | `core` | `8f52ea47d90e2f7b` | 2504 |
-| `rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.actionable-diagnostics.yaml` | `core` | `a50a262d49252c7f` | 2576 |
+| `rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.actionable-diagnostics.yaml` | `core` | `b6b2336017950907` | 2690 |
 | `rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.sre-latency-and-coverage-telemetry.yaml` | `core` | `72f542938fe85719` | 2725 |
-| `rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.boundary-and-secret-hygiene.yaml` | `core` | `5fb405aaccbb58da` | 2730 |
+| `rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.boundary-and-secret-hygiene.yaml` | `core` | `4300977babb0cbe9` | 2718 |
 | `rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.supply-chain-and-secret-scanning.yaml` | `core` | `d95d4bf5638fe244` | 2382 |
 | `rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.schema-migration-and-plan-locks.yaml` | `core` | `d360b0057933e3fe` | 2562 |
 | `rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.backup-and-idempotent-recovery.yaml` | `core` | `cd5aeb4a4ab80822` | 1950 |
@@ -54,7 +54,7 @@
 | `rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.config-dials-and-discoverability.yaml` | `core` | `30047893227a4c64` | 2692 |
 | `rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cross-platform-and-error-recovery.yaml` | `core` | `482bfd0f5f5286fa` | 2531 |
 | `rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.vision-and-seven-habits.yaml` | `core` | `259281ecb8e3c5cb` | 2752 |
-| `rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.self-scoring-dogfooding.yaml` | `core` | `0200a9b85b62486c` | 2611 |
+| `rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.self-scoring-dogfooding.yaml` | `core` | `9c43d366dc87bbce` | 2618 |
 | `rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.adr-and-backlog-completeness.yaml` | `core` | `333ce10f91ee29e7` | 2397 |
 | `rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.record-first-plan-persistence.yaml` | `core` | `64b2245301b7e07e` | 2542 |
 | `rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.release-notes-and-changelog-hygiene.yaml` | `core` | `ce9f48d6370d252f` | 1942 |
@@ -75,10 +75,12 @@
 | `rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.polyglot-packaging-and-plugin-kit.yaml` | `core` | `a14fa5d206e1051d` | 2607 |
 | `rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.extensible-user-rubric-hooks.yaml` | `core` | `68f0b2e47138cfa1` | 2756 |
 | `rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.ops.external-adoption-and-issue-velocity.yaml` | `core` | `7f6253de0f9550ea` | 2623 |
-| `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.agent-instructions-and-skills.yaml` | `core` | `b8c91d180bd2f5eb` | 2869 |
+| `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.agent-instructions-and-skills.yaml` | `core` | `a788e609ee0c56d8` | 3772 |
+| `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.blind-replay-and-atomic-change-clarity.yaml` | `core` | `14ee55866e9e5cd5` | 3755 |
+| `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.developer-guardrails-and-review-process.yaml` | `core` | `6bf6afdc89e44cf9` | 3544 |
 | `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.human-led-prompt-traceability.yaml` | `core` | `4441ff21cb2c3142` | 2586 |
 | `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.knowledge-base-and-earned-autonomy.yaml` | `core` | `3770fdcd4eec51da` | 2632 |
-| `rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.eval.adversarial-anti-inflation-calibration.yaml` | `core` | `b08ac8fe8bb9ba98` | 2814 |
+| `rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.eval.adversarial-anti-inflation-calibration.yaml` | `core` | `1adf62478abec9c2` | 2796 |
 | `rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.provider-agnostic-batched-execution.yaml` | `core` | `866dd494906238af` | 2793 |
 | `rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.multi-agent-debate-readiness.yaml` | `core` | `53ef76cfaef490a5` | 2565 |
 | `rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/criteria/ai.ops.external-agent-and-pipeline-telemetry.yaml` | `core` | `a439befc59aea03f` | 2951 |
@@ -93,10 +95,12 @@
 | `rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.h4.reversible-dry-run-defaults.yaml` | `core` | `58f4afc09a459538` | 2039 |
 | `rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.ops.system-outcomes-and-deferral-telemetry.yaml` | `core` | `8f740a47d59218d1` | 2975 |
 | `rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.h5.system-health-and-handoff-clarity.yaml` | `core` | `35d164e29946da7c` | 2032 |
+| `rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.h5.outcome-config-and-planning.yaml` | `core` | `90fe59652b951dea` | 2780 |
 | `rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.gov.progress-through-structure-escalation.yaml` | `core` | `8b1c5efc9ca425eb` | 2700 |
 | `rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.h6.schema-enforced-playbooks.yaml` | `core` | `afd574b7e3d18b03` | 1983 |
 | `rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.gov.visible-accountability-and-provenance.yaml` | `core` | `8e7f7d5eaa3fd93f` | 2616 |
 | `rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.ops.runtime-decision-auditability.yaml` | `core` | `3202e161c18f7a21` | 2855 |
+| `rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.h7.accountability-config-and-planning.yaml` | `core` | `7d11f9e60b48f92c` | 2926 |
 | `rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.sys.balance-and-agency.yaml` | `core` | `e7804207f8a51fe2` | 2539 |
 | `rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.feel.tactile-juice-and-audio-feedback.yaml` | `core` | `1551232856f3707d` | 2414 |
 | `rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.design.emergent-synergy-and-deduction.yaml` | `core` | `79e3021849c71388` | 2673 |
@@ -168,7 +172,7 @@
 | `rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/criteria/dataml.pipe.data-contracts-and-lineage.yaml` | `core` | `45788080c1282477` | 2411 |
 | `rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/criteria/dataml.pipe.schema-evolution-and-backfills.yaml` | `core` | `b13c744f1d2ab31e` | 1958 |
 | `rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.golden-eval-harness-and-drift.yaml` | `core` | `e294a70ff4f66838` | 2343 |
-| `rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.slice-fairness-and-calibration.yaml` | `core` | `2a1a7a3ffd5d4cb0` | 1939 |
+| `rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.slice-fairness-and-calibration.yaml` | `core` | `76a1682ad6caa532` | 1929 |
 | `rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.gov.model-cards-and-reproducible-seeds.yaml` | `core` | `8413b708d0ec7a42` | 2306 |
 | `rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.serve.latency-slas-and-shadow-rollouts.yaml` | `core` | `0860a00bffcddd07` | 1979 |
 | `rubrics/disciplines/game-development/domains/gamedev.state-and-simulation/criteria/gamedev.sim.deterministic-fsm-and-prng-replay.yaml` | `core` | `d0a8fa019f9832a2` | 2302 |
@@ -208,7 +212,7 @@
 | `qual.static.analyzer-adoption-and-outcomes` | `quality` | no | Evaluates internal static analyzers plus external ecosystem linter/typechecker strictness (`ruff`, `mypy`, `eslint`, `tsc --noEmit`) recorded in `.repo-scoring/reports/static-analysis.report.json`. |
 | `qual.static.ast-complexity-and-cycles` | `quality` | no | Runs pure-Python `ast.walk` McCabe cyclomatic complexity and module dependency cycle detection across `src/python/agentic_scorecard/`, penalizing overly branchy functions (> 20 complexity) honestly. |
 | `rel.obs.longitudinal-trend-tracking` | `reliability` | no | Verifies longitudinal history ledger, negative delta blocker, AND scheduled periodic CI snapshots (`.github/workflows/periodic-score.yml`). |
-| `rel.obs.actionable-diagnostics` | `reliability` | YES | Verifies structured evidence, severity-ranked detractors, and delta-quantified nextSteps across JSON, Markdown, HTML, and Assessment Provenance Ledger (`sha256` per inspected file). |
+| `rel.obs.actionable-diagnostics` | `reliability` | YES | Audits structured error handling, contextual logging, correlation/request IDs, and troubleshooting documentation across application and tooling code. |
 | `rel.obs.sre-latency-and-coverage-telemetry` | `reliability` | no | Verifies SRE phase latency telemetry (`fileDiscovery`, `probes`, `staticAnalyzers`, `astLint`, `rollup`), live vs. static timing separation (`docs/LIVE_OLLAMA_SCORING_REPORT.md`), and >= 85% repo file coverage. |
 | `rel.sec.boundary-and-secret-hygiene` | `reliability` | YES | Audits pure-Python AST ban on `eval()`/`exec()`/`except:`, read-only target scanning, `.env` secret isolation, and explicit AGENTS.md permission boundaries. |
 | `rel.sec.supply-chain-and-secret-scanning` | `reliability` | no | Inspects `.github/workflows/` and repo manifests for dedicated secret scanning (`gitleaks`/`trufflehog`), SAST (`bandit`/`semgrep`), Dependabot, and signed provenance SBOMs. |
@@ -247,7 +251,9 @@
 | `cs.docs.copywriting-and-anti-slop-clarity` | `customer-success` | no | Audits all 6 copywriting clarity checks including concise hero thesis, plain-language mechanism verbs, and codified editorial rules. |
 | `cs.adopt.polyglot-packaging-and-plugin-kit` | `customer-success` | no | Verifies drop-in plugin installation tests (`install_plugin_to_repo`), CLI bundle export, and external-repo Ollama plugin scoring readiness. |
 | `cs.adopt.extensible-user-rubric-hooks` | `customer-success` | no | Verifies Markdown extension attachment directives (`parentDisciplineId`, `parentDomainId`, `parentCategoryId`), `customComponents`, custom probe hooks (`custom_hooks`/`customHooks`), and `examples/custom-rubric-extension/`. |
-| `ai.gov.agent-instructions-and-skills` | `ai-agent-development` | YES | Audits complete agent customization ecosystem (`AGENTS.md`, skills, rules, `agents/*.md`, portable bundles, and `plugin.json` bundling). |
+| `ai.gov.agent-instructions-and-skills` | `ai-agent-development` | YES | Audits instruction substance (not just file presence): multi-tool root entrypoints, progressive-disclosure skills/rules/personas, explicit guardrails & forbidden actions, embedded verification commands, and session orientation/decision pointers. |
+| `ai.gov.blind-replay-and-atomic-change-clarity` | `ai-agent-development` | no | Full blind-replay audit combining Git commit atomicity metrics (median non-generated files/commit, clear subjects), PR template fields (Intent, Blast Radius, Rollback), codified rules, and reproducible CI/ADR audit trails. |
+| `ai.gov.developer-guardrails-and-review-process` | `ai-agent-development` | no | Audits end-to-end developer and AI review guardrails across branch protection rulesets, `CODEOWNERS`/templates, explicit irreversibility/deletion checkpoints, and runnable pre-commit/CI verification commands. |
 | `ai.gov.human-led-prompt-traceability` | `ai-agent-development` | no | Audits unbroken CI-verified tracing from verbatim human prompts through every ADR, Initiative, Epic, Story, Task, and stored Execution Plan. |
 | `ai.gov.knowledge-base-and-earned-autonomy` | `ai-agent-development` | no | Verifies structured Knowledge & Proposal Triage Ledger (`knowledge.py`, `docs/KNOWLEDGE_AND_PROPOSALS_REGISTER.md`) computing Earned Agent Autonomy tier strictly from verified repo health without inflation. |
 | `ai.eval.adversarial-anti-inflation-calibration` | `ai-agent-development` | no | Audits dual-layer anti-inflation calibration: deterministic score caps + live Adversarial Prosecutor cross-examination (`gemma4:latest` challenging `llama3.2:latest` in `live_pipeline.py`). |
@@ -262,6 +268,8 @@
 | `habits.gov.irreversibility-deferral-gates` | `agent-habits` | no | Audits gatekeeper blocking in `engine.py`/`rollup-engine.mjs`, `trend-analyzer.mjs` regression blockers, and `SURFACED_FOR_HUMAN_REVIEW` escalation in `knowledge.py`. |
 | `habits.h4.reversible-dry-run-defaults` | `agent-habits` | no | Audits full habit 4 dry-run defaults & reversible proposals with strict evidence verification. |
 | `habits.h5.system-health-and-handoff-clarity` | `agent-habits` | no | Audits full habit 5 system health & cross-team handoff clarity with strict evidence verification. |
+| `habits.h5.outcome-config-and-planning` | `agent-habits` | no | Scores graduated repo readiness across planning docs, handoff templates, telemetry/governance configs, and CI-backed verification. |
 | `habits.gov.progress-through-structure-escalation` | `agent-habits` | no | Verifies expanding criteria/capabilities produces *stricter* formal structure (single-source Markdown grammar, JSON schemas, AST structural linter, plan-locks) rather than ad-hoc prompts. |
 | `habits.h6.schema-enforced-playbooks` | `agent-habits` | no | Audits full habit 6 schema-enforced playbooks & format linting with strict evidence verification. |
 | `habits.gov.visible-accountability-and-provenance` | `agent-habits` | no | Audits complete evidence attribution across `assessment-provenance.ledger.json` (SHA-256 per file), `evaluation-plan.lock.json`, `VISION_AND_ORIGIN.md`, and `KNOWLEDGE_AND_PROPOSALS_REGISTER.md`. |
+| `habits.h7.accountability-config-and-planning` | `agent-habits` | no | Scores graduated readiness across ownership files, ADRs/changelogs, audit/provenance/SIEM hooks, and CI accountability trails. |

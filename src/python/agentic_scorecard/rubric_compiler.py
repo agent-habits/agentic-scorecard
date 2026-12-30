@@ -200,7 +200,7 @@ def compile_rubrics_from_source(root_dir: str | Path, extension_paths: Optional[
             store.rebuild_tier_manifests(compute_canonical_rubric_fingerprint)
         base_full = store.load_tier_pack("full-catalog")
         core_docs = base_full["disciplines"]
-        manifest = list(base_full.get("sourceManifest") or store.build_source_manifest("full-catalog"))
+        manifest = store.build_source_manifest("full-catalog")
     else:
         core_docs, manifest = [], []
         for f in sorted((root / "rubrics" / "source" / "disciplines").glob("*.md")):
@@ -217,7 +217,7 @@ def compile_rubrics_from_source(root_dir: str | Path, extension_paths: Optional[
             rel = str(xf.relative_to(root)).replace("\\", "/") if str(xf).startswith(str(root)) else str(xf).replace("\\", "/")
             if xf.suffix.lower() in (".yaml", ".yml"):
                 import hashlib as _hl
-                raw_b = xf.read_bytes()
+                raw_b = xf.read_bytes().replace(b"\r\n", b"\n")
                 ext_manifests.append(xf)
                 manifest.append({"path": rel, "sha256": _hl.sha256(raw_b).hexdigest(), "bytes": len(raw_b), "origin": "user-extension"})
             else:

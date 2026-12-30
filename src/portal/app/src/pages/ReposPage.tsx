@@ -4,14 +4,14 @@ import { useLocation } from 'preact-iso';
 import { apiClient } from '../api/client';
 import type { PortfolioResponse, RepoListItem } from '../api/types';
 import { PageHeader } from '../components/AppShell';
-import { VerdictBadge } from '../components/Badges';
+import { PostureBadge } from '../components/Badges';
 import { Sparkline } from '../components/Charts';
-import { Field, Toggle } from '../components/Controls';
+import { Field, Select } from '../components/Controls';
 import { DataTable } from '../components/DataTable';
 import { CopyCommand, pushToast } from '../components/Overlays';
 import { ScoreMeter } from '../components/ScoreMeter';
 import { EmptyState, ErrorPanel, Skeleton } from '../components/Widgets';
-import { relativeTime } from '../lib/format';
+import { formatScore, relativeTime } from '../lib/format';
 
 export function ReposPage(): JSX.Element {
   const loc = useLocation();
@@ -72,27 +72,37 @@ export function ReposPage(): JSX.Element {
                 key: 'repo', label: 'Repository', sortable: true, sortValue: (r) => String(r.repoName),
                 render: (r) => (
                   <div>
-                    <a class="u-link" style={{ fontWeight: 500 }} href={`/repos/${encodeURIComponent(String(r.repoName))}`}>{String(r.repoName)}</a>
-                    <div class="mono muted" style={{ fontSize: '11px' }}>{String(r.path ?? '')}</div>
+                    <a class="u-link repo-name-cell" style={{ fontWeight: 500 }} title={String(r.repoName)} href={`/repos/${encodeURIComponent(String(r.repoName))}`}>{String(r.repoName)}</a>
+                    <div class="mono muted repo-name-cell" style={{ fontSize: '11px', maxWidth: '210px' }} title={String(r.path ?? '')}>{String(r.path ?? '')}</div>
                   </div>
                 ),
               },
               {
-                key: 'verdict', label: 'Verdict',
-                render: (r) => { const v = r.verdict as RepoListItem['verdict']; return <VerdictBadge verdict={v?.verdict ?? 'not_scanned'} label={v?.label} />; },
+                key: 'posture', label: 'Posture',
+                render: (r) => {
+                  const p = r.posture as RepoListItem['posture'];
+                  return <PostureBadge status={p?.status ?? 'not_scanned'} label={p?.label ?? 'Not scanned'} tone={p?.tone ?? 'neutral'} />;
+                },
               },
               {
-                key: 'score', label: 'Score vs threshold', sortable: true, sortValue: (r) => Number(r.score ?? -1),
+                key: 'score', label: 'Merged score', sortable: true, sortValue: (r) => Number(r.mergedScore ?? r.score ?? -1),
                 render: (r) => {
+                  const p = r.posture as RepoListItem['posture'];
                   const v = r.verdict as RepoListItem['verdict'];
-                  return <ScoreMeter score={r.score as number | null} threshold={v?.threshold ?? 6.5} delta={(r.delta as number | null) ?? null} />;
+                  const bd = r.scoringBreakdown as RepoListItem['scoringBreakdown'];
+                  return (
+                    <div>
+                      <ScoreMeter score={(r.mergedScore as number | null | undefined) ?? (r.score as number | null)} threshold={p?.referenceScore ?? v?.threshold ?? 6.5} delta={(r.delta as number | null) ?? null} />
+                      {bd && <div class="muted num" style={{ fontSize: '11px', marginTop: '2px' }}>Rules {formatScore(bd.deterministicScore)}{bd.hasAiReview ? ` · AI ${formatScore(bd.aiReviewScore)}` : ''}</div>}
+                    </div>
+                  );
                 },
               },
               {
                 key: 'trend', label: 'Trend',
                 render: (r) => {
                   const v = r.verdict as RepoListItem['verdict'];
-                  return <Sparkline scores={(r.trendScores as number[]) ?? []} threshold={v?.threshold ?? 6.5} />;
+                  return <Sparkline scores={(r.trendScores as number[]) ?? []} threshold={v?.threshold ?? 6.5} width={64} height={22} />;
                 },
               },
               {
@@ -127,7 +137,11 @@ export function ReposPage(): JSX.Element {
 export function AddRepoPage(): JSX.Element {
   const loc = useLocation();
   const [repoPath, setRepoPath] = useState('');
-  const [scanNow, setScanNow] = useState(true);
+  const [scanMode, setScanMode] = useState<'none' | 'static' | 'live-ollama'>('static');
+  const [parentDir, setParentDir] = useState('');
+  const [discovered, setDiscovered] = useState<Array<{ name: string; path: string; hasExistingReport: boolean; alreadyTracked: boolean }>>([]);
+  const [selected, setSelected] = useState<Record<string, boolean>>({});
+  const [discoverBusy, setDiscoverBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -137,45 +151,116 @@ export function AddRepoPage(): JSX.Element {
     if (!clean) { setError('Enter an existing local directory path.'); return; }
     setBusy(true);
     setError(null);
-    apiClient.addRepo(clean, scanNow)
+    const shouldScan = scanMode !== 'none';
+    apiClient.addRepo(clean, shouldScan, shouldScan ? { mode: scanMode, profile: 'comprehensive' } : undefined)
       .then((res) => {
         const name = String(res.workspace?.name ?? '');
         pushToast(`Added repository ${name}.`);
-        loc.route(scanNow ? '/scans' : `/repos/${encodeURIComponent(name)}`);
+        loc.route(shouldScan ? '/scans' : `/repos/${encodeURIComponent(name)}`);
       })
       .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)))
       .finally(() => setBusy(false));
   };
 
+  const onDiscover = () => {
+    const dir = parentDir.trim();
+    if (!dir) { setError('Enter a parent folder path (e.g. C:\\dev).'); return; }
+    setDiscoverBusy(true);
+    setError(null);
+    apiClient.discoverDir(dir)
+      .then((res) => {
+        setDiscovered(res.repos ?? []);
+        const init: Record<string, boolean> = {};
+        for (const r of res.repos ?? []) if (!r.alreadyTracked) init[r.path] = true;
+        setSelected(init);
+      })
+      .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)))
+      .finally(() => setDiscoverBusy(false));
+  };
+
+  const onBatchAdd = async () => {
+    const chosen = discovered.filter((r) => selected[r.path] && !r.alreadyTracked);
+    if (chosen.length === 0) return;
+    setBusy(true);
+    setError(null);
+    const shouldScan = scanMode !== 'none';
+    let added = 0;
+    try {
+      for (const item of chosen) {
+        await apiClient.addRepo(item.path, shouldScan, shouldScan ? { mode: scanMode, profile: 'comprehensive' } : undefined);
+        added += 1;
+      }
+      pushToast(`Added ${added} repositor${added === 1 ? 'y' : 'ies'}.`);
+      loc.route(shouldScan ? '/scans' : '/repos');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const chosenCount = discovered.filter((r) => selected[r.path] && !r.alreadyTracked).length;
+
   return (
     <>
       <PageHeader
         title="Add repository"
-        question="Which local directory should be tracked?"
+        question="Which local directory or workspace folder should be tracked?"
         actions={<a class="btn ghost" href="/repos">← Back to repositories</a>}
       />
-      <div class="panel" style={{ maxWidth: '680px' }}>
-        <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <Field id="add-repo-path" label="Local repository directory path">
-            <input
-              id="add-repo-path"
-              class="input mono"
-              type="text"
-              value={repoPath}
-              placeholder="/path/to/my-repo"
-              onInput={(e) => setRepoPath((e.target as HTMLInputElement).value)}
-            />
-          </Field>
-          <Toggle id="add-repo-scan" label="Start rules-only scan immediately after adding" checked={scanNow} onChange={setScanNow} />
-          {error && <ErrorPanel message={error} />}
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <button type="submit" class="btn primary" disabled={busy}>{busy ? 'Adding…' : (scanNow ? 'Save and scan' : 'Save repository')}</button>
-            <a class="btn ghost" href="/repos">Cancel</a>
+      <div class="grid-2">
+        <div class="panel">
+          <h2 class="panel-title" style={{ marginBottom: '12px' }}>Single repository</h2>
+          <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <Field id="add-repo-path" label="Local repository directory path">
+              <input id="add-repo-path" class="input mono" type="text" value={repoPath} placeholder="/path/to/my-repo" onInput={(e) => setRepoPath((e.target as HTMLInputElement).value)} />
+            </Field>
+            <Field id="add-repo-mode" label="Scan after adding">
+              <Select id="add-repo-mode" value={scanMode} onChange={(v) => setScanMode(v as 'none' | 'static' | 'live-ollama')} options={[
+                { value: 'none', label: "Don't scan yet" },
+                { value: 'static', label: 'Rules only (fast static check)' },
+                { value: 'live-ollama', label: 'Rules + AI review (Ollama, queued sequentially)' },
+              ]} />
+            </Field>
+            {error && <ErrorPanel message={error} />}
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <button type="submit" class="btn primary" disabled={busy}>{busy ? 'Adding…' : (scanMode === 'none' ? 'Save repository' : 'Save and scan')}</button>
+              <a class="btn ghost" href="/repos">Cancel</a>
+            </div>
+          </form>
+          <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid var(--rule)' }}>
+            <div class="muted" style={{ fontSize: '12px', marginBottom: '6px' }}>CLI equivalent</div>
+            <CopyCommand command={`python scorecard.py --target "${repoPath.trim() || '/path/to/repo'}" --feedback-report${scanMode === 'live-ollama' ? ' --llm-live' : ''}`} />
           </div>
-        </form>
-        <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid var(--rule)' }}>
-          <div class="muted" style={{ fontSize: '12px', marginBottom: '6px' }}>CLI equivalent</div>
-          <CopyCommand command={`python scorecard.py --target "${repoPath.trim() || '/path/to/repo'}" --feedback-report`} />
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title" style={{ marginBottom: '12px' }}>Discover repositories in folder</h2>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-end', marginBottom: '12px' }}>
+            <div style={{ flex: 1 }}>
+              <Field id="discover-dir" label="Parent workspace folder">
+                <input id="discover-dir" class="input mono" type="text" value={parentDir} placeholder="C:\dev or ~/src" onInput={(e) => setParentDir((e.target as HTMLInputElement).value)} />
+              </Field>
+            </div>
+            <button type="button" class="btn" disabled={discoverBusy} onClick={onDiscover}>{discoverBusy ? 'Finding…' : 'Find repos'}</button>
+          </div>
+          {discovered.length > 0 && (
+            <>
+              <div style={{ maxHeight: '220px', overflowY: 'auto', border: '1px solid var(--rule)', borderRadius: 'var(--r-sm)', padding: '8px', marginBottom: '12px' }}>
+                {discovered.map((r) => (
+                  <label key={r.path} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '4px 0', fontSize: '13px', opacity: r.alreadyTracked ? 0.55 : 1 }}>
+                    <input type="checkbox" disabled={r.alreadyTracked} checked={Boolean(selected[r.path])} onChange={(e) => setSelected((prev) => ({ ...prev, [r.path]: (e.target as HTMLInputElement).checked }))} />
+                    <span class="mono">{r.name}</span>
+                    {r.alreadyTracked && <span class="badge tone-neutral">Tracked</span>}
+                    {!r.alreadyTracked && r.hasExistingReport && <span class="badge tone-pass">Report ready</span>}
+                  </label>
+                ))}
+              </div>
+              <button type="button" class="btn primary" disabled={busy || chosenCount === 0} onClick={onBatchAdd}>
+                {busy ? 'Adding…' : `Add selected (${chosenCount})`}
+              </button>
+            </>
+          )}
         </div>
       </div>
     </>

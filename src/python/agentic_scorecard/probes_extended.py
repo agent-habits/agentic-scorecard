@@ -10,11 +10,11 @@ from .probes_industry import detect_industry_archetypes, run_industry_discipline
 from .repo_config import DEFAULT_DATA_DIRS, DEFAULT_IGNORE_DIRS, detect_repo_profile
 from .structural_linter import analyze_python_complexity_and_cycles
 
-_GAME_RE = re.compile(r"(?:^|/)(?:levels|games)/|\bmaze\.html$|\bplay\.tsx$|gamescreen|campaign-|gamevalidator|\bquestlet|opensource-questspec|(?<![a-z])editor\.html$")
-_GAMEDEV_RE = re.compile(r"(?<![a-z])editor\.html$|/editor/|/engine/|replay|compile-levels|/multiplayer/|/netcode/|/levels/")
+_GAME_RE = re.compile(r"(?:^|/)(?:levels|games)/|\bmaze\.html$|\bplay\.tsx$|gamescreen|campaign-(?:levels?|map|missions?|data)|gamevalidator|\bquestlet|opensource-questspec|(?<![a-z])editor\.html$")
+_GAMEDEV_RE = re.compile(r"(?<![a-z])editor\.html$|/level-editor/|/game-engine/|input[-_]?replay|compile-levels|/multiplayer/|/netcode/|(?:/|^)levels/")
 _NARR_RE = re.compile(r"world-builder|timelinepanel|entityregistry|questspec|worldtwopager|/lore/|/narrative/|(?<![a-z])lore\b")
 _ART_RE = re.compile(r"art-catalog|mapcanvas|\bshader\b|/audio/|/sound/")
-_SCI_RE = re.compile(r"/experiments?/|/ablation|/datasets?/")
+_SCI_RE = re.compile(r"(?:^|(?<!app)/)experiments?/(?!.*\.(?:tsx|jsx|html|css|scss)$)|/ablation|/datasets?/")
 _ACAD_RE = re.compile(r"(?:^|/)(?:bibliography|arxiv|thesis)/")
 
 

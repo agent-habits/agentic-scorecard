@@ -1,5 +1,5 @@
 import type { JSX } from 'preact';
-import { formatScore } from '../lib/format';
+import { cleanDisplayTitle, formatScore } from '../lib/format';
 import { scoreBand } from '../lib/verdict';
 
 export function Sparkline({
@@ -44,7 +44,7 @@ export interface HeatmapRow {
 }
 
 export function formatDisciplineShort(id: string): string {
-  return id.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  return cleanDisplayTitle(id).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 export function Heatmap({

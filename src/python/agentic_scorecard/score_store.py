@@ -226,6 +226,7 @@ class SQLiteScoreStore:
         ver = dossier.get("versionMetadata") or {}
         fp = str(ver.get("rubricFingerprint") or (dossier.get("planLock") or {}).get("rubricFingerprint") or "")
 
+        from .scan_history import build_run_telemetry_summary
         run_id = self.start_run(target_dir, profile=comp_sum.get("profile", "comprehensive"), scan_strategy=scan_strategy, rubric_fingerprint=fp)
         self.complete_run(
             run_id,
@@ -236,7 +237,7 @@ class SQLiteScoreStore:
             verdict=verdict,
             files_scanned=int(full_scan.get("totalFiles") or (dossier.get("sreObservability") or {}).get("coverage", {}).get("authoredEvaluatedFiles", 0)),
             chunks_scanned=int(full_scan.get("totalChunks") or 0),
-            summary={"static": static_sc, "live": live_sc_val, "hybrid": hybrid_sc, "verdict": verdict},
+            summary=build_run_telemetry_summary(dossier),
         )
         with self._conn() as c:
             c.execute("UPDATE runs SET schema_version=?, rubric_version=?, version_envelope_json=? WHERE run_id=?", (ver.get("schemaVersion"), ver.get("rubricVersion"), json.dumps(ver) if ver else None, run_id))

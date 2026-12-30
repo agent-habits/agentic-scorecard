@@ -41,7 +41,18 @@ export function SeverityBadge({ severity }: { severity: string }): JSX.Element {
 }
 
 export function StatusBadge({ status }: { status: string }): JSX.Element {
-  const label = status.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
-  const tone: VerdictTone = status === 'open' ? 'hold' : status === 'fixed' ? 'pass' : 'neutral';
-  return <span class={`badge tone-${tone}`}>{label}</span>;
+  const labels: Record<string, string> = { not_applicable: 'N/A', in_progress: 'In progress', accepted_risk: 'Accepted risk' };
+  const label = labels[status] ?? status.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+  const tone: VerdictTone = status === 'open' ? 'hold' : status === 'in_progress' ? 'advisory' : (status === 'fixed' || status === 'resolved') ? 'pass' : 'neutral';
+  return <span class={`badge tone-${tone}`} data-status={status}>{label}</span>;
+}
+
+export function PostureBadge({ status, label, tone }: { status: string; label: string; tone: string }): JSX.Element {
+  const safeTone: VerdictTone = tone === 'pass' || tone === 'advisory' || tone === 'hold' || tone === 'block' ? tone : 'neutral';
+  return (
+    <span class={`badge tone-${safeTone}`} data-posture={status}>
+      <StatusIcon tone={safeTone} size={12} />
+      <span>{label}</span>
+    </span>
+  );
 }

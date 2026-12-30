@@ -28,8 +28,14 @@ export function CriterionDetailPage({ repo, criterionId }: { repo: string; crite
   const def = data.definition ?? {};
   const title = String(def.title ?? res.title ?? data.criterionId);
   const score = typeof res.score === 'number' ? res.score : null;
-  const evidence = Array.isArray(res.evidence) ? res.evidence.map(String) : [];
-  const detractors = Array.isArray(res.detractors) ? res.detractors : [];
+  const evidence = Array.isArray(res.evidenceItems)
+    ? res.evidenceItems.map(String)
+    : Array.isArray(res.evidence)
+      ? res.evidence.map(String)
+      : (typeof res.evidence === 'string' && res.evidence.trim() ? [res.evidence.trim()] : []);
+  const detractors = Array.isArray(res.detractors)
+    ? res.detractors
+    : (typeof res.issue === 'string' && res.issue.trim() ? [{ issue: res.issue.trim() }] : []);
   const playbook = Array.isArray(def.improvementPlaybook) ? def.improvementPlaybook.map(String) : [];
   const standards = Array.isArray(def.industryStandards) ? def.industryStandards.map(String) : [];
   const anchors = (def.slotAnchors ?? {}) as Record<string, unknown>;

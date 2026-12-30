@@ -55,5 +55,7 @@ categories:
       - Internal repository probe checks across skills, rules, and prompt ledger
     criteriaIds:
       - ai.gov.agent-instructions-and-skills
+      - ai.gov.blind-replay-and-atomic-change-clarity
+      - ai.gov.developer-guardrails-and-review-process
       - ai.gov.human-led-prompt-traceability
       - ai.gov.knowledge-base-and-earned-autonomy

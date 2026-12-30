@@ -2,7 +2,7 @@
 # Groups related categories and criteriaIds under this discipline.
 
 id: ai.evals-and-orchestration
-title: "Anti-Inflation Evals, Batch Orchestration & Debate"
+title: "Model Evaluation, Calibration & Orchestration"
 weight: 1.0
 tiers:
   - standard

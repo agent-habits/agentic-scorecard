@@ -15,7 +15,7 @@ from typing import Any, Dict, List
 
 from .repo_config import ensure_repo_scoring_workspace
 
-STATE_VERSION = 1
+STATE_VERSION = 2
 STATE_FILENAME = "findings-state.json"
 
 ACTION_TO_STATUS: Dict[str, str] = {
@@ -23,11 +23,18 @@ ACTION_TO_STATUS: Dict[str, str] = {
     "accept_risk": "accepted_risk",
     "accept": "accepted_risk",
     "dismiss": "dismissed",
+    "hide": "hidden",
+    "not_applicable": "not_applicable",
+    "mark_na": "not_applicable",
+    "resolve": "resolved",
+    "mark_resolved": "resolved",
+    "complete": "resolved",
+    "fixed": "resolved",
     "export": "exported",
     "mark_exported": "exported",
 }
-REASON_REQUIRED_STATUSES = frozenset({"accepted_risk", "dismissed"})
-VALID_STATUSES = frozenset({"open", "accepted_risk", "dismissed", "exported"})
+REASON_REQUIRED_STATUSES = frozenset({"accepted_risk", "dismissed", "not_applicable"})
+VALID_STATUSES = frozenset({"open", "accepted_risk", "dismissed", "hidden", "not_applicable", "resolved", "exported"})
 
 
 def _utc_now_iso() -> str:
@@ -82,12 +89,9 @@ def apply_finding_triage(
     finding_id: str,
     action: str,
     reason: str = "",
+    snapshot: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
-    """Applies a triage action to `finding_id` and persists it in `findings-state.json`.
-
-    Raises `ValueError` for unknown actions, empty finding IDs, or missing reasons
-    on `dismissed` / `accepted_risk`.
-    """
+    """Applies a triage action to `finding_id` while preserving labels, hashes & lifecycle metadata."""
     fid = str(finding_id or "").strip()
     if not fid:
         raise ValueError("finding_id must not be empty.")
@@ -110,13 +114,33 @@ def apply_finding_triage(
         "reason": clean_reason,
         "at": ts,
     })
-    record = {
+    record = dict(existing)
+    record.update({
         "findingId": fid,
         "status": new_status,
         "reason": clean_reason,
         "updatedAt": ts,
         "history": history[-25:],
-    }
+    })
+    if new_status == "resolved":
+        record["resolvedAt"] = ts
+    elif new_status == "open":
+        record["resolvedAt"] = None
+    if snapshot:
+        record.setdefault("repo", str(snapshot.get("repo") or ""))
+        record.setdefault("contentHash", str(snapshot.get("contentHash") or ""))
+        record.setdefault("lastPath", str(snapshot.get("path") or ""))
+        record.setdefault("firstSeenAt", str(snapshot.get("firstSeenAt") or ts))
+        snap_keys = (
+            "id", "contentHash", "repo", "type", "severity", "ruleId", "criterionId", "title",
+            "disciplineId", "disciplineTitle", "domainId", "domainTitle", "categoryId",
+            "component", "directory", "file", "path", "lineBucket", "score", "targetScore",
+            "scoreDelta", "priorityIndex", "effort", "effortTier", "effortLabel", "estimatedGain",
+            "roiScore", "valueBand", "valueLabel", "valueRationale", "criterionScore",
+            "criterionRank", "criterionTotal", "actionGroupId", "actionGroupTitle",
+            "actionSummary", "evidence", "remediation", "plainSummary", "actions",
+        )
+        record["snapshot"] = {k: snapshot[k] for k in snap_keys if k in snapshot}
     states[fid] = record
     save_finding_states(repo_root, doc)
     return record

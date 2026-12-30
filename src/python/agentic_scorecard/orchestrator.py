@@ -21,6 +21,7 @@ from typing import Any, Dict, List
 
 from .probes import IGNORED_DIRS
 from .repo_config import DEFAULT_DATA_DIRS, IGNORED_LOCKFILES, load_repo_config, should_exclude_relpath
+from .scan_filters import SCANNABLE_EXACT_NAMES, SCANNABLE_TEXT_EXTS, path_matches_scope
 
 SUPPORTED_PROVIDERS = (
     "ollama-local",
@@ -105,6 +106,7 @@ def plan_llm_context_batches(
     max_excerpt_lines: int = 0,
     max_chunk_chars: int = 11000,
     chunk_overlap_lines: int = 20,
+    include_paths: List[str] | None = None,
 ) -> Dict[str, Any]:
     """
     Groups 100% of repository source files into whole-file sibling batches or overlapping
@@ -128,10 +130,12 @@ def plan_llm_context_batches(
         dirs[:] = [d for d in dirs if d not in ignore_dirs and not d.endswith(".egg-info")]
         dpath = Path(dirpath)
         for fname in sorted(filenames):
-            if fname in IGNORED_LOCKFILES or not fname.endswith((".py", ".mjs", ".js", ".jsx", ".ts", ".tsx", ".astro", ".md", ".json", ".yml", ".yaml", ".rego", ".ps1")):
+            if fname in IGNORED_LOCKFILES or (fname not in SCANNABLE_EXACT_NAMES and not fname.lower().endswith(SCANNABLE_TEXT_EXTS)):
                 continue
             fpath = dpath / fname
             rel = str(fpath.relative_to(root)).replace("\\", "/")
+            if include_paths and not path_matches_scope(rel, include_paths):
+                continue
             top_dir = rel.split("/")[0] if "/" in rel else "(root)"
             if rel.startswith(("reports/", "docs/site/")) or (not cfg["isSelfRepo"] and top_dir in DEFAULT_DATA_DIRS) or (exclude_paths and should_exclude_relpath(rel, exclude_paths)):
                 skipped_excluded += 1

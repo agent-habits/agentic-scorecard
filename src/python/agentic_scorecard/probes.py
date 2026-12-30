@@ -21,8 +21,10 @@ from .probes_core_helpers import (
     ok_eval as _ok_eval,
     walk_files as _walk_core,
 )
+from .probes_ai_guardrails import evaluate_ai_guardrails_probes
 from .probes_extended import run_extended_discipline_probes, run_extended_probes
 from .probes_generic import discover_external_static_analyzers, run_generic_external_probes
+from .probes_habits import evaluate_habit_readiness_probes
 from .repo_config import DEFAULT_IGNORE_DIRS, is_self_repo, load_repo_config
 from .repo_hygiene import build_repo_org_probe
 from .structural_linter import analyze_polyglot_complexity_and_cycles
@@ -73,6 +75,8 @@ def run_all_probes(target_dir: str | Path = ".", custom_hooks: Dict[str, Any] | 
         from .probes_expansion import evaluate_zero_cdn_and_multi_input
         ext_base.update(evaluate_zero_cdn_and_multi_input(root, lambda sc, ev, det, nxt: {"score": float(sc), "evidence": [ev], "detractors": [{"severity": "minor", "issue": det, "impactPoints": round(10.0 - sc, 2)}], "nextSteps": [{"action": nxt, "expectedDelta": round(10.0 - sc, 2), "targetScore": 10.0}]}, cfg=cfg))
         ext_base.update(evaluate_telemetry_adapters(root, cfg)["probeOverrides"])
+        ext_base.update(evaluate_habit_readiness_probes(root))
+        ext_base.update(evaluate_ai_guardrails_probes(root))
         for cid, hook in (custom_hooks or {}).items():
             ext_base[cid] = hook(root) if callable(hook) else hook
         return ext_base
@@ -85,6 +89,8 @@ def run_all_probes(target_dir: str | Path = ".", custom_hooks: Dict[str, Any] | 
     base.update(eng_qual)
     base.update(evaluate_rel_ux_prod_cs(root, has, has_presets))
     base.update(run_extended_probes(root, has, base))
+    base.update(evaluate_habit_readiness_probes(root))
+    base.update(evaluate_ai_guardrails_probes(root))
     for cid, hook in (custom_hooks or {}).items():
         base[cid] = hook(root) if callable(hook) else hook
     return base

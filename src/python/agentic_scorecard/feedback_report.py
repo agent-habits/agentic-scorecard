@@ -11,7 +11,7 @@ Produces a complete markdown & JSON feedback package (`--feedback-report`) combi
 
 from __future__ import annotations
 
-import json
+import json, time
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -21,6 +21,7 @@ from .components import evaluate_components_and_anomalies, render_components_mar
 from .discovery import filter_pack_by_discovery, resolve_or_run_discovery, summarize_discovery_ctx
 from .engine import evaluate_and_rollup, filter_rubric_by_evidence_track, filter_rubric_by_scope_and_depth
 from .extensibility import apply_local_rubric_overrides, enrich_improvement_items_with_playbooks, evaluate_declarative_probe_hooks, render_playbooks_markdown_section
+from .governance_store import apply_runtime_policy_overlay
 from .live_pipeline import run_unified_live_model_scoring
 from .model_advisor import recommend_ollama_models
 from .ops_connectors import collect_live_operational_evidence
@@ -93,16 +94,16 @@ def generate_target_repo_feedback_report(
     max_batches: int | str = 6, scan_strategy: str | None = None, db_path: str | Path | None = None,
     save_to_db: bool = True, include_ops_live: bool = True, run_custom_hooks: bool = False,
     strictness: str | None = None, horizon: str | None = None, llm_overrides: Dict[str, Any] | None = None,
-    auto_discover: bool = True, rediscover: bool = False,
+    auto_discover: bool = True, rediscover: bool = False, policy_overlay: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     """Runs calibrated multi-tier, full-content chunk scan, SRE, linter, hooks, SQLite & optional live LLM."""
     root = Path(target_dir).resolve()
-    ws, cfg, comp_pack = ensure_repo_scoring_workspace(root), load_repo_config(root), _load_preset("comprehensive")
+    ws, cfg, comp_pack = ensure_repo_scoring_workspace(root), apply_runtime_policy_overlay(load_repo_config(root), policy_overlay), _load_preset("comprehensive")
     eff_db = db_path or ws["dbPath"]
     eff_strict = str(strictness or cfg.get("scoringStrictness") or "enterprise-strict")
     eff_horizon = str(horizon or cfg.get("planningHorizon") or "next-step")
     tier_summaries, comp_report, comp_pack_used, comp_ov_summary = {}, {}, comp_pack, {}
-    probes = run_all_probes(root)
+    _t0 = time.perf_counter(); probes = run_all_probes(root); _probes_ms = round((time.perf_counter() - _t0) * 1000.0, 2)
     hook_res = evaluate_declarative_probe_hooks(root, cfg, run_commands=run_custom_hooks)
     if hook_res["probeOverrides"]:
         probes.update(hook_res["probeOverrides"])
@@ -124,8 +125,8 @@ def generate_target_repo_feedback_report(
 
     pack = _load_preset(profile if profile != "full-catalog" else "comprehensive")
     full_scan = run_multipass_full_content_scan(root, profile=profile, scan_strategy=scan_strategy, db_path=eff_db)
-    lint_report = run_python_structural_and_lint_audit(root)
-    sre_report = run_sre_observed_evaluation(root, pack, profile=profile if profile != "full-catalog" else "comprehensive", precomputed_probes=probes, precomputed_lint=lint_report)
+    _t1 = time.perf_counter(); lint_report = run_python_structural_and_lint_audit(root); _lint_ms = round((time.perf_counter() - _t1) * 1000.0, 2)
+    sre_report = run_sre_observed_evaluation(root, pack, profile=profile if profile != "full-catalog" else "comprehensive", precomputed_probes=probes, precomputed_lint=lint_report, precomputed_timings={"deterministicProbesMs": _probes_ms, "pythonAstAndSizeLintMs": _lint_ms})
     suggestion = suggest_repo_config_and_integrations(root)
     model_advisor = recommend_ollama_models()
     ops_live = collect_live_operational_evidence(root) if include_ops_live else {"connected": False, "authSource": "skipped"}
@@ -137,7 +138,8 @@ def generate_target_repo_feedback_report(
     live_report = (
         run_unified_live_model_scoring(
             root, pack, profile=profile, max_batches=max_batches, write_report=False, db_path=eff_db,
-            primary_model=llm_ovr.get("primaryModel"), adversarial_model=llm_ovr.get("adversarialModel"), base_url=llm_ovr.get("ollamaUrl"),
+            primary_model=llm_ovr.get("primaryModel"), adversarial_model=llm_ovr.get("adversarialModel"),
+            base_url=llm_ovr.get("ollamaUrl"), strictness=eff_strict, include_paths=llm_ovr.get("includePaths"), only_uncovered=bool(llm_ovr.get("onlyUncovered")), merge_existing_reviews=llm_ovr.get("priorBatchReviews"), scan_scope=str(llm_ovr.get("scanScope") or "full"),
         )
         if include_live_llm
         else None
@@ -157,7 +159,7 @@ def generate_target_repo_feedback_report(
         "extensibility": {**comp_ov_summary, **{k: hook_res[k] for k in ("customHooksCount", "commandsExecuted", "commandsDeferred", "hookExecutions")}},
         "archetypeSignals": arch["signals"],
         "configStatus": {"configFound": cfg["configFound"], "configPath": cfg["configPath"], "standards": cfg["standards"]},
-        "tierSummaries": tier_summaries,
+        "appliedGovernancePolicy": policy_overlay, "tierSummaries": tier_summaries,
         "comprehensiveReport": {
             "summary": {**comp_report["summary"], "projectedFutureScore": scorecard["projectedFutureScore"], "potentialGain": scorecard["potentialGain"]},
             "disciplines": scorecard["disciplines"],
