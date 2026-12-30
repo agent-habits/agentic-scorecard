@@ -176,6 +176,26 @@ class TestDiscoveryInitialization(unittest.TestCase):
             ids = json.loads(proc.stdout.strip())
             self.assertEqual(ids, ["engineering-design"])
 
+    def test_08_non_game_and_web_experiments_do_not_false_positive(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "finance-and-web"
+            (repo / "wiki" / "campaign-finance").mkdir(parents=True)
+            (repo / "agent").mkdir(parents=True)
+            (repo / "crates" / "core" / "src" / "engine").mkdir(parents=True)
+            (repo / "app" / "experiments").mkdir(parents=True)
+            (repo / "README.md").write_text("# Finance Tool\n", encoding="utf-8")
+            (repo / "wiki" / "campaign-finance" / "fec.md").write_text("# FEC\n", encoding="utf-8")
+            (repo / "agent" / "replay_log.py").write_text("def replay():\n    pass\n", encoding="utf-8")
+            (repo / "crates" / "core" / "src" / "engine" / "context.rs").write_text("pub struct Ctx;\n", encoding="utf-8")
+            (repo / "app" / "experiments" / "page.tsx").write_text("export default function Page() { return null; }\n", encoding="utf-8")
+            (repo / "app" / "experiments" / "block-game.html").write_text("<html></html>\n", encoding="utf-8")
+            plan = discover_repository_setup(repo)
+            inc = {d["id"] for d in plan["includedDisciplines"]}
+            self.assertNotIn("gameplay-mechanics", inc)
+            self.assertNotIn("game-development", inc)
+            self.assertNotIn("scientific-methodology", inc)
+            self.assertEqual(plan["repoType"], "web-application-ai")
+
 
 if __name__ == "__main__":
     unittest.main()

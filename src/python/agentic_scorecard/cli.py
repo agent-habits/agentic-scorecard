@@ -194,6 +194,11 @@ def main(argv: list[str] | None = None) -> int:
     disciplines = [d.strip() for d in args.disciplines.split(",") if d.strip()] if args.disciplines else None
     domains = [d.strip() for d in args.domains.split(",") if d.strip()] if args.domains else None
 
+    if getattr(args, "serve_mcp", False):
+        from .mcp_stdio import serve_mcp_stdio
+        serve_mcp_stdio([Path(args.target).resolve()], state_path="auto")
+        return 0
+
     if args.compile_rubrics:
         res = compile_rubrics_from_source(get_repo_root(), extension_paths=ext_paths, write_presets=True)
         print(json.dumps({k: len(res[k]["disciplines"]) for k in ("comprehensivePack", "standardPack", "litePack", "fullCatalogPack")}, indent=2))

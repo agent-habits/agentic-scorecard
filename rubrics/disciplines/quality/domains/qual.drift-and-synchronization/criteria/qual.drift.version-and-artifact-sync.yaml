@@ -2,7 +2,7 @@
 # Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
 
 id: qual.drift.version-and-artifact-sync
-title: "4-Way Version Sync, Markdown-to-Preset Parity & Artifact Drift Audit"
+title: "Version Synchronization & Build Artifact Drift Checks"
 weight: 1.0
 tiers:
   - standard

@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List
 
+from .calibration import prepare_calibrated_evaluation
 from .debate_engine import extract_model_json as _extract_model_json, post_json as _post_json, run_three_agent_debate_batch
 from .engine import classify_tier, evaluate_and_rollup, filter_rubric_by_evidence_track, filter_rubric_by_scope_and_depth
 from .llm import build_llm_config_from_env, load_dotenv
@@ -64,6 +65,11 @@ def run_unified_live_model_scoring(
     primary_model: str | None = None,
     adversarial_model: str | None = None,
     base_url: str | None = None,
+    strictness: str = "enterprise-strict",
+    include_paths: List[str] | None = None,
+    only_uncovered: bool = False,
+    merge_existing_reviews: List[Dict[str, Any]] | None = None,
+    scan_scope: str = "full",
 ) -> Dict[str, Any]:
     """Runs Static + Cached 3-Agent Debate Live Model Scoring Pipeline."""
     root = Path(target_dir).resolve()
@@ -97,7 +103,8 @@ def run_unified_live_model_scoring(
     t_start = time.perf_counter()
     probes = run_all_probes(root)
     scoped = filter_rubric_by_evidence_track(filter_rubric_by_scope_and_depth(rubric_pack, depth=profile), "internal")
-    static_report = evaluate_and_rollup(scoped, probes, {"targetRepo": {"name": root.name, "path": str(root).replace("\\", "/")}})
+    cal_scoped, cal_probes = prepare_calibrated_evaluation(scoped, probes, strictness=strictness)
+    static_report = evaluate_and_rollup(cal_scoped, cal_probes, {"targetRepo": {"name": root.name, "path": str(root).replace("\\", "/")}})
     t_static = time.perf_counter()
 
     batch_plan = plan_llm_context_batches(
@@ -108,8 +115,15 @@ def run_unified_live_model_scoring(
         max_chunk_chars=max_chunk,
         chunk_overlap_lines=overlap,
     )
-    selected_batches = _select_balanced_batches(batch_plan["batches"], max_batches)
-    batch_reviews = [
+    candidates = plan_llm_context_batches(
+        root, strategy=DEFAULT_ORCHESTRATION_KNOBS["batchStrategy"], max_batch_chars=max_chars,
+        max_files_per_batch=max_files, max_chunk_chars=max_chunk, chunk_overlap_lines=overlap, include_paths=include_paths,
+    )["batches"] if include_paths else batch_plan["batches"]
+    if only_uncovered and merge_existing_reviews:
+        covered_fps = {str(fp).replace("\\", "/") for rev in merge_existing_reviews for fp in (rev.get("filesEvaluated") or [])}
+        candidates = [b for b in candidates if any(str(fp).replace("\\", "/") not in covered_fps for fp in (b.get("filePaths") or []))]
+    selected_batches = _select_balanced_batches(candidates, max_batches)
+    new_reviews = [
         run_three_agent_debate_batch(
             root=root,
             batch=batch,
@@ -123,13 +137,21 @@ def run_unified_live_model_scoring(
         )
         for batch in selected_batches
     ]
+    if scan_scope in ("gaps", "selective") and merge_existing_reviews:
+        merged_map: Dict[tuple, Dict[str, Any]] = {}
+        for rev in list(merge_existing_reviews) + new_reviews:
+            key = (str(rev.get("group") or ""), tuple(sorted(str(fp).replace("\\", "/") for fp in (rev.get("filesEvaluated") or []))))
+            merged_map[key] = rev
+        batch_reviews = list(merged_map.values())
+    else:
+        batch_reviews = new_reviews
 
     t_end = time.perf_counter()
     avg_llm_score = round(sum(b["calibratedBatchScore"] for b in batch_reviews) / len(batch_reviews), 2) if batch_reviews else static_report["summary"]["finalScore"]
     hybrid_score = round(static_report["summary"]["finalScore"] * 0.65 + avg_llm_score * 0.35, 2)
     tier, tier_label, _ = classify_tier(hybrid_score)
 
-    tels = [b["telemetry"] for b in batch_reviews]
+    tels = [b["telemetry"] for b in batch_reviews if isinstance(b.get("telemetry"), dict)]
     ctx_warns = sum(1 for t in tels if t["contextLimitWarning"])
     out_hits = sum(1 for t in tels if t["outputLimitHit"])
     parse_fails = sum(1 for t in tels if not t["jsonParseOk"])
@@ -141,6 +163,9 @@ def run_unified_live_model_scoring(
         "reportId": "repo-scoring-unified-live-ollama-report",
         "targetRepo": str(root).replace("\\", "/"),
         "profile": profile,
+        "scanScope": scan_scope,
+        "includePaths": list(include_paths or []),
+        "newBatchesExecuted": len(new_reviews),
         "debateMode": "3-agent-proposer-prosecutor-arbiter",
         "provider": cfg["provider"],
         "primaryModel": cfg["model"],

@@ -145,7 +145,7 @@ class PublicDocsAndExamplesTests(unittest.TestCase):
         broken: list[str] = []
         for p in sorted(ROOT_DIR.rglob("*.md")):
             rel = str(p.relative_to(ROOT_DIR)).replace("\\", "/")
-            if rel.startswith((".git/", ".repo-scoring/", ".tmp/", "private/", "node_modules/", "docs/site/downloads/")):
+            if rel.startswith((".git/", ".repo-scoring/", ".tmp/", "private/", "node_modules/", "docs/site/downloads/")) or "/node_modules/" in f"/{rel}":
                 continue
             txt = re.sub(fence + r"[\s\S]*?" + fence, "", p.read_text(encoding="utf-8", errors="ignore"))
             for m in link_re.finditer(txt):

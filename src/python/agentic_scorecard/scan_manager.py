@@ -16,13 +16,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from .feedback_report import (
-    generate_target_repo_feedback_report,
-    render_feedback_report_markdown,
-    write_feedback_report_bundle,
-)
+from .coverage_gaps import prepare_scoped_scan_overrides
+from .feedback_report import generate_target_repo_feedback_report, render_feedback_report_markdown, write_feedback_report_bundle
 from .html_report import render_interactive_html_report
 from .model_advisor import advise_models_from_catalog, query_ollama_installed_models
+from .portal_state import PortalStateStore, SequentialLlmQueue, apply_scan_state_init, merge_llm_defaults, persist_scan_state
 from .repo_config import ensure_repo_scoring_workspace
 from .scan_manager_panel import render_scan_manager_panel_html
 
@@ -70,16 +68,20 @@ def _describe_workspace(slug: str, root: Path) -> Dict[str, Any]:
 class WorkspaceRegistry:
     """Thread-safe dynamic registry of target repository directories."""
 
-    def __init__(self, initial_paths: List[str | Path]) -> None:
+    def __init__(self, initial_paths: List[str | Path], state_store: Optional[PortalStateStore] = None) -> None:
         self._lock = threading.Lock()
+        self._state_store = state_store
         self._order: List[str] = []
         self._by_name: Dict[str, Path] = {}
         self._by_resolved: Dict[Path, str] = {}
-        for p in initial_paths:
+        seed = (state_store.load_workspaces() if state_store else []) + list(initial_paths)
+        for p in seed:
             if p is not None and Path(p).expanduser().resolve().is_dir():
-                self.add_workspace(p)
+                self.add_workspace(p, _persist=False)
+        if state_store:
+            state_store.save_workspaces(self.paths())
 
-    def add_workspace(self, raw_path: str | Path) -> Dict[str, Any]:
+    def add_workspace(self, raw_path: str | Path, *, _persist: bool = True) -> Dict[str, Any]:
         """Validates, deduplicates, and registers a directory path for src/portal scanning."""
         text = str(raw_path or "").strip()
         if not text:
@@ -89,18 +91,18 @@ class WorkspaceRegistry:
             raise ValueError(f"Directory does not exist: {text}")
         with self._lock:
             if resolved in self._by_resolved:
-                slug = self._by_resolved[resolved]
-                return _describe_workspace(slug, resolved)
+                return _describe_workspace(self._by_resolved[resolved], resolved)
             base = resolved.name or "workspace"
-            slug = base
-            idx = 2
+            slug, idx = base, 2
             while slug in self._by_name:
-                slug = f"{base}-{idx}"
-                idx += 1
+                slug, idx = f"{base}-{idx}", idx + 1
             self._order.append(slug)
             self._by_name[slug] = resolved
             self._by_resolved[resolved] = slug
-            return _describe_workspace(slug, resolved)
+            ordered = [self._by_name[s] for s in self._order]
+        if _persist and self._state_store:
+            self._state_store.save_workspaces(ordered)
+        return _describe_workspace(slug, resolved)
 
     def remove_workspace(self, name: str) -> bool:
         """Unregisters a workspace from the active src/portal session without deleting files."""
@@ -110,7 +112,10 @@ class WorkspaceRegistry:
                 return False
             self._by_resolved.pop(root, None)
             self._order = [s for s in self._order if s != name]
-            return True
+            ordered = [self._by_name[s] for s in self._order]
+        if self._state_store:
+            self._state_store.save_workspaces(ordered)
+        return True
 
     def get_path(self, name: str) -> Optional[Path]:
         with self._lock:
@@ -151,11 +156,13 @@ def inspect_ollama_status(ollama_url: Optional[str] = None) -> Dict[str, Any]:
 class PortalScanManager:
     """Executes and tracks Static and Live Ollama repository scans inside the portal."""
 
-    def __init__(self, registry: WorkspaceRegistry) -> None:
-        self.registry = registry
+    def __init__(self, registry: WorkspaceRegistry, state_store: Optional[PortalStateStore] = None, governance_store: Any = None) -> None:
+        self.registry, self._state_store, self._gov_store = registry, state_store, governance_store
         self._lock = threading.Lock()
         self._jobs: Dict[str, Dict[str, Any]] = {}
         self._job_order: List[str] = []
+        self._llm_queue = SequentialLlmQueue(self._run_job)
+        apply_scan_state_init(self, state_store)
 
     def _record_phase(self, job_id: str, name: str, pct: int, log_line: str) -> None:
         with self._lock:
@@ -172,15 +179,17 @@ class PortalScanManager:
             job = self._jobs[job_id]
             if job.get("cancelled"):
                 return
-            job["status"] = "running"
+            job["status"], job["queuePosition"] = "running", 0
         self._record_phase(job_id, "Preparing scan workspace", 15, f"Scanning {slug} ({job['profile']}, {job['mode']})")
         self._record_phase(job_id, "Discovery & setup", 25, f"Resolving repo type & disciplines (auto={job.get('autoDiscover', True)}, rediscover={job.get('rediscover', False)})")
         try:
+            pol_ov = self._gov_store.resolve_effective_policy(slug, root) if self._gov_store is not None else None
             dossier = generate_target_repo_feedback_report(
                 root, profile=job["profile"], include_live_llm=(job["mode"] == "live-ollama"),
                 max_batches=job["maxBatches"], scan_strategy=job["scanStrategy"],
                 include_ops_live=not skip_ops, llm_overrides=llm_ovr,
                 auto_discover=bool(job.get("autoDiscover", True)), rediscover=bool(job.get("rediscover", False)),
+                policy_overlay=pol_ov,
             )
             with self._lock:
                 if self._jobs[job_id].get("cancelled"):
@@ -192,26 +201,19 @@ class PortalScanManager:
             cs = dossier["comprehensiveReport"]["summary"]
             live = dossier.get("liveLlmEvaluation") or {}
             result = {
-                "finalScore": cs["finalScore"],
-                "hybridScore": (live.get("scores") or {}).get("hybridCompositeScore"),
-                "tier": cs["tier"], "gateAction": cs["gateAction"],
-                "reportUrl": f"/repos/{slug}/{root.name}-feedback-report.html",
-                "sqliteRunId": dossier.get("sqliteRunId"),
-                "llmVerdict": (live.get("llmHealthTelemetry") or {}).get("limitsCheckVerdict"),
+                "finalScore": cs["finalScore"], "hybridScore": (live.get("scores") or {}).get("hybridCompositeScore"),
+                "tier": cs["tier"], "gateAction": cs["gateAction"], "reportUrl": f"/repos/{slug}/{root.name}-feedback-report.html",
+                "sqliteRunId": dossier.get("sqliteRunId"), "llmVerdict": (live.get("llmHealthTelemetry") or {}).get("limitsCheckVerdict"),
             }
             self._record_phase(job_id, "Completed", 100, f"Completed with score {cs['finalScore']:.2f}/10")
             with self._lock:
-                self._jobs[job_id].update({
-                    "status": "completed", "finishedAt": _utc_now_iso(),
-                    "durationMs": round((time.perf_counter() - t0) * 1000.0, 1), "result": result,
-                })
+                self._jobs[job_id].update({"status": "completed", "finishedAt": _utc_now_iso(), "queuePosition": 0, "durationMs": round((time.perf_counter() - t0) * 1000.0, 1), "result": result})
+            persist_scan_state(self, self._state_store)
         except Exception as exc:
             self._record_phase(job_id, "Failed", 100, f"Scan failed: {exc}")
             with self._lock:
-                self._jobs[job_id].update({
-                    "status": "failed", "finishedAt": _utc_now_iso(),
-                    "durationMs": round((time.perf_counter() - t0) * 1000.0, 1), "error": str(exc),
-                })
+                self._jobs[job_id].update({"status": "failed", "finishedAt": _utc_now_iso(), "queuePosition": 0, "durationMs": round((time.perf_counter() - t0) * 1000.0, 1), "error": str(exc)})
+            persist_scan_state(self, self._state_store)
 
     def start_scan(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         """Validates parameters, registers target path if supplied, and launches scan job."""
@@ -238,38 +240,43 @@ class PortalScanManager:
         if strategy not in VALID_STRATEGIES:
             raise ValueError(f"Invalid scanStrategy `{strategy}`.")
 
-        raw_mb = payload.get("maxBatches", 4)
-        max_batches: int | str = "all" if str(raw_mb).strip().lower() == "all" else max(1, int(raw_mb))
-        llm_ovr = {
-            "ollamaUrl": str(payload.get("ollamaUrl") or "").strip() or None,
-            "primaryModel": str(payload.get("primaryModel") or "").strip() or None,
-            "adversarialModel": str(payload.get("adversarialModel") or "").strip() or None,
-        }
+        llm_ovr = merge_llm_defaults(payload, self._state_store.load_providers() if self._state_store else {})
+        scan_scope, max_batches, llm_ovr = prepare_scoped_scan_overrides(target_root, payload, llm_ovr)
         job_id = f"scan-{uuid.uuid4().hex[:8]}"
         job: Dict[str, Any] = {
             "jobId": job_id, "repo": slug, "path": str(target_root).replace("\\", "/"),
-            "profile": profile, "mode": mode, "maxBatches": max_batches, "scanStrategy": strategy,
+            "profile": profile, "mode": mode, "scanScope": scan_scope, "includePaths": llm_ovr.get("includePaths") or [], "maxBatches": max_batches, "scanStrategy": strategy,
             "primaryModel": llm_ovr["primaryModel"], "adversarialModel": llm_ovr["adversarialModel"],
             "ollamaUrl": llm_ovr["ollamaUrl"], "autoDiscover": bool(payload.get("autoDiscover", True)), "rediscover": bool(payload.get("rediscover", False)), "status": "queued", "stage": "Queued",
-            "progressPct": 0, "phases": [{"name": "Queued", "pct": 0, "at": _utc_now_iso()}],
+            "progressPct": 0, "queuePosition": 0, "phases": [{"name": "Queued", "pct": 0, "at": _utc_now_iso()}],
             "logs": [f"[{_utc_now_iso()}] Queued scan {job_id} for {slug}"], "cancelled": False,
             "startedAt": _utc_now_iso(), "finishedAt": None, "durationMs": None, "result": None, "error": None,
         }
         with self._lock:
             self._jobs[job_id] = job
             self._job_order.insert(0, job_id)
-
         skip_ops = bool(payload.get("skipOpsLive", False))
         if bool(payload.get("asyncRun", True)):
-            threading.Thread(target=self._run_job, args=(job_id, target_root, slug, llm_ovr, skip_ops), daemon=True).start()
+            if mode == "live-ollama":
+                pos = self._llm_queue.enqueue(job_id, target_root, slug, llm_ovr, skip_ops)
+                with self._lock:
+                    self._jobs[job_id]["queuePosition"] = pos
+            else:
+                threading.Thread(target=self._run_job, args=(job_id, target_root, slug, llm_ovr, skip_ops), daemon=True).start()
         else:
             self._run_job(job_id, target_root, slug, llm_ovr, skip_ops)
+        persist_scan_state(self, self._state_store)
         return self.get_job(job_id) or job
 
     def get_job(self, job_id: str) -> Optional[Dict[str, Any]]:
         with self._lock:
             job = self._jobs.get(job_id)
-            return dict(job) if job is not None else None
+            if job is None:
+                return None
+            out = dict(job)
+            if out.get("status") == "queued" and out.get("mode") == "live-ollama":
+                out["queuePosition"] = self._llm_queue.position_of(job_id)
+            return out
 
     def cancel_job(self, job_id: str) -> Optional[Dict[str, Any]]:
         """Marks a queued/running job as cancelled."""
@@ -278,12 +285,12 @@ class PortalScanManager:
             if job is None:
                 return None
             if job["status"] in ("queued", "running"):
-                job["cancelled"] = True
-                job["status"] = "cancelled"
-                job["stage"] = "Cancelled"
-                job["finishedAt"] = _utc_now_iso()
+                job["cancelled"], job["status"], job["stage"] = True, "cancelled", "Cancelled"
+                job["queuePosition"], job["finishedAt"] = 0, _utc_now_iso()
                 job["logs"].append(f"[{_utc_now_iso()}] Scan cancelled by user.")
-            return dict(job)
+            snap = dict(job)
+        persist_scan_state(self, self._state_store)
+        return snap
 
     def get_job_events(self, job_id: str) -> Optional[List[Dict[str, Any]]]:
         """Returns structured SSE event dicts (`phase`, `log`, `done`) for `job_id`."""

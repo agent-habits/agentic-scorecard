@@ -4,6 +4,8 @@ import { apiClient } from '../api/client';
 import type { HealthResponse } from '../api/types';
 import { PageHeader } from '../components/AppShell';
 import { Field, Select } from '../components/Controls';
+import { GitHubAuthCard } from '../components/GitHubAuthCard';
+import { IntegrationsManager } from '../components/IntegrationsManager';
 import { CopyCommand, pushToast } from '../components/Overlays';
 import { ErrorPanel, Skeleton } from '../components/Widgets';
 
@@ -20,7 +22,6 @@ export function SettingsPage({ section = 'providers' }: { section?: string }): J
   const [providerCfg, setProviderCfg] = useState<{ provider: string; baseUrl: string; primaryModel: string; adversarialModel: string } | null>(null);
   const [testResult, setTestResult] = useState<string | null>(null);
   const [workspaces, setWorkspaces] = useState<Array<Record<string, unknown>> | null>(null);
-  const [integrations, setIntegrations] = useState<Array<Record<string, unknown>> | null>(null);
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [zipTier, setZipTier] = useState('full-catalog');
   const [error, setError] = useState<string | null>(null);
@@ -38,8 +39,6 @@ export function SettingsPage({ section = 'providers' }: { section?: string }): J
         .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
     } else if (active === 'workspaces') {
       apiClient.repos().then((res) => setWorkspaces(res.repos ?? [])).catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
-    } else if (active === 'integrations') {
-      apiClient.integrations().then((res) => setIntegrations(res.integrations ?? [])).catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
     } else if (active === 'diagnostics') {
       apiClient.health().then(setHealth).catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
     }
@@ -134,25 +133,10 @@ export function SettingsPage({ section = 'providers' }: { section?: string }): J
       )}
 
       {active === 'integrations' && (
-        <div class="panel">
-          <h2 class="panel-title" style={{ marginBottom: '10px' }}>Integrations &amp; operational feeds</h2>
-          {!integrations ? <Skeleton rows={4} /> : (
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Integration</th><th>Status</th><th>Detail</th></tr></thead>
-                <tbody>
-                  {integrations.map((it, i) => (
-                    <tr key={String(it.id ?? i)}>
-                      <td><strong>{String(it.title ?? it.name ?? it.id)}</strong></td>
-                      <td><span class={`badge tone-${it.status === 'ACTIVE' ? 'pass' : 'neutral'}`}>{String(it.status ?? 'UNKNOWN')}</span></td>
-                      <td class="muted" style={{ fontSize: '12px' }}>{String(it.description ?? it.summary ?? '')}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
+        <>
+          <GitHubAuthCard />
+          <IntegrationsManager />
+        </>
       )}
 
       {active === 'exports' && (

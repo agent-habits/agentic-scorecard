@@ -1,4 +1,4 @@
-# Agentic Scorecard — @agent-habits/agentic-scorecard (v0.1.0-alpha.1) — Downloadable Master Agent Instruction Set Bundle
+# Agentic Scorecard — @agent-habits/agentic-scorecard (v0.3.0-alpha.2) — Downloadable Master Agent Instruction Set Bundle
 
 > **Purpose:** Drop this single file into your repository or AI Coding Agent context window (or unpack its sections into `AGENTS.md`, `.agents/skills/agentic-scorecard/SKILL.md`, `.agents/rules/agentic-scorecard-governance.md`, and `agentic-scorecard.config.json`) to enforce 4-Level Human-Above-the-Loop Governance.  
 > **Source Repository:** https://github.com/agent-habits/agentic-scorecard

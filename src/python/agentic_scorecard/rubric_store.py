@@ -247,7 +247,7 @@ class RubricStore:
         for rel in paths:
             fp = self.root / rel
             if fp.is_file():
-                raw = fp.read_bytes()
+                raw = fp.read_bytes().replace(b"\r\n", b"\n")
                 entries.append({"path": rel, "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "origin": "core"})
         return entries
 

@@ -8,16 +8,17 @@ import { VerdictBadge } from '../components/Badges';
 import { Field, Select } from '../components/Controls';
 import { DataTable } from '../components/DataTable';
 import { CopyCommand, pushToast } from '../components/Overlays';
+import { RepoBranchesPanel } from '../components/RepoBranchesPanel';
 import { EmptyState, ErrorPanel, Skeleton } from '../components/Widgets';
 import { formatDelta, formatScore } from '../lib/format';
 import { buildGateCliCommand, mapGateVerdictKey } from '../lib/ops-helpers';
 
-export function GatesPage({ gateId }: { gateId?: string }): JSX.Element {
+export function GatesPage({ gateId, repoScope }: { gateId?: string; repoScope?: string }): JSX.Element {
   const loc = useLocation();
   const [gates, setGates] = useState<GateRunResponse[] | null>(null);
   const [repos, setRepos] = useState<RepoListItem[]>([]);
   const [active, setActive] = useState<GateRunResponse | null>(null);
-  const [repo, setRepo] = useState('');
+  const [repo, setRepo] = useState(repoScope || '');
   const [baseBranch, setBaseBranch] = useState('main');
   const [minScore, setMinScore] = useState(6.5);
   const [busy, setBusy] = useState(false);
@@ -43,6 +44,17 @@ export function GatesPage({ gateId }: { gateId?: string }): JSX.Element {
     if (!gateId) return;
     apiClient.gateDetail(gateId).then(setActive).catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
   }, [gateId]);
+
+  useEffect(() => {
+    const target = repoScope || repo;
+    if (!target) return;
+    apiClient.governanceEffective(target)
+      .then((eff) => {
+        if (eff.defaultBaseBranch) setBaseBranch(eff.defaultBaseBranch);
+        if (eff.minimumPassScore != null) setMinScore(eff.minimumPassScore);
+      })
+      .catch(() => undefined);
+  }, [repoScope, repo]);
 
   const onRun = (e: Event) => {
     e.preventDefault();
@@ -94,13 +106,17 @@ export function GatesPage({ gateId }: { gateId?: string }): JSX.Element {
     );
   };
 
+  const visibleGates = gates ? (repoScope ? gates.filter((g) => g.repoName === repoScope) : gates) : null;
+
   return (
     <>
-      <PageHeader
-        title="Gates"
-        question="Did this change regress?"
-        actions={gateId ? <a class="btn ghost" href="/gates">← All gates</a> : undefined}
-      />
+      {!repoScope && (
+        <PageHeader
+          title="Gates"
+          question="Did this change regress?"
+          actions={gateId ? <a class="btn ghost" href="/gates">← All gates</a> : undefined}
+        />
+      )}
 
       {!gateId && (
         <div class="panel">
@@ -127,15 +143,16 @@ export function GatesPage({ gateId }: { gateId?: string }): JSX.Element {
 
       {error && <ErrorPanel message={error} onRetry={load} />}
       {active && renderCard(active)}
+      {!gateId && (repoScope || repo) && <RepoBranchesPanel repo={repoScope || repo} baseBranch={baseBranch} minScore={Number(minScore)} />}
 
       {!gateId && (
         <div class="panel">
           <h2 class="panel-title" style={{ marginBottom: '10px' }}>Recent live gate runs</h2>
-          {!gates ? <Skeleton rows={3} /> : gates.length === 0 ? (
+          {!visibleGates ? <Skeleton rows={3} /> : visibleGates.length === 0 ? (
             <EmptyState title="No gate runs in this session" reason="Run a live PR non-regression check above to preview a pass, hold, or block decision." />
           ) : (
             <DataTable
-              rows={gates as unknown as Record<string, unknown>[]}
+              rows={visibleGates as unknown as Record<string, unknown>[]}
               rowKey={(r) => String(r.gateId)}
               columns={[
                 { key: 'id', label: 'Gate ID', render: (r) => <a class="u-link mono" href={`/gates/${encodeURIComponent(String(r.gateId))}`}>{String(r.gateId)}</a> },

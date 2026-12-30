@@ -25,3 +25,7 @@ export function relativeTime(iso: string | null | undefined, nowMs = Date.now())
   if (diffHr < 48) return `${diffHr}h ago`;
   return `${Math.round(diffHr / 24)}d ago`;
 }
+
+export function cleanDisplayTitle(raw: string | null | undefined): string {
+  return String(raw ?? '').replace(/`([^`]*)`/g, '$1').trim();
+}

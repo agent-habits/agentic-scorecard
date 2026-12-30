@@ -1,6 +1,6 @@
 # 21-Discipline Rubric Corpus & Tier Experience Audit
 
-> **Verdict:** `PASS` · **Disciplines:** `21/21` · **Total Criteria:** `169` · **Monotonic Tiers:** `True` · **Gaps:** `0` discipline / `0` criterion
+> **Verdict:** `PASS` · **Disciplines:** `21/21` · **Total Criteria:** `173` · **Monotonic Tiers:** `True` · **Gaps:** `0` discipline / `0` criterion
 
 ---
 
@@ -8,10 +8,10 @@
 
 | Profile (`--profile`) | Disciplines | Criteria Evaluated | Intended Onboarding & Workflow Fit |
 |:--- |:---: |:---: |:--- |
-| **`lite`** | 9 | 9 | Rapid $0 baseline PR/prototype check (core gatekeepers only). |
-| **`standard`** | 9 | 49 | Balanced sprint check across architecture, tests, and workflows. |
-| **`comprehensive`** | 9 | 87 | Full 9-discipline software & Agent Habits governance audit. |
-| **`full-catalog`** | 21 | 169 | All 21 core + industry disciplines (Security, SaaS, SDK, Mobile, Game, GameDev, ML, Science, etc.). |
+| **`lite`** | 9 | 10 | Rapid $0 baseline PR/prototype check (core gatekeepers only). |
+| **`standard`** | 9 | 53 | Balanced sprint check across architecture, tests, and workflows. |
+| **`comprehensive`** | 9 | 91 | Full 9-discipline software & Agent Habits governance audit. |
+| **`full-catalog`** | 21 | 173 | All 21 core + industry disciplines (Security, SaaS, SDK, Mobile, Game, GameDev, ML, Science, etc.). |
 
 ```bash
 # Quickstart progression on any local repository
@@ -34,8 +34,8 @@ python -m agentic_scorecard --target /path/to/repo --profile full-catalog
 | `product` | `core` | 3 | 7 | 3 std / 3 steps | Yes |
 | `financial` | `core` | 3 | 7 | 3 std / 3 steps | Yes |
 | `customer-success` | `core` | 3 | 8 | 3 std / 3 steps | Yes |
-| `ai-agent-development` | `core` | 3 | 8 | 4 std / 3 steps | Yes |
-| `agent-habits` | `core` | 7 | 14 | 3 std / 3 steps | Yes |
+| `ai-agent-development` | `core` | 3 | 10 | 4 std / 3 steps | Yes |
+| `agent-habits` | `core` | 7 | 16 | 3 std / 3 steps | Yes |
 | `gameplay-mechanics` | `extended` | 3 | 12 | 4 std / 3 steps | Yes |
 | `narrative-writing` | `extended` | 3 | 7 | 3 std / 3 steps | Yes |
 | `artistic-audiovisual` | `extended` | 3 | 7 | 3 std / 3 steps | Yes |

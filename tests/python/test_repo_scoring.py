@@ -157,7 +157,7 @@ class TestNativePythonRepoScoring(unittest.TestCase):
         lite_s, std_s, comp_s = lite["reportSummary"], std["reportSummary"], comp["reportSummary"]
         self.assertLess(lite_s["totalCriteria"], std_s["totalCriteria"])
         self.assertLess(std_s["totalCriteria"], comp_s["totalCriteria"])
-        self.assertEqual(lite_s["totalCriteria"], 9)
+        self.assertEqual(lite_s["totalCriteria"], 10)
         self.assertGreaterEqual(std_s["totalCriteria"], 25)
         self.assertGreaterEqual(comp_s["totalCriteria"], 54)
         self.assertLess(lite_s["totalDomains"], std_s["totalDomains"])

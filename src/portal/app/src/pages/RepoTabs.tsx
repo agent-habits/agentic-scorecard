@@ -4,32 +4,32 @@ import { useLocation } from 'preact-iso';
 import { apiClient } from '../api/client';
 import type { RepoSummaryResponse } from '../api/types';
 import { formatDisciplineShort, Sparkline } from '../components/Charts';
-import { Field, Select, Toggle } from '../components/Controls';
+import { Select, Toggle } from '../components/Controls';
 import { DataTable } from '../components/DataTable';
 import { pushToast } from '../components/Overlays';
+import { RepoConfigPanel } from '../components/RepoConfigPanel';
 import { ScoreMeter } from '../components/ScoreMeter';
-import { DiffView, ErrorPanel, Skeleton } from '../components/Widgets';
-import { formatScore, relativeTime } from '../lib/format';
+import { ToolingAndScorePanel } from '../components/ToolingAndScorePanel';
+import { ErrorPanel, Skeleton } from '../components/Widgets';
+import { cleanDisplayTitle, formatScore, relativeTime } from '../lib/format';
 import {
-  configToFormState,
   filterScorecardTree,
-  formStateToConfigUpdates,
-  type ConfigFormState,
   type ScorecardDiscipline,
 } from '../lib/scorecard-helpers';
 
 export function RepoSummaryTab({ repo, summary }: { repo: string; summary: RepoSummaryResponse }): JSX.Element {
   const verdict = (summary.verdict ?? {}) as { reasons?: string[]; threshold?: number };
-  const threshold = Number(verdict.threshold ?? 6.5);
+  const observations = summary.posture?.observations ?? verdict.reasons ?? ['No observations recorded.'];
+  const threshold = Number(summary.posture?.referenceScore ?? verdict.threshold ?? 6.5);
   const disciplines = (summary.disciplines ?? []) as Array<{ id: string; title?: string; score?: number }>;
   const trendScores = (summary.trend ?? []).map((t) => Number((t as { score?: number }).score)).filter((n) => Number.isFinite(n));
 
   return (
     <div class="grid-2">
       <div class="panel">
-        <div class="panel-hdr"><h2 class="panel-title">Verdict reasons</h2></div>
+        <div class="panel-hdr"><h2 class="panel-title">Observed findings &amp; posture</h2></div>
         <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px' }}>
-          {(verdict.reasons ?? ['No reasons recorded.']).map((r, i) => <li key={i} class="sec-ink" style={{ marginBottom: '4px' }}>{r}</li>)}
+          {observations.map((r, i) => <li key={i} class="sec-ink" style={{ marginBottom: '4px' }}>{r}</li>)}
         </ul>
         <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid var(--rule)' }}>
           <div class="muted" style={{ fontSize: '12px', marginBottom: '6px' }}>Recent run trend</div>
@@ -47,15 +47,19 @@ export function RepoSummaryTab({ repo, summary }: { repo: string; summary: RepoS
             {disciplines.map((d) => (
               <div key={d.id} class="disc-bar-row">
                 <a class="u-link" style={{ fontSize: '13px' }} href={`/repos/${encodeURIComponent(repo)}/scorecard?discipline=${encodeURIComponent(d.id)}`}>
-                  {d.title || formatDisciplineShort(d.id)}
+                  {cleanDisplayTitle(d.title) || formatDisciplineShort(d.id)}
                 </a>
                 <ScoreMeter score={d.score ?? null} threshold={threshold} size="sm" />
-                <span class="num muted" style={{ fontSize: '12px' }}>{formatScore(d.score ?? null)}</span>
               </div>
             ))}
           </div>
         )}
       </div>
+      <ToolingAndScorePanel
+        scoringBreakdown={summary.scoringBreakdown}
+        toolingPosture={summary.toolingPosture}
+        liveLlm={summary.liveLlm}
+      />
     </div>
   );
 }
@@ -76,7 +80,7 @@ export function RepoScorecardTab({ repo, initialDiscipline = '', threshold = 6.5
   if (!data) return <div class="panel"><Skeleton rows={6} /></div>;
 
   const filtered = filterScorecardTree(data, { disciplineFilter: discFilter, belowThresholdOnly: belowOnly, threshold });
-  const discOpts = [{ value: '', label: 'All disciplines' }, ...data.map((d) => ({ value: d.id, label: d.title || formatDisciplineShort(d.id) }))];
+  const discOpts = [{ value: '', label: 'All disciplines' }, ...data.map((d) => ({ value: d.id, label: cleanDisplayTitle(d.title) || formatDisciplineShort(d.id) }))];
 
   return (
     <div>
@@ -87,7 +91,7 @@ export function RepoScorecardTab({ repo, initialDiscipline = '', threshold = 6.5
       {filtered.map((d) => (
         <details key={d.id} class="tree-group" open={Boolean(discFilter) || belowOnly}>
           <summary>
-            <span>{d.title || formatDisciplineShort(d.id)}</span>
+            <span>{cleanDisplayTitle(d.title) || formatDisciplineShort(d.id)}</span>
             <ScoreMeter score={d.score ?? null} threshold={threshold} size="sm" />
           </summary>
           <div class="tree-body">
@@ -119,8 +123,18 @@ export function RepoScorecardTab({ repo, initialDiscipline = '', threshold = 6.5
 }
 
 export function RepoComponentsTab({ repo }: { repo: string }): JSX.Element {
+  const loc = useLocation();
   const [data, setData] = useState<{ components: Array<Record<string, unknown>>; anomalies: Array<Record<string, unknown>> } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const scanComponent = (compPath: string) => {
+    setBusy(true);
+    apiClient.startScan({ repo, profile: 'comprehensive', mode: 'live-ollama', scanScope: 'selective', includePaths: [compPath], maxBatches: 'all', asyncRun: true })
+      .then((job) => { pushToast(`Queued component AI scan for ${compPath}.`); loc.route(`/scans/${encodeURIComponent(job.jobId)}`); })
+      .catch((err: unknown) => pushToast(err instanceof Error ? err.message : String(err)))
+      .finally(() => setBusy(false));
+  };
 
   useEffect(() => {
     apiClient.repoComponents(repo)
@@ -145,7 +159,12 @@ export function RepoComponentsTab({ repo }: { repo: string }): JSX.Element {
           { key: 'maturity', label: 'Maturity', render: (r) => <span class="badge tone-neutral">{String(r.maturity ?? 'unknown')}</span> },
           { key: 'score', label: 'Score', sortable: true, sortValue: (r) => Number(r.score ?? 0), render: (r) => <span class="num">{formatScore(r.score as number | null)}</span> },
           { key: 'tags', label: 'Tags', render: (r) => <span class="muted" style={{ fontSize: '12px' }}>{Array.isArray(r.tags) ? r.tags.join(', ') : '—'}</span> },
-          { key: 'action', label: 'Action', render: () => <a class="btn sm ghost" href={`/repos/${encodeURIComponent(repo)}/config`}>Edit config</a> },
+          { key: 'action', label: 'Action', render: (r) => (
+            <div class="row-actions">
+              <button type="button" class="btn sm ghost" disabled={busy} onClick={() => scanComponent(String(r.path ?? r.id))}>Scan component</button>
+              <a class="btn sm ghost" href={`/repos/${encodeURIComponent(repo)}/config`}>Edit config</a>
+            </div>
+          ) },
         ]}
       />
     </div>
@@ -202,84 +221,5 @@ export function RepoHistoryTab({ repo }: { repo: string }): JSX.Element {
 }
 
 export function RepoConfigTab({ repo }: { repo: string }): JSX.Element {
-  const loc = useLocation();
-  const [form, setForm] = useState<ConfigFormState | null>(null);
-  const [diffText, setDiffText] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    apiClient.repoConfig(repo)
-      .then((res) => setForm(configToFormState(res)))
-      .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
-  }, [repo]);
-
-  if (error) return <ErrorPanel message={error} />;
-  if (!form) return <div class="panel"><Skeleton rows={5} /></div>;
-
-  const onPreview = () => {
-    setBusy(true); setSaved(false);
-    apiClient.previewRepoConfig(repo, formStateToConfigUpdates(form))
-      .then((res) => setDiffText(res.diff || 'No changes compared to current config.'))
-      .catch((err: unknown) => pushToast(err instanceof Error ? err.message : String(err)))
-      .finally(() => setBusy(false));
-  };
-
-  const onSave = () => {
-    setBusy(true);
-    apiClient.saveRepoConfig(repo, formStateToConfigUpdates(form))
-      .then(() => { setSaved(true); pushToast('Saved repository config.'); })
-      .catch((err: unknown) => pushToast(err instanceof Error ? err.message : String(err)))
-      .finally(() => setBusy(false));
-  };
-
-  return (
-    <div class="panel">
-      <div class="panel-hdr"><h2 class="panel-title">Configuration workbench</h2></div>
-      <div class="form-grid" style={{ marginBottom: '12px' }}>
-        <Field id="cfg-profile" label="Default profile">
-          <Select id="cfg-profile" value={form.profile} onChange={(v) => setForm({ ...form, profile: v })} options={[
-            { value: 'lite', label: 'lite' }, { value: 'standard', label: 'standard' },
-            { value: 'comprehensive', label: 'comprehensive' }, { value: 'full-catalog', label: 'full-catalog' },
-          ]} />
-        </Field>
-        <Field id="cfg-strict" label="Scoring strictness">
-          <Select id="cfg-strict" value={form.scoringStrictness} onChange={(v) => setForm({ ...form, scoringStrictness: v })} options={[
-            { value: 'enterprise-strict', label: 'enterprise-strict' }, { value: 'balanced', label: 'balanced' }, { value: 'lenient', label: 'lenient' },
-          ]} />
-        </Field>
-        <Field id="cfg-horizon" label="Planning horizon">
-          <Select id="cfg-horizon" value={form.planningHorizon} onChange={(v) => setForm({ ...form, planningHorizon: v })} options={[
-            { value: 'conservative', label: 'conservative' }, { value: 'next-step', label: 'next-step' },
-            { value: 'quarterly', label: 'quarterly' }, { value: 'aaa-north-star', label: 'aaa-north-star' },
-          ]} />
-        </Field>
-        <Field id="cfg-min" label="Minimum pass score">
-          <input id="cfg-min" class="input num" type="number" step="0.1" min="1" max="10" value={form.minimumPassScore} onInput={(e) => setForm({ ...form, minimumPassScore: Number((e.target as HTMLInputElement).value) })} />
-        </Field>
-        <Field id="cfg-lines" label="Max file lines">
-          <input id="cfg-lines" class="input num" type="number" step="10" min="50" max="2000" value={form.maxFileLines} onInput={(e) => setForm({ ...form, maxFileLines: Number((e.target as HTMLInputElement).value) })} />
-        </Field>
-      </div>
-      <div class="grid-2" style={{ marginBottom: '12px' }}>
-        <Field id="cfg-excludes" label="Exclude paths (one glob per line)">
-          <textarea id="cfg-excludes" class="textarea" value={form.excludePathsText} onInput={(e) => setForm({ ...form, excludePathsText: (e.target as HTMLTextAreaElement).value })} />
-        </Field>
-        <Field id="cfg-disabled" label="Disabled disciplines (one ID per line)">
-          <textarea id="cfg-disabled" class="textarea" value={form.disabledDisciplinesText} onInput={(e) => setForm({ ...form, disabledDisciplinesText: (e.target as HTMLTextAreaElement).value })} />
-        </Field>
-      </div>
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
-        <button type="button" class="btn" disabled={busy} onClick={onPreview}>Preview diff</button>
-        <button type="button" class="btn primary" disabled={busy} onClick={onSave}>Save changes</button>
-        {saved && (
-          <button type="button" class="btn" onClick={() => apiClient.startScan({ repo, profile: form.profile, mode: 'static', asyncRun: true }).then(() => { pushToast('Started rescan.'); loc.route('/scans'); })}>
-            Scan now
-          </button>
-        )}
-      </div>
-      {diffText && <DiffView diff={diffText} />}
-    </div>
-  );
+  return <RepoConfigPanel repo={repo} />;
 }

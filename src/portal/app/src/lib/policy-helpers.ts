@@ -36,11 +36,13 @@ export function habitDisplayState(habit: {
   needsOperationalData?: boolean;
   repos?: Record<string, number | null>;
 }): { label: string; tone: 'neutral' | 'pass' | 'hold' } {
+  const vals = Object.values(habit.repos ?? {}).filter((v): v is number => typeof v === 'number');
+  if (vals.length > 0) {
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    return avg >= 7.0 ? { label: 'Practiced', tone: 'pass' } : { label: 'Needs work', tone: 'hold' };
+  }
   if (habit.needsOperationalData) {
     return { label: 'Needs operational data', tone: 'neutral' };
   }
-  const vals = Object.values(habit.repos ?? {}).filter((v): v is number => typeof v === 'number');
-  if (vals.length === 0) return { label: 'Not scored', tone: 'neutral' };
-  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-  return avg >= 7.0 ? { label: 'Practiced', tone: 'pass' } : { label: 'Needs work', tone: 'hold' };
+  return { label: 'Not scored', tone: 'neutral' };
 }

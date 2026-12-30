@@ -24,6 +24,8 @@ from .html_report import render_interactive_html_report
 from .model_advisor import route_models_for_repo
 from .portal_ui import render_portfolio_portal_html
 from .posture_workbench import handle_workbench_get, handle_workbench_post
+from .governance_store import GovernancePolicyStore
+from .portal_state import PortalStateStore, resolve_portal_state_path
 from .repo_config import ensure_repo_scoring_workspace
 from .scan_manager import PortalScanManager, WorkspaceRegistry, inspect_ollama_status
 from .service_api import compute_run_diff_from_db, evaluate_pr_non_regression_gate
@@ -86,16 +88,15 @@ def _missing_dist_html() -> bytes:
     ).encode("utf-8")
 
 
-def create_portal_server(repo_paths: List[str | Path], host: str = "127.0.0.1", port: int = 8765, portal_mode: str = "next") -> http.server.ThreadingHTTPServer:
+def create_portal_server(repo_paths: List[str | Path], host: str = "127.0.0.1", port: int = 8765, portal_mode: str = "next", state_path: str | Path | None = None) -> http.server.ThreadingHTTPServer:
     """Creates a ThreadingHTTPServer bound to `(host, port)` serving next (default) or legacy portal + `/api/v1/*`."""
     mode = "legacy" if str(portal_mode).lower() == "legacy" else "next"
-    registry = WorkspaceRegistry(repo_paths)
-    scan_mgr = PortalScanManager(registry)
-    site_dir = (_REPO_ROOT / "docs/site").resolve()
-    docs_assets_dir = (_REPO_ROOT / "docs" / "assets").resolve()
-    portal_assets_dir = (_REPO_ROOT / "src/portal" / "assets").resolve()
-    dist_dir = (_REPO_ROOT / "src/portal" / "dist").resolve()
-    v1 = ApiV1Router(registry, scan_mgr, load_portfolio_entries, portal_mode=mode, dist_dir=dist_dir)
+    state_store = PortalStateStore(state_path) if state_path else None
+    gov_store = GovernancePolicyStore(state_path)
+    registry = WorkspaceRegistry(repo_paths, state_store=state_store)
+    scan_mgr = PortalScanManager(registry, state_store=state_store, governance_store=gov_store)
+    site_dir, docs_assets_dir, portal_assets_dir, dist_dir = (_REPO_ROOT / "docs/site").resolve(), (_REPO_ROOT / "docs" / "assets").resolve(), (_REPO_ROOT / "src/portal" / "assets").resolve(), (_REPO_ROOT / "src/portal" / "dist").resolve()
+    v1 = ApiV1Router(registry, scan_mgr, load_portfolio_entries, portal_mode=mode, dist_dir=dist_dir, state_store=state_store, governance_store=gov_store)
 
     class PortalHandler(http.server.BaseHTTPRequestHandler):
         def _send_bytes(self, code: int, ctype: str, data: bytes, filename: str | None = None) -> None:
@@ -299,13 +300,14 @@ def create_portal_server(repo_paths: List[str | Path], host: str = "127.0.0.1", 
     return http.server.ThreadingHTTPServer((host, int(port)), PortalHandler)
 
 
-def serve_multi_repo_portal(repo_paths: List[str | Path], port: int = 8765, portal_mode: str = "next") -> None:
+def serve_multi_repo_portal(repo_paths: List[str | Path], port: int = 8765, portal_mode: str = "next", state_path: str | Path | None = "auto") -> None:
     """Serves the interactive Multi-Repo Visual Portal & live `/api/v1/*` endpoints."""
+    resolved_state = resolve_portal_state_path(state_path) if state_path else None
     try:
-        with create_portal_server(repo_paths, port=port, portal_mode=portal_mode) as httpd:
+        with create_portal_server(repo_paths, port=port, portal_mode=portal_mode, state_path=resolved_state) as httpd:
             if str(portal_mode).lower() == "legacy":
                 print("[portal] DEPRECATION: `--portal legacy` is deprecated and will be removed in the next release; omit `--portal` for the default console.")
-            print(f"[portal] Governance Console ({portal_mode}): http://127.0.0.1:{port}/ | API v1: http://127.0.0.1:{port}/api/v1/health (Ctrl+C to stop)")
+            print(f"[portal] Governance Console ({portal_mode}): http://127.0.0.1:{port}/ | API v1: http://127.0.0.1:{port}/api/v1/health | State: {resolved_state} (Ctrl+C to stop)")
             httpd.serve_forever()
     except OSError as exc:
         raise RuntimeError(f"Cannot bind portal to port {port} ({exc}). Stop any existing process on :{port} or re-run with `--port {port + 1}`.") from exc

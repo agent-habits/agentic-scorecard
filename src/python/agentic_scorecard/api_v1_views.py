@@ -12,8 +12,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .finding_aggregator import aggregate_findings_into_collectors
 from .finding_state import load_finding_states
 from .findings import normalize_repo_findings
+from .findings_query import select_top_next_actions
+from .portal_state import extract_live_llm_summary
+from .portal_telemetry import extract_scan_telemetry, extract_telemetry_brief
+from .posture_reporting import (
+    build_observational_posture,
+    build_portfolio_posture_summary,
+    build_scoring_breakdown,
+    build_tooling_posture,
+    evaluate_companion_decision_policy,
+)
 from .posture_workbench import build_rubric_explorer_catalog, get_repo_posture_config, update_repo_posture_config
 from .repo_config import ensure_repo_scoring_workspace
 from .rubric_store import RubricStore
@@ -58,15 +69,33 @@ def _repo_last_scanned(entry: Dict[str, Any]) -> Optional[str]:
         return None
 
 
-def _entry_findings(entry: Dict[str, Any]) -> List[Dict[str, Any]]:
+def _all_entries(registry: Any, load_entries: Any) -> List[Dict[str, Any]]:
+    raw = load_entries(registry.paths())
+    ws_map = {Path(w["path"]).resolve(): w["name"] for w in registry.list_workspaces()}
+    for e in raw:
+        e["slug"] = ws_map.get(e["root"].resolve(), e["root"].name)
+    return raw
+
+
+def _collect_all_findings(entries: List[Dict[str, Any]], *, include_resolved: bool = False) -> List[Dict[str, Any]]:
+    out: List[Dict[str, Any]] = []
+    for e in entries:
+        out.extend(normalize_repo_findings(e["slug"], e["dossier"], state_map=load_finding_states(e["root"]), repo_root=e["root"], include_resolved=include_resolved, persist_lifecycle=True))
+    return out
+
+
+def _entry_findings(entry: Dict[str, Any], *, include_resolved: bool = False, persist_lifecycle: bool = False) -> List[Dict[str, Any]]:
     dossier = entry["dossier"]
     slug = str(entry.get("slug") or dossier.get("repoName") or entry["root"].name)
     states = load_finding_states(entry["root"])
-    return normalize_repo_findings(slug, dossier, state_map=states)
+    return normalize_repo_findings(slug, dossier, state_map=states, repo_root=entry["root"], include_resolved=include_resolved, persist_lifecycle=persist_lifecycle)
 
 
-def build_portfolio_v1(entries: List[Dict[str, Any]], *, min_score: float = 6.5) -> Dict[str, Any]:
-    """Builds `GET /api/v1/portfolio` payload with verdict line, repo rows, top findings & heatmap."""
+def build_portfolio_v1(entries: List[Dict[str, Any]], *, min_score: float = 6.5, gov_store: Any = None, collector_states: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Builds `GET /api/v1/portfolio` payload with observational posture, merged scores & optional decision policy."""
+    org_snap = (gov_store.snapshot().get("org") if gov_store else {}) or {}
+    eff_ref = float(org_snap.get("minimumPassScore") or min_score)
+    dec_pol = org_snap.get("decisionPolicy")
     repos: List[Dict[str, Any]] = []
     all_findings: List[Dict[str, Any]] = []
     heatmap: List[Dict[str, Any]] = []
@@ -79,12 +108,12 @@ def build_portfolio_v1(entries: List[Dict[str, Any]], *, min_score: float = 6.5)
         slug = str(entry.get("slug") or d.get("repoName") or entry["root"].name)
         csum = (d.get("comprehensiveReport") or {}).get("summary") or {}
         last_at = _repo_last_scanned(entry)
-        verdict = normalize_verdict(csum, last_scanned_at=last_at, min_score=min_score)
+        verdict = normalize_verdict(csum, last_scanned_at=last_at, min_score=eff_ref)
         if rank.get(verdict["verdict"], 0) > rank.get(worst_verdict, 0):
             worst_verdict = verdict["verdict"]
         if verdict["score"] is not None:
             scores.append(float(verdict["score"]))
-        fnds = _entry_findings(entry)
+        fnds = _entry_findings(entry, include_resolved=True, persist_lifecycle=True)
         all_findings.extend(fnds)
         open_fnds = [f for f in fnds if f["status"] == "open"]
         open_cnt = len(open_fnds)
@@ -98,70 +127,56 @@ def build_portfolio_v1(entries: List[Dict[str, Any]], *, min_score: float = 6.5)
         if not hist_scores and verdict["score"] is not None:
             hist_scores = [round(float(verdict["score"]), 2)]
         delta = round(hist_scores[-1] - hist_scores[-2], 2) if len(hist_scores) >= 2 else None
+        llm_sum = extract_live_llm_summary(d)
+        bd = build_scoring_breakdown(d)
+        posture = build_observational_posture(d, reference_score=eff_ref, last_scanned_at=last_at, open_findings=open_cnt, high_or_critical=crit_cnt)
+        pol_dec = evaluate_companion_decision_policy(posture, dec_pol)
         repos.append({
-            "repoName": slug,
-            "path": str(entry["root"]).replace("\\", "/"),
-            "verdict": verdict,
-            "score": verdict["score"],
-            "delta": delta,
-            "trendScores": hist_scores,
-            "severityCounts": sev_counts,
-            "tier": csum.get("tier"),
-            "lastScannedAt": last_at,
-            "openFindings": open_cnt,
-            "highOrCriticalFindings": crit_cnt,
+            "repoName": slug, "path": str(entry["root"]).replace("\\", "/"),
+            "verdict": verdict, "posture": posture, "policyDecision": pol_dec, "scoringBreakdown": bd,
+            "score": verdict["score"], "deterministicScore": bd["deterministicScore"], "aiReviewScore": bd["aiReviewScore"], "mergedScore": bd["mergedScore"],
+            "delta": delta, "trendScores": hist_scores, "hybridScore": llm_sum["hybridScore"], "scanMode": llm_sum["scanMode"],
+            "repoType": (d.get("discoverySetup") or {}).get("repoType"), "telemetryBrief": extract_telemetry_brief(d),
+            "severityCounts": sev_counts, "tier": csum.get("tier"), "lastScannedAt": last_at,
+            "openFindings": open_cnt, "highOrCriticalFindings": crit_cnt,
             "componentCount": int((d.get("componentAudit") or {}).get("componentCount") or 0),
             "anomalyCount": int((d.get("componentAudit") or {}).get("anomalyCount") or 0),
             "rubricFingerprint": (d.get("versionMetadata") or {}).get("rubricFingerprint", ""),
         })
-        disc_scores = {
-            str(disc.get("id")): round(float(disc.get("score") or 0.0), 2)
-            for disc in (d.get("comprehensiveReport") or {}).get("disciplines") or []
-        }
-        heatmap.append({"repoName": slug, "disciplines": disc_scores})
+        heatmap.append({"repoName": slug, "disciplines": {str(disc.get("id")): round(float(disc.get("score") or 0.0), 2) for disc in (d.get("comprehensiveReport") or {}).get("disciplines") or []}})
 
     all_findings.sort(key=lambda x: (-{"critical": 4, "high": 3, "medium": 2, "low": 1}.get(x["severity"], 0), -x["priorityIndex"], x["id"]))
     avg_score = round(sum(scores) / len(scores), 2) if scores else None
-    overall_verdict = normalize_verdict(
-        {"finalScore": avg_score, "gatekeepersPassed": worst_verdict != "block", "gateAction": "BLOCK" if worst_verdict == "block" else ("HOLD" if worst_verdict == "hold" else "PASS")}
-        if avg_score is not None
-        else None,
-        min_score=min_score,
-    )
-    return envelope({
-        "verdict": overall_verdict,
-        "repos": repos,
-        "topFindings": all_findings[:10],
-        "heatmap": heatmap,
-    }, source="saved-run")
+    overall_verdict = normalize_verdict({"finalScore": avg_score, "gatekeepersPassed": worst_verdict != "block", "gateAction": "BLOCK" if worst_verdict == "block" else ("HOLD" if worst_verdict == "hold" else "PASS")} if avg_score is not None else None, min_score=eff_ref)
+    pf_posture = build_portfolio_posture_summary(repos, dec_pol, reference_score=eff_ref)
+    top_next = select_top_next_actions(all_findings, limit=10)
+    top_cols = aggregate_findings_into_collectors(all_findings, mode="by_rule", scope="org", collector_states=collector_states, hide_trivial=True, page_size=10)["items"]
+    top_act_cols = aggregate_findings_into_collectors(all_findings, mode="by_action", scope="org", collector_states=collector_states, hide_trivial=True, page_size=10)["items"]
+    return envelope({"verdict": overall_verdict, "portfolioPosture": pf_posture, "decisionPolicy": pf_posture["decisionPolicy"], "repos": repos, "topFindings": all_findings[:10], "topNextActions": top_next, "topCollectors": top_cols, "topActionCollectors": top_act_cols, "heatmap": heatmap}, source="saved-run")
 
 
-def build_repo_summary_v1(entry: Dict[str, Any], *, min_score: float = 6.5) -> Dict[str, Any]:
+def build_repo_summary_v1(entry: Dict[str, Any], *, min_score: float = 6.5, gov_store: Any = None) -> Dict[str, Any]:
     """Builds `GET /api/v1/repos/:repo` payload."""
     d = entry["dossier"]
+    slug = str(entry.get("slug") or d.get("repoName") or entry["root"].name)
+    eff_pol = gov_store.resolve_effective_policy(slug, entry["root"]) if gov_store else {}
+    eff_ref = float(eff_pol.get("minimumPassScore") or min_score)
     csum = (d.get("comprehensiveReport") or {}).get("summary") or {}
     last_at = _repo_last_scanned(entry)
-    verdict = normalize_verdict(csum, last_scanned_at=last_at, min_score=min_score)
+    verdict = normalize_verdict(csum, last_scanned_at=last_at, min_score=eff_ref)
     fnds = _entry_findings(entry)
     counts = {"total": len(fnds), "open": sum(1 for f in fnds if f["status"] == "open"), "critical": sum(1 for f in fnds if f["severity"] == "critical"), "high": sum(1 for f in fnds if f["severity"] == "high")}
-    disciplines = [
-        {"id": disc.get("id"), "title": disc.get("title"), "score": disc.get("score"), "weight": disc.get("weight"), "tier": disc.get("tier")}
-        for disc in (d.get("comprehensiveReport") or {}).get("disciplines") or []
-    ]
-    trend = [
-        {"runId": h.get("runId"), "score": h.get("hybridScore") if h.get("hybridScore") is not None else h.get("staticScore"), "createdAt": h.get("createdAt")}
-        for h in (d.get("historyRuns") or [])
-    ]
+    bd = build_scoring_breakdown(d)
+    posture = build_observational_posture(d, reference_score=eff_ref, last_scanned_at=last_at, open_findings=counts["open"], high_or_critical=counts["critical"] + counts["high"])
+    pol_dec = evaluate_companion_decision_policy(posture, eff_pol.get("decisionPolicy"))
+    disciplines = [{"id": disc.get("id"), "title": disc.get("title"), "score": disc.get("score"), "weight": disc.get("weight"), "tier": disc.get("tier")} for disc in (d.get("comprehensiveReport") or {}).get("disciplines") or []]
+    trend = [{"runId": h.get("runId"), "score": h.get("hybridScore") if h.get("hybridScore") is not None else h.get("staticScore"), "createdAt": h.get("createdAt")} for h in (d.get("historyRuns") or [])]
     return envelope({
-        "repoName": str(entry.get("slug") or d.get("repoName") or entry["root"].name),
-        "repoPath": str(entry["root"]).replace("\\", "/"),
-        "lastScannedAt": last_at,
-        "verdict": verdict,
-        "summary": csum,
-        "disciplines": disciplines,
-        "trend": trend,
-        "findingCounts": counts,
-        "versionMetadata": d.get("versionMetadata") or {},
+        "repoName": slug, "repoPath": str(entry["root"]).replace("\\", "/"), "lastScannedAt": last_at,
+        "verdict": verdict, "posture": posture, "policyDecision": pol_dec, "scoringBreakdown": bd, "toolingPosture": build_tooling_posture(d, repo_root=entry["root"]),
+        "summary": csum, "disciplines": disciplines, "trend": trend, "findingCounts": counts,
+        "versionMetadata": d.get("versionMetadata") or {}, "liveLlm": extract_live_llm_summary(d),
+        "discoverySetup": d.get("discoverySetup") or {}, "telemetry": extract_scan_telemetry(d),
     }, source="saved-run")
 
 
@@ -267,39 +282,6 @@ def build_policy_catalog_v1(tier: str = "full-catalog", repo_root: Optional[Path
 
 
 def build_habits_matrix_v1(entries: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Builds `GET /api/v1/habits` Seven Habits x repos matrix with attribution & ops flags."""
-    descriptions = {
-        "habits.h1-clearly-bounded-role": "Agents operate within clearly bounded scope, role, and blast radius.",
-        "habits.h2-embedded-in-workflows": "Agents plug into deterministic repo workflows, PR checks, and CI signals.",
-        "habits.h3-explicit-constraints": "Explicit written guardrails, permission boundaries, and lint gates constrain agents.",
-        "habits.h4-defers-irreversibility": "Irreversible or high-risk actions defer to human sign-off or dry-run previews.",
-        "habits.h5-optimizes-for-system-outcomes": "Agents optimize for whole-system outcomes rather than local patch speed.",
-        "habits.h6-progress-through-structure": "Progress compounds through versioned schemas, playbooks, and structured records.",
-        "habits.h7-visible-accountability": "Every score, decision, and change remains traceable and auditable over time.",
-    }
-    ops_habits = {"habits.h5-optimizes-for-system-outcomes", "habits.h7-visible-accountability"}
-    rows: List[Dict[str, Any]] = []
-    for hid, htitle in HABIT_TITLES:
-        by_repo: Dict[str, Optional[float]] = {}
-        crit_cnt = 0
-        for entry in entries:
-            d = entry["dossier"]
-            slug = str(entry.get("slug") or d.get("repoName") or entry["root"].name)
-            score = None
-            for disc in (d.get("comprehensiveReport") or {}).get("disciplines") or []:
-                if disc.get("id") == "agent-habits":
-                    for dom in disc.get("domains") or []:
-                        if dom.get("id") == hid:
-                            score = round(float(dom.get("score") or 0.0), 2)
-                            crit_cnt = max(crit_cnt, sum(len(cat.get("criteria") or []) for cat in dom.get("categories") or []))
-            by_repo[slug] = score
-        rows.append({
-            "habitId": hid,
-            "title": htitle,
-            "description": descriptions.get(hid, ""),
-            "url": "https://agent-habits.github.io",
-            "needsOperationalData": hid in ops_habits,
-            "criteriaCount": crit_cnt or 2,
-            "repos": by_repo,
-        })
-    return envelope({"habits": rows, "repoCount": len(entries)}, source="saved-run")
+    """Builds `GET /api/v1/habits` detailed Seven Habits x repos matrix with criteria & findings."""
+    from .habits_view import build_habits_matrix_v1 as _build_detailed
+    return _build_detailed(entries, envelope_fn=envelope)

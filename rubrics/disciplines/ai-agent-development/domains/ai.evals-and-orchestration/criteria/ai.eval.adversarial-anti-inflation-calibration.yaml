@@ -2,7 +2,7 @@
 # Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
 
 id: ai.eval.adversarial-anti-inflation-calibration
-title: "Adversarial Meta-Scoring & Anti-Inflation Calibration Engine"
+title: "Adversarial Evaluation & Calibration Rigor"
 weight: 1.0
 tiers:
   - standard

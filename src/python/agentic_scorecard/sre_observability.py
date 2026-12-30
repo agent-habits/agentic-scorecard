@@ -16,6 +16,7 @@ import tracemalloc
 from pathlib import Path
 from typing import Any, Dict, List
 
+from .coverage_gaps import classify_repo_file
 from .engine import evaluate_and_rollup, filter_rubric_by_evidence_track, filter_rubric_by_scope_and_depth
 from .probes import IGNORED_DIRS, discover_and_evaluate_static_analyzers, run_all_probes
 from .repo_config import DEFAULT_DATA_DIRS, load_repo_config, should_exclude_relpath
@@ -29,11 +30,7 @@ def _collect_repo_coverage_inventory(root: Path) -> Dict[str, Any]:
     exclude_paths = [] if cfg["isSelfRepo"] else cfg["excludePaths"]
     dir_stats: Dict[str, Dict[str, int]] = {}
     scanned_files: List[Dict[str, Any]] = []
-    total_files = 0
-    total_bytes = 0
-    excluded_count = 0
-    authored_total = 0
-    authored_eval = 0
+    total_files = total_bytes = excluded_count = binary_count = scannable_total = authored_total = authored_eval = 0
 
     for dirpath, dirs, filenames in os.walk(root):
         dirs[:] = [d for d in dirs if d not in ignore_dirs and not d.endswith(".egg-info")]
@@ -46,7 +43,7 @@ def _collect_repo_coverage_inventory(root: Path) -> Dict[str, Any]:
             total_files += 1
             total_bytes += fsize
 
-            bucket = dir_stats.setdefault(top_dir, {"totalFiles": 0, "evaluatedFiles": 0, "totalBytes": 0})
+            bucket = dir_stats.setdefault(top_dir, {"totalFiles": 0, "scannableFiles": 0, "evaluatedFiles": 0, "binaryFiles": 0, "totalBytes": 0})
             bucket["totalFiles"] += 1
             bucket["totalBytes"] += fsize
 
@@ -54,44 +51,58 @@ def _collect_repo_coverage_inventory(root: Path) -> Dict[str, Any]:
             is_data_dir = top_dir in DEFAULT_DATA_DIRS
             if is_excluded:
                 excluded_count += 1
-            if not is_excluded and not is_data_dir:
+                continue
+            fkind = classify_repo_file(fname)
+            if fkind == "binary":
+                binary_count += 1
+                bucket["binaryFiles"] += 1
+                continue
+            scannable_total += 1
+            bucket["scannableFiles"] += 1
+            if not is_data_dir:
                 authored_total += 1
-
-            is_evaluated = (not is_excluded) and (
-                fname.endswith((".py", ".mjs", ".js", ".jsx", ".ts", ".tsx", ".astro", ".html", ".css", ".scss", ".json", ".md", ".yml", ".yaml", ".toml", ".svg", ".ini", ".sh", ".ps1", ".sql", ".rego", ".cfg", ".txt"))
-                or fname in (".gitignore", ".env.example", ".aignore", ".dockerignore", "Dockerfile", "LICENSE", "Makefile", "CNAME")
-            )
-            if is_evaluated:
+            if fkind == "text":
                 bucket["evaluatedFiles"] += 1
                 scanned_files.append({"path": rel, "bytes": fsize, "directory": top_dir})
                 if not is_data_dir:
                     authored_eval += 1
 
     evaluated_total = sum(v["evaluatedFiles"] for v in dir_stats.values())
-    coverage_pct = round((evaluated_total / total_files) * 100.0, 2) if total_files else 100.0
+    raw_cov_pct = round((evaluated_total / total_files) * 100.0, 2) if total_files else 100.0
+    coverage_pct = round((evaluated_total / scannable_total) * 100.0, 2) if scannable_total else 100.0
     authored_pct = round((authored_eval / authored_total) * 100.0, 2) if authored_total else 100.0
 
     directory_breakdown = [
         {
             "directory": k,
             "totalFiles": v["totalFiles"],
+            "scannableFiles": v["scannableFiles"],
+            "binaryFiles": v["binaryFiles"],
             "evaluatedFiles": v["evaluatedFiles"],
-            "coveragePercentage": round((v["evaluatedFiles"] / v["totalFiles"]) * 100.0, 1) if v["totalFiles"] else 100.0,
+            "coveragePercentage": round((v["evaluatedFiles"] / v["scannableFiles"]) * 100.0, 1) if v["scannableFiles"] else 100.0,
             "totalBytes": v["totalBytes"],
         }
         for k, v in sorted(dir_stats.items(), key=lambda kv: kv[1]["totalFiles"], reverse=True)
     ]
 
+    largest_files = [
+        {"path": f["path"], "bytes": f["bytes"], "kb": round(f["bytes"] / 1024.0, 2), "directory": f["directory"]}
+        for f in sorted(scanned_files, key=lambda x: x["bytes"], reverse=True)[:10]
+    ]
     return {
         "totalRepoFiles": total_files,
+        "scannableRepoFiles": scannable_total,
+        "binaryAssetFiles": binary_count,
         "totalEvaluatedFiles": evaluated_total,
         "repoCoveragePercentage": coverage_pct,
+        "rawFileCoveragePercentage": raw_cov_pct,
         "authoredRepoFiles": authored_total,
         "authoredEvaluatedFiles": authored_eval,
         "authoredCoveragePercentage": authored_pct,
         "excludedByConfigCount": excluded_count,
         "totalBytesScanned": total_bytes,
         "directoryBreakdown": directory_breakdown,
+        "largestFiles": largest_files,
         "evaluatedFilesSample": scanned_files[:40],
     }
 
@@ -102,6 +113,7 @@ def run_sre_observed_evaluation(
     profile: str = "comprehensive",
     precomputed_probes: Dict[str, Any] | None = None,
     precomputed_lint: Dict[str, Any] | None = None,
+    precomputed_timings: Dict[str, float] | None = None,
 ) -> Dict[str, Any]:
     """Runs an instrumented 4-level evaluation recording per-phase SRE latency & coverage metrics."""
     root = Path(target_dir).resolve()
@@ -130,17 +142,23 @@ def run_sre_observed_evaluation(
         tracemalloc.stop()
     peak_mem_kb = round(peak_bytes / 1024.0, 2)
 
-    total_ms = round((t5 - t0) * 1000.0, 2)
+    pt = precomputed_timings or {}
+    disc_ms = round((t1 - t0) * 1000.0, 2)
+    probes_ms = round(float(pt.get("deterministicProbesMs", 0.0)), 2) if precomputed_probes is not None else round((t2 - t1) * 1000.0, 2)
+    sa_ms = round((t3 - t2) * 1000.0, 2)
+    lint_ms = round(float(pt.get("pythonAstAndSizeLintMs", 0.0)), 2) if precomputed_lint is not None else round((t4 - t3) * 1000.0, 2)
+    rollup_ms = round((t5 - t4) * 1000.0, 2)
+    total_ms = round(disc_ms + probes_ms + sa_ms + lint_ms + rollup_ms, 2)
     eval_files = max(1, inventory["totalEvaluatedFiles"])
     per_file_ms = round(total_ms / eval_files, 3)
-    files_per_sec = round(eval_files / max(0.001, (t5 - t0)), 1)
+    files_per_sec = round(eval_files / max(0.001, total_ms / 1000.0), 1)
 
     phase_timings = {
-        "fileDiscoveryAndCoverageMs": round((t1 - t0) * 1000.0, 2),
-        "deterministicProbesMs": round((t2 - t1) * 1000.0, 2),
-        "staticAnalyzersMs": round((t3 - t2) * 1000.0, 2),
-        "pythonAstAndSizeLintMs": round((t4 - t3) * 1000.0, 2),
-        "hierarchicalRollupMs": round((t5 - t4) * 1000.0, 2),
+        "fileDiscoveryAndCoverageMs": disc_ms,
+        "deterministicProbesMs": probes_ms,
+        "staticAnalyzersMs": sa_ms,
+        "pythonAstAndSizeLintMs": lint_ms,
+        "hierarchicalRollupMs": rollup_ms,
         "totalPipelineMs": total_ms,
     }
 

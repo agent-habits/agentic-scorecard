@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDelta, formatScore, pluralize, relativeTime } from '../src/lib/format';
+import { cleanDisplayTitle, formatDelta, formatScore, pluralize, relativeTime } from '../src/lib/format';
 import { readUrlParams, writeUrlParams } from '../src/lib/url-state';
 import { normalizeVerdict, scoreBand } from '../src/lib/verdict';
 
@@ -37,6 +37,7 @@ describe('formatters and url-state', () => {
     expect(pluralize(3, 'file')).toBe('3 files');
     const now = Date.parse('2026-12-27T12:00:00Z');
     expect(relativeTime('2026-12-27T11:48:00Z', now)).toBe('12m ago');
+    expect(cleanDisplayTitle('Agent Habits (`agent-habits.github.io`)')).toBe('Agent Habits (agent-habits.github.io)');
   });
 
   it('round-trips URL query params', () => {

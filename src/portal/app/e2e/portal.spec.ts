@@ -26,11 +26,11 @@ test.describe('Portal E2E, axe accessibility & performance matrix', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const t0 = Date.now();
     await page.goto('/');
-    await page.getByText('alpha-service').waitFor();
+    await page.locator('main').getByRole('link', { name: 'alpha-service', exact: true }).waitFor();
     maxOverviewMs = Date.now() - t0;
     expect(maxOverviewMs).toBeLessThan(1000);
     for (const repo of ['alpha-service', 'beta-lib', 'gamma-api', 'delta-new', 'epsilon-legacy']) {
-      await expect(page.getByText(repo)).toBeVisible();
+      await expect(page.locator('main').getByRole('link', { name: repo, exact: true })).toBeVisible();
     }
     const bodyText = await page.locator('body').innerText();
     expect(bodyText).not.toMatch(SELF_BADGE_RE);

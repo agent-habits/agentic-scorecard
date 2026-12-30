@@ -76,7 +76,7 @@ from .verdicts import normalize_verdict, score_band
 from .finding_state import apply_finding_triage, load_finding_states
 from .findings import compute_finding_id, export_findings, normalize_repo_findings, query_findings
 
-__version__ = "0.1.0-alpha.1"
+__version__ = "0.3.0-alpha.2"
 FRAMEWORK_NAME = "@agent-habits/agentic-scorecard"
 PRIMARY_LANGUAGE = "python"
 AGENT_HABITS_FAMILY = "agent-habits"

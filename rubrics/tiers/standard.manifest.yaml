@@ -6,7 +6,7 @@ name: Agent Habits Standard Governance Rubric
 profile: standard
 schemaVersion: 1.2.0
 version: 1.0.0
-rubricFingerprint: a0773afe4a3f71a47ab5f1aeb5fd13da78584a92f5521b53cb78d07b0e91caf5
+rubricFingerprint: d32c6d497d5954bcc40a3c92f35a5a73ee4fce36b7215b63995d3f18bfcec38e
 disciplineIds:
   - engineering-design
   - quality
@@ -18,7 +18,7 @@ disciplineIds:
   - ai-agent-development
   - agent-habits
 disciplineCount: 9
-criteriaCount: 49
+criteriaCount: 53
 criteriaPaths:
   - rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
   - rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.yaml
@@ -58,6 +58,8 @@ criteriaPaths:
   - rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.copywriting-and-anti-slop-clarity.yaml
   - rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.polyglot-packaging-and-plugin-kit.yaml
   - rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.agent-instructions-and-skills.yaml
+  - rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.blind-replay-and-atomic-change-clarity.yaml
+  - rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.developer-guardrails-and-review-process.yaml
   - rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.human-led-prompt-traceability.yaml
   - rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.eval.adversarial-anti-inflation-calibration.yaml
   - rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.provider-agnostic-batched-execution.yaml
@@ -69,3 +71,5 @@ criteriaPaths:
   - rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.explicit-permission-boundaries.yaml
   - rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.gov.irreversibility-deferral-gates.yaml
   - rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.ops.system-outcomes-and-deferral-telemetry.yaml
+  - rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.h5.outcome-config-and-planning.yaml
+  - rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.h7.accountability-config-and-planning.yaml

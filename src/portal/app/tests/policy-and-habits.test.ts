@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { buildRepoNavGroups } from '../src/components/NavRail';
 import { filterPolicyDisciplines, habitDisplayState } from '../src/lib/policy-helpers';
 
 describe('policy catalog and agent habits helpers', () => {
@@ -19,9 +20,21 @@ describe('policy catalog and agent habits helpers', () => {
     expect(filterPolicyDisciplines(sample, { query: 'nope' })).toHaveLength(0);
   });
 
-  it('marks operational habits explicitly as Needs operational data', () => {
-    expect(habitDisplayState({ needsOperationalData: true, repos: { a: 6.8 } })).toEqual({ label: 'Needs operational data', tone: 'neutral' });
+  it('scores habits when repo criteria exist and reserves Needs operational data for unscored ops-only habits', () => {
+    expect(habitDisplayState({ needsOperationalData: true, repos: {} })).toEqual({ label: 'Needs operational data', tone: 'neutral' });
+    expect(habitDisplayState({ needsOperationalData: false, repos: { a: 6.4 } })).toEqual({ label: 'Needs work', tone: 'hold' });
     expect(habitDisplayState({ needsOperationalData: false, repos: { a: 8.1 } })).toEqual({ label: 'Practiced', tone: 'pass' });
     expect(habitDisplayState({ needsOperationalData: false, repos: {} })).toEqual({ label: 'Not scored', tone: 'neutral' });
+  });
+
+  it('builds single-repo scoped navigation including Policy and Agent Habits', () => {
+    const groups = buildRepoNavGroups('my-repo');
+    const hrefs = groups.flatMap((g) => g.items.map((i) => i.href));
+    expect(hrefs).toContain('/repos/my-repo');
+    expect(hrefs).toContain('/repos/my-repo/policy');
+    expect(hrefs).toContain('/repos/my-repo/habits');
+    expect(hrefs).toContain('/repos/my-repo/scans');
+    expect(hrefs).toContain('/repos/my-repo/gates');
+    expect(hrefs).toContain('/repos/my-repo/telemetry');
   });
 });

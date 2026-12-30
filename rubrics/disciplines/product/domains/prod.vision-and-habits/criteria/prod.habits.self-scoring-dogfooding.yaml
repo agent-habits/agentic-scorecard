@@ -2,7 +2,7 @@
 # Defines tier eligibility, evidenceSource (internal-repo | external-operational), slotAnchors, and playbook.
 
 id: prod.habits.self-scoring-dogfooding
-title: Continuous Honest Self-Scoring Dogfooding Gate
+title: "Continuous Automated Quality & CI Verification Gate"
 weight: 1.0
 tiers:
   - standard

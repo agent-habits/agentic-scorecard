@@ -8,11 +8,12 @@ import { StatusBadge } from '../components/Badges';
 import { Field, Select } from '../components/Controls';
 import { DataTable } from '../components/DataTable';
 import { CopyCommand, Dialog, pushToast } from '../components/Overlays';
-import { EmptyState, ErrorPanel, Skeleton } from '../components/Widgets';
+import { ScanHistoryPanel } from '../components/ScanHistoryPanel';
+import { ErrorPanel, Skeleton } from '../components/Widgets';
 import { relativeTime } from '../lib/format';
 import { buildScanCliCommand } from '../lib/ops-helpers';
 
-export function ScansPage({ scanId }: { scanId?: string }): JSX.Element {
+export function ScansPage({ scanId, repoScope }: { scanId?: string; repoScope?: string }): JSX.Element {
   const loc = useLocation();
   const [jobs, setJobs] = useState<ScanJob[] | null>(null);
   const [repos, setRepos] = useState<RepoListItem[]>([]);
@@ -21,22 +22,26 @@ export function ScansPage({ scanId }: { scanId?: string }): JSX.Element {
   const [error, setError] = useState<string | null>(null);
 
   const [newOpen, setNewOpen] = useState(false);
-  const [selRepo, setSelRepo] = useState('');
+  const [selRepo, setSelRepo] = useState(repoScope || '');
   const [profile, setProfile] = useState('comprehensive');
   const [mode, setMode] = useState('static');
   const [ollamaUrl, setOllamaUrl] = useState('http://127.0.0.1:11434');
   const [primaryModel, setPrimaryModel] = useState('');
   const [adversarialModel, setAdversarialModel] = useState('');
   const [scanStrategy, setScanStrategy] = useState('dual-cross');
-  const [maxBatches, setMaxBatches] = useState('4');
+  const [scanScope, setScanScope] = useState<'full' | 'gaps' | 'selective'>('full');
+  const [includePathsText, setIncludePathsText] = useState('');
+  const [maxBatches, setMaxBatches] = useState('all');
   const [probeStatus, setProbeStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [histTick, setHistTick] = useState(0);
 
   const loadList = () => {
     setError(null);
     apiClient.scans()
       .then((res) => setJobs(res.jobs ?? []))
       .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
+    setHistTick((n) => n + 1);
   };
 
   useEffect(() => {
@@ -46,6 +51,15 @@ export function ScansPage({ scanId }: { scanId?: string }): JSX.Element {
         const list = (pf.repos ?? []) as unknown as RepoListItem[];
         setRepos(list);
         if (list.length > 0 && !selRepo) setSelRepo(list[0].repoName);
+      })
+      .catch(() => undefined);
+    apiClient.providers()
+      .then((prv) => {
+        const url = prv.baseUrl ? String(prv.baseUrl) : 'http://127.0.0.1:11434';
+        if (prv.baseUrl) setOllamaUrl(url);
+        if (prv.primaryModel) setPrimaryModel(String(prv.primaryModel));
+        if (prv.adversarialModel) setAdversarialModel(String(prv.adversarialModel));
+        apiClient.testProviders(url).then((st) => { if (st.reachable) setMode('live-ollama'); }).catch(() => undefined);
       })
       .catch(() => undefined);
   }, []);
@@ -92,7 +106,8 @@ export function ScansPage({ scanId }: { scanId?: string }): JSX.Element {
     if (!selRepo) { pushToast('Select a repository to scan.'); return; }
     setBusy(true);
     apiClient.startScan({
-      repo: selRepo, profile, mode, scanStrategy, maxBatches,
+      repo: selRepo, profile, mode, scanStrategy, scanScope, maxBatches,
+      includePaths: scanScope === 'selective' ? includePathsText.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
       ollamaUrl: mode === 'live-ollama' ? ollamaUrl : undefined,
       primaryModel: primaryModel || undefined,
       adversarialModel: adversarialModel || undefined,
@@ -164,28 +179,55 @@ export function ScansPage({ scanId }: { scanId?: string }): JSX.Element {
     );
   }
 
+  const queueAllAi = async () => {
+    if (repos.length === 0) { pushToast('No tracked repositories to queue.'); return; }
+    setBusy(true);
+    let queued = 0;
+    try {
+      for (const r of repos) {
+        await apiClient.startScan({
+          repo: r.repoName, profile: 'comprehensive', mode: 'live-ollama',
+          ollamaUrl, primaryModel: primaryModel || undefined, adversarialModel: adversarialModel || undefined,
+          maxBatches: 2, rediscover: true, asyncRun: true,
+        });
+        queued += 1;
+      }
+      pushToast(`Queued ${queued} sequential AI scan${queued === 1 ? '' : 's'} (Ollama FIFO).`);
+      loadList();
+    } catch (err: unknown) {
+      pushToast(err instanceof Error ? err.message : String(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const visibleJobs = jobs ? (repoScope ? jobs.filter((j) => j.repo === repoScope) : jobs) : null;
+
   return (
     <>
-      <PageHeader
-        title="Scans"
-        question="What ran, what is running, and how did it go?"
-        actions={<button type="button" class="btn primary" onClick={() => setNewOpen(true)}>New scan</button>}
-      />
-      {error && <ErrorPanel message={error} onRetry={loadList} />}
-      {!jobs && !error && <div class="panel"><Skeleton rows={4} /></div>}
-      {jobs && jobs.length === 0 && (
-        <EmptyState
-          title="No scan jobs yet"
-          reason="Launch a rules-only or AI-assisted scan against any tracked repository."
-          actionLabel="New scan"
-          onAction={() => setNewOpen(true)}
-          cliCommand={buildScanCliCommand({ profile, mode, scanStrategy, maxBatches })}
+      {!repoScope ? (
+        <PageHeader
+          title="Scans"
+          question="What ran, what is running, and how did it go?"
+          actions={
+            <>
+              <button type="button" class="btn" disabled={busy || repos.length === 0} onClick={queueAllAi}>Scan all (AI queue)</button>
+              <button type="button" class="btn primary" onClick={() => setNewOpen(true)}>New scan</button>
+            </>
+          }
         />
+      ) : (
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '12px' }}>
+          <button type="button" class="btn primary" onClick={() => { setSelRepo(repoScope); setNewOpen(true); }}>New scan for {repoScope}</button>
+        </div>
       )}
-      {jobs && jobs.length > 0 && (
+      {error && <ErrorPanel message={error} onRetry={loadList} />}
+      {!visibleJobs && !error && <div class="panel"><Skeleton rows={4} /></div>}
+      {visibleJobs && visibleJobs.length > 0 && (
         <div class="panel">
+          <div class="panel-hdr"><h2 class="panel-title">Active &amp; session scan jobs ({visibleJobs.length})</h2></div>
           <DataTable
-            rows={jobs as unknown as Record<string, unknown>[]}
+            rows={visibleJobs as unknown as Record<string, unknown>[]}
             rowKey={(r) => String(r.jobId)}
             columns={[
               { key: 'status', label: 'Status', render: (r) => <StatusBadge status={String(r.status)} /> },
@@ -193,7 +235,7 @@ export function ScansPage({ scanId }: { scanId?: string }): JSX.Element {
               { key: 'profile', label: 'Depth', render: (r) => <span class="mono">{String(r.profile)}</span> },
               { key: 'mode', label: 'Mode', render: (r) => <span>{r.mode === 'live-ollama' ? 'Rules + AI review' : 'Rules only'}</span> },
               { key: 'started', label: 'Started', render: (r) => <span class="muted">{relativeTime(r.startedAt as string | null)}</span> },
-              { key: 'pct', label: 'Progress', render: (r) => <span class="num">{String(r.progressPct ?? 0)}%</span> },
+              { key: 'pct', label: 'Progress', render: (r) => <span class="num">{r.status === 'queued' && Number(r.queuePosition ?? 0) > 0 ? `Q#${String(r.queuePosition)}` : `${String(r.progressPct ?? 0)}%`}</span> },
               {
                 key: 'actions', label: 'Actions',
                 render: (r) => {
@@ -211,6 +253,7 @@ export function ScansPage({ scanId }: { scanId?: string }): JSX.Element {
           />
         </div>
       )}
+      <ScanHistoryPanel repoScope={repoScope} repoOptions={repos.map((r) => r.repoName)} refreshKey={histTick} />
 
       <Dialog open={newOpen} title="Launch new scan" onClose={() => setNewOpen(false)}>
         <form onSubmit={launchScan} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -230,6 +273,20 @@ export function ScansPage({ scanId }: { scanId?: string }): JSX.Element {
                 { value: 'live-ollama', label: 'Rules + AI review' },
               ]} />
             </Field>
+          </div>
+          <div class="form-grid">
+            <Field id="sc-scope" label="Scan scope">
+              <Select id="sc-scope" value={scanScope} onChange={(v) => setScanScope(v as 'full' | 'gaps' | 'selective')} options={[
+                { value: 'full', label: 'Full repo (all batches)' },
+                { value: 'gaps', label: 'Complete coverage gaps only' },
+                { value: 'selective', label: 'Selective directories / components' },
+              ]} />
+            </Field>
+            {scanScope === 'selective' && (
+              <Field id="sc-paths" label="Target paths (comma-separated)">
+                <input id="sc-paths" class="input mono" value={includePathsText} placeholder="src, public, tests" onInput={(e) => setIncludePathsText((e.target as HTMLInputElement).value)} />
+              </Field>
+            )}
           </div>
           {mode === 'live-ollama' && (
             <div class="panel" style={{ marginBottom: 0 }}>

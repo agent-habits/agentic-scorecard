@@ -1,6 +1,7 @@
 import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { themeSignal, toggleTheme } from '../lib/theme';
+import { AssistantDrawer } from './AssistantDrawer';
 import { Dialog, ToastHost } from './Overlays';
 import { NavRail, DEFAULT_NAV_GROUPS } from './NavRail';
 
@@ -79,21 +80,30 @@ export function CommandPalette({ open, onClose, onNavigate }: { open: boolean; o
 export function AppShell({
   currentPath,
   crumbLabel,
+  breadcrumbs,
   openFindingsCount = 0,
   scanRunning = false,
+  repoNames = [],
+  activeRepo,
+  onSelectRepo,
   onNavigate,
   children,
 }: {
   currentPath: string;
-  crumbLabel: string;
+  crumbLabel?: string;
+  breadcrumbs?: Array<{ label: string; href?: string }>;
   openFindingsCount?: number;
   scanRunning?: boolean;
+  repoNames?: string[];
+  activeRepo?: string;
+  onSelectRepo?: (repo: string) => void;
   onNavigate: (href: string) => void;
   children: preact.ComponentChildren;
 }): JSX.Element {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -114,6 +124,9 @@ export function AppShell({
         collapsed={collapsed}
         openFindingsCount={openFindingsCount}
         scanRunning={scanRunning}
+        repoNames={repoNames}
+        activeRepo={activeRepo}
+        onSelectRepo={onSelectRepo}
         onToggleCollapse={() => setCollapsed((c) => !c)}
         onNavigate={() => setMobileOpen(false)}
       />
@@ -121,13 +134,19 @@ export function AppShell({
       <div class="main-col">
         <header class="topbar">
           <button type="button" class="btn sm ghost topbar-menu" onClick={() => setMobileOpen(true)} aria-label="Open navigation">☰</button>
-          <Breadcrumb items={[{ label: 'Agentic Scorecard', href: '/' }, { label: crumbLabel }]} />
+          <Breadcrumb items={breadcrumbs ?? [{ label: 'Agentic Scorecard', href: '/' }, { label: crumbLabel ?? 'Overview' }]} />
           <div class="topbar-right">
             {scanRunning && (
               <a class="badge tone-advisory" href="/scans" aria-label="Scan running — view active scans">
                 <span>Scan running</span>
               </a>
             )}
+            <button type="button" class="btn sm ghost" onClick={() => setAssistantOpen(true)} title="Open the local AI Governance Assistant (toggleable context & approval-gated actions)">
+              Ask AI
+            </button>
+            <a class="btn sm ghost" href="/help/onboarding" title="Onboarding tutorial, glossary, API docs & MCP server">
+              Help
+            </a>
             <button type="button" class="btn sm ghost" onClick={() => setPaletteOpen(true)} title="Open command palette (Ctrl+K)">
               <span>Search</span>
               <span class="kbd" aria-hidden="true">Ctrl+K</span>
@@ -140,6 +159,7 @@ export function AppShell({
         <main class="content-wrap">{children}</main>
       </div>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onNavigate={onNavigate} />
+      <AssistantDrawer open={assistantOpen} activeRepo={activeRepo} onClose={() => setAssistantOpen(false)} />
       <ToastHost />
     </div>
   );

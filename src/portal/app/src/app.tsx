@@ -8,6 +8,7 @@ import { CriterionDetailPage } from './pages/CriterionDetailPage';
 import { FindingsPage } from './pages/FindingsPage';
 import { GatesPage } from './pages/GatesPage';
 import { HabitsPage } from './pages/HabitsPage';
+import { HelpDocsPage } from './pages/HelpDocsPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { PolicyPage } from './pages/PolicyPage';
 import { RepoDetailPage } from './pages/RepoDetailPage';
@@ -20,12 +21,14 @@ function ShellRouter(): JSX.Element {
   const path = loc.path || '/';
   const [openHigh, setOpenHigh] = useState(0);
   const [scanRunning, setScanRunning] = useState(false);
+  const [repoNames, setRepoNames] = useState<string[]>([]);
 
   useEffect(() => {
     apiClient.portfolio()
       .then((pf) => {
         const repos = (pf.repos ?? []) as unknown as RepoListItem[];
         setOpenHigh(repos.reduce((acc, r) => acc + (r.highOrCriticalFindings || 0), 0));
+        setRepoNames(repos.map((r) => r.repoName).sort((a, b) => a.localeCompare(b)));
       })
       .catch(() => undefined);
     apiClient.scans()
@@ -33,19 +36,65 @@ function ShellRouter(): JSX.Element {
       .catch(() => undefined);
   }, [path]);
 
-  const crumb =
-    path === '/' ? 'Overview'
-      : path.startsWith('/findings') ? 'Findings'
-        : path.startsWith('/repos') ? 'Repositories'
-          : path.startsWith('/scans') ? 'Scans'
-            : path.startsWith('/gates') ? 'Gates'
-              : path.startsWith('/policy') ? 'Policy'
-                : path.startsWith('/habits') ? 'Agent Habits'
-                  : path.startsWith('/settings') ? 'Settings'
-                    : 'Overview';
+  const segs = path.split('/').filter(Boolean).map((s) => decodeURIComponent(s));
+  const breadcrumbs: Array<{ label: string; href?: string }> = [{ label: 'Agentic Scorecard', href: '/' }];
+  if (segs.length === 0) {
+    breadcrumbs.push({ label: 'Overview' });
+  } else if (segs[0] === 'repos') {
+    breadcrumbs.push({ label: 'Repositories', href: segs.length > 1 ? '/repos' : undefined });
+    if (segs[1] === 'new') breadcrumbs.push({ label: 'Add repository' });
+    else if (segs[1]) {
+      breadcrumbs.push({ label: segs[1], href: segs.length > 2 ? `/repos/${encodeURIComponent(segs[1])}` : undefined });
+      if (segs[2]) breadcrumbs.push({ label: segs[3] ? segs[3] : segs[2].replace(/\b\w/g, (c) => c.toUpperCase()) });
+    }
+  } else if (segs[0] === 'findings') {
+    breadcrumbs.push({ label: 'Findings', href: segs.length > 1 ? '/findings' : undefined });
+    if (segs[1]) breadcrumbs.push({ label: segs[1] });
+  } else if (segs[0] === 'scans') {
+    breadcrumbs.push({ label: 'Scans', href: segs.length > 1 ? '/scans' : undefined });
+    if (segs[1]) breadcrumbs.push({ label: segs[1] });
+  } else if (segs[0] === 'gates') {
+    breadcrumbs.push({ label: 'Gates', href: segs.length > 1 ? '/gates' : undefined });
+    if (segs[1]) breadcrumbs.push({ label: segs[1] });
+  } else if (segs[0] === 'policy') {
+    breadcrumbs.push({ label: 'Policy', href: segs.length > 1 ? '/policy' : undefined });
+    if (segs[2]) breadcrumbs.push({ label: segs[2] });
+  } else if (segs[0] === 'habits') {
+    breadcrumbs.push({ label: 'Agent Habits', href: segs.length > 1 ? '/habits' : undefined });
+    if (segs[1]) breadcrumbs.push({ label: segs[1] });
+  } else if (segs[0] === 'settings') {
+    breadcrumbs.push({ label: 'Settings', href: segs.length > 1 ? '/settings' : undefined });
+    if (segs[1]) breadcrumbs.push({ label: segs[1].replace(/\b\w/g, (c) => c.toUpperCase()) });
+  } else if (segs[0] === 'help') {
+    breadcrumbs.push({ label: 'Help & Docs', href: segs.length > 1 ? '/help' : undefined });
+    if (segs[1]) breadcrumbs.push({ label: segs[1].replace(/\b\w/g, (c) => c.toUpperCase()) });
+  } else {
+    breadcrumbs.push({ label: 'Overview' });
+  }
+
+  const activeRepo = segs[0] === 'repos' && segs[1] && segs[1] !== 'new' ? segs[1] : undefined;
+  const onSelectRepo = (targetRepo: string) => {
+    if (!targetRepo) {
+      if (segs[2] === 'policy') loc.route('/policy');
+      else if (segs[2] === 'habits') loc.route('/habits');
+      else if (segs[2] === 'findings') loc.route('/findings');
+      else if (segs[2] === 'scans') loc.route('/scans');
+      else if (segs[2] === 'gates') loc.route('/gates');
+      else loc.route('/');
+      return;
+    }
+    const enc = encodeURIComponent(targetRepo);
+    if (path.startsWith('/policy')) loc.route(`/repos/${enc}/policy`);
+    else if (path.startsWith('/habits')) loc.route(`/repos/${enc}/habits`);
+    else if (path.startsWith('/findings')) loc.route(`/repos/${enc}/findings`);
+    else if (path.startsWith('/scans')) loc.route(`/repos/${enc}/scans`);
+    else if (path.startsWith('/gates')) loc.route(`/repos/${enc}/gates`);
+    else if (activeRepo && segs[2]) loc.route(`/repos/${enc}/${segs[2]}`);
+    else loc.route(`/repos/${enc}`);
+  };
 
   return (
-    <AppShell currentPath={path} crumbLabel={crumb} openFindingsCount={openHigh} scanRunning={scanRunning} onNavigate={(href) => loc.route(href)}>
+    <AppShell currentPath={path} breadcrumbs={breadcrumbs} openFindingsCount={openHigh} scanRunning={scanRunning} repoNames={repoNames} activeRepo={activeRepo} onSelectRepo={onSelectRepo} onNavigate={(href) => loc.route(href)}>
       <Router>
         <Route path="/" component={OverviewPage} />
         <Route path="/findings/:findingId" component={({ findingId }: { findingId?: string }) => <FindingsPage findingId={findingId} />} />
@@ -56,6 +105,11 @@ function ShellRouter(): JSX.Element {
         <Route path="/repos/:repo/findings" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="findings" />} />
         <Route path="/repos/:repo/components" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="components" />} />
         <Route path="/repos/:repo/history" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="history" />} />
+        <Route path="/repos/:repo/telemetry" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="telemetry" />} />
+        <Route path="/repos/:repo/policy" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="policy" />} />
+        <Route path="/repos/:repo/habits" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="habits" />} />
+        <Route path="/repos/:repo/scans" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="scans" />} />
+        <Route path="/repos/:repo/gates" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="gates" />} />
         <Route path="/repos/:repo/config" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="config" />} />
         <Route path="/repos/:repo" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="summary" />} />
         <Route path="/repos" component={ReposPage} />
@@ -69,6 +123,8 @@ function ShellRouter(): JSX.Element {
         <Route path="/habits" component={() => <HabitsPage />} />
         <Route path="/settings/:section" component={({ section }: { section?: string }) => <SettingsPage section={section} />} />
         <Route path="/settings" component={() => <SettingsPage section="providers" />} />
+        <Route path="/help/:tab" component={({ tab }: { tab?: string }) => <HelpDocsPage tab={tab} />} />
+        <Route path="/help" component={() => <HelpDocsPage tab="onboarding" />} />
         <Route default component={OverviewPage} />
       </Router>
     </AppShell>

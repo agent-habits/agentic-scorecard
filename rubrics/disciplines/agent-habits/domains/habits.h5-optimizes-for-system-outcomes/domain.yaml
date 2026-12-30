@@ -25,12 +25,12 @@ docsToFollow:
 bestPractices:
   - Effective agents are evaluated on system-level reliability, cognitive load, and safe handoffs rather than isolated task speed.
 considerations:
-  - "Operational track: requires live runtime outcome & deferral telemetry."
+  - "Combines repository readiness & configuration checks with optional external operational telemetry for live runtime outcomes."
 evaluationMethods:
   - "Inspect repository artifacts & operational telemetry alignment"
 categories:
   - id: habits.cat.h5-system-outcomes
-    title: "Habit 5: Optimizes for System Outcomes (Operational)"
+    title: "Habit 5: Optimizes for System Outcomes (Repo Readiness + Operational)"
     weight: 1.0
     tiers:
       - standard
@@ -46,9 +46,10 @@ categories:
     bestPractices:
       - Effective agents are evaluated on system-level reliability, cognitive load, and safe handoffs rather than isolated task speed.
     considerations:
-      - "Operational track: requires live runtime outcome & deferral telemetry."
+      - "Combines repository readiness & configuration checks with optional external operational telemetry."
     evaluationMethods:
       - "Deterministic probe & operational attestation"
     criteriaIds:
       - habits.ops.system-outcomes-and-deferral-telemetry
       - habits.h5.system-health-and-handoff-clarity
+      - habits.h5.outcome-config-and-planning

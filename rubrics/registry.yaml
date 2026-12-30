@@ -6,7 +6,7 @@ registryVersion: 1.2.0
 frameworkVersion: 1.0.0
 calibrationPath: rubrics/calibration.yaml
 disciplineCount: 21
-totalCriteriaCount: 169
+totalCriteriaCount: 171
 disciplines:
   - id: engineering-design
     title: "Engineering Design & Architecture"
@@ -150,7 +150,7 @@ disciplines:
       - habits.h5-optimizes-for-system-outcomes
       - habits.h6-progress-through-structure
       - habits.h7-visible-accountability
-    criteriaCount: 14
+    criteriaCount: 16
   - id: gameplay-mechanics
     title: "Gameplay Mechanics, Balance & Spatial Design"
     weight: 1.2

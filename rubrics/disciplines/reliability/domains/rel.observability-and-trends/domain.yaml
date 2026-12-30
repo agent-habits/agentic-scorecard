@@ -2,7 +2,7 @@
 # Groups related categories and criteriaIds under this discipline.
 
 id: rel.observability-and-trends
-title: "Observability, Telemetry & Trend Degradation Blocking"
+title: "Observability, Logging & Regression Monitoring"
 weight: 1.0
 tiers:
   - standard
@@ -29,7 +29,7 @@ evaluationMethods:
   - Trend analyzer unit tests, history.json inspection, and SRE observability report verification
 categories:
   - id: rel.obs.trend-ledger
-    title: "Historical Trend Ledger, Diagnostics & SRE Telemetry"
+    title: "Historical Trends, Error Diagnostics & Telemetry"
     weight: 1.0
     tiers:
       - standard
@@ -46,7 +46,7 @@ categories:
       - docs/FRAMEWORK_ARCHITECTURE.md
       - src/python/agentic_scorecard/sre_observability.py
     bestPractices:
-      - Compare current report against previous baseline, emit structured detractors/nextSteps, and publish SRE latency/coverage reports.
+      - Track quality history over time, emit clear structured diagnostics, and monitor runtime/CI latency and coverage.
     considerations:
       - Support configurable regression tolerance and transparent file coverage inventories.
     evaluationMethods:
