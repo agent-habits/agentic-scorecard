@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .criterion_policy_view import merge_criterion_overrides
 from .posture_reporting import DEFAULT_DECISION_POLICY, normalize_decision_policy
 from .repo_config import load_repo_config
 
@@ -56,14 +57,13 @@ def resolve_governance_state_path(state_path: str | Path | None = None) -> Optio
 def _default_state() -> Dict[str, Any]:
     return {
         "version": 1,
-        "org": {"name": "Local Workspace Org", "minimumPassScore": 6.5, "strictness": "enterprise-strict", "defaultBaseBranch": "main", "decisionPolicy": dict(DEFAULT_DECISION_POLICY), "disabledDisciplines": [], "disabledCriteria": [], "customPolicies": []},
-        "groups": {},
-        "repos": {},
+        "org": {"name": "Local Workspace Org", "minimumPassScore": 6.5, "strictness": "enterprise-strict", "defaultBaseBranch": "main", "decisionPolicy": dict(DEFAULT_DECISION_POLICY), "disabledDisciplines": [], "disabledCriteria": [], "criterionOverrides": {}, "customPolicies": []},
+        "groups": {}, "repos": {},
     }
 
 
 def _default_repo_entry() -> Dict[str, Any]:
-    return {"disabledDisciplines": [], "enabledDisciplines": [], "disabledCriteria": [], "enabledCriteria": [], "minimumPassScore": None, "strictness": None, "defaultBaseBranch": None, "disabledCustomPolicies": [], "customPolicies": []}
+    return {"disabledDisciplines": [], "enabledDisciplines": [], "disabledCriteria": [], "enabledCriteria": [], "criterionOverrides": {}, "minimumPassScore": None, "strictness": None, "defaultBaseBranch": None, "disabledCustomPolicies": [], "customPolicies": []}
 
 
 class GovernancePolicyStore:
@@ -110,6 +110,7 @@ class GovernancePolicyStore:
             if updates.get("strictness") in _VALID_STRICTNESS: org["strictness"] = str(updates["strictness"])
             if "disabledDisciplines" in updates: org["disabledDisciplines"] = _dedupe(updates["disabledDisciplines"])
             if "disabledCriteria" in updates: org["disabledCriteria"] = _dedupe(updates["disabledCriteria"])
+            if "criterionOverrides" in updates: org["criterionOverrides"] = merge_criterion_overrides(org.get("criterionOverrides"), updates["criterionOverrides"])
             self._flush_unlocked()
             return copy.deepcopy(org)
 
@@ -125,6 +126,7 @@ class GovernancePolicyStore:
                 "repos": _dedupe(payload["repos"]) if "repos" in payload else list(ex.get("repos") or []),
                 "disabledDisciplines": _dedupe(payload["disabledDisciplines"]) if "disabledDisciplines" in payload else list(ex.get("disabledDisciplines") or []),
                 "disabledCriteria": _dedupe(payload["disabledCriteria"]) if "disabledCriteria" in payload else list(ex.get("disabledCriteria") or []),
+                "criterionOverrides": merge_criterion_overrides(ex.get("criterionOverrides"), payload["criterionOverrides"]) if "criterionOverrides" in payload else dict(ex.get("criterionOverrides") or {}),
                 "customPolicies": list(ex.get("customPolicies") or []),
             }
             self._state["groups"][gid] = entry
@@ -146,8 +148,8 @@ class GovernancePolicyStore:
         with self._lock:
             entry = {**_default_repo_entry(), **dict(self._state["repos"].get(slug) or {})}
             for k in ("disabledDisciplines", "enabledDisciplines", "disabledCriteria", "enabledCriteria", "disabledCustomPolicies"):
-                if k in updates:
-                    entry[k] = _dedupe(updates[k])
+                if k in updates: entry[k] = _dedupe(updates[k])
+            if "criterionOverrides" in updates: entry["criterionOverrides"] = merge_criterion_overrides(entry.get("criterionOverrides"), updates["criterionOverrides"])
             if "minimumPassScore" in updates:
                 val = updates["minimumPassScore"]
                 entry["minimumPassScore"] = None if val in (None, "") else round(max(1.0, min(10.0, float(val))), 2)
@@ -269,6 +271,10 @@ class GovernancePolicyStore:
                 eff_on = bool(pol.get("enabled", True)) and pol["id"] not in disabled_pols
                 custom_out.append({**pol, "inheritedFrom": src_label, "effectiveEnabled": eff_on, "disabledByRepo": pol["id"] in disabled_pols})
 
+        eff_ov: Dict[str, Dict[str, Any]] = {}
+        for src_ov in ([org.get("criterionOverrides") or {}] + [g.get("criterionOverrides") or {} for g in matched_groups] + [repo_ov.get("criterionOverrides") or {}]):
+            for cid, cval in src_ov.items():
+                if isinstance(cval, dict) and cval: eff_ov[cid] = {**eff_ov.get(cid, {}), **cval}
         min_score = repo_ov["minimumPassScore"] if repo_ov.get("minimumPassScore") is not None else local_cfg.get("minimumPassScore", org.get("minimumPassScore", 6.5))
         strictness = repo_ov["strictness"] or local_cfg.get("scoringStrictness") or org.get("strictness") or "enterprise-strict"
         return {
@@ -277,7 +283,7 @@ class GovernancePolicyStore:
             "defaultBaseBranch": str(repo_ov.get("defaultBaseBranch") or org.get("defaultBaseBranch") or "main"),
             "decisionPolicy": normalize_decision_policy(org.get("decisionPolicy")),
             "disabledDisciplines": sorted(disc_src.keys()), "disabledCriteria": sorted(crit_src.keys()),
-            "disciplineSources": disc_src, "criterionSources": crit_src,
+            "disciplineSources": disc_src, "criterionSources": crit_src, "criterionOverrides": eff_ov,
             "repoEnabledDisciplines": list(repo_ov.get("enabledDisciplines") or []),
             "repoEnabledCriteria": list(repo_ov.get("enabledCriteria") or []),
             "customPolicies": custom_out, "localConfigPath": local_cfg.get("configPath"),
@@ -287,24 +293,22 @@ class GovernancePolicyStore:
 
 def apply_runtime_policy_overlay(cfg: Dict[str, Any], policy_overlay: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     """Merges an effective governance policy overlay into a repo config dict without writing disk files."""
-    if not policy_overlay:
-        return cfg
+    if not policy_overlay: return cfg
     merged = copy.deepcopy(cfg)
     ov = dict(merged.get("rubricOverrides") or {})
     ov["disabledDisciplines"] = _dedupe(list(ov.get("disabledDisciplines") or []) + list(policy_overlay.get("disabledDisciplines") or []))
     ov["disabledCriteria"] = _dedupe(list(ov.get("disabledCriteria") or []) + list(policy_overlay.get("disabledCriteria") or []))
-    # Repo explicit re-enables override disabled list from local config too.
-    re_discs = set(policy_overlay.get("repoEnabledDisciplines") or [])
-    re_crits = set(policy_overlay.get("repoEnabledCriteria") or [])
-    if re_discs:
-        ov["disabledDisciplines"] = [d for d in ov["disabledDisciplines"] if d not in re_discs]
-    if re_crits:
-        ov["disabledCriteria"] = [c for c in ov["disabledCriteria"] if c not in re_crits]
+    re_discs, re_crits = set(policy_overlay.get("repoEnabledDisciplines") or []), set(policy_overlay.get("repoEnabledCriteria") or [])
+    if re_discs: ov["disabledDisciplines"] = [d for d in ov["disabledDisciplines"] if d not in re_discs]
+    if re_crits: ov["disabledCriteria"] = [c for c in ov["disabledCriteria"] if c not in re_crits]
+    for cid, cval in (policy_overlay.get("criterionOverrides") or {}).items():
+        if not isinstance(cval, dict): continue
+        if "weight" in cval: ov.setdefault("weights", {})[cid] = float(cval["weight"])
+        if "minRequiredScore" in cval: ov.setdefault("minRequiredScores", {})[cid] = float(cval["minRequiredScore"])
+        if "isGatekeeper" in cval: ov.setdefault("gatekeepers", {})[cid] = bool(cval["isGatekeeper"])
     merged["rubricOverrides"] = ov
-    if policy_overlay.get("minimumPassScore") is not None:
-        merged["minimumPassScore"] = float(policy_overlay["minimumPassScore"])
-    if policy_overlay.get("strictness"):
-        merged["scoringStrictness"] = str(policy_overlay["strictness"])
+    if policy_overlay.get("minimumPassScore") is not None: merged["minimumPassScore"] = float(policy_overlay["minimumPassScore"])
+    if policy_overlay.get("strictness"): merged["scoringStrictness"] = str(policy_overlay["strictness"])
     merged["runtimeCustomPolicies"] = [p for p in (policy_overlay.get("customPolicies") or []) if p.get("effectiveEnabled")]
     return merged
 

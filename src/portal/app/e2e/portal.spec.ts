@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { installApiFixtures } from './portal-fixtures';
 
-const ROUTES = ['/', '/findings', '/repos', '/repos/alpha-service', '/repos/new', '/scans', '/gates', '/policy', '/habits', '/settings'];
+const ROUTES = ['/', '/findings', '/repos', '/repos/alpha-service', '/repos/new', '/scans', '/gates', '/policy', '/policy/criteria/eng.solid.srp.file-cohesion', '/habits', '/settings'];
 const THEMES = ['console', 'paper'] as const;
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },

@@ -179,13 +179,14 @@ export interface GovernanceGroup {
   repos: string[];
   disabledDisciplines: string[];
   disabledCriteria: string[];
+  criterionOverrides?: Record<string, Record<string, unknown>>;
   customPolicies: CustomPolicyItem[];
 }
 
 export interface GovernanceSnapshot {
-  org: { name: string; minimumPassScore: number; strictness: string; defaultBaseBranch?: string; decisionPolicy?: Record<string, unknown>; disabledDisciplines: string[]; disabledCriteria: string[]; customPolicies: CustomPolicyItem[] };
+  org: { name: string; minimumPassScore: number; strictness: string; defaultBaseBranch?: string; decisionPolicy?: Record<string, unknown>; disabledDisciplines: string[]; disabledCriteria: string[]; criterionOverrides?: Record<string, Record<string, unknown>>; customPolicies: CustomPolicyItem[] };
   groups: Record<string, GovernanceGroup>;
-  repos: Record<string, { disabledDisciplines: string[]; enabledDisciplines: string[]; disabledCriteria: string[]; enabledCriteria: string[]; minimumPassScore: number | null; strictness: string | null; defaultBaseBranch?: string | null; disabledCustomPolicies: string[]; customPolicies: CustomPolicyItem[] }>;
+  repos: Record<string, { disabledDisciplines: string[]; enabledDisciplines: string[]; disabledCriteria: string[]; enabledCriteria: string[]; criterionOverrides?: Record<string, Record<string, unknown>>; minimumPassScore: number | null; strictness: string | null; defaultBaseBranch?: string | null; disabledCustomPolicies: string[]; customPolicies: CustomPolicyItem[] }>;
   statePath: string | null;
   persisted: boolean;
 }

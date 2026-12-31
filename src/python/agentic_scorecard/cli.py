@@ -116,6 +116,17 @@ def main(argv: list[str] | None = None) -> int:
         out_p.write_text(render_portable_backlog_markdown(dossier), encoding="utf-8")
         print(json.dumps({"targetRepo": dossier["targetRepo"], "backlogExportPath": str(out_p).replace("\\", "/"), "improvementItemsCount": len(dossier["improvementItems"]), "calibration": dossier.get("calibration"), "projectedFutureScore": dossier["comprehensiveReport"]["summary"].get("projectedFutureScore")}, indent=2))
         return 0
+    if args.export_agent_report is not None:
+        from .agent_report_exporter import export_repo_report
+        dossier = generate_target_repo_feedback_report(args.target, profile=args.profile, include_live_llm=args.llm_live, max_batches=6, include_ops_live=not args.no_ops_live, run_custom_hooks=args.run_custom_hooks, strictness=args.strictness, horizon=args.horizon)
+        use_json = args.agent_report_format == "json" or str(args.export_agent_report).lower().endswith(".json")
+        exp = export_repo_report(dossier, fmt="agent-json" if use_json else "agent-md", repo_root=Path(args.target).resolve())
+        if args.export_agent_report == "-":
+            print(exp["content"]); return 0
+        out_p = Path(args.export_agent_report).resolve()
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(exp["content"], encoding="utf-8", newline="\n")
+        print(json.dumps({"targetRepo": dossier["targetRepo"], "agentReportPath": str(out_p).replace("\\", "/"), "format": exp["format"], **exp["meta"]}, indent=2)); return 0
 
     max_b: int | str = "all" if str(args.max_batches).strip().lower() == "all" else int(args.max_batches)
     ops_live = not args.no_ops_live

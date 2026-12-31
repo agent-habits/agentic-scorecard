@@ -122,11 +122,12 @@ def _member_row(f: Dict[str, Any]) -> Dict[str, Any]:
         "remediation": f.get("remediation", ""), "effortTier": f.get("effortTier", "moderate"),
         "effortLabel": f.get("effortLabel", "Moderate fix"), "valueBand": f.get("valueBand", "medium"),
         "valueLabel": f.get("valueLabel", "Medium value"), "resolvedAt": f.get("resolvedAt"),
+        "actionGroupTitle": f.get("actionGroupTitle", ""), "actionSubId": f.get("actionSubId", ""), "actionSubTitle": f.get("actionSubTitle", ""),
     }
 
 
 def _compute_collector_id(mode: str, scope: str, repo: Optional[str], key: str) -> str:
-    prefix = "col-act" if mode == "by_action" else "col-rule"
+    prefix = "col-area" if mode == "by_action_area" else ("col-act" if mode == "by_action" else "col-rule")
     raw = f"{scope}|{repo or 'org'}|{key}"
     return f"{prefix}-{hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12]}"
 
@@ -150,7 +151,7 @@ def aggregate_findings_into_collectors(
     effort_tier: Optional[str] = None,
     value_band: Optional[str] = None,
     label: Optional[str] = None,
-    action_group: Optional[str] = None,
+    action_group: Optional[str] = None, action_sub: Optional[str] = None,
     q: Optional[str] = None,
     hide_trivial: bool = True,
     include_resolved: bool = False,
@@ -158,8 +159,9 @@ def aggregate_findings_into_collectors(
     page: int = 1,
     page_size: int = 50,
 ) -> Dict[str, Any]:
-    """Groups findings into `col-rule-*` or `col-act-*` collectors with full member tables."""
-    eff_mode = "by_action" if str(mode or "").lower() in ("by_action", "action") else "by_rule"
+    """Groups findings into `col-rule-*`, `col-act-*` (sub-action) or `col-area-*` collectors."""
+    ml = str(mode or "").lower()
+    eff_mode = "by_action_area" if ml in ("by_action_area", "area", "action_area") else ("by_action" if ml in ("by_action", "action", "sub_action") else "by_rule")
     eff_scope = "repo" if (scope == "repo" or repo) else "org"
     c_states = collector_states or {}
 
@@ -167,15 +169,20 @@ def aggregate_findings_into_collectors(
         findings, repo=repo, component=component, directory=directory, file=file_path,
         discipline=discipline, domain=domain, criterion=criterion, severity=severity,
         effort_tier=effort_tier, value_band=value_band, ftype=ftype, status=status,
-        label=label, action_group=action_group, q=q, sort="priority",
-        hide_trivial=hide_trivial, include_resolved=True, page=1, page_size=20000,
+        label=label, action_group=action_group, action_sub=action_sub, q=q, sort="priority",
+        hide_trivial=hide_trivial, include_resolved=True, unpaged=True,
     )
     all_matched: List[Dict[str, Any]] = base_res["items"]
     facets = base_res["facets"]
 
     groups: Dict[str, List[Dict[str, Any]]] = {}
     for f in all_matched:
-        key = str(f.get("actionGroupId") or "action:component-config-triage") if eff_mode == "by_action" else str(f.get("criterionId") or f.get("ruleId") or f.get("title") or "unknown")
+        if eff_mode == "by_action_area":
+            key = str(f.get("actionGroupId") or "action:components-ecosystem")
+        elif eff_mode == "by_action":
+            key = str(f.get("actionSubId") or f.get("actionGroupId") or "action:components-ecosystem/component-config-triage")
+        else:
+            key = str(f.get("criterionId") or f.get("ruleId") or f.get("title") or "unknown")
         groups.setdefault(key, []).append(f)
 
     collectors: List[Dict[str, Any]] = []
@@ -224,7 +231,9 @@ def aggregate_findings_into_collectors(
         else:
             vband = "low"
         sample = sorted(active_for_score, key=lambda x: (-_SEV_RANK.get(x.get("severity", "low"), 0), -float(x.get("priorityIndex") or 0.0)))[0]
-        title = str(sample.get("actionGroupTitle") or key) if eff_mode == "by_action" else str(sample.get("title") or key)
+        title = str(sample.get("actionGroupTitle") or key) if eff_mode == "by_action_area" else (str(sample.get("actionSubTitle") or key) if eff_mode == "by_action" else str(sample.get("title") or key))
+        sub_cnt = Counter((str(m.get("actionSubId") or ""), str(m.get("actionSubTitle") or "")) for m in visible_members if m.get("actionSubId"))
+        sub_actions = [{"id": sid, "title": st, "count": cnt} for (sid, st), cnt in sorted(sub_cnt.items(), key=lambda kv: (-kv[1], kv[0][0]))]
         action_sum = str(sample.get("actionSummary") or sample.get("remediation") or "")
         all_labels = sorted(set(c_labels) | {lb for m in visible_members for lb in (m.get("labels") or [])})[:25]
         if len(repos) > 1:
@@ -241,6 +250,9 @@ def aggregate_findings_into_collectors(
             "title": title, "plainSummary": (sample.get("plainSummary") or {}).get("whatToDo") or action_sum,
             "actionSummary": action_sum, "actionGroupId": str(sample.get("actionGroupId") or ""),
             "actionGroupTitle": str(sample.get("actionGroupTitle") or ""),
+            "actionSubId": str(sample.get("actionSubId") or "") if eff_mode != "by_action_area" else "",
+            "actionSubTitle": str(sample.get("actionSubTitle") or "") if eff_mode != "by_action_area" else "",
+            "subActionCount": len(sub_actions), "subActions": sub_actions,
             "ruleId": str(sample.get("ruleId") or "") if eff_mode == "by_rule" else "",
             "criterionId": str(sample.get("criterionId") or "") if eff_mode == "by_rule" else "",
             "disciplineId": str(sample.get("disciplineId") or ""), "disciplineTitle": str(sample.get("disciplineTitle") or ""),

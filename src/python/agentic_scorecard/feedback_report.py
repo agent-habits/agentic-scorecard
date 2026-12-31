@@ -15,6 +15,7 @@ import json, time
 from pathlib import Path
 from typing import Any, Dict, List
 
+from .agent_report_exporter import render_coding_agent_brief_markdown
 from .calibration import prepare_calibrated_evaluation
 from .chunk_scanner import run_multipass_full_content_scan
 from .components import evaluate_components_and_anomalies, render_components_markdown_section
@@ -43,29 +44,13 @@ def _load_preset(profile: str) -> Dict[str, Any]:
     return store.load_tier_pack(profile) if store.is_hierarchical else json.loads((pkg_root / "rubrics" / "presets" / f"{profile}.rubric.json").read_text(encoding="utf-8"))
 
 
-def _build_improvement_items(
-    comp_report: Dict[str, Any],
-    lint_report: Dict[str, Any],
-    live_report: Dict[str, Any] | None,
-    suggestion: Dict[str, Any],
-) -> List[Dict[str, Any]]:
-    items: List[Dict[str, Any]] = []
-    seen_titles: set[str] = set()
-
+def _build_improvement_items(comp_report: Dict[str, Any], lint_report: Dict[str, Any], live_report: Dict[str, Any] | None, suggestion: Dict[str, Any]) -> List[Dict[str, Any]]:
+    items, seen_titles = [], set()
     def _add(source: str, priority: str, target_area: str, title: str, rationale: str, action: str) -> None:
         key = title.lower().strip()
-        if key in seen_titles:
-            return
+        if key in seen_titles: return
         seen_titles.add(key)
-        items.append({
-            "itemId": f"IMP-{len(items) + 1:02d}",
-            "source": source,
-            "priority": priority,
-            "area": target_area,
-            "title": title,
-            "rationale": rationale,
-            "recommendedAction": action,
-        })
+        items.append({"itemId": f"IMP-{len(items) + 1:02d}", "source": source, "priority": priority, "area": target_area, "title": title, "rationale": rationale, "recommendedAction": action})
 
     if not suggestion["configFound"]:
         _add("config-suggester", "P0", "Governance & Standards", "Adopt tailored `repo-score.config.json`", "No repo-score config found; defaults had to infer source dirs and excludes.", "Copy the Suggested Config JSON into repo root so SRP bounds & excludes match your architecture.")
@@ -230,6 +215,7 @@ def render_feedback_report_markdown(dossier: Dict[str, Any]) -> str:
     return f"""# Repository Governance & Improvement Feedback Report — `{dossier['repoName']}`
 
 > **Target:** `{dossier['targetRepo']}` · **Archetypes:** `{', '.join(dossier.get('detectedArchetypes') or ['software-engineering'])}` · **Config Loaded:** `{dossier['configStatus']['configPath'] or 'None (defaults used)'}`
+> **Framework Context:** [Agent Habits](https://agent-habits.github.io) · [7 Habits](https://agent-habits.github.io/habits/) · [Agentic Scorecard](https://agent-habits.github.io/agentic-scorecard/) · [Source](https://github.com/agent-habits/agentic-scorecard)
 > **Comprehensive Score:** **{comp['summary']['finalScore']:.2f} / 10.00 ({comp['summary']['tierLabel']})** → **Future Target:** **{comp['summary'].get('projectedFutureScore', comp['summary']['finalScore']):.2f}** (**+{comp['summary'].get('potentialGain', 0.0):.2f}**) · **Adversarial Challenges:** `{comp['summary']['adversarialChallengesCount']}`
 
 ---
@@ -305,15 +291,9 @@ def write_feedback_report_bundle(dossier: Dict[str, Any], md_text: str, html_tex
     dest.mkdir(parents=True, exist_ok=True)
     slug = dossier["repoName"]
     jp, mp, hp = dest / f"{slug}-feedback-report.json", dest / f"{slug}-feedback-report.md", dest / f"{slug}-feedback-report.html"
-    bp, bjp, cp = dest / f"{slug}-backlog-export.md", dest / f"{slug}-backlog-export.json", dest / f"{slug}-scorecard.csv"
-    for p, txt in (
-        (jp, json.dumps(dossier, indent=2) + "\n"),
-        (mp, md_text),
-        (hp, html_text),
-        (bp, render_portable_backlog_markdown(dossier)),
-        (bjp, json.dumps(render_portable_backlog_json(dossier), indent=2) + "\n"),
-        (cp, render_scorecard_csv(dossier)),
-    ):
+    bp, bjp, cp, abp = dest / f"{slug}-backlog-export.md", dest / f"{slug}-backlog-export.json", dest / f"{slug}-scorecard.csv", dest / f"{slug}-agent-brief.md"
+    r_root = Path(dossier["targetRepo"]) if dossier.get("targetRepo") and Path(str(dossier["targetRepo"])).is_dir() else None
+    for p, txt in ((jp, json.dumps(dossier, indent=2) + "\n"), (mp, md_text), (hp, html_text), (bp, render_portable_backlog_markdown(dossier)), (bjp, json.dumps(render_portable_backlog_json(dossier), indent=2) + "\n"), (cp, render_scorecard_csv(dossier)), (abp, render_coding_agent_brief_markdown(dossier, repo_root=r_root))):
         with p.open("w", encoding="utf-8", newline="\n") as fh:
             fh.write(txt)
-    return {"reportsDir": str(dest).replace("\\", "/"), "jsonReport": str(jp).replace("\\", "/"), "mdReport": str(mp).replace("\\", "/"), "htmlReport": str(hp).replace("\\", "/"), "backlogMdReport": str(bp).replace("\\", "/"), "backlogJsonReport": str(bjp).replace("\\", "/"), "scorecardCsvReport": str(cp).replace("\\", "/")}
+    return {"reportsDir": str(dest).replace("\\", "/"), "jsonReport": str(jp).replace("\\", "/"), "mdReport": str(mp).replace("\\", "/"), "htmlReport": str(hp).replace("\\", "/"), "agentBriefReport": str(abp).replace("\\", "/"), "backlogMdReport": str(bp).replace("\\", "/"), "backlogJsonReport": str(bjp).replace("\\", "/"), "scorecardCsvReport": str(cp).replace("\\", "/")}

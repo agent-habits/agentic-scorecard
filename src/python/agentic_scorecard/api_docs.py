@@ -64,7 +64,7 @@ _ENDPOINTS: List[Dict[str, Any]] = [
 ]
 
 
-def build_openapi_spec(version: str = "0.3.0-alpha.2") -> Dict[str, Any]:
+def build_openapi_spec(version: str = "0.3.0-alpha.5") -> Dict[str, Any]:
     """Generates a clean OpenAPI 3.1.0 document + flattened `endpoints` table."""
     paths: Dict[str, Dict[str, Any]] = {}
     for ep in _ENDPOINTS:

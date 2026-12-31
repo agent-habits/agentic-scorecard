@@ -92,7 +92,11 @@ export function FindingDetailBody({
         <span class="badge tone-neutral">{formatFindingType(finding.type)}</span>
         <span class={`badge tone-${effortTone(finding.effortTier)}`}>{finding.effortLabel || formatEffortTier(finding.effortTier, finding.effort)}</span>
         <span class={`badge tone-${valueTone(finding.valueBand)}`} title={finding.valueRationale || ''}>{finding.valueLabel || formatValueBand(finding.valueBand)}</span>
-        {finding.actionGroupTitle && <span class="badge tone-advisory" title={finding.actionSummary || ''}>{finding.actionGroupTitle}</span>}
+        {finding.actionGroupTitle && (
+          <span class="badge tone-advisory" title={finding.actionSummary || ''}>
+            {finding.actionGroupTitle}{finding.actionSubTitle ? ` › ${finding.actionSubTitle}` : ''}
+          </span>
+        )}
         <span class="num muted" style={{ fontSize: '12px' }}>
           {finding.roiScore != null ? `ROI ${finding.roiScore.toFixed(1)}× · ` : ''}
           {finding.scoreDelta ? `Δ +${finding.scoreDelta.toFixed(2)} · ` : ''}Est. gain {formatDelta(finding.estimatedGain)}

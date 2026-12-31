@@ -12,6 +12,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "python"))
 
+from agentic_scorecard.action_taxonomy import ACTION_AREAS, ACTION_SUB_SPACES, classify_action_space
 from agentic_scorecard.api_v1 import ApiV1Router
 from agentic_scorecard.finding_aggregator import CollectorStateStore, aggregate_findings_into_collectors
 from agentic_scorecard.finding_lifecycle import update_finding_labels
@@ -26,7 +27,7 @@ def _make_dossier(repo_name: str, *, lint_path: str = "src/old/a.py", include_li
         {"id": "qual.testing.unit-suite", "title": "Unit Test Suite", "score": test_score, "evidence": ["Few unit tests"], "detractors": ["Low coverage"], "nextSteps": [{"action": "Add unit tests"}]},
     ]
     if include_extra_crit:
-        criteria.append({"id": "qual.testing.e2e-suite", "title": "E2E Test Suite", "score": 5.0, "evidence": ["No E2E tests"], "detractors": ["Missing E2E"], "nextSteps": [{"action": "Add E2E tests"}]})
+        criteria.append({"id": "qual.testing.e2e-and-integration-coverage", "title": "E2E Test Suite", "score": 5.0, "evidence": ["No E2E tests"], "detractors": ["Missing E2E"], "nextSteps": [{"action": "Add E2E tests"}]})
     lint = {"violations": {"lineViolations": [{"file": lint_path, "line": 42, "message": "File exceeds 320 lines"}]}} if include_lint else {"violations": {}}
     return {
         "repoName": repo_name,
@@ -116,12 +117,23 @@ class TestFindingAggregationLifecycleAndLabels(unittest.TestCase):
             self.assertTrue(all(mid.startswith("fnd-") for mid in ci_col["findingIds"]))
 
             by_action = aggregate_findings_into_collectors(combined, mode="by_action", scope="org", hide_trivial=False)
-            test_col = next(c for c in by_action["items"] if c["actionGroupId"] == "action:automated-testing")
-            self.assertTrue(test_col["collectorId"].startswith("col-act-"))
-            self.assertGreaterEqual(test_col["criteriaCount"], 2)
-            max_single = max(m["estimatedGain"] for m in test_col["members"])
-            self.assertGreater(test_col["combinedEstimatedGain"], max_single)
-            self.assertIn("criteria", test_col["leverageNote"])
+            unit_col = next(c for c in by_action["items"] if c["actionSubId"] == "action:testing/unit-and-boundary-tests")
+            self.assertTrue(unit_col["collectorId"].startswith("col-act-"))
+            self.assertEqual(unit_col["actionGroupId"], "action:testing")
+            self.assertGreaterEqual(unit_col["memberCount"], 2)
+
+            by_area = aggregate_findings_into_collectors(combined, mode="by_action_area", scope="org", hide_trivial=False)
+            test_area = next(c for c in by_area["items"] if c["actionGroupId"] == "action:testing")
+            self.assertTrue(test_area["collectorId"].startswith("col-area-"))
+            self.assertGreaterEqual(test_area["criteriaCount"], 2)
+            self.assertGreaterEqual(test_area["subActionCount"], 2)
+            self.assertEqual(
+                {sa["id"] for sa in test_area["subActions"]},
+                {"action:testing/unit-and-boundary-tests", "action:testing/e2e-and-integration-tests"},
+            )
+            max_single = max(m["estimatedGain"] for m in test_area["members"])
+            self.assertGreater(test_area["combinedEstimatedGain"], max_single)
+            self.assertIn("criteria", test_area["leverageNote"])
 
             # API router integration: hard link for resolved finding, labels CRUD, collector action
             reg = WorkspaceRegistry([ra, rb])
@@ -173,6 +185,36 @@ class TestFindingAggregationLifecycleAndLabels(unittest.TestCase):
             code, _, raw = router.handle_get("/api/v1/findings", {"includeResolved": ["1"], "status": ["resolved"]})
             self.assertEqual(code, 200)
             self.assertTrue(any(f["id"] == lint_id for f in json.loads(raw)["items"]))
+
+            # Cascading 2-level action filter via API v1
+            code, _, raw = router.handle_get("/api/v1/findings/collectors", {"mode": ["by_action"], "actionGroup": ["action:testing"], "hideTrivial": ["0"]})
+            self.assertEqual(code, 200)
+            sub_res = json.loads(raw)
+            self.assertEqual(sub_res["total"], 2)
+            self.assertIn("action:testing/unit-and-boundary-tests", sub_res["facets"]["actionSub"])
+            self.assertEqual(sub_res["facets"]["actionSubParents"]["action:testing/unit-and-boundary-tests"], "action:testing")
+            code, _, raw = router.handle_get("/api/v1/findings/collectors", {"mode": ["by_action"], "actionGroup": ["action:testing"], "actionSub": ["action:testing/e2e-and-integration-tests"], "hideTrivial": ["0"]})
+            self.assertEqual(code, 200)
+            self.assertEqual(json.loads(raw)["total"], 1)
+
+    def test_two_level_action_taxonomy_avoids_substring_collisions(self) -> None:
+        self.assertEqual(len(ACTION_AREAS), 10)
+        self.assertEqual(len(ACTION_SUB_SPACES), 32)
+        cases = [
+            ({"type": "criterion_gap", "criterionId": "ux.a11y.wcag-semantics-and-contrast", "disciplineId": "user-experience"}, "action:ux-dx", "action:ux-dx/accessibility-and-keyboard"),
+            ({"type": "criterion_gap", "criterionId": "art.aesth.typography-and-color-contrast", "disciplineId": "artistic-audiovisual"}, "action:ux-dx", "action:ux-dx/accessibility-and-keyboard"),
+            ({"type": "criterion_gap", "criterionId": "eng.solid.srp.file-cohesion", "disciplineId": "engineering-design"}, "action:architecture", "action:architecture/split-oversized-modules"),
+            ({"type": "criterion_gap", "criterionId": "eng.ddd.modularity-and-layering", "disciplineId": "engineering-design"}, "action:architecture", "action:architecture/decouple-interfaces-and-cycles"),
+            ({"type": "criterion_gap", "criterionId": "ai.gov.blind-replay-and-atomic-change-clarity", "disciplineId": "ai-agent-development"}, "action:ci-delivery", "action:ci-delivery/blind-replay-and-atomic-prs"),
+            ({"type": "criterion_gap", "criterionId": "ai.gov.developer-guardrails-and-review-process", "disciplineId": "ai-agent-development"}, "action:ai-guardrails", "action:ai-guardrails/agent-instructions-and-skills"),
+            ({"type": "structural_lint", "ruleId": "lineViolations"}, "action:architecture", "action:architecture/split-oversized-modules"),
+            ({"type": "structural_lint", "ruleId": "importCycles"}, "action:architecture", "action:architecture/decouple-interfaces-and-cycles"),
+            ({"type": "component_anomaly", "ruleId": "orphanComponent"}, "action:components-ecosystem", "action:components-ecosystem/component-config-triage"),
+        ]
+        for finding, exp_area, exp_sub in cases:
+            got = classify_action_space(finding)
+            self.assertEqual(got["actionGroupId"], exp_area, finding)
+            self.assertEqual(got["actionSubId"], exp_sub, finding)
 
 
 if __name__ == "__main__":

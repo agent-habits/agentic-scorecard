@@ -1,4 +1,5 @@
 import type { ApiEnvelope } from './types';
+import type { CustomPolicyDetailResponse, PolicyCriterionDetailResponse } from './policy-types';
 
 async function reqJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
@@ -207,12 +208,15 @@ export interface FindingCollectorMember {
   severity: 'critical' | 'high' | 'medium' | 'low'; status: string; statusReason?: string;
   appliesToScope?: 'applicable' | 'not_applicable'; labels: string[];
   title: string; whatWeFound: string; whatToDo: string; remediation: string;
+  actionGroupTitle?: string; actionSubId?: string; actionSubTitle?: string;
   effortTier: string; effortLabel: string; valueBand: string; valueLabel: string; resolvedAt?: string | null;
 }
 
 export interface FindingCollector {
-  collectorId: string; mode: 'by_rule' | 'by_action'; scope: 'org' | 'repo'; key: string;
+  collectorId: string; mode: 'by_rule' | 'by_action' | 'by_action_area'; scope: 'org' | 'repo'; key: string;
   title: string; plainSummary: string; actionSummary: string; actionGroupId: string; actionGroupTitle: string;
+  actionSubId?: string; actionSubTitle?: string; subActionCount?: number;
+  subActions?: Array<{ id: string; title: string; count: number }>;
   ruleId: string; criterionId: string; disciplineId: string; disciplineTitle: string; domainId: string; domainTitle: string;
   status: string; statusReason?: string; labels: string[]; collectorLabels: string[];
   findingIds: string[]; memberCount: number; openCount: number; resolvedCount: number;
@@ -226,9 +230,24 @@ export interface FindingCollector {
 
 export interface CollectorsListResponse extends ApiEnvelope {
   items: FindingCollector[]; total: number; rawFindingCount: number;
-  mode: 'by_rule' | 'by_action'; scope: 'org' | 'repo'; page: number; pageSize: number;
+  mode: 'by_rule' | 'by_action' | 'by_action_area'; scope: 'org' | 'repo'; page: number; pageSize: number;
   facets: Record<string, unknown>;
   summary?: { collectors: number; findings: number; dedupeRatio: number; multiRepoCollectors: number; multiCriterionCollectors: number; hiddenTrivialCount?: number };
+}
+
+export interface RepoReportExportResponse extends ApiEnvelope {
+  repoName: string;
+  format: string;
+  filename: string;
+  mimeType: string;
+  content: string;
+  meta: {
+    score: number;
+    tier: string;
+    actionCount: number;
+    findingCount: number;
+    contextUrls: Record<string, string>;
+  };
 }
 
 export const platformClient = {
@@ -291,4 +310,16 @@ export const platformClient = {
       method: 'POST',
       body: JSON.stringify(body),
     }),
+  policyCriterionDetail: (criterionId: string, repo?: string) =>
+    reqJson<PolicyCriterionDetailResponse>(`/api/v1/policy/criteria/${enc(criterionId)}${repo ? `?repo=${enc(repo)}` : ''}`),
+  customPolicyDetail: (policyId: string) =>
+    reqJson<CustomPolicyDetailResponse>(`/api/v1/policy/custom/${enc(policyId)}`),
+  exportRepoReport: (repo: string, opts?: { format?: string; hideTrivial?: boolean; maxActions?: number }) => {
+    const p = new URLSearchParams({ format: opts?.format || 'agent-md', hideTrivial: opts?.hideTrivial === false ? '0' : '1', maxActions: String(opts?.maxActions || 15) });
+    return reqJson<RepoReportExportResponse>(`/api/v1/repos/${enc(repo)}/export?${p.toString()}`);
+  },
+  exportScanRunReport: (repo: string, runId: string, opts?: { format?: string; hideTrivial?: boolean; maxActions?: number }) => {
+    const p = new URLSearchParams({ format: opts?.format || 'agent-md', hideTrivial: opts?.hideTrivial === false ? '0' : '1', maxActions: String(opts?.maxActions || 15) });
+    return reqJson<RepoReportExportResponse>(`/api/v1/scans/history/${enc(repo)}/${enc(runId)}/export?${p.toString()}`);
+  },
 };

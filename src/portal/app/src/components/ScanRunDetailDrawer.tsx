@@ -3,6 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { platformClient, type ScanRunDetailResponse } from '../api/platform-client';
 import { SeverityBadge } from './Badges';
 import { Drawer } from './Overlays';
+import { RepoExportDialog } from './RepoExportDialog';
 import { ErrorPanel, Skeleton } from './Widgets';
 import { formatDelta, formatScore, relativeTime } from '../lib/format';
 
@@ -25,6 +26,7 @@ export function ScanRunDetailDrawer({
 }): JSX.Element {
   const [detail, setDetail] = useState<ScanRunDetailResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
 
   useEffect(() => {
     if (!target) { setDetail(null); setError(null); return; }
@@ -237,12 +239,14 @@ export function ScanRunDetailDrawer({
             </div>
           )}
 
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <button type="button" class="btn sm primary" onClick={() => setExportOpen(true)}>Export agent brief</button>
             <a class="btn sm ghost" href={`/repos/${encodeURIComponent(ov.repo)}/telemetry`}>Repo telemetry tab →</a>
             <a class="btn sm ghost" href={`/repos/${encodeURIComponent(ov.repo)}`}>Open repository →</a>
           </div>
         </div>
       )}
+      {target && <RepoExportDialog open={exportOpen} repo={target.repo} runId={target.runId} onClose={() => setExportOpen(false)} />}
     </Drawer>
   );
 }

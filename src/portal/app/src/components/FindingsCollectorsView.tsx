@@ -117,8 +117,21 @@ export function FindingsCollectorsView({
 
                 <div class="muted" style={{ fontSize: '12px', marginTop: '3px', lineHeight: 1.35 }}>
                   {col.leverageNote}
-                  {col.mode === 'by_rule' && col.actionGroupTitle ? ` · Fix space: ${col.actionGroupTitle}` : ''}
+                  {col.mode === 'by_action' && col.actionGroupTitle ? ` · Area: ${col.actionGroupTitle}` : ''}
+                  {col.mode === 'by_rule' && col.actionGroupTitle ? ` · ${col.actionGroupTitle}${col.actionSubTitle ? ` › ${col.actionSubTitle}` : ''}` : ''}
                 </div>
+                {col.mode === 'by_action_area' && (col.subActions?.length ?? 0) > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '5px' }}>
+                    {col.subActions!.slice(0, 6).map((sa) => (
+                      <span key={sa.id} class="badge tone-neutral" style={{ fontSize: '10px', padding: '1px 6px' }} title={sa.id}>
+                        {sa.title} ({sa.count})
+                      </span>
+                    ))}
+                    {col.subActions!.length > 6 && (
+                      <span class="muted" style={{ fontSize: '10px', alignSelf: 'center' }}>+{col.subActions!.length - 6} more</span>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'nowrap', justifyContent: 'flex-end' }}>

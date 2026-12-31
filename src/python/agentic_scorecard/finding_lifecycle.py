@@ -14,46 +14,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from .action_taxonomy import ACTION_AREAS, ACTION_SPACES, ACTION_SUB_SPACES, classify_action_space
 from .finding_state import load_finding_states, save_finding_states
 
 _LABEL_CLEAN_RE = re.compile(r"[^a-z0-9._:-]+")
 _PATH_TOKEN_RE = re.compile(r"(?:[A-Za-z0-9._-]+/)+[A-Za-z0-9._-]+")
 _NUM_RE = re.compile(r"\b\d+(?:\.\d+)?\b")
 _WS_RE = re.compile(r"\s+")
-
-# 10 concrete Action / Resolution Spaces so overlapping findings/criteria share one fix collector.
-ACTION_SPACES: List[Tuple[str, str, str, Tuple[str, ...]]] = [
-    ("action:ci-pipeline-gates", "Configure CI pipelines, PR gates & branch protection",
-     "Add/update automated CI workflows, required checks, and non-regression PR gates in `.github/`.",
-     ("ci", "workflow", "pipeline", "branch-protection", "pr-gate", "github-action", "release-gate", "deployment")),
-    ("action:automated-testing", "Add or expand automated unit, integration & E2E tests",
-     "Create deterministic automated tests covering core paths, edge cases, and regressions.",
-     ("test", "testing", "coverage", "e2e", "regression", "unit", "integration", "assertion", "benchmark")),
-    ("action:agent-governance-docs", "Author AGENTS.md, governance rules & agent habit guardrails",
-     "Document bounded agent roles, explicit constraints, escalation rules, and accountability workflows.",
-     ("habits.", "agent", "guardrail", "autonomy", "escalation", "human-in-the-loop", "oversight", "governance", "role", "handoff")),
-    ("action:srp-modularization", "Split oversized files & fix structural/AST lint violations",
-     "Refactor oversized or complex modules into focused single-responsibility files and resolve lint errors.",
-     ("srp", "lint", "complexity", "lineviolation", "ast", "modular", "decomposition", "architecture", "coupling", "cycle")),
-    ("action:schema-and-contracts", "Add formal schemas, contract validation & typed boundaries",
-     "Define machine-readable JSON/OpenAPI/type schemas and validate inputs/outputs at boundaries.",
-     ("schema", "contract", "validation", "typed", "interface", "openapi", "drift", "serialization", "api-contract")),
-    ("action:observability-diagnostics", "Add structured telemetry, actionable diagnostics & run logs",
-     "Emit structured logs, scan telemetry, latency/coverage metrics, and actionable error messages.",
-     ("observability", "telemetry", "diagnostic", "logging", "tracing", "metric", "slo", "alert", "monitor", "latency", "audit-log")),
-    ("action:security-and-secrets", "Harden secret scanning, dependency pinning & security policies",
-     "Enable secret scanning, pin dependencies, enforce least privilege, and add `SECURITY.md` policies.",
-     ("security", "secret", "vuln", "supply-chain", "dependency", "auth", "permission", "sandbox", "owasp", "license", "threat")),
-    ("action:docs-and-onboarding", "Improve README, quickstart, architecture & onboarding docs",
-     "Document setup, architecture decisions, runbooks, and contributor onboarding steps.",
-     ("doc", "readme", "onboarding", "quickstart", "runbook", "changelog", "adr", "tutorial", "knowledge", "explain")),
-    ("action:ux-and-accessibility", "Improve UI ergonomics, accessibility & visual clarity",
-     "Refine navigation, responsive layouts, keyboard/contrast accessibility, and plain-language feedback.",
-     ("ux", "ui", "a11y", "accessibility", "ergonomic", "visual", "contrast", "responsive", "portal", "clarity", "navigation")),
-    ("action:component-config-triage", "Triage repository components, scopes & configuration drift",
-     "Align component boundaries, exclude paths, and repository configuration with actual layout.",
-     ("component", "config", "anomaly", "scope", "ignore", "exclude", "discovery", "drift", "manifest")),
-]
 
 
 def _utc_now_iso() -> str:
@@ -94,27 +61,6 @@ def compute_content_hash(
     return f"fh-{hashlib.sha1(raw.encode('utf-8')).hexdigest()[:16]}"
 
 
-def classify_action_space(finding: Dict[str, Any]) -> Dict[str, str]:
-    """Maps a finding to one of 10 Action / Resolution Spaces."""
-    ftype = str(finding.get("type") or "")
-    if ftype == "component_anomaly":
-        aid, title, summary, _ = ACTION_SPACES[-1]
-        return {"actionGroupId": aid, "actionGroupTitle": title, "actionSummary": summary}
-    if ftype == "structural_lint":
-        aid, title, summary, _ = ACTION_SPACES[3]
-        return {"actionGroupId": aid, "actionGroupTitle": title, "actionSummary": summary}
-    blob = " ".join([
-        str(finding.get("criterionId") or ""), str(finding.get("ruleId") or ""),
-        str(finding.get("domainId") or ""), str(finding.get("disciplineId") or ""),
-        str(finding.get("title") or ""),
-    ]).lower()
-    for aid, title, summary, keywords in ACTION_SPACES:
-        if any(kw in blob for kw in keywords):
-            return {"actionGroupId": aid, "actionGroupTitle": title, "actionSummary": summary}
-    aid, title, summary, _ = ACTION_SPACES[-1]
-    return {"actionGroupId": aid, "actionGroupTitle": title, "actionSummary": summary}
-
-
 def compute_criterion_ranks(dossier: Dict[str, Any]) -> Tuple[Dict[str, Tuple[float, int]], int]:
     """Ranks scored criteria ascending (rank #1 = lowest score / highest urgency)."""
     scored: List[Tuple[float, str]] = []
@@ -139,7 +85,7 @@ def _make_snapshot(f: Dict[str, Any]) -> Dict[str, Any]:
         "scoreDelta", "priorityIndex", "effort", "effortTier", "effortLabel", "estimatedGain",
         "roiScore", "valueBand", "valueLabel", "valueRationale", "criterionScore",
         "criterionRank", "criterionTotal", "actionGroupId", "actionGroupTitle",
-        "actionSummary", "evidence", "remediation", "plainSummary", "actions",
+        "actionSubId", "actionSubTitle", "actionSummary", "evidence", "remediation", "plainSummary", "actions",
     )
     return {k: f[k] for k in keys if k in f}
 
@@ -309,7 +255,7 @@ def update_finding_labels(
 
 
 __all__ = [
-    "ACTION_SPACES", "classify_action_space", "compute_content_hash",
+    "ACTION_AREAS", "ACTION_SPACES", "ACTION_SUB_SPACES", "classify_action_space", "compute_content_hash",
     "compute_criterion_ranks", "normalize_labels", "reconcile_repo_findings_lifecycle",
     "update_finding_labels",
 ]

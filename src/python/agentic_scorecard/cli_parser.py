@@ -105,6 +105,8 @@ def build_cli_parser(version: str) -> argparse.ArgumentParser:
     exp.add_argument("--install-plugin", metavar="TARGET_REPO", help="Install agentic-scorecard as a drop-in Agent Plugin & Governance Kit into TARGET_REPO")
     exp.add_argument("--plugin-score", metavar="TARGET_REPO", help="Score an external repository as a plugin using static probes + live local Ollama")
     exp.add_argument("--export-backlog", metavar="OUT_PATH", help="Generate portable BACKLOG_EXPORT.md for --target to bring items into another repo")
+    exp.add_argument("--export-agent-report", nargs="?", const="-", metavar="OUT_PATH", help="Export a coding-agent-ready action brief with reasoning, why, and Agent Habits context links ('-' prints to stdout)")
+    exp.add_argument("--agent-report-format", default="md", choices=["md", "json"], help="Format for --export-agent-report ('md' default or 'json')")
     exp.add_argument("--export-badge", nargs="?", const="-", metavar="OUT_PATH", help="Export branded Agentic Scorecard SVG posture badge")
     exp.add_argument("--ci-artifact-bundle", metavar="PATH", help="Optional path to downloaded CI instruction bundle JSON/MD to verify during --llm-live")
 

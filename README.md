@@ -7,16 +7,16 @@
 **Precision 4-level governance, rubric telemetry, and Human-Above-the-Loop posture scoring for agentic software repositories.**
 
 [![Practices Agent Habits](docs/assets/badges/practices-agent-habits.svg)](https://agent-habits.github.io)
-[![Status: Early Preview (Alpha)](https://img.shields.io/badge/Status-Early%20Preview%20%C2%B7%20Alpha%20(v0.1.0--alpha.1)-d29922)](docs/VISION_AND_ORIGIN.md)
-[![Self-Score: 7.14 / 10.00 (B-Tier)](https://img.shields.io/badge/Self--Score-7.14%2F10.00%20(B--Tier)-2dd4bf)](docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md)
-[![Rubrics: 21 Disciplines / 169 Criteria](https://img.shields.io/badge/Rubrics-21%20Disciplines%20%2F%20169%20Criteria-0f766e)](docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md)
+[![Status: Early Preview (Alpha)](https://img.shields.io/badge/Status-Early%20Preview%20%C2%B7%20Alpha%20(v0.3.0--alpha.5)-d29922)](docs/VISION_AND_ORIGIN.md)
+[![Self-Score: 7.13 / 10.00 (B-Tier)](https://img.shields.io/badge/Self--Score-7.13%2F10.00%20(B--Tier)-2dd4bf)](docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md)
+[![Rubrics: 21 Disciplines / 173 Criteria](https://img.shields.io/badge/Rubrics-21%20Disciplines%20%2F%20173%20Criteria-0f766e)](docs/RUBRIC_CORPUS_AND_TIER_AUDIT.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3fb950)](LICENSE)
 
 [Quickstart](#1-quickstart-start-in-every-mode-windows-macos-linux) &bull;
 [Air-Gapped ZIP](#air-gapped-offline-markdown-zip-kit) &bull;
 [Channels](#2-optional-distribution-channels) &bull;
 [Command Center](#3-unified-command-center-posture-workbench--5-tab-report) &bull;
-[Rubric Tiers](#4-4-level--4-tier-rubric-9--49--87--169-criteria-across-21-disciplines) &bull;
+[Rubric Tiers](#4-4-level--4-tier-rubric-10--53--91--173-criteria-across-21-disciplines) &bull;
 [Self-Config](#repository-self-configuration-agentic-scorecardconfigjson) &bull;
 [Docs](docs/FRAMEWORK_ARCHITECTURE.md)
 
@@ -25,7 +25,7 @@
 ---
 
 > [!NOTE]
-> **Early Preview (Alpha — `v0.3.0-alpha.2`)**: Agentic Scorecard is in active early development. Rubrics, CLI options, schemas, and the local portal are still evolving and may change between releases.
+> **Early Preview (Alpha — `v0.3.0-alpha.5`)**: Agentic Scorecard is in active early development. Rubrics, CLI options, schemas, and the local portal are still evolving and may change between releases.
 
 AI coding agents write, refactor, and test code at a velocity where line-by-line human PR inspection breaks down. `Agentic Scorecard` shifts human effort **above the loop** — encoding architectural constraints, coding standards, security checks, and operational signals into a deterministic `1.00–10.00` scorecard (`Disciplines -> Domains -> Categories -> Criteria`) with zero runtime dependencies.
 
@@ -40,7 +40,8 @@ Clone or download this repository as a ZIP archive. **Every command below uses `
 | Mode | Copy-Paste Command | Result |
 | --- | --- | --- |
 | **Discover & Init Setup** | `python scorecard.py --discover --target . --format md` | Detects repo type, disciplines/domains & drafts config (`--init-config` saves root file) |
-| **Static Score + 5-Tab Report** | `python scorecard.py --target . --feedback-report` | Auto-discovers on first run + HTML/MD/JSON report (`--rediscover` / `--no-discover`) |
+| **Static Score + 5-Tab Report** | `python scorecard.py --target . --feedback-report` | Auto-discovers on first run + HTML/MD/JSON/Agent Brief reports |
+| **Coding-Agent Action Brief** | `python scorecard.py --target . --export-agent-report AGENT_BRIEF.md` | Self-contained Markdown/JSON brief with reasoning, why & Agent Habits links |
 | **Local Governance Console** | `python scorecard.py --serve-portal . --port 8765` | Opens default Console/Paper SPA at `http://127.0.0.1:8765/` (`--portal legacy` deprecated) |
 | **Live LLM Score (Host Ollama / `.env`)** | `python scorecard.py --llm-live` | Scores with your local Ollama or OpenAI-compatible server |
 | **Docker Server (Portal + API)** | `python scorecard.py docker --target . --mode byo-host` | Portal `:8765`, API `:8780/v1/health`, target mounted `:ro` |
@@ -86,34 +87,34 @@ Also downloadable and configurable directly from the Command Center **Integratio
 
 ## 3. Unified Command Center, Posture Workbench & 5-Tab Report
 
-All web surfaces share a unified **Obsidian Graphite & Precision Teal** interface, hexagon emblem, and live `.repo-scoring/` SQLite telemetry. The interactive workbench lets reviewers inspect all `169` criteria, inspect suggested remediation patches, triage component anomalies directly into `agentic-scorecard.config.json`, and trigger immediate rescans — while the core Python and Node CLIs remain 100% functional headless without any UI.
+All web surfaces share a unified **Console & Paper** Governance UI with live `.repo-scoring/` SQLite telemetry. The interactive workbench lets reviewers inspect all `173` criteria with scoped overrides, view aggregated 2-level fix-action collectors, browse scan history & tokenomics, configure SIEM/MCP/GitHub integrations, and export **Coding-Agent Action Briefs** — while the core Python and Node CLIs remain 100% functional headless without any UI.
 
-| Command Center Overview | Rubrics, Policy & Diff Studio |
+| Governance Console Overview & Fix Actions | Policy Criterion Workbench (4 Tabs) |
 | :---: | :---: |
-| ![Command Center Dark Mode](docs/assets/screenshots/portal-dark.png) | ![Rubrics Policy Studio](docs/assets/screenshots/portal-rubrics.png) |
+| ![Governance Console Overview](docs/assets/screenshots/portal-dark.png) | ![Policy Criterion Workbench](docs/assets/screenshots/portal-rubrics.png) |
 
-| CI, Offline ZIP & Integrations Hub | 5-Tab Governance Report |
+| Configurable Integrations, SIEM & MCP | Repository Posture Overview |
 | :---: | :---: |
-| ![Integrations Hub](docs/assets/screenshots/portal-integrations.png) | ![5-Tab Report Overview](docs/assets/screenshots/report-tab1.png) |
+| ![Integrations and SIEM Hub](docs/assets/screenshots/portal-integrations.png) | ![Repository Governance Overview](docs/assets/screenshots/report-tab1.png) |
 
-| Discipline & Domain Breakdown | Static GitHub Pages Portal |
+| Findings & 2-Level Fix Action Collectors | Static GitHub Pages Portal |
 | :---: | :---: |
-| ![Report Discipline Breakdown](docs/assets/screenshots/report-tab2.png) | ![Static Docs Site](docs/assets/screenshots/site-dark.png) |
+| ![Findings 2-Level Collectors](docs/assets/screenshots/report-tab2.png) | ![Static Docs Site](docs/assets/screenshots/site-dark.png) |
 
-See all 11 self-scored screenshots and E2E browser checks in [docs/assets/README.md](docs/assets/README.md) and [examples/SAMPLE_OUTPUTS.md](examples/SAMPLE_OUTPUTS.md).
+See all 11 refreshed screenshots (`npm run capture:screenshots`) in [docs/assets/README.md](docs/assets/README.md) and [examples/SAMPLE_OUTPUTS.md](examples/SAMPLE_OUTPUTS.md).
 
 ---
 
-## 4. 4-Level & 4-Tier Rubric (`9 / 49 / 87 / 169` Criteria across `21` Disciplines)
+## 4. 4-Level & 4-Tier Rubric (`10 / 53 / 91 / 173` Criteria across `21` Disciplines)
 
 Every criterion belongs to a four-level YAML taxonomy (`Disciplines -> Domains -> Categories -> Criteria`), inherits chair personas and best practices downward, passes automated YAML/schema/link linting (`--lint-rubrics --check`), and locks cleanly against drift (`--audit-plan rubrics/evaluation-plan.lock.yaml`).
 
 | Tier Profile | Criteria Count | Scope & Intended Cadence |
 | --- | :---: | --- |
-| **`lite`** | `9` | Fast PR-diff structural, hygiene, test, and security gatekeepers |
-| **`standard`** | `49` | Default single-repo governance scorecard across 9 core disciplines |
-| **`comprehensive`** | `87` | Full engineering, UX, product, FinOps, AI agent & 7-Habit audit |
-| **`full-catalog`** | `169` (`21` disciplines / `72` domains) | Includes 12 extended domain packs (every discipline >= 2 domains & >= 2 criteria/domain) |
+| **`lite`** | `10` | Fast PR-diff structural, hygiene, test, and security gatekeepers |
+| **`standard`** | `53` | Default single-repo governance scorecard across 9 core disciplines |
+| **`comprehensive`** | `91` | Full engineering, UX, product, FinOps, AI agent & 7-Habit audit |
+| **`full-catalog`** | `173` (`21` disciplines / `72` domains) | Includes 12 extended domain packs (every discipline >= 2 domains & >= 2 criteria/domain) |
 
 ### Repository Self-Configuration (`agentic-scorecard.config.json`)
 

@@ -58,7 +58,8 @@ function ShellRouter(): JSX.Element {
     if (segs[1]) breadcrumbs.push({ label: segs[1] });
   } else if (segs[0] === 'policy') {
     breadcrumbs.push({ label: 'Policy', href: segs.length > 1 ? '/policy' : undefined });
-    if (segs[2]) breadcrumbs.push({ label: segs[2] });
+    if (segs[1] === 'custom' && segs[2]) breadcrumbs.push({ label: segs[2] });
+    else if (segs[2]) breadcrumbs.push({ label: segs[2] });
   } else if (segs[0] === 'habits') {
     breadcrumbs.push({ label: 'Agent Habits', href: segs.length > 1 ? '/habits' : undefined });
     if (segs[1]) breadcrumbs.push({ label: segs[1] });
@@ -106,6 +107,7 @@ function ShellRouter(): JSX.Element {
         <Route path="/repos/:repo/components" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="components" />} />
         <Route path="/repos/:repo/history" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="history" />} />
         <Route path="/repos/:repo/telemetry" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="telemetry" />} />
+        <Route path="/repos/:repo/policy/criteria/:criterionId" component={({ repo, criterionId }: { repo?: string; criterionId?: string }) => <PolicyPage repoScope={decodeURIComponent(repo ?? '')} criterionId={decodeURIComponent(criterionId ?? '')} />} />
         <Route path="/repos/:repo/policy" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="policy" />} />
         <Route path="/repos/:repo/habits" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="habits" />} />
         <Route path="/repos/:repo/scans" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="scans" />} />
@@ -117,6 +119,7 @@ function ShellRouter(): JSX.Element {
         <Route path="/scans" component={() => <ScansPage />} />
         <Route path="/gates/:gateId" component={({ gateId }: { gateId?: string }) => <GatesPage gateId={decodeURIComponent(gateId ?? '')} />} />
         <Route path="/gates" component={() => <GatesPage />} />
+        <Route path="/policy/custom/:policyId" component={({ policyId }: { policyId?: string }) => <PolicyPage customPolicyId={decodeURIComponent(policyId ?? '')} />} />
         <Route path="/policy/criteria/:criterionId" component={({ criterionId }: { criterionId?: string }) => <PolicyPage criterionId={decodeURIComponent(criterionId ?? '')} />} />
         <Route path="/policy" component={() => <PolicyPage />} />
         <Route path="/habits/:habitId" component={({ habitId }: { habitId?: string }) => <HabitsPage habitId={decodeURIComponent(habitId ?? '')} />} />

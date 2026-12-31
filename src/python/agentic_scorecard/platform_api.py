@@ -5,7 +5,10 @@ from __future__ import annotations
 import json
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from .agent_report_exporter import export_repo_report
 from .api_docs import build_openapi_spec
+from .feedback_report import render_feedback_report_markdown
+from .html_report import render_interactive_html_report
 from .api_v1_views import _all_entries, _collect_all_findings
 from .assistant_engine import assistant_status, build_assistant_context, chat_with_assistant, execute_assistant_action
 from .coverage_gaps import compute_repo_coverage_gaps
@@ -57,12 +60,33 @@ def handle_platform_get(parts: List[str], router: Any, envelope_fn: Callable[...
             collector_states=_col_store(router).get_all(), repo=g("repo"), severity=g("severity"), ftype=g("type"),
             status=g("status"), discipline=g("discipline"), domain=g("domain"), criterion=g("criterion"),
             component=g("component"), directory=g("directory"), file_path=g("file"), effort_tier=g("effortTier"),
-            value_band=g("valueBand"), label=g("label"), action_group=g("actionGroup"), q=g("q"),
+            value_band=g("valueBand"), label=g("label"), action_group=g("actionGroup"), action_sub=g("actionSub"), q=g("q"),
             hide_trivial=str(g("hideTrivial") if g("hideTrivial") is not None else "1").lower() in ("1", "true", "yes"),
             include_resolved=str(g("includeResolved") or "0").lower() in ("1", "true", "yes"),
             sort=g("sort") or "roi", page=int(g("page") or "1"), page_size=int(g("pageSize") or "50"),
         )
         return code_json_saved(res, envelope_fn)
+    if len(parts) == 3 and parts[0] == "repos" and parts[2] == "export":
+        entry = router._entry_for(parts[1])
+        if not entry: return _j(404, {"error": f"Unknown repository: {parts[1]}"}, envelope_fn)
+        g = lambda k: ((qs or {}).get(k) or [None])[0] or None
+        try:
+            exp = export_repo_report(entry["dossier"], fmt=g("format") or "agent-md", repo_root=entry["root"], hide_trivial=str(g("hideTrivial") if g("hideTrivial") is not None else "1").lower() in ("1", "true", "yes"), max_actions=int(g("maxActions") or "15"), feedback_md_renderer=render_feedback_report_markdown, html_renderer=render_interactive_html_report)
+        except ValueError as exc:
+            return _j(400, {"error": str(exc)}, envelope_fn)
+        return (200, exp["mimeType"], exp["content"].encode("utf-8")) if str(g("download") or "").lower() in ("1", "true", "yes") else code_json_saved(exp, envelope_fn)
+    if len(parts) == 5 and parts[0] == "scans" and parts[1] == "history" and parts[4] == "export":
+        entry = router._entry_for(parts[2])
+        det = get_scan_run_detail(entry, parts[3]) if entry else None
+        if not entry or not det: return _j(404, {"error": f"Unknown scan run: {parts[2]}/{parts[3]}"}, envelope_fn)
+        g = lambda k: ((qs or {}).get(k) or [None])[0] or None
+        ov, ch = det.get("overview") or {}, det.get("changes") or {}
+        rctx = {"runId": ov.get("runId"), "createdAt": ov.get("createdAt"), "branch": ov.get("branch"), "commitSha": ov.get("commitSha"), "mode": ov.get("mode"), "scoreDelta": ch.get("scoreDelta"), "prevRunId": ch.get("prevRunId")}
+        try:
+            exp = export_repo_report(entry["dossier"], fmt=g("format") or "agent-md", repo_root=entry["root"], run_context=rctx, hide_trivial=str(g("hideTrivial") if g("hideTrivial") is not None else "1").lower() in ("1", "true", "yes"), max_actions=int(g("maxActions") or "15"), feedback_md_renderer=render_feedback_report_markdown, html_renderer=render_interactive_html_report)
+        except ValueError as exc:
+            return _j(400, {"error": str(exc)}, envelope_fn)
+        return (200, exp["mimeType"], exp["content"].encode("utf-8")) if str(g("download") or "").lower() in ("1", "true", "yes") else code_json_saved(exp, envelope_fn)
     if len(parts) == 3 and parts[0] == "repos" and parts[2] == "coverage":
         entry = router._entry_for(parts[1])
         return code_json_saved(compute_repo_coverage_gaps(entry["root"], entry["dossier"]), envelope_fn) if entry else _j(404, {"error": f"Unknown repository: {parts[1]}"}, envelope_fn)
