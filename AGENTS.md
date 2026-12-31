@@ -51,3 +51,4 @@ Before concluding any task or opening a PR, agents MUST run and pass:
 1. `python -m unittest discover -s tests/python -v` & `python -m agentic_scorecard --lint-structure --check` — Runs Native Python tests, AST linting, and doc scalability checks (`0` violations).
 2. `python -m agentic_scorecard --target . --profile comprehensive --check --min-score 6.5` (or `npm run score:python`) — Verifies the Native Python self-scoring gate.
 3. `npm test` & `npm run score:self` & `npm run validate:drift` — Verifies all 17 polyglot test suites, 4-way version sync (`pyproject.toml`, `src/python/agentic_scorecard/__init__.py`, `package.json`, `src/node/core/version.mjs`), and report artifacts.
+4. `npm run capture:screenshots` — On every major or minor UX/feature change, refresh all `docs/assets/screenshots/*.png` assets via Playwright using sanitized public-safe fixtures so `docs/site/` and `README.md` stay visually synchronized with the live Governance Console.

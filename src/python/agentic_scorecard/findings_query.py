@@ -168,7 +168,7 @@ def enrich_repo_findings(findings: List[Dict[str, Any]], dossier: Dict[str, Any]
     return findings
 
 
-def _matches(f: Dict[str, Any], *, repo: Optional[str], component: Optional[str], directory: Optional[str], file: Optional[str], discipline: Optional[str], domain: Optional[str], criterion: Optional[str], severity: Optional[str], effort_tier: Optional[str], effort: Optional[str], value_band: Optional[str], min_delta: Optional[float], min_gain: Optional[float], ftype: Optional[str], status: Optional[str], label: Optional[str], action_group: Optional[str], include_resolved: bool, needle: str) -> bool:
+def _matches(f: Dict[str, Any], *, repo: Optional[str], component: Optional[str], directory: Optional[str], file: Optional[str], discipline: Optional[str], domain: Optional[str], criterion: Optional[str], severity: Optional[str], effort_tier: Optional[str], effort: Optional[str], value_band: Optional[str], min_delta: Optional[float], min_gain: Optional[float], ftype: Optional[str], status: Optional[str], label: Optional[str], action_group: Optional[str], action_sub: Optional[str], include_resolved: bool, needle: str) -> bool:
     if repo and f.get("repo") != repo: return False
     if component and f.get("component") != component: return False
     if directory and f.get("directory") != directory: return False
@@ -189,7 +189,8 @@ def _matches(f: Dict[str, Any], *, repo: Optional[str], component: Optional[str]
         return False
     if label and label.strip().lower() not in [str(x).lower() for x in (f.get("labels") or [])]: return False
     if action_group and f.get("actionGroupId") != action_group: return False
-    if needle and needle not in f"{f.get('id','')} {f.get('title','')} {f.get('ruleId','')} {f.get('path','')} {f.get('component','')} {f.get('disciplineTitle','')} {f.get('domainTitle','')} {f.get('remediation','')} {' '.join(f.get('labels') or [])}".lower(): return False
+    if action_sub and f.get("actionSubId") != action_sub: return False
+    if needle and needle not in f"{f.get('id','')} {f.get('title','')} {f.get('ruleId','')} {f.get('path','')} {f.get('component','')} {f.get('disciplineTitle','')} {f.get('domainTitle','')} {f.get('actionGroupTitle','')} {f.get('actionSubTitle','')} {f.get('remediation','')} {' '.join(f.get('labels') or [])}".lower(): return False
     return True
 
 
@@ -235,8 +236,8 @@ def query_findings_extended(
     effort: Optional[str] = None, effort_tier: Optional[str] = None, value_band: Optional[str] = None,
     min_delta: Optional[float] = None, min_gain: Optional[float] = None, ftype: Optional[str] = None,
     status: Optional[str] = None, label: Optional[str] = None, action_group: Optional[str] = None,
-    q: Optional[str] = None, sort: str = "priority", hide_trivial: bool = False,
-    include_resolved: bool = False, page: int = 1, page_size: int = 50,
+    action_sub: Optional[str] = None, q: Optional[str] = None, sort: str = "priority", hide_trivial: bool = False,
+    include_resolved: bool = False, page: int = 1, page_size: int = 50, unpaged: bool = False,
 ) -> Dict[str, Any]:
     """Filters, builds cascading repo/rubric facets, computes ROI summary, sorts, and paginates."""
     needle = str(q or "").strip().lower()
@@ -244,12 +245,15 @@ def query_findings_extended(
     comp_scope, dir_scope = [f for f in repo_scope if (not component or f.get("component") == component)], [f for f in repo_scope if (not component or f.get("component") == component) and (not directory or f.get("directory") == directory)]
     disc_scope = [f for f in repo_scope if (not discipline or f.get("disciplineId") == discipline)]
     dom_scope = [f for f in disc_scope if (not domain or f.get("domainId") == domain)]
-    pre_matched = [f for f in findings if _matches(f, repo=repo, component=component, directory=directory, file=file, discipline=discipline, domain=domain, criterion=criterion, severity=severity, effort_tier=effort_tier, effort=effort, value_band=value_band, min_delta=min_delta, min_gain=min_gain, ftype=ftype, status=status, label=label, action_group=action_group, include_resolved=include_resolved, needle=needle)]
+    ag_scope = [f for f in repo_scope if (not action_group or f.get("actionGroupId") == action_group)]
+    pre_matched = [f for f in findings if _matches(f, repo=repo, component=component, directory=directory, file=file, discipline=discipline, domain=domain, criterion=criterion, severity=severity, effort_tier=effort_tier, effort=effort, value_band=value_band, min_delta=min_delta, min_gain=min_gain, ftype=ftype, status=status, label=label, action_group=action_group, action_sub=action_sub, include_resolved=include_resolved, needle=needle)]
     matched = [f for f in pre_matched if not is_trivial_or_low_value(f)] if hide_trivial else pre_matched
     hidden_trivial = len(pre_matched) - len(matched)
     disc_labels = {str(f["disciplineId"]): str(f.get("disciplineTitle") or f["disciplineId"]) for f in findings if f.get("disciplineId")}
     dom_labels = {str(f["domainId"]): str(f.get("domainTitle") or f["domainId"]) for f in disc_scope if f.get("domainId")}
     ag_labels = {str(f["actionGroupId"]): str(f.get("actionGroupTitle") or f["actionGroupId"]) for f in repo_scope if f.get("actionGroupId")}
+    as_labels = {str(f["actionSubId"]): str(f.get("actionSubTitle") or f["actionSubId"]) for f in ag_scope if f.get("actionSubId")}
+    as_parents = {str(f["actionSubId"]): str(f.get("actionGroupId") or "") for f in repo_scope if f.get("actionSubId")}
     facets = {
         "repo": dict(Counter(f["repo"] for f in findings)), "severity": dict(Counter(f["severity"] for f in repo_scope)),
         "type": dict(Counter(f["type"] for f in repo_scope)), "status": dict(Counter(f["status"] for f in repo_scope)),
@@ -263,7 +267,9 @@ def query_findings_extended(
         "valueBand": dict(Counter(f.get("valueBand") or "medium" for f in repo_scope)),
         "label": dict(Counter(lb for f in repo_scope for lb in (f.get("labels") or []))),
         "actionGroup": dict(Counter(f["actionGroupId"] for f in repo_scope if f.get("actionGroupId"))),
+        "actionSub": dict(Counter(f["actionSubId"] for f in ag_scope if f.get("actionSubId"))),
         "disciplineLabels": disc_labels, "domainLabels": dom_labels, "actionGroupLabels": ag_labels,
+        "actionSubLabels": as_labels, "actionSubParents": as_parents,
     }
     if sort == "severity": matched.sort(key=lambda x: (-_SEV_RANK.get(x["severity"], 0), -float(x.get("priorityIndex") or 0), x["id"]))
     elif sort == "gain": matched.sort(key=lambda x: (-float(x.get("estimatedGain") or 0), -float(x.get("priorityIndex") or 0), x["id"]))
@@ -283,7 +289,8 @@ def query_findings_extended(
     }
     pg, ps = max(1, int(page)), max(1, min(200, int(page_size)))
     start = (pg - 1) * ps
-    return {"items": matched[start:start + ps], "total": len(matched), "page": pg, "pageSize": ps, "facets": facets, "summary": summary}
+    out_items = matched if unpaged else matched[start:start + ps]
+    return {"items": out_items, "total": len(matched), "page": 1 if unpaged else pg, "pageSize": len(matched) if unpaged else ps, "facets": facets, "summary": summary}
 
 
 def query_findings_from_qs(findings: List[Dict[str, Any]], qs: Dict[str, List[str]]) -> Dict[str, Any]:
@@ -294,7 +301,7 @@ def query_findings_from_qs(findings: List[Dict[str, Any]], qs: Dict[str, List[st
         discipline=g("discipline"), domain=g("domain"), criterion=g("criterion"), severity=g("severity"),
         effort=g("effort"), effort_tier=g("effortTier"), value_band=g("valueBand"),
         min_delta=_parse_float(g("minDelta")), min_gain=_parse_float(g("minGain")),
-        ftype=g("type"), status=g("status"), label=g("label"), action_group=g("actionGroup"), q=g("q"), sort=g("sort") or "priority",
+        ftype=g("type"), status=g("status"), label=g("label"), action_group=g("actionGroup"), action_sub=g("actionSub"), q=g("q"), sort=g("sort") or "priority",
         hide_trivial=str(g("hideTrivial") or "").strip().lower() in ("1", "true", "yes"),
         include_resolved=str(g("includeResolved") or "").strip().lower() in ("1", "true", "yes"),
         page=int(g("page") or "1"), page_size=int(g("pageSize") or "50"),

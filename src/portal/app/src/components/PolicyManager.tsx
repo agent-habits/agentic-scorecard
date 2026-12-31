@@ -222,7 +222,7 @@ export function PolicyManager({
                 <div key={pol.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '8px 10px', border: '1px solid var(--rule)', borderRadius: 'var(--r-sm)' }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                      <strong style={{ fontSize: '13px' }}>{pol.title}</strong>
+                      <a class="u-link" style={{ fontSize: '13px', fontWeight: 600 }} href={`/policy/custom/${encodeURIComponent(pol.id)}`}>{pol.title}</a>
                       <span class="badge tone-neutral">{pol.sourceLabel}</span>
                       <span class={`badge tone-${pol.severity === 'critical' || pol.severity === 'high' ? 'block' : pol.severity === 'medium' ? 'hold' : 'neutral'}`}>{pol.severity}</span>
                       <span class="mono muted" style={{ fontSize: '11px' }}>{pol.disciplineId}</span>

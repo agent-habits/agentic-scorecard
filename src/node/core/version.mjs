@@ -2,7 +2,7 @@
  * Synchronized Semantic Version & Agent Habits Family Attribution for Agentic Scorecard.
  * Verified against package.json and pyproject.toml by tests/validate-drift.mjs.
  */
-export const FRAMEWORK_VERSION = '0.3.0-alpha.2';
+export const FRAMEWORK_VERSION = '0.3.0-alpha.5';
 export const FRAMEWORK_NAME = '@agent-habits/agentic-scorecard';
 export const AGENT_HABITS_FAMILY = 'agent-habits';
 export const AGENT_HABITS_HOMEPAGE = 'https://agent-habits.github.io';

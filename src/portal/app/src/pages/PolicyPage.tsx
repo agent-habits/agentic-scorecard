@@ -7,9 +7,11 @@ import {
   type PolicyCatalogResponse,
 } from '../api/client';
 import { PageHeader } from '../components/AppShell';
-import { AnchorLadder, formatDisciplineShort } from '../components/Charts';
+import { formatDisciplineShort } from '../components/Charts';
 import { Select, Toggle } from '../components/Controls';
+import { CustomPolicyDetail } from '../components/CustomPolicyDetail';
 import { pushToast } from '../components/Overlays';
+import { PolicyCriterionDetail } from '../components/PolicyCriterionDetail';
 import { PolicyManager, type PolicyScopeSelection } from '../components/PolicyManager';
 import { ErrorPanel, Skeleton } from '../components/Widgets';
 import { cleanDisplayTitle } from '../lib/format';
@@ -21,7 +23,7 @@ function toggleInList(list: string[], id: string, shouldDisable: boolean): strin
   return Array.from(s);
 }
 
-export function PolicyPage({ criterionId, repoScope }: { criterionId?: string; repoScope?: string }): JSX.Element {
+export function PolicyPage({ criterionId, customPolicyId, repoScope }: { criterionId?: string; customPolicyId?: string; repoScope?: string }): JSX.Element {
   const [tier, setTier] = useState('full-catalog');
   const [query, setQuery] = useState('');
   const [catalog, setCatalog] = useState<PolicyCatalogResponse | null>(null);
@@ -29,7 +31,6 @@ export function PolicyPage({ criterionId, repoScope }: { criterionId?: string; r
   const [effective, setEffective] = useState<EffectivePolicyResponse | null>(null);
   const [repoNames, setRepoNames] = useState<string[]>([]);
   const [scope, setScope] = useState<PolicyScopeSelection>(repoScope ? { kind: 'repo', target: repoScope } : { kind: 'org', target: '' });
-  const [detail, setDetail] = useState<{ criterionId: string; disciplineId: string; definition: Record<string, unknown> | null } | null>(null);
   const [expandedDiscs, setExpandedDiscs] = useState<Record<string, boolean>>({});
   const [error, setError] = useState<string | null>(null);
 
@@ -45,51 +46,16 @@ export function PolicyPage({ criterionId, repoScope }: { criterionId?: string; r
   };
 
   useEffect(() => {
-    if (criterionId) {
-      setError(null);
-      apiClient.policyCriterion(criterionId)
-        .then((res) => setDetail({ criterionId: res.criterionId, disciplineId: res.disciplineId, definition: res.definition }))
-        .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
-      return;
-    }
+    if (criterionId || customPolicyId) return;
     setError(null);
     apiClient.policyCatalog(tier).then(setCatalog).catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
     apiClient.portfolio().then((pf) => setRepoNames(((pf.repos ?? []) as Array<{ repoName?: string }>).map((r) => String(r.repoName || '')).filter(Boolean))).catch(() => undefined);
-  }, [tier, criterionId]);
+  }, [tier, criterionId, customPolicyId]);
 
-  useEffect(() => { if (!criterionId) loadGov(); }, [activeRepoSlug, scope.kind, scope.target, criterionId]);
+  useEffect(() => { if (!criterionId && !customPolicyId) loadGov(); }, [activeRepoSlug, scope.kind, scope.target, criterionId, customPolicyId]);
 
-  if (criterionId) {
-    const def = detail?.definition ?? {};
-    const title = cleanDisplayTitle(String(def.title ?? criterionId));
-    const anchors = (def.slotAnchors ?? {}) as Record<string, unknown>;
-    const playbook = Array.isArray(def.improvementPlaybook) ? def.improvementPlaybook.map(String) : [];
-    const standards = Array.isArray(def.industryStandards) ? def.industryStandards.map(String) : [];
-    return (
-      <>
-        <PageHeader title={title} question={`${detail?.disciplineId ?? ''} · ${criterionId}`} actions={<a class="btn ghost" href={repoScope ? `/repos/${encodeURIComponent(repoScope)}/policy` : '/policy'}>← Back to policy catalog</a>} />
-        {error ? <ErrorPanel message={error} /> : !detail ? <div class="panel"><Skeleton rows={5} /></div> : (
-          <div class="grid-2">
-            <div class="panel">
-              <h2 class="panel-title" style={{ marginBottom: '10px' }}>Anchor ladder (1–10)</h2>
-              <AnchorLadder score={null} anchors={anchors} />
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div class="panel" style={{ marginBottom: 0 }}>
-                <h2 class="panel-title" style={{ marginBottom: '8px' }}>Metadata</h2>
-                <div class="sec-ink" style={{ fontSize: '13px' }}>
-                  Evidence source: <code>{String(def.evidenceSource ?? 'internal-repo')}</code><br />
-                  Tiers: <code>{Array.isArray(def.tiers) ? def.tiers.join(', ') : '—'}</code>
-                </div>
-              </div>
-              {playbook.length > 0 && <div class="panel" style={{ marginBottom: 0 }}><h2 class="panel-title" style={{ marginBottom: '8px' }}>Playbook steps</h2><ol style={{ margin: 0, paddingLeft: '18px', fontSize: '13px' }}>{playbook.map((s, i) => <li key={i} class="sec-ink">{s}</li>)}</ol></div>}
-              {standards.length > 0 && <div class="panel" style={{ marginBottom: 0 }}><h2 class="panel-title" style={{ marginBottom: '8px' }}>Standards</h2><ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px' }}>{standards.map((s, i) => <li key={i} class="muted">{s}</li>)}</ul></div>}
-            </div>
-          </div>
-        )}
-      </>
-    );
-  }
+  if (customPolicyId) return <CustomPolicyDetail policyId={customPolicyId} />;
+  if (criterionId) return <PolicyCriterionDetail criterionId={criterionId} repoScope={repoScope} />;
 
   const allDiscs = (catalog?.registryDisciplines ?? []) as unknown as PolicyDisciplineItem[];
   const filtered = filterPolicyDisciplines(allDiscs, { tier, query });
@@ -198,7 +164,7 @@ export function PolicyPage({ criterionId, repoScope }: { criterionId?: string; r
                   return (
                     <div key={cr.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', padding: '6px 0', borderBottom: '1px solid var(--rule)' }}>
                       <div>
-                        <a class="u-link" style={{ fontSize: '13px' }} href={`/policy/criteria/${encodeURIComponent(cr.id)}`}>{cleanDisplayTitle(cr.title) || cr.id}</a>
+                        <a class="u-link" style={{ fontSize: '13px' }} href={repoScope ? `/repos/${encodeURIComponent(repoScope)}/policy/criteria/${encodeURIComponent(cr.id)}` : `/policy/criteria/${encodeURIComponent(cr.id)}`}>{cleanDisplayTitle(cr.title) || cr.id}</a>
                         <div class="mono muted" style={{ fontSize: '11px' }}>{cr.id}</div>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>

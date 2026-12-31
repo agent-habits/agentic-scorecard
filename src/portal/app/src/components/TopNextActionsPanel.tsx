@@ -41,7 +41,7 @@ export function TopNextActionsPanel({
           <h2 class="panel-title">Top 10 things to do next</h2>
           <p class="muted" style={{ margin: '2px 0 0', fontSize: '12px' }}>
             {showAggregated
-              ? `Aggregated by ${mode === 'by_action' ? 'shared fix action' : 'same finding/rule'} across repos & components so one fix highlights its full score leverage.`
+              ? `Aggregated by ${mode === 'by_action' ? 'specific fix action' : 'same finding/rule'} across repos & components so one fix highlights its full score leverage.`
               : 'Ranked by reward-to-effort ROI and diversified across repos & rules.'}
             {hiddenCount > 0 ? ` ${hiddenCount} low-value / trivial item${hiddenCount === 1 ? '' : 's'} automatically hidden` : ''}
             {data ? ` (${highTotal} high-value of ${totalOpen} open).` : ''}
@@ -68,7 +68,7 @@ export function TopNextActionsPanel({
                 style={{ border: 'none', borderRadius: 0, padding: '2px 8px', fontSize: '11px' }}
                 onClick={() => setMode('by_action')}
               >
-                By fix action
+                Specific fix action
               </button>
             </div>
           )}

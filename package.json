@@ -1,6 +1,6 @@
 {
   "name": "@agent-habits/agentic-scorecard",
-  "version": "0.3.0-alpha.2",
+  "version": "0.3.0-alpha.5",
   "description": "A 4-level hierarchical governance and scoring framework (Disciplines -> Domains -> Categories -> Criteria) for Human-Above-the-Loop agentic development.",
   "type": "module",
   "main": "src/node/index.mjs",
@@ -40,6 +40,7 @@
     "score:lite": "node src/node/bin/agentic-scorecard.mjs --target . --profile lite --no-llm --no-write",
     "score:standard": "node src/node/bin/agentic-scorecard.mjs --target . --profile standard --no-llm --no-write",
     "validate:drift": "node tests/validate-drift.mjs",
+    "capture:screenshots": "npm --prefix src/portal/app run capture:screenshots",
     "test": "node tests/run-all.mjs"
   },
   "keywords": [

@@ -45,7 +45,12 @@ export function CriterionDetailPage({ repo, criterionId }: { repo: string; crite
       <PageHeader
         title={title}
         question={`${data.disciplineId} · ${data.criterionId}`}
-        actions={<a class="btn ghost" href={`/repos/${encodeURIComponent(repo)}/scorecard`}>← Back to scorecard</a>}
+        actions={(
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <a class="btn sm" href={`/repos/${encodeURIComponent(repo)}/policy/criteria/${encodeURIComponent(criterionId)}`}>Configure policy rule →</a>
+            <a class="btn ghost" href={`/repos/${encodeURIComponent(repo)}/scorecard`}>← Back to scorecard</a>
+          </div>
+        )}
       />
       <div class="panel" style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '12px 16px' }}>
         <ScoreMeter score={score} threshold={6.5} size="lg" />

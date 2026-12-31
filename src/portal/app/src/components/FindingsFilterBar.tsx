@@ -19,12 +19,13 @@ export interface FindingsFilterState {
   status: string;
   label: string;
   actionGroup: string;
+  actionSub: string;
   q: string;
   sort: string;
   groupBy: GroupByKey;
   hideTrivial: boolean;
   aggregate: boolean;
-  aggregateMode: 'by_rule' | 'by_action';
+  aggregateMode: 'by_rule' | 'by_action' | 'by_action_area';
   includeResolved: boolean;
 }
 
@@ -59,12 +60,13 @@ export function FindingsFilterBar({
   const discLabels = (facets.disciplineLabels as Record<string, string> | undefined) ?? {};
   const domLabels = (facets.domainLabels as Record<string, string> | undefined) ?? {};
   const agLabels = (facets.actionGroupLabels as Record<string, string> | undefined) ?? {};
+  const asLabels = (facets.actionSubLabels as Record<string, string> | undefined) ?? {};
 
   const hasAnyFilter = Boolean(
     (!repoScope && state.repo) || state.component || state.directory || state.file ||
     state.discipline || state.domain || state.criterion || state.severity ||
     state.effortTier || state.valueBand || state.deltaPreset || state.ftype ||
-    state.status || state.label || state.actionGroup || state.q.trim() || !state.hideTrivial || state.includeResolved,
+    state.status || state.label || state.actionGroup || state.actionSub || state.q.trim() || !state.hideTrivial || state.includeResolved,
   );
 
   return (
@@ -80,7 +82,7 @@ export function FindingsFilterBar({
                 style={{ border: 'none', borderRadius: 0, padding: '2px 9px', fontSize: '11.5px' }}
                 onClick={() => onChange({ aggregateMode: 'by_rule' })}
               >
-                Same finding / rule
+                Same finding
               </button>
               <button
                 type="button"
@@ -88,7 +90,15 @@ export function FindingsFilterBar({
                 style={{ border: 'none', borderRadius: 0, padding: '2px 9px', fontSize: '11.5px' }}
                 onClick={() => onChange({ aggregateMode: 'by_action' })}
               >
-                By fix action
+                Specific fix action
+              </button>
+              <button
+                type="button"
+                class={`btn sm ${state.aggregateMode === 'by_action_area' ? 'primary' : 'ghost'}`}
+                style={{ border: 'none', borderRadius: 0, padding: '2px 9px', fontSize: '11.5px' }}
+                onClick={() => onChange({ aggregateMode: 'by_action_area' })}
+              >
+                Fix area
               </button>
             </div>
           )}
@@ -112,7 +122,8 @@ export function FindingsFilterBar({
             <Select id="ff-file" ariaLabel="Filter by file" value={state.file} onChange={(v) => onChange({ file: v })} options={toSelectOpts(facets.file, 'All files')} />
           </>
         )}
-        <Select id="ff-action-group" ariaLabel="Filter by fix action space" value={state.actionGroup} onChange={(v) => onChange({ actionGroup: v })} options={toSelectOpts(facets.actionGroup, 'All fix action spaces', agLabels)} />
+        <Select id="ff-action-group" ariaLabel="Filter by fix area" value={state.actionGroup} onChange={(v) => onChange({ actionGroup: v, actionSub: '' })} options={toSelectOpts(facets.actionGroup, 'All fix areas', agLabels)} />
+        <Select id="ff-action-sub" ariaLabel="Filter by specific fix action" value={state.actionSub} onChange={(v) => onChange({ actionSub: v })} options={toSelectOpts(facets.actionSub, state.actionGroup ? 'All actions in area' : 'All specific fix actions', asLabels)} />
       </div>
 
       <div class="form-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(195px, 1fr))' }}>

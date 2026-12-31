@@ -9,6 +9,7 @@ import { Sparkline } from '../components/Charts';
 import { Field, Select } from '../components/Controls';
 import { DataTable } from '../components/DataTable';
 import { CopyCommand, pushToast } from '../components/Overlays';
+import { RepoExportDialog } from '../components/RepoExportDialog';
 import { ScoreMeter } from '../components/ScoreMeter';
 import { EmptyState, ErrorPanel, Skeleton } from '../components/Widgets';
 import { formatScore, relativeTime } from '../lib/format';
@@ -18,6 +19,7 @@ export function ReposPage(): JSX.Element {
   const [data, setData] = useState<PortfolioResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const [exportRepo, setExportRepo] = useState<string | null>(null);
 
   const load = () => {
     setError(null);
@@ -120,6 +122,7 @@ export function ReposPage(): JSX.Element {
                   return (
                     <div class="row-actions">
                       <a class="btn sm ghost" href={`/repos/${encodeURIComponent(name)}`}>Open</a>
+                      <button type="button" class="btn sm ghost" onClick={() => setExportRepo(name)}>Export</button>
                       <button type="button" class="btn sm ghost" disabled={busy === name} onClick={() => scanRepo(name)}>Scan</button>
                       <button type="button" class="btn sm ghost" disabled={busy === name} onClick={() => removeRepo(name)}>Remove</button>
                     </div>
@@ -130,6 +133,7 @@ export function ReposPage(): JSX.Element {
           />
         </div>
       )}
+      <RepoExportDialog open={Boolean(exportRepo)} repo={exportRepo || ''} onClose={() => setExportRepo(null)} />
     </>
   );
 }

@@ -27,11 +27,11 @@ function initialFilters(repoScope?: string): FindingsFilterState {
     file: init.file ?? '', discipline: init.discipline ?? '', domain: init.domain ?? '', criterion: init.criterion ?? '',
     severity: init.severity ?? '', effortTier: init.effortTier ?? '', valueBand: init.valueBand ?? '',
     deltaPreset: dp, ftype: init.type ?? '', status: init.status ?? '', label: init.label ?? '',
-    actionGroup: init.actionGroup ?? '', q: init.q ?? '', sort: init.sort ?? 'roi',
-    groupBy: (!gb || gb === 'by_rule' || gb === 'by_action') ? 'none' : (gb as GroupByKey),
+    actionGroup: init.actionGroup ?? '', actionSub: init.actionSub ?? '', q: init.q ?? '', sort: init.sort ?? 'roi',
+    groupBy: (!gb || gb === 'by_rule' || gb === 'by_action' || gb === 'by_action_area') ? 'none' : (gb as GroupByKey),
     hideTrivial: init.hideTrivial !== '0' && init.hideTrivial !== 'false',
     aggregate: init.aggregate !== '0' && init.aggregate !== 'false',
-    aggregateMode: gb === 'by_action' ? 'by_action' : 'by_rule',
+    aggregateMode: gb === 'by_action_area' ? 'by_action_area' : (gb === 'by_action' ? 'by_action' : 'by_rule'),
     includeResolved: init.includeResolved === '1' || init.includeResolved === 'true',
   };
 }
@@ -51,7 +51,7 @@ export function FindingsPage({ repoScope, findingId }: { repoScope?: string; fin
   const updateFilters = (patch: Partial<FindingsFilterState>) => setFilters((prev) => ({ ...prev, ...patch }));
   const resetFilters = () => setFilters({
     repo: repoScope ?? '', component: '', directory: '', file: '', discipline: '', domain: '', criterion: '',
-    severity: '', effortTier: '', valueBand: '', deltaPreset: '', ftype: '', status: '', label: '', actionGroup: '',
+    severity: '', effortTier: '', valueBand: '', deltaPreset: '', ftype: '', status: '', label: '', actionGroup: '', actionSub: '',
     q: '', sort: 'roi', groupBy: 'none', hideTrivial: true, aggregate: true, aggregateMode: 'by_rule', includeResolved: false,
   });
 
@@ -63,7 +63,7 @@ export function FindingsPage({ repoScope, findingId }: { repoScope?: string; fin
       ['component', filters.component], ['directory', filters.directory], ['file', filters.file],
       ['discipline', filters.discipline], ['domain', filters.domain], ['criterion', filters.criterion],
       ['severity', filters.severity], ['effortTier', filters.effortTier], ['valueBand', filters.valueBand],
-      ['type', filters.ftype], ['status', filters.status], ['label', filters.label], ['actionGroup', filters.actionGroup],
+      ['type', filters.ftype], ['status', filters.status], ['label', filters.label], ['actionGroup', filters.actionGroup], ['actionSub', filters.actionSub],
       ['q', filters.q.trim()], ['sort', filters.sort],
     ] as const) {
       if (v) p.set(k, v);
@@ -93,7 +93,7 @@ export function FindingsPage({ repoScope, findingId }: { repoScope?: string; fin
         repo: filters.repo, component: filters.component, directory: filters.directory, file: filters.file,
         discipline: filters.discipline, domain: filters.domain, criterion: filters.criterion,
         severity: filters.severity, effortTier: filters.effortTier, valueBand: filters.valueBand,
-        type: filters.ftype, status: filters.status, label: filters.label, actionGroup: filters.actionGroup,
+        type: filters.ftype, status: filters.status, label: filters.label, actionGroup: filters.actionGroup, actionSub: filters.actionSub,
         q: filters.q || null, sort: filters.sort,
         aggregate: filters.aggregate ? null : '0',
         groupBy: filters.aggregate ? filters.aggregateMode : (filters.groupBy === 'none' ? null : filters.groupBy),

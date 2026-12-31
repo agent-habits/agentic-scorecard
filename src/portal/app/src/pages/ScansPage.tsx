@@ -8,6 +8,7 @@ import { StatusBadge } from '../components/Badges';
 import { Field, Select } from '../components/Controls';
 import { DataTable } from '../components/DataTable';
 import { CopyCommand, Dialog, pushToast } from '../components/Overlays';
+import { RepoExportDialog } from '../components/RepoExportDialog';
 import { ScanHistoryPanel } from '../components/ScanHistoryPanel';
 import { ErrorPanel, Skeleton } from '../components/Widgets';
 import { relativeTime } from '../lib/format';
@@ -34,6 +35,7 @@ export function ScansPage({ scanId, repoScope }: { scanId?: string; repoScope?: 
   const [maxBatches, setMaxBatches] = useState('all');
   const [probeStatus, setProbeStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
   const [histTick, setHistTick] = useState(0);
 
   const loadList = () => {
@@ -164,6 +166,7 @@ export function ScansPage({ scanId, repoScope }: { scanId?: string; repoScope?: 
               {activeJob.result && (
                 <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--rule)', display: 'flex', gap: '12px', alignItems: 'center' }}>
                   <span class="num">Result score: {String(activeJob.result.finalScore ?? '—')}</span>
+                  <button type="button" class="btn sm primary" onClick={() => setExportOpen(true)}>Export agent brief</button>
                   <a class="u-link" href={`/repos/${encodeURIComponent(activeJob.repo)}`}>Open repository →</a>
                 </div>
               )}
@@ -173,6 +176,7 @@ export function ScansPage({ scanId, repoScope }: { scanId?: string; repoScope?: 
               <h2 class="panel-title" style={{ marginBottom: '8px' }}>Log stream</h2>
               <pre class="diff-view" style={{ maxHeight: '300px' }}>{sseLines.join('\n') || 'Waiting for log output…'}</pre>
             </div>
+            <RepoExportDialog open={exportOpen} repo={activeJob.repo} onClose={() => setExportOpen(false)} />
           </div>
         )}
       </>

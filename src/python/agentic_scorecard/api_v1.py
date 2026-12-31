@@ -32,6 +32,7 @@ from .api_v1_views import (
     preview_config_diff_v1,
     utc_now_iso,
 )
+from .criterion_policy_view import build_custom_policy_detail_v1, build_policy_criterion_detail_v1
 from .feedback_report import generate_target_repo_feedback_report
 from .finding_state import apply_finding_triage, load_finding_states
 from .findings import export_findings, normalize_repo_findings, query_findings
@@ -164,14 +165,11 @@ class ApiV1Router:
             paths = self.registry.paths()
             return _json_resp(200, build_policy_catalog_v1(tier=tier, repo_root=paths[0] if paths else None))
         if parts[0] == "policy" and len(parts) == 3 and parts[1] == "criteria":
-            paths = self.registry.paths()
-            if paths:
-                entry = self._entry_for(self.registry.list_workspaces()[0]["name"])
-                if entry:
-                    det = build_criterion_detail_v1(entry, parts[2], entry["root"])
-                    if det:
-                        return _json_resp(200, det)
-            return _json_resp(404, envelope({"error": f"Unknown criterion: {parts[2]}"}, source="cache"))
+            det = build_policy_criterion_detail_v1(parts[2], _all_entries(self.registry, self.load_entries), self.gov_store, self.registry, repo_filter=(qs.get("repo") or [None])[0])
+            return _json_resp(200, envelope(det, source="saved-run")) if det else _json_resp(404, envelope({"error": f"Unknown criterion: {parts[2]}"}, source="cache"))
+        if parts[0] == "policy" and len(parts) == 3 and parts[1] == "custom":
+            det = build_custom_policy_detail_v1(parts[2], _all_entries(self.registry, self.load_entries), self.gov_store, self.registry)
+            return _json_resp(200, envelope(det, source="live")) if det else _json_resp(404, envelope({"error": f"Unknown custom policy: {parts[2]}"}, source="live"))
         if parts == ["habits"]:
             return _json_resp(200, build_habits_matrix_v1(_all_entries(self.registry, self.load_entries)))
         if parts == ["settings", "providers"]:

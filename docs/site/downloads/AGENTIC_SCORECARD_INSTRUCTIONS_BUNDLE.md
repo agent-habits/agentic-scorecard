@@ -1,4 +1,4 @@
-# Agentic Scorecard — @agent-habits/agentic-scorecard (v0.3.0-alpha.2) — Downloadable Master Agent Instruction Set Bundle
+# Agentic Scorecard — @agent-habits/agentic-scorecard (v0.3.0-alpha.5) — Downloadable Master Agent Instruction Set Bundle
 
 > **Purpose:** Drop this single file into your repository or AI Coding Agent context window (or unpack its sections into `AGENTS.md`, `.agents/skills/agentic-scorecard/SKILL.md`, `.agents/rules/agentic-scorecard-governance.md`, and `agentic-scorecard.config.json`) to enforce 4-Level Human-Above-the-Loop Governance.  
 > **Source Repository:** https://github.com/agent-habits/agentic-scorecard
@@ -176,6 +176,8 @@ description: Enforces Human-Led Process, Multi-Dimensional Pre-PR Scoring Gates,
    - Runtime packages remain zero-dependency; `src/portal/app/package.json` may hold build/test `devDependencies` (`dependencies: {}`) producing committed `src/portal/dist/` with zero CDN references.
 5. **Pre-Commit & Pre-PR Gate**:
    - Run `PYTHONPATH=src/python python -m agentic_scorecard --lint-structure --check`, `PYTHONPATH=src/python python -m agentic_scorecard --lint-rubrics --check`, `npm test`, `npm run score:self`, and `npm run validate:drift` before every commit and PR.
+6. **Docs & Site Screenshot Refresh on Major/Minor Changes**:
+   - Whenever a major or minor UX or feature change is shipped, run `npm run capture:screenshots` to regenerate all `docs/assets/screenshots/*.png` files using sanitized public-safe fixtures and commit the refreshed images alongside the docs update.
 ```
 
 ---

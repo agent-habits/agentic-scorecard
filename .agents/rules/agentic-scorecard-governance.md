@@ -16,3 +16,5 @@ description: Enforces Human-Led Process, Multi-Dimensional Pre-PR Scoring Gates,
    - Runtime packages remain zero-dependency; `src/portal/app/package.json` may hold build/test `devDependencies` (`dependencies: {}`) producing committed `src/portal/dist/` with zero CDN references.
 5. **Pre-Commit & Pre-PR Gate**:
    - Run `PYTHONPATH=src/python python -m agentic_scorecard --lint-structure --check`, `PYTHONPATH=src/python python -m agentic_scorecard --lint-rubrics --check`, `npm test`, `npm run score:self`, and `npm run validate:drift` before every commit and PR.
+6. **Docs & Site Screenshot Refresh on Major/Minor Changes**:
+   - Whenever a major or minor UX or feature change is shipped, run `npm run capture:screenshots` to regenerate all `docs/assets/screenshots/*.png` files using sanitized public-safe fixtures and commit the refreshed images alongside the docs update.

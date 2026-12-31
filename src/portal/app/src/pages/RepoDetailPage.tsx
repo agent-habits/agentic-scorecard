@@ -6,6 +6,7 @@ import type { GateRunResponse, RepoListItem, RepoSummaryResponse } from '../api/
 import { PageHeader } from '../components/AppShell';
 import { PostureBadge } from '../components/Badges';
 import { CopyCommand, Drawer, pushToast } from '../components/Overlays';
+import { RepoExportDialog } from '../components/RepoExportDialog';
 import { ScoreMeter } from '../components/ScoreMeter';
 import { ErrorPanel, Skeleton } from '../components/Widgets';
 import { relativeTime } from '../lib/format';
@@ -40,6 +41,7 @@ export function RepoDetailPage({ repo, tab = 'summary' }: { repo: string; tab?: 
   const [error, setError] = useState<string | null>(null);
   const [gateRes, setGateRes] = useState<GateRunResponse | null>(null);
   const [busy, setBusy] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
   const [ollamaOnline, setOllamaOnline] = useState(false);
 
   const load = () => {
@@ -86,8 +88,10 @@ export function RepoDetailPage({ repo, tab = 'summary' }: { repo: string; tab?: 
             <button type="button" class="btn" disabled={busy} onClick={runLiveGate} title="Run a live PR non-regression check against the base branch (e.g. main) — shows preview verdict & PR comment without overwriting saved history">Run gate</button>
             <button type="button" class={ollamaOnline ? 'btn primary' : 'btn'} disabled={busy} onClick={() => runScan('live-ollama')} title="Start a Rules + AI review scan via local Ollama and save merged posture">Scan (AI)</button>
             <button type="button" class={ollamaOnline ? 'btn ghost' : 'btn primary'} disabled={busy} onClick={() => runScan('static')} title="Start a fast deterministic rules-only scan (will not run AI review)">Rules scan</button>
+            <button type="button" class="btn" onClick={() => setExportOpen(true)} title="Export a coding-agent action brief, feedback report, backlog, or CSV">Export report</button>
             <a class="btn ghost" href={reportHref} target="_blank" rel="noreferrer" title="Open standalone offline HTML feedback report">Full report</a>
-          </>
+            <RepoExportDialog open={exportOpen} repo={repo} onClose={() => setExportOpen(false)} />
+    </>
         }
       />
 
@@ -118,7 +122,8 @@ export function RepoDetailPage({ repo, tab = 'summary' }: { repo: string; tab?: 
                   <button type="button" class="btn sm ghost" style={{ padding: '1px 6px', fontSize: '12px', marginLeft: '4px' }} disabled={busy} onClick={() => runScan('live-ollama')}>
                     Re-run AI review
                   </button>
-                </>
+                  <RepoExportDialog open={exportOpen} repo={repo} onClose={() => setExportOpen(false)} />
+    </>
               )
               : 'Deterministic rules only'}
         </span>
@@ -164,6 +169,7 @@ export function RepoDetailPage({ repo, tab = 'summary' }: { repo: string; tab?: 
           </div>
         )}
       </Drawer>
+      <RepoExportDialog open={exportOpen} repo={repo} onClose={() => setExportOpen(false)} />
     </>
   );
 }

@@ -27,7 +27,7 @@ export interface Finding {
   contentHash?: string; movedFromPath?: string; previousPaths?: string[]; labels?: string[];
   criterionScore?: number | null; criterionRank?: number | null; criterionTotal?: number | null;
   appliesToScope?: "applicable" | "not_applicable";
-  actionGroupId?: string; actionGroupTitle?: string; actionSummary?: string;
+  actionGroupId?: string; actionGroupTitle?: string; actionSubId?: string; actionSubTitle?: string; actionSummary?: string;
   firstSeenAt?: string; lastSeenAt?: string; seenCount?: number; resolvedAt?: string | null;
   ruleId: string;
   title: string;
