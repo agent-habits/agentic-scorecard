@@ -1,0 +1,110 @@
+# Agentic Scorecard Coding-Agent Action Brief — demo-service
+
+schemaVersion: "1.0"
+reportType: coding-agent-action-brief
+repoName: demo-service
+targetRepo: .
+generatedAt: "2027-01-01T04:01:41Z"
+archetypes:
+  - software-engineering
+runContext: null
+contextLinks:
+  agentHabits: "https://agent-habits.github.io"
+  sevenHabits: "https://agent-habits.github.io/habits/"
+  agenticScorecardSite: "https://agent-habits.github.io/agentic-scorecard/"
+  agenticScorecardRepo: "https://github.com/agent-habits/agentic-scorecard"
+posture:
+  score: 7.15
+  projectedFutureScore: 8.05
+  potentialGain: 0.9
+  tier: B
+  failedGatekeepers:
+    - eng.solid.srp.file-cohesion (5.80 < 6.50)
+  openFindingsCount: 4
+  hiddenTrivialCount: 1
+  disciplines:
+    - id: engineering-design
+      title: "Engineering Design & Architecture"
+      score: 6.4
+      futureScore: 7.6
+      delta: 1.2
+      status: FAIL_GATE
+    - id: quality
+      title: "Quality, Testing & Verification"
+      score: 8.05
+      futureScore: 8.6
+      delta: 0.55
+      status: NEEDS_WORK
+agentOperatingGuidance:
+  - "Branch-first workflow: create a dedicated branch (`feat/<slug>` or `fix/<slug>`) before editing; never push directly to `main`."
+  - "Atomic scoping for blind replay: keep each commit focused on one intent (`<= 12` non-generated files) with a clear Conventional Commit subject, blast radius, and rollback note."
+  - Fix failing gatekeepers and high-ROI quick wins first before lower-leverage polish items.
+  - "Avoid collateral regressions: preserve single-responsibility file bounds (`<= 320` core / `<= 350` general lines), zero unnecessary dependencies, and secret hygiene."
+  - Re-verify after every logical change with the exact verification commands below and confirm the score does not regress.
+prioritizedActions:
+  - rank: 1
+    actionArea: "Architecture & Reliability"
+    actionSubId: "action:architecture/split-oversized-modules"
+    actionTitle: "Split oversized modules & SRP bounds"
+    priorityBand: P0
+    effortLabel: Moderate fix
+    valueLabel: Quick win
+    compoundRoiScore: 1.75
+    combinedEstimatedGain: 0.33
+    memberCount: 2
+    criteriaIds:
+      - eng.solid.srp.file-cohesion
+    hasGatekeeperGap: true
+    whyItMatters: "Decompose oversized or high-complexity files into focused single-responsibility modules. 1 fix addresses 2 findings across 1 comps/files · 1 criteria (+0.33 est. gain) Observed gap: Oversized module src/handler.py exceeds configurable SRP guideline"
+    evidence:
+      - File src/handler.py has 540 lines
+    affectedTargets:
+      - src/handler.py
+    steps:
+      - Extract routing helpers from src/handler.py into a focused module
+      - Identify cohesive responsibilities inside src/handler.py
+      - Extract helper module with clear public interface
+    standards:
+      - SOLID SRP
+      - Clean Architecture
+    agentInstructions:
+      - Keep refactor atomic and preserve existing tests.
+    verification: "Re-run `python scorecard.py --target . --profile comprehensive --check --min-score 6.5` and confirm score improves with 0 new detractors."
+  - rank: 2
+    actionArea: "Testing & Static Verification"
+    actionSubId: "action:testing/unit-and-boundary-tests"
+    actionTitle: "Add unit, math & boundary tests"
+    priorityBand: P1
+    effortLabel: Simple fix
+    valueLabel: Quick win
+    compoundRoiScore: 1.71
+    combinedEstimatedGain: 0.11
+    memberCount: 1
+    criteriaIds:
+      - qual.testing.suite-completeness
+    hasGatekeeperGap: false
+    whyItMatters: Cover core logic, negative/boundary cases, and scoring/rollup math invariants. 1 fix addresses 1 findings across 1 comps/files · 1 criteria (+0.11 est. gain)
+    evidence:
+      - Verified 14 behavioral tests passing
+    affectedTargets: []
+    steps:
+      - Add regression test for malformed CSV inputs
+      - Add contract test covering edge-case parser inputs
+    standards:
+      - ISO/IEC 25010
+      - Testing Trophy
+    agentInstructions:
+      - Test observable behavior, not implementation details.
+    verification: "Re-run `python scorecard.py --target . --profile comprehensive --check --min-score 6.5` and confirm score improves with 0 new detractors."
+structuralViolations:
+  - file: src/handler.py
+    lines: 540
+    limit: 350
+    kind: oversized_file
+aiDebateHighlights: []
+verificationCommands:
+  - python scorecard.py --target . --profile comprehensive --check --min-score 6.5
+  - python scorecard.py --target . --lint-structure --check
+  - python scorecard.py --target . --export-agent-report AGENT_BRIEF.md
+  - python scorecard.py --target . --export-agent-report AGENT_BRIEF.yaml --agent-report-format yaml
+  - python scorecard.py --target . --profile comprehensive --format scores-csv -o scores.csv

@@ -15,7 +15,8 @@ import json, time
 from pathlib import Path
 from typing import Any, Dict, List
 
-from .agent_report_exporter import render_coding_agent_brief_markdown
+from .agent_report_exporter import build_coding_agent_brief_data, render_coding_agent_brief_markdown
+from .report_formats import render_pure_scores_csv, render_yaml_document
 from .calibration import prepare_calibrated_evaluation
 from .chunk_scanner import run_multipass_full_content_scan
 from .components import evaluate_components_and_anomalies, render_components_markdown_section
@@ -286,14 +287,30 @@ def render_feedback_report_markdown(dossier: Dict[str, Any]) -> str:
 
 
 def write_feedback_report_bundle(dossier: Dict[str, Any], md_text: str, html_text: str, out_dir: str | Path | None = None) -> Dict[str, str]:
-    """Persists `.json/.md/.html`, portable `backlog-export.md/.json`, and `scorecard.csv` inside target `.repo-scoring/reports/`."""
+    """Persists `.json/.yaml/.md/.html`, agent brief `.md/.json/.yaml`, backlog `.md/.json`, and CSV scorecards."""
     dest = Path(out_dir).resolve() if out_dir else Path(dossier["workspacePaths"]["reportsDir"]).resolve()
     dest.mkdir(parents=True, exist_ok=True)
     slug = dossier["repoName"]
-    jp, mp, hp = dest / f"{slug}-feedback-report.json", dest / f"{slug}-feedback-report.md", dest / f"{slug}-feedback-report.html"
-    bp, bjp, cp, abp = dest / f"{slug}-backlog-export.md", dest / f"{slug}-backlog-export.json", dest / f"{slug}-scorecard.csv", dest / f"{slug}-agent-brief.md"
+    jp, yp, mp, hp = dest / f"{slug}-feedback-report.json", dest / f"{slug}-feedback-report.yaml", dest / f"{slug}-feedback-report.md", dest / f"{slug}-feedback-report.html"
+    bp, bjp, cp, scp = dest / f"{slug}-backlog-export.md", dest / f"{slug}-backlog-export.json", dest / f"{slug}-scorecard.csv", dest / f"{slug}-scores.csv"
+    abp, abjp, abyp = dest / f"{slug}-agent-brief.md", dest / f"{slug}-agent-brief.json", dest / f"{slug}-agent-brief.yaml"
     r_root = Path(dossier["targetRepo"]) if dossier.get("targetRepo") and Path(str(dossier["targetRepo"])).is_dir() else None
-    for p, txt in ((jp, json.dumps(dossier, indent=2) + "\n"), (mp, md_text), (hp, html_text), (bp, render_portable_backlog_markdown(dossier)), (bjp, json.dumps(render_portable_backlog_json(dossier), indent=2) + "\n"), (cp, render_scorecard_csv(dossier)), (abp, render_coding_agent_brief_markdown(dossier, repo_root=r_root))):
+    brief = build_coding_agent_brief_data(dossier, repo_root=r_root)
+    files = (
+        (jp, json.dumps(dossier, indent=2) + "\n"), (yp, render_yaml_document(dossier, header=f"Agentic Scorecard Feedback Dossier — {slug}")),
+        (mp, md_text), (hp, html_text), (bp, render_portable_backlog_markdown(dossier)),
+        (bjp, json.dumps(render_portable_backlog_json(dossier), indent=2) + "\n"),
+        (cp, render_scorecard_csv(dossier).replace("\r\n", "\n")), (scp, render_pure_scores_csv(dossier, repo_name=slug)),
+        (abp, render_coding_agent_brief_markdown(dossier, repo_root=r_root)),
+        (abjp, json.dumps(brief, indent=2) + "\n"), (abyp, render_yaml_document(brief, header=f"Agentic Scorecard Coding-Agent Action Brief — {slug}")),
+    )
+    for p, txt in files:
         with p.open("w", encoding="utf-8", newline="\n") as fh:
             fh.write(txt)
-    return {"reportsDir": str(dest).replace("\\", "/"), "jsonReport": str(jp).replace("\\", "/"), "mdReport": str(mp).replace("\\", "/"), "htmlReport": str(hp).replace("\\", "/"), "agentBriefReport": str(abp).replace("\\", "/"), "backlogMdReport": str(bp).replace("\\", "/"), "backlogJsonReport": str(bjp).replace("\\", "/"), "scorecardCsvReport": str(cp).replace("\\", "/")}
+    return {
+        "reportsDir": str(dest).replace("\\", "/"), "jsonReport": str(jp).replace("\\", "/"), "yamlReport": str(yp).replace("\\", "/"),
+        "mdReport": str(mp).replace("\\", "/"), "htmlReport": str(hp).replace("\\", "/"),
+        "agentBriefReport": str(abp).replace("\\", "/"), "agentBriefJsonReport": str(abjp).replace("\\", "/"), "agentBriefYamlReport": str(abyp).replace("\\", "/"),
+        "backlogMdReport": str(bp).replace("\\", "/"), "backlogJsonReport": str(bjp).replace("\\", "/"),
+        "scorecardCsvReport": str(cp).replace("\\", "/"), "scoresCsvReport": str(scp).replace("\\", "/"),
+    }

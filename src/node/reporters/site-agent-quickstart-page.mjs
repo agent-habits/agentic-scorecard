@@ -105,7 +105,7 @@ ${renderPageHead({ title: 'Agent Quickstart — Agentic Scorecard', description:
         </header>
         <div>
           ${renderCodeBlock('Step 1 — Verify Runtime & Fetch Agentic Scorecard', `python3 --version   # Python >= 3.9 (zero external packages required)\ngit clone --depth 1 ${REPO_URL}.git /tmp/agentic-scorecard`, esc)}
-          ${renderCodeBlock('Step 2 — Run a Read-Only Baseline Scan', `python /tmp/agentic-scorecard/scorecard.py --target . --feedback-report`, esc)}
+          ${renderCodeBlock('Step 2 — Run a Read-Only Baseline Scan (Human or Machine-Readable)', `python /tmp/agentic-scorecard/scorecard.py --target . --feedback-report\n\n# Machine-readable outputs for coding agents, CI, or analytics:\npython /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format json -o report.json\npython /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format yaml -o report.yaml\npython /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format scores-csv -o scores.csv\npython /tmp/agentic-scorecard/scorecard.py --target . --export-agent-report brief.yaml`, esc)}
           ${renderCodeBlock('Step 3 — Add agentic-scorecard.config.json & Ignore Workspace', `# Save as agentic-scorecard.config.json in the target repo root:\n${starterConfig}\n\n# Ensure .gitignore contains:\n.repo-scoring/`, esc)}
           <div class="callout" style="margin:0 0 1.15rem">
             <div class="callout-title">Step 4 (Optional &mdash; Ask Human Controller First) &mdash; GitHub Actions CI</div>

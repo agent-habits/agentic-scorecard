@@ -17,6 +17,9 @@ import argparse
 _EXAMPLES_EPILOG = """Cross-Platform Examples (Windows PowerShell, CMD, macOS, Linux):
   python scorecard.py modes
   python scorecard.py --target . --feedback-report
+  python scorecard.py --target . --profile standard --format yaml -o report.yaml
+  python scorecard.py --target . --profile standard --format scores-csv -o scores.csv
+  python scorecard.py --target . --export-agent-report AGENT_BRIEF.yaml --agent-report-format yaml
   python scorecard.py --serve-portal . --port 8765
   python scorecard.py --llm-live
   python scorecard.py --export-zip
@@ -47,7 +50,8 @@ def build_cli_parser(version: str) -> argparse.ArgumentParser:
     core.add_argument("--init-config", action="store_true", help="Run discovery and write tailored agentic-scorecard.config.json to target root")
     core.add_argument("--rediscover", action="store_true", help="Force fresh discovery even when a saved config already exists")
     core.add_argument("--no-discover", action="store_true", help="Bypass default first-run auto-discovery and evaluate fixed preset")
-    core.add_argument("--format", dest="output_format", default="json", choices=["json", "md"], help="Output format for --discover ('json' or 'md' agent playbook)")
+    core.add_argument("--format", dest="output_format", default=None, choices=["text", "json", "yaml", "yml", "csv", "scores-csv", "md", "agent-md", "agent-json", "agent-yaml", "backlog-md", "backlog-json", "backlog-yaml"], help="Output format for scoring, --discover, --feedback-report --out-dir -, --export-agent-report, or --export-backlog")
+    core.add_argument("-o", "--output", dest="output_path", metavar="OUT_PATH", help="Write formatted scoring report to OUT_PATH (format auto-detected from .json/.yaml/.csv/.md if --format is omitted)")
     core.add_argument("--force", action="store_true", help="Allow --init-config to overwrite an existing agentic-scorecard.config.json")
     core.add_argument("--self", action="store_true", help="Evaluate agentic-scorecard against itself")
     core.add_argument("--target", default=".", help="Target repository directory to evaluate")
@@ -106,7 +110,7 @@ def build_cli_parser(version: str) -> argparse.ArgumentParser:
     exp.add_argument("--plugin-score", metavar="TARGET_REPO", help="Score an external repository as a plugin using static probes + live local Ollama")
     exp.add_argument("--export-backlog", metavar="OUT_PATH", help="Generate portable BACKLOG_EXPORT.md for --target to bring items into another repo")
     exp.add_argument("--export-agent-report", nargs="?", const="-", metavar="OUT_PATH", help="Export a coding-agent-ready action brief with reasoning, why, and Agent Habits context links ('-' prints to stdout)")
-    exp.add_argument("--agent-report-format", default="md", choices=["md", "json"], help="Format for --export-agent-report ('md' default or 'json')")
+    exp.add_argument("--agent-report-format", default=None, choices=["md", "json", "yaml", "yml", "csv", "scores-csv"], help="Format for --export-agent-report ('md' default, 'json', 'yaml', 'csv', or 'scores-csv')")
     exp.add_argument("--export-badge", nargs="?", const="-", metavar="OUT_PATH", help="Export branded Agentic Scorecard SVG posture badge")
     exp.add_argument("--ci-artifact-bundle", metavar="PATH", help="Optional path to downloaded CI instruction bundle JSON/MD to verify during --llm-live")
 

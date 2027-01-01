@@ -1,4 +1,4 @@
-# Agentic Scorecard — @agent-habits/agentic-scorecard (v0.4.0-alpha.1) — Downloadable Master Agent Instruction Set Bundle
+# Agentic Scorecard — @agent-habits/agentic-scorecard (v0.4.0-alpha.2) — Downloadable Master Agent Instruction Set Bundle
 
 > **Purpose:** Drop this single file into your repository or AI Coding Agent context window (or unpack its sections into `AGENTS.md`, `.agents/skills/agentic-scorecard/SKILL.md`, `.agents/rules/agentic-scorecard-governance.md`, and `agentic-scorecard.config.json`) to enforce 4-Level Human-Above-the-Loop Governance.  
 > **Source Repository:** https://github.com/agent-habits/agentic-scorecard
@@ -103,6 +103,12 @@ Coding agents should execute step 1, review the printed inclusions/exclusions wi
 # A. Point-in-time static score ($0 tokens) or Live LLM evaluation
 PYTHONPATH=src/python python -m agentic_scorecard --target . --profile standard --static-only
 PYTHONPATH=src/python python -m agentic_scorecard --target /path/to/target-repo --profile comprehensive --llm-live
+
+# A2. Machine-readable reports (JSON, YAML, pure-scores CSV, scorecard CSV, agent brief)
+python scorecard.py --target . --profile standard --format json -o report.json
+python scorecard.py --target . --profile standard --format yaml -o report.yaml
+python scorecard.py --target . --profile standard --format scores-csv -o scores.csv
+python scorecard.py --target . --export-agent-report AGENT_BRIEF.yaml --agent-report-format yaml
 
 # B. Launch interactive Web Command Center & Scan Manager (http://127.0.0.1:8765)
 PYTHONPATH=src/python python -m agentic_scorecard --serve-portal . --port 8765

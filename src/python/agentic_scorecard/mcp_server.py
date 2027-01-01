@@ -29,6 +29,7 @@ MCP_TOOLS: List[Dict[str, Any]] = [
     {"name": "list_repo_branches", "description": "List local Git branches with ahead/behind counts and changed files relative to base.", "inputSchema": {"type": "object", "properties": {"repo": {"type": "string"}}, "required": ["repo"]}},
     {"name": "get_governance_policies", "description": "Get Org/Group/Repo governance policies and companion decisionPolicy.", "inputSchema": {"type": "object", "properties": {"repo": {"type": "string"}}}},
     {"name": "get_agent_habits", "description": "Get the 7 Agent Habits scores across all repos or one repository.", "inputSchema": {"type": "object", "properties": {"repo": {"type": "string"}}}},
+    {"name": "export_repo_report", "description": "Export a repository scoring report or coding-agent action brief in machine-readable JSON, YAML, CSV, pure-scores CSV, or Markdown.", "inputSchema": {"type": "object", "properties": {"repo": {"type": "string"}, "format": {"type": "string", "enum": ["agent-json", "agent-yaml", "agent-md", "json", "yaml", "csv", "scores-csv", "backlog-json", "backlog-yaml", "backlog-md"]}, "hideTrivial": {"type": "boolean"}, "maxActions": {"type": "integer"}}, "required": ["repo"]}},
     {"name": "ask_ollama_advisor", "description": "Ask the connected local Ollama model a question grounded in live Scorecard data.", "inputSchema": {"type": "object", "properties": {"question": {"type": "string"}, "repo": {"type": "string"}}, "required": ["question"]}},
     {"name": "run_branch_delta_gate", "description": "Run a non-destructive branch-delta check (requires MCP mutating tools enabled + confirm=true).", "inputSchema": {"type": "object", "properties": {"repo": {"type": "string"}, "branch": {"type": "string"}, "confirm": {"type": "boolean"}}, "required": ["repo", "branch", "confirm"]}},
 ]
@@ -117,6 +118,20 @@ class McpServerAdapter:
             repo = str(args.get("repo") or "").strip()
             entries = [e for e in self._entries() if not repo or e["slug"] == repo]
             return _text_result(build_habits_matrix_v1(entries))
+        if name == "export_repo_report":
+            from .agent_report_exporter import export_repo_report
+            repo = str(args.get("repo") or "").strip()
+            entry = next((e for e in self._entries() if e["slug"] == repo), None)
+            if not entry:
+                return _text_result(f"Unknown repository: {repo}", is_error=True)
+            try:
+                exp = export_repo_report(
+                    entry["dossier"], fmt=str(args.get("format") or "agent-json"), repo_root=entry["root"],
+                    hide_trivial=bool(args.get("hideTrivial", True)), max_actions=int(args.get("maxActions") or 15),
+                )
+            except ValueError as exc:
+                return _text_result(str(exc), is_error=True)
+            return _text_result(exp["content"])
         if name == "ask_ollama_advisor":
             from .assistant_engine import DEFAULT_SCOPES, chat_with_assistant
             question = str(args.get("question") or "").strip()

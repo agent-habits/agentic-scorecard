@@ -96,3 +96,19 @@ python src/scripts/deploy_local_stack.py --target . --mode bundled-llm --dry-run
   "apiHealthUrl": "http://127.0.0.1:8780/v1/health"
 }
 ```
+
+## 6. Machine-Readable Scoring Reports (`json`, `yaml`, `scores-csv`, `csv`)
+
+See [`docs/MACHINE_READABLE_REPORT_FORMATS.md`](../docs/MACHINE_READABLE_REPORT_FORMATS.md) for complete schemas and [`examples/machine-readable-reports/`](machine-readable-reports/README.md) for validated reference outputs.
+
+```bash
+# Python primary CLI — JSON, YAML, and pure hierarchical scoring CSV
+python scorecard.py --target examples/lightweight-starter --profile lite --format json
+python scorecard.py --target examples/lightweight-starter --profile lite --format yaml -o report.yaml
+python scorecard.py --target examples/lightweight-starter --profile lite --format scores-csv -o scores.csv
+python scorecard.py --target examples/lightweight-starter --export-agent-report agent-brief.yaml
+
+# Companion Node.js CLI — identical 15-column scores-csv & 18-column csv
+node src/node/bin/agentic-scorecard.mjs --target examples/lightweight-starter --profile lite --no-llm --no-write --format yaml
+node src/node/bin/agentic-scorecard.mjs --target examples/lightweight-starter --profile lite --no-llm --no-write --format scores-csv
+```

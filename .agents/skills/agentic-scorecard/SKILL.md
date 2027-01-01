@@ -79,6 +79,12 @@ Coding agents should execute step 1, review the printed inclusions/exclusions wi
 PYTHONPATH=src/python python -m agentic_scorecard --target . --profile standard --static-only
 PYTHONPATH=src/python python -m agentic_scorecard --target /path/to/target-repo --profile comprehensive --llm-live
 
+# A2. Machine-readable reports (JSON, YAML, pure-scores CSV, scorecard CSV, agent brief)
+python scorecard.py --target . --profile standard --format json -o report.json
+python scorecard.py --target . --profile standard --format yaml -o report.yaml
+python scorecard.py --target . --profile standard --format scores-csv -o scores.csv
+python scorecard.py --target . --export-agent-report AGENT_BRIEF.yaml --agent-report-format yaml
+
 # B. Launch interactive Web Command Center & Scan Manager (http://127.0.0.1:8765)
 PYTHONPATH=src/python python -m agentic_scorecard --serve-portal . --port 8765
 

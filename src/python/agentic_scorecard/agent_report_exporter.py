@@ -16,7 +16,13 @@ from typing import Any, Dict, List, Optional
 from .finding_aggregator import aggregate_findings_into_collectors
 from .finding_state import load_finding_states
 from .findings import normalize_repo_findings
-from .rubric_breakdown import render_portable_backlog_markdown, render_scorecard_csv
+from .report_formats import (
+    SUPPORTED_EXPORT_FORMATS,
+    render_criterion_scorecard_csv,
+    render_pure_scores_csv,
+    render_yaml_document,
+)
+from .rubric_breakdown import render_portable_backlog_json, render_portable_backlog_markdown
 
 AGENT_HABITS_URL = "https://agent-habits.github.io"
 AGENT_HABITS_GUIDE_URL = "https://agent-habits.github.io/habits/"
@@ -29,8 +35,6 @@ CONTEXT_LINKS = {
     "agenticScorecardSite": AGENTIC_SCORECARD_SITE_URL,
     "agenticScorecardRepo": AGENTIC_SCORECARD_REPO_URL,
 }
-
-SUPPORTED_EXPORT_FORMATS = ("agent-md", "agent-json", "feedback-md", "backlog-md", "csv", "json", "html")
 
 AGENT_OPERATING_GUIDANCE = [
     "Branch-first workflow: create a dedicated branch (`feat/<slug>` or `fix/<slug>`) before editing; never push directly to `main`.",
@@ -174,6 +178,8 @@ def build_coding_agent_brief_data(
             "python scorecard.py --target . --profile comprehensive --check --min-score 6.5",
             "python scorecard.py --target . --lint-structure --check",
             "python scorecard.py --target . --export-agent-report AGENT_BRIEF.md",
+            "python scorecard.py --target . --export-agent-report AGENT_BRIEF.yaml --agent-report-format yaml",
+            "python scorecard.py --target . --profile comprehensive --format scores-csv -o scores.csv",
         ],
     }
 
@@ -254,12 +260,22 @@ def export_repo_report(
         fname, mime = f"{slug}{suffix}-agent-brief.md", "text/markdown; charset=utf-8"
     elif norm_fmt == "agent-json":
         content, fname, mime = json.dumps(brief, indent=2) + "\n", f"{slug}{suffix}-agent-brief.json", "application/json; charset=utf-8"
+    elif norm_fmt == "agent-yaml":
+        content, fname, mime = render_yaml_document(brief, header=f"Agentic Scorecard Coding-Agent Action Brief — {slug}"), f"{slug}{suffix}-agent-brief.yaml", "application/yaml; charset=utf-8"
     elif norm_fmt == "backlog-md":
         content, fname, mime = render_portable_backlog_markdown(dossier), f"{slug}-backlog-export.md", "text/markdown; charset=utf-8"
+    elif norm_fmt == "backlog-json":
+        content, fname, mime = json.dumps(render_portable_backlog_json(dossier), indent=2) + "\n", f"{slug}-backlog-export.json", "application/json; charset=utf-8"
+    elif norm_fmt == "backlog-yaml":
+        content, fname, mime = render_yaml_document({"repoName": slug, "items": render_portable_backlog_json(dossier)}, header=f"Agentic Scorecard Portable Backlog — {slug}"), f"{slug}-backlog-export.yaml", "application/yaml; charset=utf-8"
+    elif norm_fmt == "scores-csv":
+        content, fname, mime = render_pure_scores_csv(dossier, repo_name=slug), f"{slug}{suffix}-scores.csv", "text/csv; charset=utf-8"
     elif norm_fmt == "csv":
-        content, fname, mime = render_scorecard_csv(dossier), f"{slug}-scorecard.csv", "text/csv; charset=utf-8"
+        content, fname, mime = render_criterion_scorecard_csv(dossier), f"{slug}{suffix}-scorecard.csv", "text/csv; charset=utf-8"
     elif norm_fmt == "json":
         content, fname, mime = json.dumps(dossier, indent=2) + "\n", f"{slug}-feedback-report.json", "application/json; charset=utf-8"
+    elif norm_fmt == "yaml":
+        content, fname, mime = render_yaml_document(dossier, header=f"Agentic Scorecard Feedback Dossier — {slug}"), f"{slug}-feedback-report.yaml", "application/yaml; charset=utf-8"
     elif norm_fmt == "feedback-md":
         if feedback_md_renderer is None:
             raise ValueError("feedback_md_renderer is required for format 'feedback-md'.")

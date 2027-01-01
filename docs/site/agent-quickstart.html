@@ -364,7 +364,7 @@
   </header>
   <div class="alpha-banner" role="note" aria-label="Early Preview status">
     <div class="alpha-banner-inner">
-      <strong class="alpha-tag">Early Preview &middot; Alpha v0.4.0-alpha.1</strong>
+      <strong class="alpha-tag">Early Preview &middot; Alpha v0.4.0-alpha.2</strong>
       <span>Active early development &mdash; rubrics, CLI flags, schemas, and the local portal are still evolving and may change between releases.</span>
     </div>
   </div>
@@ -423,7 +423,13 @@
         <div>
           <span class="qs-label">Step 1 — Verify Runtime &amp; Fetch Agentic Scorecard</span><div class="code-copy-box"><pre><code>python3 --version   # Python &gt;= 3.9 (zero external packages required)
 git clone --depth 1 https://github.com/agent-habits/agentic-scorecard.git /tmp/agentic-scorecard</code></pre><button type="button" class="copy-btn">Copy</button></div>
-          <span class="qs-label">Step 2 — Run a Read-Only Baseline Scan</span><div class="code-copy-box"><pre><code>python /tmp/agentic-scorecard/scorecard.py --target . --feedback-report</code></pre><button type="button" class="copy-btn">Copy</button></div>
+          <span class="qs-label">Step 2 — Run a Read-Only Baseline Scan (Human or Machine-Readable)</span><div class="code-copy-box"><pre><code>python /tmp/agentic-scorecard/scorecard.py --target . --feedback-report
+
+# Machine-readable outputs for coding agents, CI, or analytics:
+python /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format json -o report.json
+python /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format yaml -o report.yaml
+python /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format scores-csv -o scores.csv
+python /tmp/agentic-scorecard/scorecard.py --target . --export-agent-report brief.yaml</code></pre><button type="button" class="copy-btn">Copy</button></div>
           <span class="qs-label">Step 3 — Add agentic-scorecard.config.json &amp; Ignore Workspace</span><div class="code-copy-box"><pre><code># Save as agentic-scorecard.config.json in the target repo root:
 {
   &quot;extends&quot;: &quot;standard&quot;,
@@ -524,7 +530,7 @@ python /tmp/agentic-scorecard/scorecard.py docker --target . --mode byo-host</co
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v0.4.0-alpha.1 (Early Preview / Alpha) &middot; MIT License</p>
+        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v0.4.0-alpha.2 (Early Preview / Alpha) &middot; MIT License</p>
         <a href="#top" class="kicker">Back to top &uarr;</a>
       </div>
     </div>

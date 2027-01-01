@@ -53,6 +53,16 @@ export { generateScoringRegisterMarkdown } from './reporters/markdown-reporter.m
 export { generateHtmlDashboard } from './reporters/html-dashboard-reporter.mjs';
 export { generateStaticDocumentationSite } from './reporters/static-site-generator.mjs';
 export {
+  SCORES_CSV_HEADERS,
+  SCORECARD_CSV_HEADERS,
+  toYaml,
+  renderPureScoresCsv,
+  renderScorecardCsv,
+  resolveNodeFormat,
+  formatNodeReport,
+  emitNodeFormattedReport
+} from './reporters/machine-readable-exporter.mjs';
+export {
   generateInstructionSetBundles,
   exportInstructionBundleToDirectory
 } from './reporters/instruction-bundle-generator.mjs';

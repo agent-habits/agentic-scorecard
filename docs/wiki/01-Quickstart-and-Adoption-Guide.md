@@ -85,3 +85,14 @@ If your human controller opts into automated CI checks (add `--check` only when 
 - name: Run Agentic Scorecard (Optional Static Check)
   run: python scorecard.py --target . --profile standard --static-only
 ```
+
+### Method F: Machine-Readable Reports (JSON, YAML & Pure Scores CSV)
+
+Emit structured outputs directly for coding agents, CI jobs, spreadsheets, or BI pipelines (see [`docs/MACHINE_READABLE_REPORT_FORMATS.md`](../MACHINE_READABLE_REPORT_FORMATS.md)):
+
+```bash
+python scorecard.py --target . --profile standard --format json -o report.json
+python scorecard.py --target . --profile standard --format yaml -o report.yaml
+python scorecard.py --target . --profile standard --format scores-csv -o scores.csv
+python scorecard.py --target . --export-agent-report agent-brief.yaml
+```

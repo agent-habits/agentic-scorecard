@@ -8,17 +8,41 @@ import { downloadTextFile } from '../lib/findings-helpers';
 
 const REPO_FORMATS = [
   { value: 'agent-md', label: 'Coding Agent Brief (.md)' },
-  { value: 'agent-json', label: 'Agent JSON (.json)' },
+  { value: 'agent-json', label: 'Agent Brief JSON (.json)' },
+  { value: 'agent-yaml', label: 'Agent Brief YAML (.yaml)' },
+  { value: 'scores-csv', label: 'Pure Scoring Data (.csv)' },
+  { value: 'csv', label: 'Full Criterion Scorecard (.csv)' },
+  { value: 'json', label: 'Full Dossier JSON (.json)' },
+  { value: 'yaml', label: 'Full Dossier YAML (.yaml)' },
   { value: 'feedback-md', label: 'Feedback Report (.md)' },
   { value: 'backlog-md', label: 'Backlog (.md)' },
-  { value: 'csv', label: 'Scorecard (.csv)' },
-  { value: 'json', label: 'Raw JSON (.json)' },
+  { value: 'backlog-json', label: 'Backlog JSON (.json)' },
+  { value: 'backlog-yaml', label: 'Backlog YAML (.yaml)' },
 ];
 
 const RUN_FORMATS = [
   { value: 'agent-md', label: 'Coding Agent Brief (.md)' },
-  { value: 'agent-json', label: 'Agent JSON (.json)' },
+  { value: 'agent-json', label: 'Agent Brief JSON (.json)' },
+  { value: 'agent-yaml', label: 'Agent Brief YAML (.yaml)' },
+  { value: 'scores-csv', label: 'Pure Scoring Data (.csv)' },
+  { value: 'csv', label: 'Full Criterion Scorecard (.csv)' },
 ];
+
+const RUN_FMT_SET = new Set(RUN_FORMATS.map((f) => f.value));
+
+function cliHintForFormat(fmt: string): string {
+  if (fmt === 'agent-json') return 'python scorecard.py --target . --export-agent-report AGENT_BRIEF.json --agent-report-format json';
+  if (fmt === 'agent-yaml') return 'python scorecard.py --target . --export-agent-report AGENT_BRIEF.yaml --agent-report-format yaml';
+  if (fmt === 'scores-csv') return 'python scorecard.py --target . --format scores-csv -o scores.csv';
+  if (fmt === 'csv') return 'python scorecard.py --target . --format csv -o scorecard.csv';
+  if (fmt === 'json') return 'python scorecard.py --target . --format json -o report.json';
+  if (fmt === 'yaml') return 'python scorecard.py --target . --format yaml -o report.yaml';
+  if (fmt === 'backlog-md') return 'python scorecard.py --target . --export-backlog BACKLOG.md';
+  if (fmt === 'backlog-json') return 'python scorecard.py --target . --export-backlog BACKLOG.json';
+  if (fmt === 'backlog-yaml') return 'python scorecard.py --target . --export-backlog BACKLOG.yaml';
+  if (fmt === 'feedback-md') return 'python scorecard.py --target . --feedback-report --out-dir - --format md';
+  return 'python scorecard.py --target . --export-agent-report AGENT_BRIEF.md';
+}
 
 export function RepoExportDialog({
   open,
@@ -37,8 +61,8 @@ export function RepoExportDialog({
   const [data, setData] = useState<RepoReportExportResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const effFmt = runId && fmt !== 'agent-md' && fmt !== 'agent-json' ? 'agent-md' : fmt;
-  const isAgent = effFmt === 'agent-md' || effFmt === 'agent-json';
+  const effFmt = runId && !RUN_FMT_SET.has(fmt) ? 'agent-md' : fmt;
+  const isAgent = effFmt === 'agent-md' || effFmt === 'agent-json' || effFmt === 'agent-yaml';
 
   useEffect(() => {
     if (!open || !repo) return;
@@ -122,7 +146,7 @@ export function RepoExportDialog({
 
         <div style={{ borderTop: '1px solid var(--border)', paddingTop: '8px' }}>
           <div class="muted" style={{ fontSize: '11.5px', marginBottom: '4px' }}>Standalone CLI equivalent</div>
-          <CopyCommand command="python scorecard.py --target . --export-agent-report AGENT_BRIEF.md" />
+          <CopyCommand command={cliHintForFormat(effFmt)} />
         </div>
       </div>
     </Dialog>
