@@ -15,6 +15,8 @@ from collections import Counter
 from typing import Any, Dict, List, Optional, Tuple
 
 from .finding_explainer import build_plain_finding_summary, sanitize_finding_titles
+from .finding_guidance import build_finding_guidance, is_doc_or_governance_rule
+from .findings_jql import INACTIVE_STATUSES, evaluate_fql, matches_filters, parse_fql, parse_multi_param
 
 EFFORT_TIERS = ("simple", "moderate", "complicated", "rewrite")
 EFFORT_LABELS = {"simple": "Simple fix", "moderate": "Moderate fix", "complicated": "Complicated fix", "rewrite": "Complete rewrite"}
@@ -80,29 +82,16 @@ def _extract_location(finding: Dict[str, Any], comp_paths: List[Tuple[str, str]]
 
 def _classify_effort(finding: Dict[str, Any]) -> Tuple[str, str]:
     ftype, rule_id = str(finding.get("type") or ""), str(finding.get("ruleId") or "")
-    sc = finding.get("score")
-    score = float(sc) if sc is not None else 6.0
-    if ftype == "component_anomaly":
-        return "simple", "S"
+    score = float(finding.get("score")) if finding.get("score") is not None else 6.0
+    if ftype == "component_anomaly": return "simple", "S"
     if ftype == "structural_lint":
-        if "lineViolations" in rule_id or "astLintIssues" in rule_id or "complexity" in rule_id.lower():
-            return "moderate", "M"
-        return "simple", "S"
-    if ftype == "operational_gap":
-        return "moderate", "M"
+        return ("moderate", "M") if ("lineViolations" in rule_id or "astLintIssues" in rule_id or "complexity" in rule_id.lower()) else ("simple", "S")
+    if ftype == "operational_gap": return "moderate", "M"
+    if is_doc_or_governance_rule(finding.get("criterionId") or rule_id):
+        return ("simple", "S") if score >= 6.0 else ("moderate", "M")
     if ftype == "required_check":
-        if score < 3.8:
-            return "rewrite", "L"
-        if score < 5.0:
-            return "complicated", "L"
-        return "moderate", "M"
-    if score >= 7.0:
-        return "simple", "S"
-    if score >= 5.5:
-        return "moderate", "M"
-    if score >= 3.8:
-        return "complicated", "L"
-    return "rewrite", "L"
+        return ("rewrite", "L") if score < 3.8 else (("complicated", "L") if score < 5.0 else ("moderate", "M"))
+    return ("simple", "S") if score >= 7.0 else (("moderate", "M") if score >= 5.5 else (("complicated", "L") if score >= 3.8 else ("rewrite", "L")))
 
 
 def _compute_roi_and_value(finding: Dict[str, Any], effort_tier: str, score_delta: float) -> Tuple[float, str, str]:
@@ -165,33 +154,8 @@ def enrich_repo_findings(findings: List[Dict[str, Any]], dossier: Dict[str, Any]
         f["roiScore"] = roi_score
         sanitize_finding_titles(f)
         f["plainSummary"] = build_plain_finding_summary(f)
+        f["guidance"] = build_finding_guidance(f)
     return findings
-
-
-def _matches(f: Dict[str, Any], *, repo: Optional[str], component: Optional[str], directory: Optional[str], file: Optional[str], discipline: Optional[str], domain: Optional[str], criterion: Optional[str], severity: Optional[str], effort_tier: Optional[str], effort: Optional[str], value_band: Optional[str], min_delta: Optional[float], min_gain: Optional[float], ftype: Optional[str], status: Optional[str], label: Optional[str], action_group: Optional[str], action_sub: Optional[str], include_resolved: bool, needle: str) -> bool:
-    if repo and f.get("repo") != repo: return False
-    if component and f.get("component") != component: return False
-    if directory and f.get("directory") != directory: return False
-    if file and f.get("file") != file: return False
-    if discipline and f.get("disciplineId") != discipline: return False
-    if domain and f.get("domainId") != domain: return False
-    if criterion and (f.get("criterionId") or f.get("ruleId")) != criterion: return False
-    if severity and f.get("severity") != severity: return False
-    if effort_tier and f.get("effortTier") != effort_tier: return False
-    if effort and f.get("effort") != effort: return False
-    if value_band and f.get("valueBand") != value_band: return False
-    if min_delta is not None and float(f.get("scoreDelta") or 0.0) < min_delta: return False
-    if min_gain is not None and float(f.get("estimatedGain") or 0.0) < min_gain: return False
-    if ftype and f.get("type") != ftype: return False
-    if status:
-        if f.get("status") != status: return False
-    elif not include_resolved and f.get("status") in ("resolved", "hidden"):
-        return False
-    if label and label.strip().lower() not in [str(x).lower() for x in (f.get("labels") or [])]: return False
-    if action_group and f.get("actionGroupId") != action_group: return False
-    if action_sub and f.get("actionSubId") != action_sub: return False
-    if needle and needle not in f"{f.get('id','')} {f.get('title','')} {f.get('ruleId','')} {f.get('path','')} {f.get('component','')} {f.get('disciplineTitle','')} {f.get('domainTitle','')} {f.get('actionGroupTitle','')} {f.get('actionSubTitle','')} {f.get('remediation','')} {' '.join(f.get('labels') or [])}".lower(): return False
-    return True
 
 
 def is_trivial_or_low_value(f: Dict[str, Any]) -> bool:
@@ -236,27 +200,52 @@ def query_findings_extended(
     effort: Optional[str] = None, effort_tier: Optional[str] = None, value_band: Optional[str] = None,
     min_delta: Optional[float] = None, min_gain: Optional[float] = None, ftype: Optional[str] = None,
     status: Optional[str] = None, label: Optional[str] = None, action_group: Optional[str] = None,
-    action_sub: Optional[str] = None, q: Optional[str] = None, sort: str = "priority", hide_trivial: bool = False,
-    include_resolved: bool = False, page: int = 1, page_size: int = 50, unpaged: bool = False,
+    action_sub: Optional[str] = None, q: Optional[str] = None, fql: Optional[str] = None,
+    sort: str = "priority", hide_trivial: bool = False, include_resolved: bool = False,
+    facet_include_resolved: Optional[bool] = None, page: int = 1, page_size: int = 50, unpaged: bool = False,
 ) -> Dict[str, Any]:
-    """Filters, builds cascading repo/rubric facets, computes ROI summary, sorts, and paginates."""
+    """Filters (multi-value + FQL), builds accurate facets, computes ROI summary, sorts, and paginates."""
     needle = str(q or "").strip().lower()
-    repo_scope = [f for f in findings if (not repo or f.get("repo") == repo)]
-    comp_scope, dir_scope = [f for f in repo_scope if (not component or f.get("component") == component)], [f for f in repo_scope if (not component or f.get("component") == component) and (not directory or f.get("directory") == directory)]
-    disc_scope = [f for f in repo_scope if (not discipline or f.get("disciplineId") == discipline)]
-    dom_scope = [f for f in disc_scope if (not domain or f.get("domainId") == domain)]
-    ag_scope = [f for f in repo_scope if (not action_group or f.get("actionGroupId") == action_group)]
-    pre_matched = [f for f in findings if _matches(f, repo=repo, component=component, directory=directory, file=file, discipline=discipline, domain=domain, criterion=criterion, severity=severity, effort_tier=effort_tier, effort=effort, value_band=value_band, min_delta=min_delta, min_gain=min_gain, ftype=ftype, status=status, label=label, action_group=action_group, action_sub=action_sub, include_resolved=include_resolved, needle=needle)]
+    repos, components, directories = parse_multi_param(repo), parse_multi_param(component), parse_multi_param(directory)
+    files, disciplines, domains = parse_multi_param(file), parse_multi_param(discipline), parse_multi_param(domain)
+    criteria, severities, effort_tiers = parse_multi_param(criterion), parse_multi_param(severity), parse_multi_param(effort_tier)
+    efforts, value_bands, ftypes = parse_multi_param(effort), parse_multi_param(value_band), parse_multi_param(ftype)
+    statuses, labels, action_groups, action_subs = parse_multi_param(status), parse_multi_param(label), parse_multi_param(action_group), parse_multi_param(action_sub)
+    fql_ast, fql_err = parse_fql(fql)
+    eff_facet_res = include_resolved if facet_include_resolved is None else facet_include_resolved
+    status_pool = [f for f in findings if (not hide_trivial or not is_trivial_or_low_value(f))]
+    facet_base = status_pool if (eff_facet_res or statuses) else [f for f in status_pool if f.get("status") not in INACTIVE_STATUSES]
+    repo_scope = [f for f in facet_base if (not repos or f.get("repo") in repos)]
+    status_repo_scope = [f for f in status_pool if (not repos or f.get("repo") in repos)]
+    comp_scope = [f for f in repo_scope if (not components or f.get("component") in components)]
+    dir_scope = [f for f in comp_scope if (not directories or f.get("directory") in directories)]
+    disc_scope = [f for f in repo_scope if (not disciplines or f.get("disciplineId") in disciplines)]
+    dom_scope = [f for f in disc_scope if (not domains or f.get("domainId") in domains)]
+    ag_scope = [f for f in repo_scope if (not action_groups or f.get("actionGroupId") in action_groups)]
+    if fql_err:
+        pre_matched: List[Dict[str, Any]] = []
+    else:
+        pre_matched = [
+            f for f in findings
+            if matches_filters(
+                f, repos=repos, components=components, directories=directories, files=files,
+                disciplines=disciplines, domains=domains, criteria=criteria, severities=severities,
+                effort_tiers=effort_tiers, efforts=efforts, value_bands=value_bands,
+                min_delta=min_delta, min_gain=min_gain, ftypes=ftypes, statuses=statuses,
+                labels=labels, action_groups=action_groups, action_subs=action_subs,
+                include_resolved=include_resolved, needle=needle,
+            ) and evaluate_fql(fql_ast, f)
+        ]
     matched = [f for f in pre_matched if not is_trivial_or_low_value(f)] if hide_trivial else pre_matched
     hidden_trivial = len(pre_matched) - len(matched)
-    disc_labels = {str(f["disciplineId"]): str(f.get("disciplineTitle") or f["disciplineId"]) for f in findings if f.get("disciplineId")}
+    disc_labels = {str(f["disciplineId"]): str(f.get("disciplineTitle") or f["disciplineId"]) for f in facet_base if f.get("disciplineId")}
     dom_labels = {str(f["domainId"]): str(f.get("domainTitle") or f["domainId"]) for f in disc_scope if f.get("domainId")}
     ag_labels = {str(f["actionGroupId"]): str(f.get("actionGroupTitle") or f["actionGroupId"]) for f in repo_scope if f.get("actionGroupId")}
     as_labels = {str(f["actionSubId"]): str(f.get("actionSubTitle") or f["actionSubId"]) for f in ag_scope if f.get("actionSubId")}
     as_parents = {str(f["actionSubId"]): str(f.get("actionGroupId") or "") for f in repo_scope if f.get("actionSubId")}
     facets = {
-        "repo": dict(Counter(f["repo"] for f in findings)), "severity": dict(Counter(f["severity"] for f in repo_scope)),
-        "type": dict(Counter(f["type"] for f in repo_scope)), "status": dict(Counter(f["status"] for f in repo_scope)),
+        "repo": dict(Counter(f["repo"] for f in facet_base)), "severity": dict(Counter(f["severity"] for f in repo_scope)),
+        "type": dict(Counter(f["type"] for f in repo_scope)), "status": dict(Counter(f["status"] for f in status_repo_scope)),
         "discipline": dict(Counter(f["disciplineId"] for f in repo_scope if f.get("disciplineId"))),
         "domain": dict(Counter(f["domainId"] for f in disc_scope if f.get("domainId"))),
         "criterion": dict(Counter((f.get("criterionId") or f.get("ruleId")) for f in dom_scope if (f.get("criterionId") or f.get("ruleId")))),
@@ -290,18 +279,20 @@ def query_findings_extended(
     pg, ps = max(1, int(page)), max(1, min(200, int(page_size)))
     start = (pg - 1) * ps
     out_items = matched if unpaged else matched[start:start + ps]
-    return {"items": out_items, "total": len(matched), "page": 1 if unpaged else pg, "pageSize": len(matched) if unpaged else ps, "facets": facets, "summary": summary}
+    return {"items": out_items, "total": len(matched), "page": 1 if unpaged else pg, "pageSize": len(matched) if unpaged else ps, "facets": facets, "summary": summary, "queryError": fql_err}
 
 
 def query_findings_from_qs(findings: List[Dict[str, Any]], qs: Dict[str, List[str]]) -> Dict[str, Any]:
     """Parses HTTP query-string dict into `query_findings_extended` arguments."""
     g = lambda k: (qs.get(k) or [None])[0] or None
+    gm = lambda k: ",".join(v for v in (qs.get(k) or []) if v) or None
     return query_findings_extended(
-        findings, repo=g("repo"), component=g("component"), directory=g("directory"), file=g("file"),
-        discipline=g("discipline"), domain=g("domain"), criterion=g("criterion"), severity=g("severity"),
-        effort=g("effort"), effort_tier=g("effortTier"), value_band=g("valueBand"),
+        findings, repo=gm("repo"), component=gm("component"), directory=gm("directory"), file=gm("file"),
+        discipline=gm("discipline"), domain=gm("domain"), criterion=gm("criterion"), severity=gm("severity"),
+        effort=gm("effort"), effort_tier=gm("effortTier"), value_band=gm("valueBand"),
         min_delta=_parse_float(g("minDelta")), min_gain=_parse_float(g("minGain")),
-        ftype=g("type"), status=g("status"), label=g("label"), action_group=g("actionGroup"), action_sub=g("actionSub"), q=g("q"), sort=g("sort") or "priority",
+        ftype=gm("type"), status=gm("status"), label=gm("label"), action_group=gm("actionGroup"), action_sub=gm("actionSub"),
+        q=g("q"), fql=g("fql"), sort=g("sort") or "priority",
         hide_trivial=str(g("hideTrivial") or "").strip().lower() in ("1", "true", "yes"),
         include_resolved=str(g("includeResolved") or "").strip().lower() in ("1", "true", "yes"),
         page=int(g("page") or "1"), page_size=int(g("pageSize") or "50"),

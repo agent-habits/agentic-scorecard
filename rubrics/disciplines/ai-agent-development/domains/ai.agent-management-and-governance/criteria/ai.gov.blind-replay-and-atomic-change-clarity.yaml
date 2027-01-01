@@ -38,6 +38,31 @@ considerations:
   - "Inspired by the community blind-replay review test: if reconstructing a change takes longer than writing it by hand, the harness is producing volume, not visibility."
 evaluationMethods:
   - "Inspect `.github/PULL_REQUEST_TEMPLATE.md`, `AGENTS.md`, `CONTRIBUTING.md`, and recent non-merge commits via `git log --numstat`."
+parameters:
+  - key: maxMedianCommitFiles
+    label: Atomic commit max median files
+    default: 12
+    unit: files
+    min: 3
+    max: 50
+    step: 1
+    rationale: "Commits past ~12 non-generated files usually bundle multiple intents, forcing reviewers into prompt history."
+  - key: minClearCommitPct
+    label: Min clear/conventional commit ratio
+    default: 60
+    unit: "%"
+    min: 20
+    max: 100
+    step: 5
+    rationale: "60% baseline tolerates occasional quick fixes while keeping most history self-explanatory."
+  - key: gitHistorySampleSize
+    label: Recent commits sampled
+    default: 20
+    unit: commits
+    min: 5
+    max: 100
+    step: 5
+    rationale: "Sampling 20 non-merge commits reflects current habits without slowing down scans."
 slotAnchors:
   msp: "Basic PR description or commit messages describe what changed in plain language."
   benchmark: "Structured PR template captures intent, blast radius, and rollback path; recent commits are mostly conventional/descriptive and scoped to small file counts."

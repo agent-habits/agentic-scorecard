@@ -6,6 +6,9 @@ contact_links:
   - name: Documentation & Architecture Guides
     url: ../blob/main/docs/wiki/Home.md
     about: Read the 4-level scoring hierarchy, CLI dials, and integration guides before filing a question.
+  - name: Discipline & Domain Catalog (Active & Planned Stubs)
+    url: ../blob/main/docs/DISCIPLINE_AND_DOMAIN_CATALOG.md
+    about: Browse active disciplines, planned syllabus-derived expansions, and acknowledged non-code stubs before proposing a new one.
   - name: Agent Habits Framework
     url: https://agent-habits.github.io
     about: Explore the broader Agent Habits ecosystem and principles behind Agentic Scorecard.

@@ -4,6 +4,7 @@ import { LocationProvider, Route, Router, useLocation } from 'preact-iso';
 import { apiClient } from './api/client';
 import type { RepoListItem } from './api/types';
 import { AppShell } from './components/AppShell';
+import { CopilotPage } from './pages/CopilotPage';
 import { CriterionDetailPage } from './pages/CriterionDetailPage';
 import { FindingsPage } from './pages/FindingsPage';
 import { GatesPage } from './pages/GatesPage';
@@ -50,6 +51,8 @@ function ShellRouter(): JSX.Element {
   } else if (segs[0] === 'findings') {
     breadcrumbs.push({ label: 'Findings', href: segs.length > 1 ? '/findings' : undefined });
     if (segs[1]) breadcrumbs.push({ label: segs[1] });
+  } else if (segs[0] === 'copilot') {
+    breadcrumbs.push({ label: 'AI Copilot' });
   } else if (segs[0] === 'scans') {
     breadcrumbs.push({ label: 'Scans', href: segs.length > 1 ? '/scans' : undefined });
     if (segs[1]) breadcrumbs.push({ label: segs[1] });
@@ -76,7 +79,8 @@ function ShellRouter(): JSX.Element {
   const activeRepo = segs[0] === 'repos' && segs[1] && segs[1] !== 'new' ? segs[1] : undefined;
   const onSelectRepo = (targetRepo: string) => {
     if (!targetRepo) {
-      if (segs[2] === 'policy') loc.route('/policy');
+      if (segs[2] === 'copilot') loc.route('/copilot');
+      else if (segs[2] === 'policy') loc.route('/policy');
       else if (segs[2] === 'habits') loc.route('/habits');
       else if (segs[2] === 'findings') loc.route('/findings');
       else if (segs[2] === 'scans') loc.route('/scans');
@@ -85,7 +89,8 @@ function ShellRouter(): JSX.Element {
       return;
     }
     const enc = encodeURIComponent(targetRepo);
-    if (path.startsWith('/policy')) loc.route(`/repos/${enc}/policy`);
+    if (path.startsWith('/copilot')) loc.route(`/repos/${enc}/copilot`);
+    else if (path.startsWith('/policy')) loc.route(`/repos/${enc}/policy`);
     else if (path.startsWith('/habits')) loc.route(`/repos/${enc}/habits`);
     else if (path.startsWith('/findings')) loc.route(`/repos/${enc}/findings`);
     else if (path.startsWith('/scans')) loc.route(`/repos/${enc}/scans`);
@@ -110,11 +115,13 @@ function ShellRouter(): JSX.Element {
         <Route path="/repos/:repo/policy/criteria/:criterionId" component={({ repo, criterionId }: { repo?: string; criterionId?: string }) => <PolicyPage repoScope={decodeURIComponent(repo ?? '')} criterionId={decodeURIComponent(criterionId ?? '')} />} />
         <Route path="/repos/:repo/policy" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="policy" />} />
         <Route path="/repos/:repo/habits" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="habits" />} />
+        <Route path="/repos/:repo/copilot" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="copilot" />} />
         <Route path="/repos/:repo/scans" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="scans" />} />
         <Route path="/repos/:repo/gates" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="gates" />} />
         <Route path="/repos/:repo/config" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="config" />} />
         <Route path="/repos/:repo" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="summary" />} />
         <Route path="/repos" component={ReposPage} />
+        <Route path="/copilot" component={() => <CopilotPage />} />
         <Route path="/scans/:scanId" component={({ scanId }: { scanId?: string }) => <ScansPage scanId={decodeURIComponent(scanId ?? '')} />} />
         <Route path="/scans" component={() => <ScansPage />} />
         <Route path="/gates/:gateId" component={({ gateId }: { gateId?: string }) => <GatesPage gateId={decodeURIComponent(gateId ?? '')} />} />

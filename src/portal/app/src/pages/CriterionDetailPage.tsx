@@ -2,7 +2,8 @@ import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { apiClient } from '../api/client';
 import { PageHeader } from '../components/AppShell';
-import { AnchorLadder } from '../components/Charts';
+import { CriterionParametersPanel } from '../components/CriterionParametersPanel';
+import { RankProgressionTable } from '../components/RankProgressionTable';
 import { ScoreMeter } from '../components/ScoreMeter';
 import { ErrorPanel, Skeleton } from '../components/Widgets';
 
@@ -38,7 +39,6 @@ export function CriterionDetailPage({ repo, criterionId }: { repo: string; crite
     : (typeof res.issue === 'string' && res.issue.trim() ? [{ issue: res.issue.trim() }] : []);
   const playbook = Array.isArray(def.improvementPlaybook) ? def.improvementPlaybook.map(String) : [];
   const standards = Array.isArray(def.industryStandards) ? def.industryStandards.map(String) : [];
-  const anchors = (def.slotAnchors ?? {}) as Record<string, unknown>;
 
   return (
     <>
@@ -56,18 +56,20 @@ export function CriterionDetailPage({ repo, criterionId }: { repo: string; crite
         <ScoreMeter score={score} threshold={6.5} size="lg" />
         <span class="badge tone-neutral">{String(def.evidenceSource ?? 'internal-repo')}</span>
       </div>
+      <RankProgressionTable score={score} definition={def} />
+      <CriterionParametersPanel
+        mode="overview"
+        parameters={Array.isArray(def.parameters) ? (def.parameters as Array<{ key: string; label: string; default: number; unit: string; min?: number; max?: number; step?: number; rationale: string }>) : []}
+        scoringRationale={def.scoringRationale as { minRequiredScore: string; weight: string } | undefined}
+      />
       <div class="grid-2">
-        <div class="panel">
-          <h2 class="panel-title" style={{ marginBottom: '10px' }}>Anchor ladder (1–10)</h2>
-          <AnchorLadder score={score} anchors={anchors} />
+        <div class="panel" style={{ marginBottom: 0 }}>
+          <h2 class="panel-title" style={{ marginBottom: '8px' }}>Evidence found</h2>
+          {evidence.length === 0 ? <p class="muted" style={{ margin: 0 }}>No evidence recorded.</p> : (
+            <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px' }}>{evidence.map((e, i) => <li key={i} class="sec-ink">{e}</li>)}</ul>
+          )}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div class="panel" style={{ marginBottom: 0 }}>
-            <h2 class="panel-title" style={{ marginBottom: '8px' }}>Evidence found</h2>
-            {evidence.length === 0 ? <p class="muted" style={{ margin: 0 }}>No evidence recorded.</p> : (
-              <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px' }}>{evidence.map((e, i) => <li key={i} class="sec-ink">{e}</li>)}</ul>
-            )}
-          </div>
           {detractors.length > 0 && (
             <div class="panel" style={{ marginBottom: 0 }}>
               <h2 class="panel-title" style={{ marginBottom: '8px' }}>Detractors</h2>

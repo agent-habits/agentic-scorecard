@@ -18,7 +18,7 @@ class TestHierarchicalRubricStore(unittest.TestCase):
         self.assertFalse((ROOT_DIR / "rubrics" / "source" / "disciplines").exists(), "Large source MD slabs must be removed")
         reg = RubricStore(ROOT_DIR).registry()
         self.assertEqual(reg["disciplineCount"], 21)
-        self.assertEqual(reg["totalCriteriaCount"], 171)
+        self.assertEqual(reg["totalCriteriaCount"], 179)
 
         all_files = list((ROOT_DIR / "rubrics" / "disciplines").rglob("*.yaml"))
         self.assertGreaterEqual(len(all_files), 140)

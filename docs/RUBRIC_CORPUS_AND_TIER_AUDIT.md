@@ -1,6 +1,6 @@
 # 21-Discipline Rubric Corpus & Tier Experience Audit
 
-> **Verdict:** `PASS` · **Disciplines:** `21/21` · **Total Criteria:** `173` · **Monotonic Tiers:** `True` · **Gaps:** `0` discipline / `0` criterion
+> **Verdict:** `PASS` · **Disciplines:** `21/21` · **Total Criteria:** `179` · **Monotonic Tiers:** `True` · **Gaps:** `0` discipline / `0` criterion
 
 ---
 
@@ -9,9 +9,9 @@
 | Profile (`--profile`) | Disciplines | Criteria Evaluated | Intended Onboarding & Workflow Fit |
 |:--- |:---: |:---: |:--- |
 | **`lite`** | 9 | 10 | Rapid $0 baseline PR/prototype check (core gatekeepers only). |
-| **`standard`** | 9 | 53 | Balanced sprint check across architecture, tests, and workflows. |
-| **`comprehensive`** | 9 | 91 | Full 9-discipline software & Agent Habits governance audit. |
-| **`full-catalog`** | 21 | 173 | All 21 core + industry disciplines (Security, SaaS, SDK, Mobile, Game, GameDev, ML, Science, etc.). |
+| **`standard`** | 9 | 58 | Balanced sprint check across architecture, tests, and workflows. |
+| **`comprehensive`** | 9 | 97 | Full 9-discipline software & Agent Habits governance audit. |
+| **`full-catalog`** | 21 | 179 | All 21 core + industry disciplines (Security, SaaS, SDK, Mobile, Game, GameDev, ML, Science, etc.). |
 
 ```bash
 # Quickstart progression on any local repository
@@ -27,11 +27,11 @@ python -m agentic_scorecard --target /path/to/repo --profile full-catalog
 
 | Discipline ID | Scope | Domains | Criteria | Standards & Playbook Depth | Agent Instructions |
 |:--- |:---: |:---: |:---: |:---: |:---: |
-| `engineering-design` | `core` | 4 | 13 | 4 std / 3 steps | Yes |
-| `quality` | `core` | 4 | 10 | 4 std / 3 steps | Yes |
-| `reliability` | `core` | 4 | 9 | 3 std / 3 steps | Yes |
-| `user-experience` | `core` | 4 | 11 | 3 std / 3 steps | Yes |
-| `product` | `core` | 3 | 7 | 3 std / 3 steps | Yes |
+| `engineering-design` | `core` | 4 | 14 | 4 std / 3 steps | Yes |
+| `quality` | `core` | 4 | 11 | 4 std / 3 steps | Yes |
+| `reliability` | `core` | 4 | 11 | 3 std / 3 steps | Yes |
+| `user-experience` | `core` | 4 | 12 | 3 std / 3 steps | Yes |
+| `product` | `core` | 3 | 8 | 3 std / 3 steps | Yes |
 | `financial` | `core` | 3 | 7 | 3 std / 3 steps | Yes |
 | `customer-success` | `core` | 3 | 8 | 3 std / 3 steps | Yes |
 | `ai-agent-development` | `core` | 3 | 10 | 4 std / 3 steps | Yes |

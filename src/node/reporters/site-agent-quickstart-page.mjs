@@ -18,11 +18,15 @@ export function renderAgentQuickstartPage({ styles, esc }) {
   "extends": "standard",
   "projectName": "your-repo-name",
   "minimumPassScore": 6.5,
-  "blockOnRegression": true,
+  "blockOnRegression": false,
   "ignoreDirs": [],
   "excludePaths": [".repo-scoring/**"]
 }`;
-  const ciWorkflow = `name: Agentic Scorecard PR Gate
+  const ciWorkflow = `# OPTIONAL — add only after explicit human controller opt-in.
+# Runs deterministic static checks only ($0 LLM tokens).
+# GitHub-hosted runners have NO LLM out of the box; live AI review requires
+# separate human-configured secrets/endpoints or self-hosted runners.
+name: Agentic Scorecard (Optional Static Check)
 on:
   pull_request:
     branches: [main]
@@ -34,10 +38,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run Agentic Scorecard
+      - name: Run Agentic Scorecard (static-only)
         run: |
           git clone --depth 1 ${REPO_URL}.git /tmp/agentic-scorecard
-          python /tmp/agentic-scorecard/scorecard.py --target . --profile standard --check`;
+          # Advisory by default. Add --check only if the human controller opts into blocking PRs.
+          python /tmp/agentic-scorecard/scorecard.py --target . --profile standard --static-only`;
   const desc = 'Step-by-step instructions and safety constraints for AI coding agents implementing Agentic Scorecard in any repository.';
 
   return `<!doctype html>
@@ -83,7 +88,7 @@ ${renderPageHead({ title: 'Agent Quickstart — Agentic Scorecard', description:
           <li><div class="register-row"><span class="reg-num">01</span><div class="reg-body"><span class="reg-title">Read-Only Evaluation</span><span class="reg-blurb">Do not edit application code just to raise a score without explicit human approval.</span></div><span class="reg-cat">Habit I</span></div></li>
           <li><div class="register-row"><span class="reg-num">02</span><div class="reg-body"><span class="reg-title">Git-Ignored Workspace</span><span class="reg-blurb">Keep scan reports, caches, and SQLite histories inside <code>.repo-scoring/</code> and add that path to <code>.gitignore</code>.</span></div><span class="reg-cat">Habit II</span></div></li>
           <li><div class="register-row"><span class="reg-num">03</span><div class="reg-body"><span class="reg-title">Honest Evidence</span><span class="reg-blurb">Never fake metrics, skip failing tests, disable checks, or write secrets into config or workflow files.</span></div><span class="reg-cat">Habit III</span></div></li>
-          <li><div class="register-row"><span class="reg-num">04</span><div class="reg-body"><span class="reg-title">Defer Irreversibility</span><span class="reg-blurb">Stop before committing or pushing. Show the human the baseline score, new config, and workflow diff for review.</span></div><span class="reg-cat">Habit IV</span></div></li>
+          <li><div class="register-row"><span class="reg-num">04</span><div class="reg-body"><span class="reg-title">Defer Irreversibility</span><span class="reg-blurb">Stop before committing, pushing, or adding CI automation. Never create GitHub Actions workflows, cloud/API integrations, or paid tooling without explicit opt-in from your human controller. Show the baseline score and config diff for review first.</span></div><span class="reg-cat">Habit IV</span></div></li>
         </ol>
       </div>
     </section>
@@ -95,19 +100,25 @@ ${renderPageHead({ title: 'Agent Quickstart — Agentic Scorecard', description:
           <span class="kicker">Implementation Steps</span>
           <h2 id="playbook-heading">Six-Step Setup Playbook</h2>
           <p>
-            Execute steps 1&ndash;4 in order. Step 5 is optional for teams that want a local browser dashboard or Docker stack.
+            Execute steps 1&ndash;3 in order. Steps 4 and 5 are strictly optional &mdash; ask your human controller to opt in before adding GitHub Actions workflows or launching services.
           </p>
         </header>
         <div>
           ${renderCodeBlock('Step 1 — Verify Runtime & Fetch Agentic Scorecard', `python3 --version   # Python >= 3.9 (zero external packages required)\ngit clone --depth 1 ${REPO_URL}.git /tmp/agentic-scorecard`, esc)}
           ${renderCodeBlock('Step 2 — Run a Read-Only Baseline Scan', `python /tmp/agentic-scorecard/scorecard.py --target . --feedback-report`, esc)}
           ${renderCodeBlock('Step 3 — Add agentic-scorecard.config.json & Ignore Workspace', `# Save as agentic-scorecard.config.json in the target repo root:\n${starterConfig}\n\n# Ensure .gitignore contains:\n.repo-scoring/`, esc)}
-          ${renderCodeBlock('Step 4 — Add a PR Gate (.github/workflows/agentic-scorecard.yml)', ciWorkflow, esc)}
+          <div class="callout" style="margin:0 0 1.15rem">
+            <div class="callout-title">Step 4 (Optional &mdash; Ask Human Controller First) &mdash; GitHub Actions CI</div>
+            <p>
+              Do <strong>not</strong> create <code>.github/workflows/agentic-scorecard.yml</code> automatically. Ask your human controller to opt in first and disclose: <strong>(1) CI cost &amp; minutes</strong> (PR workflows consume GitHub Actions minutes and can incur charges on private repos or org quotas), <strong>(2) No LLM out of the box</strong> (GitHub-hosted runners lack local Ollama or LLM API keys, so default CI is deterministic <code>--static-only</code> and live AI review requires separate human-configured secrets/runners and recurring token cost), and <strong>(3) Observational vs. blocking</strong> (human chooses advisory output vs. failing PR builds with <code>--check</code>).
+            </p>
+          </div>
+          ${renderCodeBlock('Optional Reference Workflow (.github/workflows/agentic-scorecard.yml — Only After Human Opt-In)', ciWorkflow, esc)}
           ${renderCodeBlock('Step 5 (Optional) — Launch Local Portal or Docker Stack', `# Interactive browser dashboard on localhost (Windows, macOS, Linux):\npython /tmp/agentic-scorecard/scorecard.py --serve-portal . --port 8765\n\n# Or self-hosted Docker Compose (byo-host or bundled-llm):\npython /tmp/agentic-scorecard/scorecard.py docker --target . --mode byo-host`, esc)}
           <div class="callout">
             <div class="callout-title">Step 6 &mdash; Hand-Off Checklist for Human Review</div>
             <p>
-              Before finishing, report: (1) the baseline score and gate verdict, (2) which files you created or edited, (3) the top three realistic improvements from the report, and (4) confirmation that <code>git status</code> contains no files under <code>.repo-scoring/</code>.
+              Before finishing, report: (1) the baseline score and observational posture, (2) which files you created or edited, (3) the top three realistic improvements from the report, (4) confirmation that <code>git status</code> contains no files under <code>.repo-scoring/</code>, and (5) an explicit opt-in question asking whether the human controller wants to add the optional GitHub Actions static workflow (noting CI runner minutes and separate LLM setup requirements).
             </p>
           </div>
         </div>

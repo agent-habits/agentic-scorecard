@@ -139,16 +139,17 @@ def inspect_ollama_status(ollama_url: Optional[str] = None) -> Dict[str, Any]:
     chat_url = _normalize_ollama_url(ollama_url)
     info = query_ollama_installed_models(chat_url, timeout_sec=2)
     advice = advise_models_from_catalog(info["models"], reachable=info["reachable"])
-    roles = advice.get("recommendedRoles") or {}
+    roles = advice.get("recommendedRoleAssignments") or {}
     return {
         "reachable": bool(info["reachable"]),
         "baseUrl": chat_url.split("/api/")[0] if "/api/" in chat_url else chat_url,
         "tagsUrl": info["tagsUrl"],
         "installedCount": len(info["models"]),
         "models": info["models"],
-        "recommendedPrimary": (roles.get("codeDisciplineChair") or {}).get("model") or "qwen2.5-coder:14b",
-        "recommendedAdversarial": (roles.get("adversarialProsecutor") or {}).get("model") or "gemma4:latest",
-        "pullRecommendations": advice.get("suggestedPullCommands") or [],
+        "recommendedPrimary": roles.get("codeDisciplineChair") or "qwen2.5-coder:14b",
+        "recommendedAdversarial": roles.get("adversarialProsecutor") or "gemma4:latest",
+        "recommendedArbiter": roles.get("chiefArbiter") or roles.get("codeDisciplineChair") or "qwen2.5-coder:7b",
+        "pullRecommendations": advice.get("pullRecommendations") or [],
         "error": info.get("error"),
     }
 

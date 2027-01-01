@@ -1,7 +1,9 @@
 import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
+import { assistantClient, buildSendToCopilotPayload } from '../api/assistant-client';
 import { platformClient, type FindingCollector, type FindingCollectorMember } from '../api/platform-client';
 import { SeverityBadge, StatusBadge } from './Badges';
+import { GuidanceBrief } from './GuidanceBrief';
 import { pushToast } from './Overlays';
 import { formatDelta } from '../lib/format';
 import { effortTone, formatEffortTier, formatValueBand, valueTone } from '../lib/findings-helpers';
@@ -170,13 +172,16 @@ export function FindingsCollectorsView({
                         onKeyDown={(e) => { if (e.key === 'Enter') addColLabel(col); }}
                       />
                       <button type="button" class="btn sm ghost" disabled={isBusy} onClick={() => addColLabel(col)}>Tag all</button>
+                      <button type="button" class="btn sm ghost" disabled={isBusy} onClick={() => assistantClient.enqueue(buildSendToCopilotPayload('collector', col as unknown as Record<string, unknown>)).then((r) => pushToast(`Sent to AI Copilot queue (${r.task.queueId}).`)).catch((e: unknown) => pushToast(e instanceof Error ? e.message : String(e)))}>Send to Copilot</button>
                       <button type="button" class="btn sm ghost" disabled={isBusy} onClick={() => runColAction(col, 'hide', true)}>Hide all</button>
                       <button type="button" class="btn sm ghost" disabled={isBusy} onClick={() => runColAction(col, 'dismiss', true)}>Dismiss all</button>
                     </div>
                   </div>
                 )}
 
-                <div class="table-wrap" style={{ overflowX: 'auto' }}>
+                <GuidanceBrief guidance={col.guidance} compact />
+
+                <div class="table-wrap" tabIndex={0} role="region" aria-label={`Findings inside ${col.title}`} style={{ overflowX: 'auto' }}>
                   <table class="data-table" style={{ fontSize: '12px' }}>
                     <thead>
                       <tr>
@@ -186,7 +191,7 @@ export function FindingsCollectorsView({
                         <th>Status / Labels</th>
                         <th>Specific detail</th>
                         <th style={{ textAlign: 'right' }}>Gain</th>
-                        <th style={{ width: '58px' }}>Action</th>
+                        <th style={{ width: '124px' }}>Action</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -222,10 +227,21 @@ export function FindingsCollectorsView({
                           </td>
                           <td class="sec-ink" style={{ maxWidth: '280px' }}>{m.whatWeFound}</td>
                           <td class="num" style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{formatDelta(m.estimatedGain)}</td>
-                          <td>
-                            <button type="button" class="btn sm ghost" style={{ padding: '2px 6px', fontSize: '11px' }} onClick={() => onInspectMember(m)}>
-                              Open
-                            </button>
+                          <td style={{ whiteSpace: 'nowrap' }}>
+                            <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+                              <button type="button" class="btn sm ghost" style={{ padding: '2px 6px', fontSize: '11px' }} onClick={() => onInspectMember(m)}>
+                                Open
+                              </button>
+                              <button
+                                type="button"
+                                class="btn sm ghost"
+                                style={{ padding: '2px 6px', fontSize: '11px' }}
+                                title={`Send only ${m.repo} finding to AI Copilot`}
+                                onClick={() => assistantClient.enqueue(buildSendToCopilotPayload('finding', m as unknown as Record<string, unknown>)).then((r) => pushToast(`Queued single finding for Copilot (${r.task.queueId}) — open AI Copilot to track live progress.`)).catch((e: unknown) => pushToast(e instanceof Error ? e.message : String(e)))}
+                              >
+                                Copilot
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       ))}

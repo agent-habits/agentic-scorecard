@@ -24,6 +24,7 @@ from .probes_core_helpers import (
 from .probes_ai_guardrails import evaluate_ai_guardrails_probes
 from .probes_extended import run_extended_discipline_probes, run_extended_probes
 from .probes_generic import discover_external_static_analyzers, run_generic_external_probes
+from .probes_governance_growth import evaluate_governance_growth_probes
 from .probes_habits import evaluate_habit_readiness_probes
 from .repo_config import DEFAULT_IGNORE_DIRS, is_self_repo, load_repo_config
 from .repo_hygiene import build_repo_org_probe
@@ -37,21 +38,22 @@ def _walk_files(directory: Path, predicate: Callable[[Path, str], bool]) -> List
     return _walk_core(directory, IGNORED_DIRS, predicate)
 
 
-def run_all_probes(target_dir: str | Path = ".", custom_hooks: Dict[str, Any] | None = None) -> Dict[str, Dict[str, Any]]:
+def run_all_probes(target_dir: str | Path = ".", custom_hooks: Dict[str, Any] | None = None, cfg_override: Dict[str, Any] | None = None) -> Dict[str, Dict[str, Any]]:
     """Executes all deterministic repository probes natively in pure Python, plus optional user hooks."""
     root = Path(target_dir).resolve()
     has = lambda *parts: root.joinpath(*parts).exists()
     pkg = json.loads((root / "package.json").read_text(encoding="utf-8")) if has("package.json") else {}
-    cfg = load_repo_config(root)
+    cfg = cfg_override if isinstance(cfg_override, dict) else load_repo_config(root)
     self_repo = is_self_repo(root)
 
     code_files, excl = collect_source_files(root, cfg, set(IGNORED_DIRS), self_repo)
     srp = evaluate_srp_bounds(root, code_files, cfg, self_repo, has)
+    il, hl = srp["ideal_limit"], srp["hard_limit"]
     srp_eval = {
         "score": srp["srp_score"],
         "evidence": [
             f"Scanned {srp['code_count']} executable Python & JS source file(s); largest file is {srp['max_file']} ({srp['max_lines']} lines).",
-            f"Files > 600 lines: {len(srp['over_600'])}; Files 351-600 lines: {len(srp['over_350'])}.",
+            f"Active thresholds: ideal <= {il} lines, ceiling <= {hl} lines. Files > {hl}: {len(srp['over_600'])}; Files {il + 1}–{hl}: {len(srp['over_350'])}.",
         ],
         "detractors": srp["detractors"],
         "nextSteps": srp["next_steps"],
@@ -76,7 +78,8 @@ def run_all_probes(target_dir: str | Path = ".", custom_hooks: Dict[str, Any] | 
         ext_base.update(evaluate_zero_cdn_and_multi_input(root, lambda sc, ev, det, nxt: {"score": float(sc), "evidence": [ev], "detractors": [{"severity": "minor", "issue": det, "impactPoints": round(10.0 - sc, 2)}], "nextSteps": [{"action": nxt, "expectedDelta": round(10.0 - sc, 2), "targetScore": 10.0}]}, cfg=cfg))
         ext_base.update(evaluate_telemetry_adapters(root, cfg)["probeOverrides"])
         ext_base.update(evaluate_habit_readiness_probes(root))
-        ext_base.update(evaluate_ai_guardrails_probes(root))
+        ext_base.update(evaluate_ai_guardrails_probes(root, cfg=cfg))
+        ext_base.update(evaluate_governance_growth_probes(root, cfg=cfg))
         for cid, hook in (custom_hooks or {}).items():
             ext_base[cid] = hook(root) if callable(hook) else hook
         return ext_base
@@ -90,7 +93,8 @@ def run_all_probes(target_dir: str | Path = ".", custom_hooks: Dict[str, Any] | 
     base.update(evaluate_rel_ux_prod_cs(root, has, has_presets))
     base.update(run_extended_probes(root, has, base))
     base.update(evaluate_habit_readiness_probes(root))
-    base.update(evaluate_ai_guardrails_probes(root))
+    base.update(evaluate_ai_guardrails_probes(root, cfg=cfg))
+    base.update(evaluate_governance_growth_probes(root, cfg=cfg))
     for cid, hook in (custom_hooks or {}).items():
         base[cid] = hook(root) if callable(hook) else hook
     return base

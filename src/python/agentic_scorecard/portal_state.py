@@ -37,7 +37,7 @@ class PortalStateStore:
     def __init__(self, state_path: str | Path | None = None) -> None:
         self._lock = threading.Lock()
         self.path: Optional[Path] = resolve_portal_state_path(state_path) if state_path else None
-        self._state: Dict[str, Any] = {"version": 1, "workspaces": [], "providers": {}, "recentJobs": []}
+        self._state: Dict[str, Any] = {"version": 1, "workspaces": [], "providers": {}, "runtimeConfig": {}, "recentJobs": []}
         if self.path and self.path.is_file():
             try:
                 loaded = json.loads(self.path.read_text(encoding="utf-8"))
@@ -45,6 +45,7 @@ class PortalStateStore:
                     self._state.update({
                         "workspaces": [str(p) for p in (loaded.get("workspaces") or []) if p],
                         "providers": dict(loaded.get("providers") or {}),
+                        "runtimeConfig": dict(loaded.get("runtimeConfig") or {}),
                         "recentJobs": [j for j in (loaded.get("recentJobs") or []) if isinstance(j, dict)],
                     })
             except (OSError, json.JSONDecodeError):
@@ -74,6 +75,15 @@ class PortalStateStore:
     def save_providers(self, providers: Dict[str, Any]) -> None:
         with self._lock:
             self._state["providers"] = {k: str(v).strip() for k, v in providers.items() if v is not None}
+            self._flush_unlocked()
+
+    def load_runtime_config(self) -> Dict[str, Any]:
+        with self._lock:
+            return dict(self._state.get("runtimeConfig") or {})
+
+    def save_runtime_config(self, cfg: Dict[str, Any]) -> None:
+        with self._lock:
+            self._state["runtimeConfig"] = dict(cfg or {})
             self._flush_unlocked()
 
     def load_jobs(self) -> List[Dict[str, Any]]:
@@ -222,6 +232,7 @@ def merge_llm_defaults(payload: Dict[str, Any], providers: Dict[str, Any]) -> Di
         "ollamaUrl": _pick("ollamaUrl", "baseUrl"),
         "primaryModel": _pick("primaryModel", "primaryModel"),
         "adversarialModel": _pick("adversarialModel", "adversarialModel"),
+        "arbiterModel": _pick("arbiterModel", "arbiterModel"),
     }
 
 

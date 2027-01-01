@@ -17,8 +17,10 @@ done
 
 PRIMARY="${REPO_SCORE_PRIMARY_MODEL:-qwen2.5-coder:7b}"
 ADVERSARIAL="${REPO_SCORE_ADVERSARIAL_MODEL:-}"
+ARBITER="${REPO_SCORE_ARBITER_MODEL:-}"
+EXTRA_MODELS=$(printf '%s' "${REPO_SCORE_EXTRA_MODELS:-}" | tr ',' ' ')
 
-for MODEL_TAG in "$PRIMARY" "$ADVERSARIAL"; do
+for MODEL_TAG in "$PRIMARY" "$ADVERSARIAL" "$ARBITER" $EXTRA_MODELS; do
     if [ -n "$MODEL_TAG" ]; then
         if ollama list | grep -F "$MODEL_TAG" >/dev/null 2>&1; then
             echo "[llm-runtime] Model already cached: $MODEL_TAG"

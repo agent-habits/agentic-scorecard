@@ -152,7 +152,7 @@ export async function installApiFixtures(page: Page): Promise<void> {
     const url = new URL(route.request().url());
     const p = url.pathname;
     if (p === '/api/v1/health') {
-      return route.fulfill({ json: { status: 'ok', portalMode: 'next', version: '0.3.0-alpha.5', workspaces: 5 } });
+      return route.fulfill({ json: { status: 'ok', portalMode: 'next', version: '0.4.0-alpha.1', workspaces: 5 } });
     }
     if (p === '/api/v1/portfolio') return route.fulfill({ json: FIXTURE_PORTFOLIO });
     if (p === '/api/v1/repos') return route.fulfill({ json: { schemaVersion: '1.0.0', repos: REPOS } });
@@ -236,6 +236,53 @@ export async function installApiFixtures(page: Page): Promise<void> {
               repos: { 'alpha-service': null, 'beta-lib': null },
             },
           ],
+        },
+      });
+    }
+    if (p === '/api/v1/assistant/status') {
+      return route.fulfill({ json: { apiVersion: '1.0', generatedAt: nowIso, source: 'live', available: true, provider: 'ollama', model: 'llama3.2:latest', baseUrl: 'http://127.0.0.1:11434', maxContextTokens: 8192, defaultScopes: { agentHabits: true, appDocs: true, portfolio: true, activeRepo: false, topFindings: false, governance: false }, allowedActions: ['start_scan', 'run_gate'], error: null, pendingApprovalsCount: 1, queuedCount: 1, sessionCount: 1 } });
+    }
+    if (p === '/api/v1/assistant/context') {
+      return route.fulfill({ json: { apiVersion: '1.0', generatedAt: nowIso, source: 'live', estimatedTokens: 1240, maxContextTokens: 8192, budgetPct: 15, scopeTokens: { agentHabits: 420, appDocs: 310, portfolio: 510 }, activeScopes: { agentHabits: true, appDocs: true, portfolio: true }, truncated: false } });
+    }
+    if (p === '/api/v1/assistant/config') {
+      return route.fulfill({ json: { apiVersion: '1.0', generatedAt: nowIso, source: 'live', config: { model: 'llama3.2:latest', provider: '', baseUrl: '', temperature: 0.2, maxContextTokens: 8192, maxHistoryTurns: 12, allowActions: true, allowedActions: ['start_scan', 'run_gate'], defaultScopes: { agentHabits: true, appDocs: true, portfolio: true, activeRepo: false, topFindings: false, governance: false }, systemInstructions: '' } } });
+    }
+    if (p === '/api/v1/assistant/sessions') {
+      return route.fulfill({ json: { apiVersion: '1.0', generatedAt: nowIso, source: 'live', sessions: [{ sessionId: 'ses-1', title: 'Fixture triage', activeRepo: 'alpha-service', scopes: { agentHabits: true, appDocs: true, portfolio: true, activeRepo: false, topFindings: false, governance: false }, messageCount: 1, memoryCount: 1, createdAt: nowIso, updatedAt: nowIso }] } });
+    }
+    if (p.startsWith('/api/v1/assistant/sessions/')) {
+      return route.fulfill({ json: { apiVersion: '1.0', generatedAt: nowIso, source: 'live', session: { sessionId: 'ses-1', title: 'Fixture triage', activeRepo: 'alpha-service', scopes: { agentHabits: true, appDocs: true, portfolio: true, activeRepo: false, topFindings: false, governance: false }, createdAt: nowIso, updatedAt: nowIso, messages: [{ id: 'msg-1', role: 'user', content: 'Review alpha-service', meta: '', createdAt: nowIso, attachments: [], approvalIds: [] }], memory: [{ id: 'mem-1', text: 'Prioritize quick wins.', source: 'user', createdAt: nowIso }] } } });
+    }
+    if (p === '/api/v1/assistant/queue') {
+      return route.fulfill({ json: { apiVersion: '1.0', generatedAt: nowIso, source: 'live', tasks: [{ queueId: 'tsk-1', sessionId: 'ses-1', title: 'Finding: Missing secret scan', prompt: 'Analyze finding', itemKind: 'finding', itemRef: { findingId: 'fnd-1' }, activeRepo: 'alpha-service', status: 'awaiting_approval', createdAt: nowIso, approvalIds: ['apr-1'] }] } });
+    }
+    if (p === '/api/v1/assistant/approvals') {
+      return route.fulfill({ json: { apiVersion: '1.0', generatedAt: nowIso, source: 'live', approvals: [{ approvalId: 'apr-1', sessionId: 'ses-1', queueId: 'tsk-1', kind: 'access', action: 'request_context_access', label: 'Unlock Top Findings context', params: { scopes: ['topFindings'] }, status: 'pending', createdAt: nowIso }] } });
+    }
+    if (p === '/api/v1/settings/providers/discover') {
+      return route.fulfill({
+        json: {
+          apiVersion: '1.0', generatedAt: nowIso, source: 'live',
+          hardware: { os: 'Linux', arch: 'x86_64', cpuCount: 8, dockerInstalled: true, composeAvailable: true, dockerDaemonRunning: true, dockerServerVersion: '27.1', insideContainer: false, dockerSocketAvailable: false, canControlDocker: true, isAppleSilicon: false, nvidiaGpuDetected: true, gpuName: 'NVIDIA RTX 4070', vramGb: 8.0, recommendedMode: 'bundled-llm', gpuOverrideEnabled: true },
+          discovery: { reachable: true, provider: 'ollama', baseUrl: 'http://127.0.0.1:11434', tagsUrl: 'http://127.0.0.1:11434/api/tags', installedCount: 2, models: [{ name: 'qwen2.5-coder:7b', sizeGB: 4.7, family: 'qwen2', parameterSize: '7.6B', paramBillions: 7.6, quantization: 'Q4_K_M', isEmbedding: false, fitsVram: true }, { name: 'llama3.2:latest', sizeGB: 2.0, family: 'llama', parameterSize: '3.2B', paramBillions: 3.2, quantization: 'Q4_K_M', isEmbedding: false, fitsVram: true }], runningModels: [], recommendedRoleAssignments: { fastFileFirstTriage: 'llama3.2:latest', codeDisciplineChair: 'qwen2.5-coder:7b', adversarialProsecutor: 'llama3.2:latest', chiefArbiter: 'qwen2.5-coder:7b', deepCrossFileSynthesizer: 'qwen2.5-coder:7b' }, crossFamilyAdversarialPair: true, pullRecommendations: [], curatedCatalog: [], hostVramGb: 8.0 },
+          providers: { provider: 'ollama', baseUrl: 'http://127.0.0.1:11434', primaryModel: 'qwen2.5-coder:7b', adversarialModel: 'llama3.2:latest', arbiterModel: 'qwen2.5-coder:7b', apiKeySet: false },
+          pulls: [],
+        },
+      });
+    }
+    if (p === '/api/v1/settings/providers/pulls') {
+      return route.fulfill({ json: { apiVersion: '1.0', generatedAt: nowIso, source: 'live', pulls: [] } });
+    }
+    if (p === '/api/v1/settings/runtime') {
+      return route.fulfill({
+        json: {
+          apiVersion: '1.0', generatedAt: nowIso, source: 'live',
+          hardware: { os: 'Linux', arch: 'x86_64', cpuCount: 8, dockerInstalled: true, composeAvailable: true, dockerDaemonRunning: true, dockerServerVersion: '27.1', insideContainer: false, dockerSocketAvailable: false, canControlDocker: true, isAppleSilicon: false, nvidiaGpuDetected: true, gpuName: 'NVIDIA RTX 4070', vramGb: 8.0, recommendedMode: 'bundled-llm', gpuOverrideEnabled: true },
+          config: { runtimeMode: 'host-ollama', services: { llmRuntime: true, scoringDb: false, scoringService: false }, gpuMode: 'auto', ollamaPort: 11435, postgresPort: 5432, portalPort: 8766, apiPort: 8780, mountWorkspaces: true, extraModels: [], projectName: 'agentic-scorecard' },
+          generated: { config: { runtimeMode: 'host-ollama', services: { llmRuntime: true, scoringDb: false, scoringService: false }, gpuMode: 'auto', ollamaPort: 11435, postgresPort: 5432, portalPort: 8766, apiPort: 8780, mountWorkspaces: true, extraModels: [], projectName: 'agentic-scorecard' }, enabledServices: ['llm-runtime'], effectiveGpuMode: 'nvidia', composePath: '/fixtures/docker-compose.generated.yml', envPath: '/fixtures/docker-runtime.env', composeExists: false, composeYaml: 'services:\n  llm-runtime:\n    image: ollama/ollama:latest\n', envFileContent: 'OLLAMA_PORT=11435\n', command: ['docker', 'compose', 'up', '-d'], commandString: 'docker compose -p agentic-scorecard -f /fixtures/docker-compose.generated.yml up -d --build', warnings: [] },
+          containers: { available: true, containers: [], note: 'No containers currently running.' },
+          hostOllamaReachable: true, workspaceCount: 5,
         },
       });
     }

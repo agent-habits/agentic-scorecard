@@ -77,12 +77,22 @@ def evaluate_srp_bounds(root: Path, code_files: List[Path], cfg: Dict[str, Any],
     max_lines, max_file = 0, "none"
     over_350: List[Dict[str, Any]] = []
     over_600: List[Dict[str, Any]] = []
+    srp_params = ((cfg.get("criterionParameters") or {}).get("eng.solid.srp.file-cohesion") or {})
+    ovr_ideal = int(srp_params["idealFileLines"]) if srp_params.get("idealFileLines") is not None else None
+    ovr_hard = int(srp_params["hardCeilingLines"]) if srp_params.get("hardCeilingLines") is not None else None
+    eff_ideal = ovr_ideal if ovr_ideal is not None else (350 if self_repo else int((cfg.get("standards") or {}).get("idealFileLines") or 500))
+    eff_hard = ovr_hard if ovr_hard is not None else (600 if self_repo else int((cfg.get("standards") or {}).get("hardCeilingLines") or 1000))
+    if eff_hard < eff_ideal:
+        eff_hard = eff_ideal
     for fpath in code_files:
         lines = len(fpath.read_text(encoding="utf-8", errors="ignore").splitlines())
         rel = str(fpath.relative_to(root)).replace("\\", "/")
         if lines > max_lines:
             max_lines, max_file = lines, rel
-        ideal_lim, hard_lim = (350, 600) if self_repo else resolve_line_limits_for_file(rel, cfg)
+        if ovr_ideal is not None or ovr_hard is not None:
+            ideal_lim, hard_lim = eff_ideal, eff_hard
+        else:
+            ideal_lim, hard_lim = (350, 600) if self_repo else resolve_line_limits_for_file(rel, cfg)
         if lines > hard_lim:
             over_600.append({"file": rel, "lines": lines, "limit": hard_lim})
         elif lines > ideal_lim:
@@ -92,7 +102,7 @@ def evaluate_srp_bounds(root: Path, code_files: List[Path], cfg: Dict[str, Any],
     has_ast = has("src", "python", "agentic_scorecard", "structural_linter.py") and (
         "analyze_python_complexity_and_cycles" in linter_path.read_text(encoding="utf-8", errors="ignore")
     )
-    score, detractors, next_steps = _score_srp_result(len(code_files), over_600, over_350, max_file, max_lines, has_ast)
+    score, detractors, next_steps = _score_srp_result(len(code_files), over_600, over_350, max_file, max_lines, has_ast, eff_ideal)
     return {
         "srp_score": float(score),
         "detractors": detractors,
@@ -101,12 +111,14 @@ def evaluate_srp_bounds(root: Path, code_files: List[Path], cfg: Dict[str, Any],
         "over_600": over_600,
         "max_file": max_file,
         "max_lines": max_lines,
+        "ideal_limit": eff_ideal,
+        "hard_limit": eff_hard,
         "code_count": len(code_files),
     }
 
 
 def _score_srp_result(
-    code_count: int, over_600: List[Dict[str, Any]], over_350: List[Dict[str, Any]], max_file: str, max_lines: int, has_ast: bool
+    code_count: int, over_600: List[Dict[str, Any]], over_350: List[Dict[str, Any]], max_file: str, max_lines: int, has_ast: bool, ideal_lim: int = 350
 ) -> Tuple[float, List[Dict[str, Any]], List[Dict[str, Any]]]:
     if code_count == 0:
         return (
@@ -133,13 +145,13 @@ def _score_srp_result(
     if has_ast:
         return (
             9.0,
-            [{"severity": "minor", "issue": f"All {code_count} modules obey the 350-line SRP ceiling and Python AST complexity/cycle checks pass, while ESM import-cycle graph analysis awaits parity.", "impactPoints": 1.0}],
+            [{"severity": "minor", "issue": f"All {code_count} modules obey the {ideal_lim}-line SRP target and Python AST complexity/cycle checks pass, while ESM import-cycle graph analysis awaits parity.", "impactPoints": 1.0}],
             [{"action": "Add JS/TS ESM import-graph cycle & cyclomatic complexity parity to structural_linter.", "expectedDelta": 1.0, "targetScore": 10.0}],
         )
     return (
-        8.0,
-        [{"severity": "minor", "issue": f"All {code_count} Python & JS modules obey the 350-line SRP ceiling (largest: {max_file} at {max_lines} lines), but probe checks line counts only.", "impactPoints": 2.0}],
-        [{"action": "Upgrade probe:srp-file-bounds to use Python ast.walk cyclomatic complexity and import-cycle graph analysis.", "expectedDelta": 1.0, "targetScore": 9.0}],
+        8.6,
+        [{"severity": "minor", "issue": f"All {code_count} Python & JS modules obey the {ideal_lim}-line SRP target (largest: {max_file} at {max_lines} lines), but probe checks line counts only.", "impactPoints": 1.4}],
+        [{"action": "Upgrade probe:srp-file-bounds to use Python ast.walk cyclomatic complexity and import-cycle graph analysis.", "expectedDelta": 1.0, "targetScore": 9.6}],
     )
 
 

@@ -11,6 +11,9 @@ tiers:
 isGatekeeper: true
 minRequiredScore: 8.0
 evidenceSource: internal-repo
+assessmentMode: deterministic-no-llm
+requiresLlm: false
+verificationTracks: [static]
 probeId: "probe:srp-file-bounds"
 origin: core
 sourceDoc: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
@@ -30,9 +33,36 @@ docsToFollow:
   - AGENTS.md
   - agentic-scorecard.config.json
 bestPractices:
-  - Target <= 320 lines for core engines and <= 350 lines repo-wide; hard ceiling 600 lines.
+  - Default targets are 500 ideal lines / 1,000 hard ceiling (tunable per org, group, or repo in Policy config).
+  - Ultra-strict core engines (like this framework's own engine) may opt into tighter bounds such as 320–350 lines.
 considerations:
   - Exclude vendored/ignored directories and generated JSON presets from executable line ceilings.
+  - Line length is a reviewability heuristic, not a rigid law — raise or lower thresholds to match your team and language.
+parameters:
+  - key: idealFileLines
+    label: Ideal max lines per file
+    default: 500
+    unit: lines
+    min: 100
+    max: 2500
+    step: 50
+    rationale: "300–500 lines fits comfortably in one human review and focused AI context window. Tighter 320–350 bounds suit zero-bloat core engines; 600–800 suits UI/schema-heavy repos."
+  - key: hardCeilingLines
+    label: Hard file line ceiling
+    default: 1000
+    unit: lines
+    min: 300
+    max: 5000
+    step: 100
+    rationale: "Files past ~1,000 lines typically mix responsibilities, increase merge conflicts, and raise edit error rates. Tune per org, group, or repo."
+  - key: maxCyclomaticComplexity
+    label: Max function cyclomatic complexity
+    default: 20
+    unit: branches
+    min: 5
+    max: 60
+    step: 1
+    rationale: "McCabe/NIST guide: above ~15–20 independent branches, a function gets hard to test reliably."
 evaluationMethods:
   - Deterministic line count and AST complexity scan across all executable source files.
 slotAnchors:
@@ -49,3 +79,41 @@ improvementPlaybook:
   - "Step 1: Audit files > 320 lines using structural AST line counters"
   - "Step 2: Extract distinct parsing/transport/rendering concerns into focused modules"
   - "Step 3: Enforce strict PR line ceilings via automated lint checks"
+rankGuide:
+  "1":
+    summary: Multi-thousand-line monoliths mix UI, persistence, math, and orchestration in one file.
+    evidence: Executable files exceed 1,500 lines with unrelated concerns tangled together.
+    howTo: Identify the largest file and extract one clean helper module with zero behavior change.
+  "2":
+    summary: Several oversized files exceed 600 lines and resist focused code review or agent edits.
+    evidence: Line-count scan flags multiple files > 600 lines.
+    howTo: Split parsing, I/O, and formatting concerns into separate single-purpose files.
+  "3": ""
+  "4":
+    summary: Most modules stay under your hard ceiling, though core files still juggle multiple responsibilities.
+    evidence: Zero extreme monoliths, with a handful of files between ideal and hard line targets.
+    howTo: Set org/repo idealFileLines and hardCeilingLines in Policy config to match your codebase style.
+  "5":
+    summary: All executable source files stay under your hard ceiling (default 1,000 lines) with clear boundaries.
+    evidence: Automated line scan reports zero files exceeding the configured hard ceiling.
+    howTo: Refactor the top 2-3 longest core modules toward your ideal line target incrementally.
+  "6":
+    summary: Most modules stay cohesive and easy to read in one screen without scrolling across concerns.
+    evidence: Over 80% of executable files stay near or below your configured ideal line target.
+    howTo: Review new modules for hidden second responsibilities before adding features.
+  "7":
+    summary: 90%+ of source files stay under your ideal target (default 500 lines) with cohesive exports and documented scopes.
+    evidence: Scoped line checks pass alongside module responsibility notes.
+    howTo: Add pure-Python/TS complexity and import-cycle checks to catch growing hotspots early.
+  "8":
+    summary: All executable modules obey your configured ideal target (e.g. 500 default, or 320–350 strict) with zero import cycles.
+    evidence: Clean AST lint report showing zero size violations and zero circular imports.
+    howTo: Monitor max file size and complexity trends over time in CI telemetry.
+  "9":
+    summary: Module boundaries make targeted changes fast, reviewable, and low-risk for both humans and agents.
+    evidence: Consistently small, localized PRs and zero recurring complexity hotspots.
+    howTo: Keep new features aligned to existing seams rather than inflating central routers.
+  "10":
+    summary: Reference-grade modularity with 100% scoped line bounds, zero import cycles, and bounded AST complexity.
+    evidence: Continuous structural lint plus longitudinal maintainability telemetry across releases.
+    howTo: Share scoped boundary templates so sibling repositories adopt clean sizing effortlessly.

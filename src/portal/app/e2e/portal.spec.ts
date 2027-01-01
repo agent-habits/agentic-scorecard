@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { installApiFixtures } from './portal-fixtures';
 
-const ROUTES = ['/', '/findings', '/repos', '/repos/alpha-service', '/repos/new', '/scans', '/gates', '/policy', '/policy/criteria/eng.solid.srp.file-cohesion', '/habits', '/settings'];
+const ROUTES = ['/', '/findings', '/repos', '/repos/alpha-service', '/repos/new', '/copilot', '/scans', '/gates', '/policy', '/policy/criteria/eng.solid.srp.file-cohesion', '/habits', '/settings', '/settings/runtime'];
 const THEMES = ['console', 'paper'] as const;
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
@@ -34,6 +34,25 @@ test.describe('Portal E2E, axe accessibility & performance matrix', () => {
     }
     const bodyText = await page.locator('body').innerText();
     expect(bodyText).not.toMatch(SELF_BADGE_RE);
+  });
+
+  test('AI Copilot full-page workspace renders sessions, memory, queue, approvals & settings', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/copilot');
+    await expect(page.getByRole('heading', { name: 'AI Copilot' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Ask AI' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'AI Copilot' }).first()).toBeVisible();
+    await expect(page.getByText('~1240 / 8192 tok (15%)')).toBeVisible();
+    await page.getByRole('button', { name: 'Context' }).click();
+    await expect(page.getByRole('checkbox', { name: /Agent Habits/ })).toBeVisible();
+    await expect(page.getByText('Pending approvals (1)')).toBeVisible();
+    await expect(page.getByText('Unlock Top Findings context')).toBeVisible();
+    await page.getByRole('tab', { name: /Memory/ }).click();
+    await expect(page.getByText('Prioritize quick wins.')).toBeVisible();
+    await page.getByRole('tab', { name: /Queue/ }).click();
+    await expect(page.getByText('Finding: Missing secret scan')).toBeVisible();
+    await page.getByRole('button', { name: 'Copilot settings' }).click();
+    await expect(page.getByText('Copilot settings & model selection')).toBeVisible();
   });
 
   for (const theme of THEMES) {

@@ -33,8 +33,11 @@ DEFAULT_SCOPES: Dict[str, bool] = {
     "governance": False,
 }
 ALLOWED_ACTIONS = ("start_scan", "run_gate", "scan_branch", "triage_finding", "update_org_policy")
+ACCESS_ACTIONS = ("request_context_access",)
 MAX_CONTEXT_TOKENS = 8192
-_PROPOSED_RE = re.compile(r"PROPOSED_ACTIONS:\s*(\[.*?\])", re.DOTALL)
+DEFAULT_TIMEOUT_SEC = 180
+_PROPOSED_RE = re.compile(r"PROPOSED_ACTIONS:\s*(\[[^\n]*\])")
+_ACCESS_RE = re.compile(r"ACCESS_REQUESTS:\s*(\[[^\n]*\])")
 
 _APP_DOCS_BRIEF = (
     "Agentic Scorecard Governance Console concepts:\n"
@@ -135,116 +138,118 @@ def build_assistant_context(
     }
 
 
-def assistant_status(router: Any) -> Dict[str, Any]:
-    """Reports live LLM availability and assistant configuration."""
-    prvs = router._providers or {}
-    base_url = str(prvs.get("baseUrl") or "http://127.0.0.1:11434").rstrip("/")
-    model = str(prvs.get("primaryModel") or "qwen2.5-coder:7b")
+def assistant_status(router: Any, config_override: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Reports live LLM availability and effective Copilot configuration."""
+    prvs, ovr = (router._providers or {}), (config_override or {})
+    base_url = str(ovr.get("baseUrl") or prvs.get("baseUrl") or "http://127.0.0.1:11434").rstrip("/")
+    provider = str(ovr.get("provider") or prvs.get("provider") or "ollama")
+    model = str(ovr.get("model") or prvs.get("primaryModel") or "qwen2.5-coder:7b")
     st = inspect_ollama_status(base_url)
     return {
-        "available": bool(st.get("reachable")),
-        "provider": str(prvs.get("provider") or "ollama"),
-        "model": model,
-        "baseUrl": base_url,
-        "installedModels": st.get("models") or [],
-        "maxContextTokens": MAX_CONTEXT_TOKENS,
-        "defaultScopes": DEFAULT_SCOPES,
-        "allowedActions": list(ALLOWED_ACTIONS),
+        "available": bool(st.get("reachable")), "provider": provider, "model": model, "baseUrl": base_url,
+        "installedModels": st.get("models") or [], "maxContextTokens": int(ovr.get("maxContextTokens") or MAX_CONTEXT_TOKENS),
+        "defaultScopes": dict(ovr.get("defaultScopes") or DEFAULT_SCOPES), "allowedActions": list(ovr.get("allowedActions") or ALLOWED_ACTIONS),
         "error": None if st.get("reachable") else (st.get("error") or "No LLM provider reachable."),
     }
 
 
-def _call_llm_chat(base_url: str, model: str, messages: List[Dict[str, str]], timeout: int = 45) -> str:
+def _call_llm_chat(base_url: str, model: str, messages: List[Dict[str, str]], *, api_key: Optional[str] = None, temperature: float = 0.2, timeout: int = DEFAULT_TIMEOUT_SEC) -> str:
     url = base_url.rstrip("/")
+    headers = {"Content-Type": "application/json"}
+    if api_key and api_key not in ("ollama-local", "ollama-local-no-key-required"):
+        headers["Authorization"] = f"Bearer {api_key}"
     if url.endswith("/v1") or "/v1/" in url:
         endpoint = f"{url.rstrip('/')}/chat/completions"
-        body = {"model": model, "messages": messages, "stream": False}
+        body: Dict[str, Any] = {"model": model, "messages": messages, "stream": False, "temperature": float(temperature)}
     else:
         endpoint = f"{url}/api/chat"
-        body = {"model": model, "messages": messages, "stream": False}
-    req = urllib.request.Request(endpoint, data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
+        body = {"model": model, "messages": messages, "stream": False, "options": {"temperature": float(temperature)}}
+    req = urllib.request.Request(endpoint, data=json.dumps(body).encode("utf-8"), headers=headers, method="POST")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    if isinstance(data.get("message"), dict):
-        return str(data["message"].get("content") or "")
+    if isinstance(data.get("message"), dict): return str(data["message"].get("content") or "")
     choices = data.get("choices") or []
-    if choices and isinstance(choices[0], dict):
-        return str((choices[0].get("message") or {}).get("content") or "")
-    return ""
+    return str((choices[0].get("message") or {}).get("content") or "") if (choices and isinstance(choices[0], dict)) else ""
 
 
-def _parse_proposed_actions(reply: str) -> Tuple[str, List[Dict[str, Any]]]:
-    match = _PROPOSED_RE.search(reply or "")
-    if not match:
-        return reply.strip(), []
-    clean_reply = (reply[:match.start()] + reply[match.end():]).strip()
-    actions: List[Dict[str, Any]] = []
+def _extract_json_list(pattern: re.Pattern[str], text: str, allow: Tuple[str, ...]) -> Tuple[str, List[Dict[str, Any]]]:
+    match = pattern.search(text or "")
+    if not match: return text, []
+    cleaned = (text[:match.start()] + text[match.end():]).strip()
+    out: List[Dict[str, Any]] = []
     try:
         raw = json.loads(match.group(1))
         if isinstance(raw, list):
             for it in raw[:4]:
-                if isinstance(it, dict) and str(it.get("action") or "") in ALLOWED_ACTIONS:
-                    actions.append({
-                        "action": str(it["action"]),
-                        "label": str(it.get("label") or it["action"]),
-                        "params": dict(it.get("params") or {}),
-                    })
+                if isinstance(it, dict) and str(it.get("action") or "") in allow:
+                    out.append({"action": str(it["action"]), "label": str(it.get("label") or it["action"]), "reason": str(it.get("reason") or ""), "params": dict(it.get("params") or {})})
     except json.JSONDecodeError:
         pass
-    return clean_reply, actions
+    return cleaned, out
+
+
+def _parse_proposed_actions(reply: str, allowed_actions: Optional[Tuple[str, ...]] = None) -> Tuple[str, List[Dict[str, Any]], List[Dict[str, Any]]]:
+    clean, actions = _extract_json_list(_PROPOSED_RE, reply or "", allowed_actions or ALLOWED_ACTIONS)
+    clean, access_reqs = _extract_json_list(_ACCESS_RE, clean, ACCESS_ACTIONS)
+    return clean.strip(), actions, access_reqs
 
 
 def chat_with_assistant(
-    router: Any,
-    *,
-    message: str,
-    history: Optional[List[Dict[str, str]]] = None,
-    scopes: Optional[Dict[str, Any]] = None,
-    active_repo: Optional[str] = None,
-    allow_actions: bool = False,
+    router: Any, *, message: str, history: Optional[List[Dict[str, str]]] = None,
+    scopes: Optional[Dict[str, Any]] = None, active_repo: Optional[str] = None,
+    allow_actions: bool = False, config_override: Optional[Dict[str, Any]] = None,
+    session_memory: Optional[List[Dict[str, Any]]] = None,
     llm_fn: Optional[Callable[[str, str, List[Dict[str, str]]], str]] = None,
+    on_stage: Optional[Callable[[str, str], None]] = None,
 ) -> Dict[str, Any]:
-    """Answers a user question grounded strictly in enabled context scopes."""
+    """Answers a user question grounded in enabled context scopes & session memory."""
     text = str(message or "").strip()
-    if not text:
-        return {"error": "Message must not be empty.", "statusCode": 400}
-    st = assistant_status(router)
+    if not text: return {"error": "Message must not be empty.", "statusCode": 400}
+    ovr = config_override or {}
+    st = assistant_status(router, config_override=ovr)
     if not llm_fn and not st["available"]:
         return {"error": "Assistant disabled: no LLM provider is currently reachable. Configure Ollama in Settings -> Providers.", "statusCode": 503, "available": False}
-
-    ctx = build_assistant_context(router, scopes, active_repo=active_repo)
+    req_timeout = max(30, min(600, int(ovr.get("requestTimeoutSec") or DEFAULT_TIMEOUT_SEC)))
+    if on_stage: on_stage("building_context", "Gathering selected context slices…")
+    max_tok = int(ovr.get("maxContextTokens") or MAX_CONTEXT_TOKENS)
+    eff_allowed = tuple(a for a in (ovr.get("allowedActions") or ALLOWED_ACTIONS) if a in ALLOWED_ACTIONS) or ALLOWED_ACTIONS
+    ctx = build_assistant_context(router, scopes, active_repo=active_repo, max_chars=max(4000, max_tok * 3))
+    mem_lines = [f"- {str(m.get('text') or '').strip()}" for m in (session_memory or [])[-20:] if str(m.get("text") or "").strip()]
+    mem_block = ("\n\n## Session Memory\n" + "\n".join(mem_lines)) if mem_lines else ""
+    extra_sys = str(ovr.get("systemInstructions") or "").strip()
+    extra_block = (f"\n\n## User Copilot Instructions\n{extra_sys[:1200]}") if extra_sys else ""
     action_rule = (
-        f"If the user asks to perform an action, DO NOT claim it is already done. Append one line:\nPROPOSED_ACTIONS: [{{\"action\": \"<{'|'.join(ALLOWED_ACTIONS)}>\", \"label\": \"Short label\", \"params\": {{...}}}}]"
-        if allow_actions
-        else "You are in STRICT READ-ONLY Q&A mode. Never propose or emit PROPOSED_ACTIONS."
+        f"If the user asks to perform an action, DO NOT claim it is done. Append:\nPROPOSED_ACTIONS: [{{\"action\": \"<{'|'.join(eff_allowed)}>\", \"label\": \"Short label\", \"params\": {{...}}}}]\n"
+        f"If needed context is disabled, request it with:\nACCESS_REQUESTS: [{{\"action\": \"request_context_access\", \"label\": \"Unlock context\", \"params\": {{\"scopes\": [\"topFindings\"]}}}}]"
+        if allow_actions else "You are in STRICT READ-ONLY Q&A mode. Never propose or emit PROPOSED_ACTIONS or ACCESS_REQUESTS."
     )
-    sys_prompt = (
-        "You are the Agentic Scorecard Governance Console Assistant. Answer concisely in plain English grounded strictly in the CONTEXT below. "
-        "Cite exact repo names, scores, and habits when present. Say clearly when requested data is not in the enabled context toggles.\n"
-        f"{action_rule}\n\nCONTEXT:\n{ctx['contextText']}"
-    )
+    sys_prompt = f"You are the Agentic Scorecard Governance Copilot. Answer concisely in plain English grounded strictly in CONTEXT and Session Memory. Cite exact repo names, scores, and habits.\n{action_rule}{extra_block}{mem_block}\n\nCONTEXT:\n{ctx['contextText']}"
+    max_turns = max(2, min(40, int(ovr.get("maxHistoryTurns") or 6)))
     msgs: List[Dict[str, str]] = [{"role": "system", "content": sys_prompt}]
-    for h in (history or [])[-6:]:
+    for h in (history or [])[-max_turns:]:
         role = str(h.get("role") or "user")
         if role in ("user", "assistant") and str(h.get("content") or "").strip():
             msgs.append({"role": role, "content": str(h["content"])[:2000]})
     msgs.append({"role": "user", "content": text})
-
+    if on_stage: on_stage("waiting_for_llm", f"Waiting for {st['model']} (timeout {req_timeout}s)…")
     t0 = time.perf_counter()
     try:
-        call = llm_fn or _call_llm_chat
-        raw_reply = call(st["baseUrl"], st["model"], msgs)
+        if llm_fn: raw_reply = llm_fn(st["baseUrl"], st["model"], msgs)
+        else: raw_reply = _call_llm_chat(st["baseUrl"], st["model"], msgs, api_key=(router._providers or {}).get("apiKey"), temperature=float(ovr.get("temperature", 0.2)), timeout=req_timeout)
     except (urllib.error.URLError, OSError, TimeoutError, ValueError) as exc:
-        return {"error": f"LLM request failed: {str(exc)[:180]}", "statusCode": 502}
+        msg = str(exc)
+        if "timed out" in msg.lower() or isinstance(exc, TimeoutError):
+            return {"error": f"LLM request timed out after {req_timeout}s ({st['model']}). Heavy prompts or cold local model loads may need a higher timeout in Copilot Settings or a smaller single-finding prompt.", "statusCode": 502}
+        return {"error": f"LLM request failed: {msg[:180]}", "statusCode": 502}
+    if on_stage: on_stage("finalizing", "Parsing response & checking approvals…")
     dur_ms = int((time.perf_counter() - t0) * 1000)
-    clean_reply, proposed = _parse_proposed_actions(raw_reply) if allow_actions else (raw_reply.strip(), [])
+    clean_reply, proposed, access_reqs = _parse_proposed_actions(raw_reply, eff_allowed) if allow_actions else (raw_reply.strip(), [], [])
+    if not clean_reply and (proposed or access_reqs):
+        clean_reply = "I've submitted an approval request above — review and approve or deny it to continue."
     return {
-        "reply": clean_reply,
-        "proposedActions": proposed,
+        "reply": clean_reply, "proposedActions": proposed, "accessRequests": access_reqs,
         "contextMetrics": {k: v for k, v in ctx.items() if k != "contextText"},
-        "model": st["model"],
-        "durationMs": dur_ms,
-        "readOnly": not allow_actions,
+        "model": st["model"], "durationMs": dur_ms, "readOnly": not allow_actions,
     }
 
 
@@ -287,4 +292,4 @@ def execute_assistant_action(router: Any, *, action: str, params: Dict[str, Any]
     return out
 
 
-__all__ = ["ALLOWED_ACTIONS", "DEFAULT_SCOPES", "assistant_status", "build_assistant_context", "chat_with_assistant", "execute_assistant_action"]
+__all__ = ["ACCESS_ACTIONS", "ALLOWED_ACTIONS", "DEFAULT_SCOPES", "assistant_status", "build_assistant_context", "chat_with_assistant", "execute_assistant_action"]

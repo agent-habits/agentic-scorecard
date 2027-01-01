@@ -106,6 +106,12 @@ _SUB_MAP: Dict[str, Tuple[str, str, str]] = {sid: (aid, title, summary) for sid,
 # Exact rule/criterion ID -> sub_id (zero mid-word collision risk).
 _EXACT_MAP: Dict[str, str] = {
     "eng.solid.srp.file-cohesion": "action:architecture/split-oversized-modules",
+    "eng.solid.minimal-footprint-and-parsimony": "action:contracts/zero-dep-and-offline-purity",
+    "prod.trace.adr-guides-and-dev-playbook": "action:docs-content/architecture-adrs-and-plans",
+    "qual.testing.behavioral-vs-ephemeral-tests": "action:testing/e2e-and-integration-tests",
+    "ux.dx.collaboration-and-extensibility-readiness": "action:components-ecosystem/packaging-and-extensibility",
+    "rel.persist.scalability-robustness-and-dr": "action:architecture/resilience-and-recovery",
+    "rel.obs.enterprise-supportability-and-siem": "action:observability/structured-logs-and-diagnostics",
     "eng.org.repo-organization-and-hygiene": "action:components-ecosystem/component-config-triage",
     "eng.solid.lsp-isp-dip.interface-decoupling": "action:architecture/decouple-interfaces-and-cycles",
     "eng.solid.ocp.declarative-extensibility": "action:components-ecosystem/packaging-and-extensibility",

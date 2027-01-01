@@ -57,3 +57,4 @@ categories:
       - qual.testing.rollup-math-invariants
       - qual.testing.negative-and-boundary-density
       - qual.testing.e2e-and-integration-coverage
+      - qual.testing.behavioral-vs-ephemeral-tests

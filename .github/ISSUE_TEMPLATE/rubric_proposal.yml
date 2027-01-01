@@ -1,0 +1,130 @@
+name: Discipline, Domain & Criterion Proposal / Stub Expansion
+description: Propose a new curriculum-backed discipline, expand a lightweight stub (e.g. Literature, Medicine, Law, Philosophy), add criteria, or calibrate parameters.
+title: "[RUBRIC] "
+labels: ["rubric", "governance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to propose a new syllabus-backed **Discipline**, expand a lightweight **Stub**, add **Domains/Criteria**, or calibrate **1-10 Maturity Ranks** and **Configurable Parameters**.
+
+        - **Hierarchy**: `L1 Discipline -> L2 Domain -> L3 Category -> L4 Criterion`
+        - **Orthogonality**: Depth tiers (`lite` / `standard` / `comprehensive` / `full-catalog`) control *how deeply* we inspect, across **all 10** maturity ranks.
+        - **Tone**: Criteria are constructive enablement guides, not red-tape blockers.
+        - **Catalog**: See [DISCIPLINE_AND_DOMAIN_CATALOG.md](../blob/main/docs/DISCIPLINE_AND_DOMAIN_CATALOG.md) for active, planned, and stub-eligible disciplines.
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request Type
+      description: What kind of rubric enhancement are you proposing?
+      options:
+        - Expand an existing stub discipline
+        - Propose a new syllabus / curriculum-backed discipline
+        - Add a domain or criterion to an existing discipline
+        - Calibrate 1-10 rank anchors or configurable parameters
+    validations:
+      required: true
+
+  - type: dropdown
+    id: target_discipline
+    attributes:
+      label: Target Discipline
+      description: Choose an existing, planned, or stub discipline family (or select Other).
+      options:
+        - Computer Science Foundations
+        - Machine Learning & AI
+        - Mathematics & Formal Methods
+        - Physics & Numerical Simulation
+        - Graphic Design & Typography
+        - Writing & Rhetoric
+        - Legal, Licensing & Regulatory
+        - Literature & Literary Criticism (Stub)
+        - Medicine & Clinical Informatics (Stub)
+        - Law & Jurisprudence (Stub)
+        - Philosophy & Applied Ethics (Stub)
+        - Fine Art & Art History (Stub)
+        - Existing Core / Extended Software Discipline
+        - Other / New Field
+    validations:
+      required: true
+
+  - type: input
+    id: proposed_ids
+    attributes:
+      label: Proposed Discipline / Domain / Criterion IDs & Title
+      description: Optional slug(s) using dot notation (e.g., `lit.textual-analysis`, `med.phi-deidentification`).
+      placeholder: "e.g., phil.ethics.argument-validity — Argument Validity & Counterexample Rigor"
+    validations:
+      required: false
+
+  - type: textarea
+    id: syllabus_sources
+    attributes:
+      label: Reference Syllabi, Degree Curricula, or Industry Standards
+      description: Link authoritative open syllabi, university catalogs, or professional standards (e.g., MIT OCW, Stanford, CMU, Harvard/Yale, ACM/IEEE CS2023, RISD, ABA, AAMC, APA).
+      placeholder: |
+        - MIT OCW 6.006 (Introduction to Algorithms): https://ocw.mit.edu/...
+        - ACM/IEEE CS2023 Curricula: https://...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: assessment_mode
+    attributes:
+      label: Suggested Assessment Mode
+      description: How can this criterion be verified?
+      options:
+        - deterministic-no-llm
+        - static-plus-llm
+        - hybrid-static-operational
+        - operational-only
+        - Unsure / open to discussion
+    validations:
+      required: true
+
+  - type: textarea
+    id: domains_and_criteria
+    attributes:
+      label: Proposed Domains, Criteria & 1-10 Enablement Anchors
+      description: Outline proposed domains/criteria and example anchors (blank ranks are allowed if an exact slot does not apply).
+      placeholder: |
+        - Domain(s):
+        - Criterion title & plain-English goal:
+        - Rank 1 (Broken / Absent):
+        - Rank 5 (MSP Baseline):
+        - Rank 7 (High-Quality Benchmark):
+        - Rank 10 (Reference Standard):
+    validations:
+      required: true
+
+  - type: textarea
+    id: parameters_and_rationale
+    attributes:
+      label: Configurable Parameters ("Magic Numbers") & Rationale
+      description: Optional thresholds or numeric bounds with a plain-English "Why this number?" explanation and safe `[min, max, step]` range.
+      placeholder: |
+        - Parameter name & default:
+        - Unit & safe range:
+        - Why this number?
+    validations:
+      required: false
+
+  - type: input
+    id: sample_repo
+    attributes:
+      label: Example Public Repository or Artifact URL
+      description: Optional public repo, dataset, paper, or project artifact useful for calibrating this criterion.
+      placeholder: "https://github.com/org/example-repo"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Alignment Checks
+      options:
+        - label: This proposal uses constructive enablement language (a guide for improvement, not red-tape gating).
+          required: true
+        - label: If proposing Medicine, Law, or another regulated domain, I confirm it should include an explicit non-diagnostic / non-legal-advice scope disclaimer.
+          required: false

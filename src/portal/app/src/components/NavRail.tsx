@@ -23,6 +23,7 @@ export const DEFAULT_NAV_GROUPS: NavGroup[] = [
   {
     title: 'Operations',
     items: [
+      { href: '/copilot', label: 'AI Copilot', icon: 'M3 4h10v7H7l-3 3v-3H3z' },
       { href: '/scans', label: 'Scans', icon: 'M8 2a6 6 0 1 0 6 6M8 4.5V8l2.5 1.5' },
       { href: '/gates', label: 'Gates', icon: 'M3 8l3 3 7-7' },
     ],
@@ -58,6 +59,7 @@ export function buildRepoNavGroups(repo: string): NavGroup[] {
     {
       title: 'Operations',
       items: [
+        { href: `${b}/copilot`, label: 'AI Copilot', icon: 'M3 4h10v7H7l-3 3v-3H3z' },
         { href: `${b}/scans`, label: 'Scans', icon: 'M8 2a6 6 0 1 0 6 6M8 4.5V8l2.5 1.5' },
         { href: `${b}/gates`, label: 'Gates', icon: 'M3 8l3 3 7-7' },
         { href: `${b}/telemetry`, label: 'Telemetry', icon: 'M2 12h2V7H2zM7 12h2V4H7zM12 12h2V9h-2z' },
@@ -85,7 +87,6 @@ export function buildRepoNavGroups(repo: string): NavGroup[] {
 export function NavRail({
   currentPath,
   collapsed,
-  openFindingsCount = 0,
   scanRunning = false,
   repoNames = [],
   activeRepo,
@@ -164,7 +165,6 @@ export function NavRail({
                   <path d={item.icon} />
                 </svg>
                 <span class="rail-label">{item.label}</span>
-                {item.label === 'Findings' && !activeRepo && openFindingsCount > 0 && <span class="rail-count">{openFindingsCount}</span>}
                 {item.label === 'Scans' && scanRunning && <span class="rail-dot" aria-label="Scan running" />}
               </a>
             ))}
@@ -172,7 +172,7 @@ export function NavRail({
         ))}
       </nav>
       <div class="rail-foot">
-        <span class="rail-foot-text mono">v0.3.0-alpha.5</span>
+        <span class="rail-foot-text mono">v0.4.0-alpha.1</span>
         <button type="button" class="btn sm ghost" onClick={onToggleCollapse} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
           {collapsed ? '→' : '←'}
         </button>

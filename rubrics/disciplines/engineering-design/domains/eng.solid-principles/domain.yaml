@@ -60,3 +60,4 @@ categories:
       - eng.solid.ocp.declarative-extensibility
       - eng.solid.lsp-isp-dip.interface-decoupling
       - eng.org.repo-organization-and-hygiene
+      - eng.solid.minimal-footprint-and-parsimony

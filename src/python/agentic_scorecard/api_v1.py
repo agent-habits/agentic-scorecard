@@ -42,7 +42,7 @@ from .github_integration import GitHubAuthRuntime
 from .governance_api import handle_governance_delete, handle_governance_get, handle_governance_post, handle_governance_put
 from .governance_store import GovernancePolicyStore
 from .integrations_store import IntegrationsStore
-from .platform_api import handle_platform_get, handle_platform_post, handle_platform_put
+from .platform_api import handle_platform_delete, handle_platform_get, handle_platform_post, handle_platform_put
 from .offline_bundle import build_offline_markdown_zip
 from .portal_state import PortalStateStore, discover_git_repos_in_dir
 from .repo_config import ensure_repo_scoring_workspace
@@ -80,7 +80,8 @@ class ApiV1Router:
         self._gates: Dict[str, Dict[str, Any]] = {}
         defaults = {
             "provider": os.getenv("REPO_SCORE_LLM_PROVIDER", "ollama"), "baseUrl": os.getenv("REPO_SCORE_LLM_BASE_URL", "http://127.0.0.1:11434"),
-            "primaryModel": os.getenv("REPO_SCORE_LLM_MODEL", "qwen2.5-coder:14b"), "adversarialModel": os.getenv("REPO_SCORE_ADVERSARIAL_MODEL", "gemma4:latest"),
+            "primaryModel": os.getenv("REPO_SCORE_LLM_MODEL", "qwen2.5-coder:7b"), "adversarialModel": os.getenv("REPO_SCORE_ADVERSARIAL_MODEL", "gemma4:latest"),
+            "arbiterModel": os.getenv("REPO_SCORE_ARBITER_MODEL", ""), "apiKey": "",
         }
         persisted = state_store.load_providers() if state_store else {}
         self._providers: Dict[str, Any] = {k: (persisted.get(k) or v) for k, v in defaults.items()}
@@ -173,7 +174,9 @@ class ApiV1Router:
         if parts == ["habits"]:
             return _json_resp(200, build_habits_matrix_v1(_all_entries(self.registry, self.load_entries)))
         if parts == ["settings", "providers"]:
-            return _json_resp(200, envelope(dict(self._providers), source="live"))
+            out = {k: v for k, v in self._providers.items() if k != "apiKey"}
+            out["apiKeySet"] = bool(str(self._providers.get("apiKey") or "").strip())
+            return _json_resp(200, envelope(out, source="live"))
         if parts == ["exports", "offline-zip"]:
             tier = (qs.get("tier") or ["full-catalog"])[0]
             paths = self.registry.paths()
@@ -200,7 +203,7 @@ class ApiV1Router:
                 ws = self.registry.add_workspace(body.get("path") or "")
                 mode = str(body.get("mode") or "static").strip()
                 scan_req = {"repo": ws["name"], "mode": mode, "profile": body.get("profile") or "comprehensive", "asyncRun": bool(body.get("asyncRun", True))}
-                for k, pk in (("ollamaUrl", "baseUrl"), ("primaryModel", "primaryModel"), ("adversarialModel", "adversarialModel")):
+                for k, pk in (("ollamaUrl", "baseUrl"), ("primaryModel", "primaryModel"), ("adversarialModel", "adversarialModel"), ("arbiterModel", "arbiterModel")):
                     val = body.get(k) or (self._providers.get(pk) if mode == "live-ollama" else None)
                     if val:
                         scan_req[k] = val
@@ -274,19 +277,25 @@ class ApiV1Router:
                 return _json_resp(404, envelope({"error": f"Unknown repository: {parts[1]}"}, source="live"))
             return _json_resp(200, apply_config_v1(r_root, body.get("updates") or body))
         if parts == ["settings", "providers"]:
-            for k in ("provider", "baseUrl", "primaryModel", "adversarialModel"):
+            for k in ("provider", "baseUrl", "primaryModel", "adversarialModel", "arbiterModel"):
                 if k in body and body[k] is not None:
                     self._providers[k] = str(body[k]).strip()
+            if body.get("clearApiKey"):
+                self._providers["apiKey"] = ""
+            elif body.get("apiKey") and str(body.get("apiKey")).strip():
+                self._providers["apiKey"] = str(body["apiKey"]).strip()
             if self.state_store:
                 self.state_store.save_providers(self._providers)
-            return _json_resp(200, envelope(dict(self._providers), source="live"))
+            out = {k: v for k, v in self._providers.items() if k != "apiKey"}
+            out["apiKeySet"] = bool(str(self._providers.get("apiKey") or "").strip())
+            return _json_resp(200, envelope(out, source="live"))
         return _json_resp(404, envelope({"error": f"Unknown API v1 endpoint: {path}"}, source="live"))
 
     def handle_delete(self, path: str) -> Optional[ApiResponse]:
         if not path.startswith("/api/v1/"):
             return None
         parts = [p for p in path[len("/api/v1/"):].split("/") if p]
-        gov_resp = handle_governance_delete(parts, self.gov_store, envelope)
+        gov_resp = handle_governance_delete(parts, self.gov_store, envelope) or handle_platform_delete(parts, self, envelope)
         if gov_resp is not None: return gov_resp
         if parts[0] == "repos" and len(parts) == 2:
             ok = self.registry.remove_workspace(parts[1])

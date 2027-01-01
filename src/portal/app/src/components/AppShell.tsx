@@ -1,7 +1,6 @@
 import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { themeSignal, toggleTheme } from '../lib/theme';
-import { AssistantDrawer } from './AssistantDrawer';
 import { Dialog, ToastHost } from './Overlays';
 import { NavRail, DEFAULT_NAV_GROUPS } from './NavRail';
 
@@ -103,7 +102,6 @@ export function AppShell({
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [assistantOpen, setAssistantOpen] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -141,9 +139,9 @@ export function AppShell({
                 <span>Scan running</span>
               </a>
             )}
-            <button type="button" class="btn sm ghost" onClick={() => setAssistantOpen(true)} title="Open the local AI Governance Assistant (toggleable context & approval-gated actions)">
-              Ask AI
-            </button>
+            <a class={`btn sm ${currentPath.endsWith('/copilot') ? 'primary' : 'ghost'}`} href={activeRepo ? `/repos/${encodeURIComponent(activeRepo)}/copilot` : '/copilot'} title="Open the unified AI Copilot workspace (context toggles, sessions, memory, queue & approvals)">
+              AI Copilot
+            </a>
             <a class="btn sm ghost" href="/help/onboarding" title="Onboarding tutorial, glossary, API docs & MCP server">
               Help
             </a>
@@ -159,7 +157,6 @@ export function AppShell({
         <main class="content-wrap">{children}</main>
       </div>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onNavigate={onNavigate} />
-      <AssistantDrawer open={assistantOpen} activeRepo={activeRepo} onClose={() => setAssistantOpen(false)} />
       <ToastHost />
     </div>
   );

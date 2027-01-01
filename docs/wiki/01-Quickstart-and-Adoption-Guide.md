@@ -69,7 +69,7 @@ Add an `agentic-scorecard.config.json` at your repo root to tune strictness, hor
 }
 ```
 
-### Method E: Drop-In Agent Plugin & GitHub Actions PR Gate
+### Method E: Drop-In Agent Plugin & Optional GitHub Actions CI Check
 
 Install `.agents/skills/agentic-scorecard/SKILL.md`, `.agents/rules/`, and `.env.example` into any repo in one command:
 
@@ -77,9 +77,11 @@ Install `.agents/skills/agentic-scorecard/SKILL.md`, `.agents/rules/`, and `.env
 python scorecard.py --install-plugin /path/to/your-repo
 ```
 
-And gate Pull Requests in `.github/workflows/agentic-scorecard.yml`:
+> **Optional — Requires Human Controller Opt-In:** Do not add `.github/workflows/agentic-scorecard.yml` automatically. PR workflows consume GitHub Actions minutes (potential cost on private repos/org quotas), and hosted runners have **no LLM out of the box** — default CI runs deterministic static checks (`--static-only` / `--no-llm`) at `$0` LLM cost, while live AI scoring requires separate human-configured secrets or self-hosted runners.
+
+If your human controller opts into automated CI checks (add `--check` only when they also want blocking PR builds):
 
 ```yaml
-- name: Run Agentic Scorecard PR Protection Gate
-  run: node src/node/bin/agentic-scorecard.mjs --target . --mode pr-diff --check --min-score 6.5
+- name: Run Agentic Scorecard (Optional Static Check)
+  run: python scorecard.py --target . --profile standard --static-only
 ```

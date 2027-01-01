@@ -55,3 +55,4 @@ categories:
       - rel.obs.longitudinal-trend-tracking
       - rel.obs.actionable-diagnostics
       - rel.obs.sre-latency-and-coverage-telemetry
+      - rel.obs.enterprise-supportability-and-siem

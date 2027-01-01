@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .finding_guidance import build_collector_guidance
 from .finding_lifecycle import normalize_labels
 from .findings_query import EFFORT_LABELS, EFFORT_ORDER, EFFORT_WEIGHT, VALUE_LABELS, query_findings_extended
 
@@ -103,6 +104,8 @@ class CollectorStateStore:
 
 
 def _member_row(f: Dict[str, Any]) -> Dict[str, Any]:
+    g = f.get("guidance") or {}
+    sigs = g.get("checkedSignals") or []
     return {
         "id": f.get("id", ""), "contentHash": f.get("contentHash", ""),
         "repo": f.get("repo", ""), "type": f.get("type", ""),
@@ -118,7 +121,10 @@ def _member_row(f: Dict[str, Any]) -> Dict[str, Any]:
         "appliesToScope": f.get("appliesToScope", "applicable"), "labels": list(f.get("labels") or []),
         "title": f.get("title", ""),
         "whatWeFound": (f.get("plainSummary") or {}).get("whatWeFound") or f.get("title", ""),
+        "whyItMatters": (f.get("plainSummary") or {}).get("whyItMatters") or g.get("whyItMatters", ""),
         "whatToDo": (f.get("plainSummary") or {}).get("whatToDo") or f.get("remediation", ""),
+        "evidence": list(f.get("evidence") or [])[:6],
+        "missingSignals": [str(s.get("label") or "") for s in sigs if s.get("status") == "missing" and s.get("label")],
         "remediation": f.get("remediation", ""), "effortTier": f.get("effortTier", "moderate"),
         "effortLabel": f.get("effortLabel", "Moderate fix"), "valueBand": f.get("valueBand", "medium"),
         "valueLabel": f.get("valueLabel", "Medium value"), "resolvedAt": f.get("resolvedAt"),
@@ -152,7 +158,7 @@ def aggregate_findings_into_collectors(
     value_band: Optional[str] = None,
     label: Optional[str] = None,
     action_group: Optional[str] = None, action_sub: Optional[str] = None,
-    q: Optional[str] = None,
+    q: Optional[str] = None, fql: Optional[str] = None,
     hide_trivial: bool = True,
     include_resolved: bool = False,
     sort: str = "roi",
@@ -162,15 +168,15 @@ def aggregate_findings_into_collectors(
     """Groups findings into `col-rule-*`, `col-act-*` (sub-action) or `col-area-*` collectors."""
     ml = str(mode or "").lower()
     eff_mode = "by_action_area" if ml in ("by_action_area", "area", "action_area") else ("by_action" if ml in ("by_action", "action", "sub_action") else "by_rule")
-    eff_scope = "repo" if (scope == "repo" or repo) else "org"
+    eff_scope = "repo" if (scope == "repo" or (repo and "," not in str(repo))) else "org"
     c_states = collector_states or {}
 
     base_res = query_findings_extended(
         findings, repo=repo, component=component, directory=directory, file=file_path,
         discipline=discipline, domain=domain, criterion=criterion, severity=severity,
         effort_tier=effort_tier, value_band=value_band, ftype=ftype, status=status,
-        label=label, action_group=action_group, action_sub=action_sub, q=q, sort="priority",
-        hide_trivial=hide_trivial, include_resolved=True, unpaged=True,
+        label=label, action_group=action_group, action_sub=action_sub, q=q, fql=fql, sort="priority",
+        hide_trivial=hide_trivial, include_resolved=True, facet_include_resolved=include_resolved, unpaged=True,
     )
     all_matched: List[Dict[str, Any]] = base_res["items"]
     facets = base_res["facets"]
@@ -268,6 +274,7 @@ def aggregate_findings_into_collectors(
             "combinedEstimatedGain": combined_gain, "avgScoreDelta": avg_delta,
             "compoundRoiScore": compound_roi, "valueBand": vband, "valueLabel": VALUE_LABELS[vband],
             "leverageNote": lev, "remediation": str(sample.get("remediation") or action_sum),
+            "guidance": build_collector_guidance(sample, visible_members),
             "members": members_out,
         })
 
@@ -289,6 +296,7 @@ def aggregate_findings_into_collectors(
     return {
         "items": collectors[start:start + ps], "total": total_cols, "rawFindingCount": raw_count,
         "mode": eff_mode, "scope": eff_scope, "page": pg, "pageSize": ps, "facets": facets,
+        "queryError": base_res.get("queryError"),
         "summary": {
             "collectors": total_cols, "findings": raw_count,
             "dedupeRatio": round(raw_count / total_cols, 2) if total_cols else 1.0,
