@@ -60,11 +60,13 @@ _ENDPOINTS: List[Dict[str, Any]] = [
     {"method": "POST", "path": "/api/v1/assistant/context", "tag": "AI Assistant", "summary": "Preview estimated token budget for toggled context scopes."},
     {"method": "POST", "path": "/api/v1/assistant/chat", "tag": "AI Assistant", "summary": "Ask a grounded question (optional action proposals requiring approval)."},
     {"method": "POST", "path": "/api/v1/assistant/execute", "tag": "AI Assistant", "summary": "Execute an approved assistant action proposal (requires approved: true)."},
+    {"method": "GET", "path": "/api/v1/repos/{repo}/export", "tag": "Exports", "summary": "Export repo report (agent-md/json/yaml, json, yaml, csv, scores-csv, backlog-md/json/yaml, feedback-md, html)."},
+    {"method": "GET", "path": "/api/v1/scans/history/{repo}/{runId}/export", "tag": "Exports", "summary": "Export scan-run brief or scorecard (agent-md/json/yaml, scores-csv, csv)."},
     {"method": "GET", "path": "/api/v1/exports/offline-zip", "tag": "Exports", "summary": "Download air-gapped offline Markdown/YAML kit ZIP."},
 ]
 
 
-def build_openapi_spec(version: str = "0.4.0-alpha.1") -> Dict[str, Any]:
+def build_openapi_spec(version: str = "0.4.0-alpha.2") -> Dict[str, Any]:
     """Generates a clean OpenAPI 3.1.0 document + flattened `endpoints` table."""
     paths: Dict[str, Dict[str, Any]] = {}
     for ep in _ENDPOINTS:

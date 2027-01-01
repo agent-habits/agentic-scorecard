@@ -12,6 +12,8 @@ import { generateHtmlDashboard } from '../../src/node/reporters/html-dashboard-r
 import { generateScoringRegisterMarkdown } from '../../src/node/reporters/markdown-reporter.mjs';
 import { renderSiteBreakdownSection } from '../../src/node/reporters/site-breakdown-helper.mjs';
 import { generateStaticDocumentationSite } from '../../src/node/reporters/static-site-generator.mjs';
+import { SCORES_CSV_HEADERS, SCORECARD_CSV_HEADERS, toYaml, renderPureScoresCsv, renderScorecardCsv } from '../../src/node/reporters/machine-readable-exporter.mjs';
+import { executeCli } from '../../src/node/bin/agentic-scorecard.mjs';
 
 export function runReportersTests() {
   const { litePack } = generatePresetPacks();
@@ -34,4 +36,28 @@ export function runReportersTests() {
   const html = fs.readFileSync(indexPath, 'utf8');
   assert.ok(html.includes('practices-agent-habits.svg'), 'Expected Agent Habits badge in generated docs/site HTML');
   fs.rmSync(tmpSite, { recursive: true, force: true });
+
+  // Machine-readable YAML, pure-scores CSV (15 cols), and scorecard CSV (18 cols)
+  const yml = toYaml({ repo: 'reporter-demo', score: 7.25, note: 'tab\there: ok' }, 'Header');
+  assert.ok(yml.startsWith('# Header\n') && !yml.includes('\r\n') && yml.includes('"tab\\there: ok"'), 'Expected clean quoted LF YAML');
+
+  const scsv = renderPureScoresCsv(sampleReport);
+  const sLines = scsv.trim().split('\n');
+  assert.equal(sLines[0], SCORES_CSV_HEADERS.join(','), 'Expected exact 15 pure-scores CSV headers');
+  assert.ok(sLines[1].includes(',summary,'), 'Expected summary row first in pure-scores CSV');
+  assert.ok(scsv.includes(',criterion,'), 'Expected criterion rows in pure-scores CSV');
+
+  const fcsv = renderScorecardCsv(sampleReport);
+  assert.equal(fcsv.trim().split('\n')[0], SCORECARD_CSV_HEADERS.join(','), 'Expected exact 18 scorecard CSV headers');
+
+  const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), 'repo-scoring-fmt-'));
+  const yamlOut = path.join(tmpOut, 'report.yaml');
+  const csvOut = path.join(tmpOut, 'scores.csv');
+  const rY = executeCli(['--target', path.resolve('examples/lightweight-starter'), '--profile', 'lite', '--no-llm', '--no-write', '--format', 'yaml', '-o', yamlOut]);
+  const rC = executeCli(['--target', path.resolve('examples/lightweight-starter'), '--profile', 'lite', '--no-llm', '--no-write', '--format', 'scores-csv', '-o', csvOut]);
+  assert.equal(rY.exitCode, 0);
+  assert.equal(rC.exitCode, 0);
+  assert.ok(fs.readFileSync(yamlOut, 'utf8').includes('summary:'), 'Expected YAML report written via Node CLI');
+  assert.ok(fs.readFileSync(csvOut, 'utf8').startsWith(SCORES_CSV_HEADERS.join(',')), 'Expected pure-scores CSV written via Node CLI');
+  fs.rmSync(tmpOut, { recursive: true, force: true });
 }

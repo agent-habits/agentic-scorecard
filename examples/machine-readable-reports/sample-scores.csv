@@ -1,0 +1,10 @@
+RepoName,Profile,Strictness,Level,ParentID,ID,Title,Weight,MinRequired,IsGatekeeper,GatekeeperPassed,Score,FutureScore,Delta,Status
+demo-service,standard,enterprise-strict,summary,,demo-service,demo-service Composite,1.0,,False,False,7.15,8.05,0.9,B
+demo-service,standard,enterprise-strict,discipline,demo-service,engineering-design,Engineering Design & Architecture,1.4,,False,True,6.4,7.6,1.2,FAIL_GATE
+demo-service,standard,enterprise-strict,domain,engineering-design,eng.solid-principles,SOLID Principles & Modularity,1.0,,False,True,6.4,7.6,1.2,FAIL_GATE
+demo-service,standard,enterprise-strict,category,eng.solid-principles,eng.solid.cohesion,File Cohesion,1.0,,False,True,6.4,7.6,1.2,FAIL_GATE
+demo-service,standard,enterprise-strict,criterion,eng.solid.cohesion,eng.solid.srp.file-cohesion,SRP File Cohesion,1.0,6.5,True,False,5.8,7.5,1.7,FAIL_GATE
+demo-service,standard,enterprise-strict,discipline,demo-service,quality,"Quality, Testing & Verification",1.2,,False,True,8.05,8.6,0.55,NEEDS_WORK
+demo-service,standard,enterprise-strict,domain,quality,qual.automated-testing,Automated Testing,1.0,,False,True,8.05,8.6,0.55,NEEDS_WORK
+demo-service,standard,enterprise-strict,category,qual.automated-testing,qual.testing.behavioral,Behavioral Verification,1.0,,False,True,8.05,8.6,0.55,NEEDS_WORK
+demo-service,standard,enterprise-strict,criterion,qual.testing.behavioral,qual.testing.suite-completeness,Automated Test Suite Coverage,1.0,6.5,True,True,8.05,8.6,0.55,NEEDS_WORK

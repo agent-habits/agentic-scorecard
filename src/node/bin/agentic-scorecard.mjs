@@ -24,6 +24,7 @@ import {
   writePresetFiles, prepareCalibratedEvaluation, RubricStore
 } from '../index.mjs';
 import { writeSelfScoreArtifacts } from '../reporters/self-artifact-writer.mjs';
+import { emitNodeFormattedReport } from '../reporters/machine-readable-exporter.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -57,68 +58,42 @@ function parseArgs(argv) {
     adversarialPromptCriterion: null,
     migrateFile: null,
     exportBundleDir: null,
+    format: null,
+    outputPath: null,
     help: false
   };
 
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--self') {
-      args.self = true;
-      args.target = ROOT_DIR;
-      args.profile = 'comprehensive';
-    } else if (a === '--target' && argv[i + 1]) {
-      args.target = path.resolve(argv[++i]);
-    } else if (a === '--mode' && argv[i + 1]) {
-      args.mode = argv[++i];
-    } else if (a === '--cadence' && argv[i + 1]) {
-      args.cadence = argv[++i];
-    } else if (a === '--evidence-track' && argv[i + 1]) {
-      args.evidenceTrack = argv[++i];
-    } else if (a === '--external-data' && argv[i + 1]) {
-      args.externalDataFile = path.resolve(argv[++i]);
-    } else if (a === '--ticket' && argv[i + 1]) {
-      args.ticketId = argv[++i];
-    } else if (a === '--ticket-file' && argv[i + 1]) {
-      args.ticketFile = path.resolve(argv[++i]);
-    } else if (a === '--target-disciplines' && argv[i + 1]) {
-      args.targetDisciplines = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
-    } else if (a === '--profile' && argv[i + 1]) {
-      args.profile = argv[++i];
-    } else if (a === '--no-llm' || a === '--static-only') {
-      args.noLlm = true;
-    } else if (a === '--llm-config' && argv[i + 1]) {
-      args.llmConfigFile = path.resolve(argv[++i]);
-    } else if (a === '--disciplines' && argv[i + 1]) {
-      args.disciplines = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
-    } else if (a === '--domains' && argv[i + 1]) {
-      args.domains = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
-    } else if (a === '--all-disciplines') {
-      args.allDisciplines = true;
-    } else if (a === '--sdlc' && argv[i + 1]) {
-      args.sdlcStage = argv[++i];
-    } else if (a === '--no-write') {
-      args.noWrite = true;
-    } else if (a === '--commit-posture') {
-      args.commitPosture = true;
-    } else if (a === '--check') {
-      args.check = true;
-    } else if (a === '--min-score' && argv[i + 1]) {
-      args.minScore = Number(argv[++i]);
-    } else if (a === '--strictness' && argv[i + 1]) {
-      args.strictness = argv[++i];
-    } else if (a === '--horizon' && argv[i + 1]) {
-      args.horizon = argv[++i];
-    } else if (a === '--prompt' && argv[i + 1]) {
-      args.promptCriterion = argv[++i];
-    } else if (a === '--adversarial-prompt' && argv[i + 1]) {
-      args.adversarialPromptCriterion = argv[++i];
-    } else if (a === '--migrate' && argv[i + 1]) {
-      args.migrateFile = path.resolve(argv[++i]);
-    } else if ((a === '--export-bundle' || a === '--init') && argv[i + 1]) {
-      args.exportBundleDir = path.resolve(argv[++i]);
-    } else if (a === '--help' || a === '-h') {
-      args.help = true;
-    }
+    if (a === '--self') { args.self = true; args.target = ROOT_DIR; args.profile = 'comprehensive'; }
+    else if (a === '--target' && argv[i + 1]) args.target = path.resolve(argv[++i]);
+    else if (a === '--mode' && argv[i + 1]) args.mode = argv[++i];
+    else if (a === '--cadence' && argv[i + 1]) args.cadence = argv[++i];
+    else if (a === '--evidence-track' && argv[i + 1]) args.evidenceTrack = argv[++i];
+    else if (a === '--external-data' && argv[i + 1]) args.externalDataFile = path.resolve(argv[++i]);
+    else if (a === '--ticket' && argv[i + 1]) args.ticketId = argv[++i];
+    else if (a === '--ticket-file' && argv[i + 1]) args.ticketFile = path.resolve(argv[++i]);
+    else if (a === '--target-disciplines' && argv[i + 1]) args.targetDisciplines = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
+    else if (a === '--profile' && argv[i + 1]) args.profile = argv[++i];
+    else if (a === '--format' && argv[i + 1]) args.format = argv[++i];
+    else if ((a === '--output' || a === '-o') && argv[i + 1]) args.outputPath = argv[++i];
+    else if (a === '--no-llm' || a === '--static-only') args.noLlm = true;
+    else if (a === '--llm-config' && argv[i + 1]) args.llmConfigFile = path.resolve(argv[++i]);
+    else if (a === '--disciplines' && argv[i + 1]) args.disciplines = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
+    else if (a === '--domains' && argv[i + 1]) args.domains = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
+    else if (a === '--all-disciplines') args.allDisciplines = true;
+    else if (a === '--sdlc' && argv[i + 1]) args.sdlcStage = argv[++i];
+    else if (a === '--no-write') args.noWrite = true;
+    else if (a === '--commit-posture') args.commitPosture = true;
+    else if (a === '--check') args.check = true;
+    else if (a === '--min-score' && argv[i + 1]) args.minScore = Number(argv[++i]);
+    else if (a === '--strictness' && argv[i + 1]) args.strictness = argv[++i];
+    else if (a === '--horizon' && argv[i + 1]) args.horizon = argv[++i];
+    else if (a === '--prompt' && argv[i + 1]) args.promptCriterion = argv[++i];
+    else if (a === '--adversarial-prompt' && argv[i + 1]) args.adversarialPromptCriterion = argv[++i];
+    else if (a === '--migrate' && argv[i + 1]) args.migrateFile = path.resolve(argv[++i]);
+    else if ((a === '--export-bundle' || a === '--init') && argv[i + 1]) args.exportBundleDir = path.resolve(argv[++i]);
+    else if (a === '--help' || a === '-h') args.help = true;
   }
   return args;
 }
@@ -325,9 +300,11 @@ export function executeCli(argv = process.argv.slice(2)) {
   }
 
   const s = currentReport.summary;
-  console.log(
-    `[repo-score] Gear: ${slidingScaleGear.gear} (${slidingScaleGear.id}) | Mode: ${routineResult.mode} (${routineResult.verdict}) | Static Analyzers: ${staticAnalysisReport.analyzerCount} PASS | Target: ${targetName} | Score: ${s.finalScore.toFixed(2)}/10.00 (${s.normalizedPercentage.toFixed(1)}%)`
-  );
+  if (!emitNodeFormattedReport(currentReport, { format: args.format, outputPath: args.outputPath })) {
+    console.log(
+      `[repo-score] Gear: ${slidingScaleGear.gear} (${slidingScaleGear.id}) | Mode: ${routineResult.mode} (${routineResult.verdict}) | Static Analyzers: ${staticAnalysisReport.analyzerCount} PASS | Target: ${targetName} | Score: ${s.finalScore.toFixed(2)}/10.00 (${s.normalizedPercentage.toFixed(1)}%)`
+    );
+  }
 
   const failedRoutine = ['GATE_FAILED', 'DEGRADATION_ALERT', 'PR_BLOCKED', 'TICKET_MISALIGNED'].includes(routineResult.verdict);
   if (args.check && (!s.gatekeepersPassed || s.finalScore < args.minScore || !s.adversarialAuditPassed || failedRoutine)) {

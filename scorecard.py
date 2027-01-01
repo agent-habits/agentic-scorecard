@@ -28,6 +28,8 @@ _MODES_TABLE = """Agentic Scorecard — Cross-Platform Modes (Windows PowerShell
   Mode                         Command
   ---------------------------  -----------------------------------------------------------------
   Static Score + 5-Tab Report  python scorecard.py --target . --feedback-report
+  Machine-Readable Reports     python scorecard.py --target . --format json|yaml|scores-csv -o out
+  Coding-Agent Brief (MD/YAML) python scorecard.py --target . --export-agent-report brief.yaml
   Live LLM (Ollama / .env)     python scorecard.py --llm-live
   Local Web Command Center     python scorecard.py --serve-portal . --port 8765
   Docker Stack (host Ollama)   python scorecard.py docker --target . --mode byo-host

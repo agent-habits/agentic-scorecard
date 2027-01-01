@@ -67,6 +67,7 @@ from .ops_reinforcement import OperationalEvidenceStore, compute_closed_loop_rei
 from .enterprise_governance import TenantGovernanceStore, mint_oidc_workload_token, verify_oidc_workload_token
 from .rubric_auditor import audit_rubric_corpus_and_tiers, render_rubric_corpus_audit_markdown
 from .rubric_store import RubricStore
+from .report_formats import format_direct_score_report, render_pure_scores_csv, render_yaml_document, resolve_format
 from .yaml_codec import dumps_yaml, lint_yaml_text, loads_yaml
 from .rubric_linter import lint_rubric_corpus, score_rubric_corpus, validate_extension_manifest
 from .operational_adapters import ingest_local_operational_feeds, write_operational_feed_template
@@ -76,7 +77,7 @@ from .verdicts import normalize_verdict, score_band
 from .finding_state import apply_finding_triage, load_finding_states
 from .findings import compute_finding_id, export_findings, normalize_repo_findings, query_findings
 
-__version__ = "0.4.0-alpha.1"
+__version__ = "0.4.0-alpha.2"
 FRAMEWORK_NAME = "@agent-habits/agentic-scorecard"
 PRIMARY_LANGUAGE = "python"
 AGENT_HABITS_FAMILY = "agent-habits"
@@ -286,7 +287,7 @@ __all__ = [
     "run_sre_observed_evaluation", "render_sre_observability_markdown",
     "DEFAULT_ORCHESTRATION_KNOBS", "SUPPORTED_PROVIDERS", "plan_llm_context_batches", "build_provider_envelope",
     "run_unified_live_model_scoring", "render_live_ollama_report_markdown",
-    "parse_rubric_markdown", "merge_rubric_extensions", "compile_rubrics_from_source", "RubricStore", "dumps_yaml", "loads_yaml", "lint_yaml_text", "lint_rubric_corpus", "score_rubric_corpus", "validate_extension_manifest",
+    "parse_rubric_markdown", "merge_rubric_extensions", "compile_rubrics_from_source", "RubricStore", "dumps_yaml", "loads_yaml", "lint_yaml_text", "format_direct_score_report", "render_pure_scores_csv", "render_yaml_document", "resolve_format", "lint_rubric_corpus", "score_rubric_corpus", "validate_extension_manifest",
     "build_evaluation_plan_lock", "audit_evaluation_plan_lock", "compute_canonical_rubric_fingerprint",
     "load_repo_config", "ensure_repo_scoring_workspace", "suggest_repo_config_and_integrations",
     "discover_repository_setup", "filter_pack_by_discovery", "render_discovery_agent_playbook", "resolve_or_run_discovery", "summarize_discovery_ctx", "write_discovered_config",

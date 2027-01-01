@@ -152,7 +152,7 @@ export async function installApiFixtures(page: Page): Promise<void> {
     const url = new URL(route.request().url());
     const p = url.pathname;
     if (p === '/api/v1/health') {
-      return route.fulfill({ json: { status: 'ok', portalMode: 'next', version: '0.4.0-alpha.1', workspaces: 5 } });
+      return route.fulfill({ json: { status: 'ok', portalMode: 'next', version: '0.4.0-alpha.2', workspaces: 5 } });
     }
     if (p === '/api/v1/portfolio') return route.fulfill({ json: FIXTURE_PORTFOLIO });
     if (p === '/api/v1/repos') return route.fulfill({ json: { schemaVersion: '1.0.0', repos: REPOS } });

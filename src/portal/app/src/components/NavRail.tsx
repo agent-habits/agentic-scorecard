@@ -172,7 +172,7 @@ export function NavRail({
         ))}
       </nav>
       <div class="rail-foot">
-        <span class="rail-foot-text mono">v0.4.0-alpha.1</span>
+        <span class="rail-foot-text mono">v0.4.0-alpha.2</span>
         <button type="button" class="btn sm ghost" onClick={onToggleCollapse} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
           {collapsed ? '→' : '←'}
         </button>

@@ -233,7 +233,7 @@ def _fmt_scalar(val: Any) -> str:
     if isinstance(val, dict) and not val:
         return "{}"
     s = str(val)
-    needs_q = s in _BOOL_TRUE or s in _BOOL_FALSE or s in _NULL_WORDS or _INT_RE.match(s) or _FLOAT_RE.match(s) or _NEED_QUOTE_RE.search(s) or "\n" in s
+    needs_q = s in _BOOL_TRUE or s in _BOOL_FALSE or s in _NULL_WORDS or _INT_RE.match(s) or _FLOAT_RE.match(s) or _NEED_QUOTE_RE.search(s) or "\n" in s or "\r" in s or "\t" in s
     return json.dumps(s, ensure_ascii=False) if needs_q else s
 
 

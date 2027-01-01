@@ -23,6 +23,7 @@ from . import (
     ensure_repo_scoring_workspace, evaluate_components_and_anomalies, evaluate_pr_non_regression_gate,
     evaluate_workspace_repos, export_instruction_bundle, export_repo_scoring_badge, generate_target_repo_feedback_report, get_repo_root,
     install_plugin_to_repo, lint_rubric_corpus, load_provenance_ledger, load_rubric_preset,
+    format_direct_score_report, render_yaml_document, resolve_format,
     recommend_ollama_models, render_discovery_agent_playbook, render_feedback_report_markdown,
     render_interactive_html_report, render_portable_backlog_markdown, render_portfolio_portal_html,
     render_sre_observability_markdown, route_models_for_repo, run_interactive_ui_clickthrough_audit, run_python_structural_and_lint_audit,
@@ -41,7 +42,14 @@ def main(argv: list[str] | None = None) -> int:
         plan = discover_repository_setup(args.target, profile=args.profile)
         if args.init_config:
             plan["persisted"] = write_discovered_config(args.target, plan, target_scope="root", overwrite=args.force)
-        print(render_discovery_agent_playbook(plan) if args.output_format == "md" else json.dumps(plan, indent=2)); return 0
+        dfmt = (args.output_format or "json").lower()
+        if dfmt == "md":
+            print(render_discovery_agent_playbook(plan))
+        elif dfmt in ("yaml", "yml"):
+            print(render_yaml_document(plan, header="Agentic Scorecard Discovery Plan"), end="")
+        else:
+            print(json.dumps(plan, indent=2))
+        return 0
     if args.install_plugin:
         print(json.dumps(install_plugin_to_repo(args.install_plugin), indent=2)); return 0
     if args.export_bundle:
@@ -110,19 +118,22 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.export_backlog:
+        from .agent_report_exporter import export_repo_report
         dossier = generate_target_repo_feedback_report(args.target, profile=args.profile, include_live_llm=args.llm_live, max_batches=6, include_ops_live=not args.no_ops_live, run_custom_hooks=args.run_custom_hooks, strictness=args.strictness, horizon=args.horizon)
+        bfmt = resolve_format(args.output_format, args.export_backlog, default="backlog-md", kind="backlog")
+        exp = export_repo_report(dossier, fmt=bfmt, repo_root=Path(args.target).resolve())
         out_p = Path(args.export_backlog).resolve()
         out_p.parent.mkdir(parents=True, exist_ok=True)
-        out_p.write_text(render_portable_backlog_markdown(dossier), encoding="utf-8")
-        print(json.dumps({"targetRepo": dossier["targetRepo"], "backlogExportPath": str(out_p).replace("\\", "/"), "improvementItemsCount": len(dossier["improvementItems"]), "calibration": dossier.get("calibration"), "projectedFutureScore": dossier["comprehensiveReport"]["summary"].get("projectedFutureScore")}, indent=2))
+        out_p.write_text(exp["content"], encoding="utf-8", newline="\n")
+        print(json.dumps({"targetRepo": dossier["targetRepo"], "backlogExportPath": str(out_p).replace("\\", "/"), "format": exp["format"], "improvementItemsCount": len(dossier["improvementItems"]), "calibration": dossier.get("calibration"), "projectedFutureScore": dossier["comprehensiveReport"]["summary"].get("projectedFutureScore")}, indent=2))
         return 0
     if args.export_agent_report is not None:
         from .agent_report_exporter import export_repo_report
         dossier = generate_target_repo_feedback_report(args.target, profile=args.profile, include_live_llm=args.llm_live, max_batches=6, include_ops_live=not args.no_ops_live, run_custom_hooks=args.run_custom_hooks, strictness=args.strictness, horizon=args.horizon)
-        use_json = args.agent_report_format == "json" or str(args.export_agent_report).lower().endswith(".json")
-        exp = export_repo_report(dossier, fmt="agent-json" if use_json else "agent-md", repo_root=Path(args.target).resolve())
+        afmt = resolve_format(args.agent_report_format or args.output_format, None if args.export_agent_report == "-" else args.export_agent_report, default="agent-md", kind="agent")
+        exp = export_repo_report(dossier, fmt=afmt, repo_root=Path(args.target).resolve())
         if args.export_agent_report == "-":
-            print(exp["content"]); return 0
+            print(exp["content"], end="" if exp["content"].endswith("\n") else "\n"); return 0
         out_p = Path(args.export_agent_report).resolve()
         out_p.parent.mkdir(parents=True, exist_ok=True)
         out_p.write_text(exp["content"], encoding="utf-8", newline="\n")
@@ -138,10 +149,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.feedback_report:
         dossier = generate_target_repo_feedback_report(args.target, profile=args.profile, include_live_llm=args.llm_live, max_batches=max_b, scan_strategy=args.scan_strategy, db_path=args.db_path, include_ops_live=ops_live, run_custom_hooks=args.run_custom_hooks, strictness=args.strictness, horizon=args.horizon, auto_discover=not args.no_discover, rediscover=args.rediscover)
-        md_text = render_feedback_report_markdown(dossier)
         if args.out_dir == "-":
-            print(md_text)
+            if args.output_format and args.output_format not in ("md", "feedback-md", "text"):
+                from .agent_report_exporter import export_repo_report
+                exp = export_repo_report(dossier, fmt=resolve_format(args.output_format, default="feedback-md", kind="score"), repo_root=Path(args.target).resolve(), feedback_md_renderer=render_feedback_report_markdown, html_renderer=render_interactive_html_report)
+                print(exp["content"], end="" if exp["content"].endswith("\n") else "\n")
+            else:
+                print(render_feedback_report_markdown(dossier))
             return 0
+        md_text = render_feedback_report_markdown(dossier)
         html_text = render_interactive_html_report(dossier, markdown_text=md_text)
         written = write_feedback_report_bundle(dossier, md_text, html_text, out_dir=args.out_dir)
         print(json.dumps({"targetRepo": dossier["targetRepo"], "sqliteRunId": dossier.get("sqliteRunId"), **written, "comprehensiveScore": dossier["comprehensiveReport"]["summary"]["finalScore"], "liveHybridScore": (dossier.get("liveLlmEvaluation") or {}).get("scores", {}).get("hybridCompositeScore"), "liveOperationalEvidence": dossier.get("liveOperationalEvidence"), "fullContentScan": {k: dossier["fullContentScan"][k] for k in ("strategy", "totalFiles", "totalLinesScanned", "totalChunks", "chunksCachedReused", "chunksFreshlyScanned", "linesDroppedCount")}, "llmHealthTelemetry": (dossier.get("liveLlmEvaluation") or {}).get("llmHealthTelemetry"), "improvementItemsCount": len(dossier["improvementItems"])}, indent=2))
@@ -257,6 +273,19 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.print_proposals:
         print(json.dumps(result["improvementProposals"], indent=2))
+        return int(result["exitCode"])
+
+    if (args.output_format and args.output_format != "text") or args.output_path:
+        eff_fmt = resolve_format(args.output_format, args.output_path, default="json", kind="score")
+        rendered = format_direct_score_report(result["report"], eff_fmt, repo_name=Path(args.target).resolve().name)
+        if args.output_path and args.output_path != "-":
+            out_p = Path(args.output_path).resolve()
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(rendered, encoding="utf-8", newline="\n")
+            s = result["reportSummary"]
+            print(json.dumps({"targetRepo": str(Path(args.target).resolve()).replace("\\", "/"), "outputPath": str(out_p).replace("\\", "/"), "format": eff_fmt, "finalScore": s.get("finalScore"), "tier": s.get("tier")}, indent=2))
+        else:
+            print(rendered, end="" if rendered.endswith("\n") else "\n")
         return int(result["exitCode"])
 
     if result["stdout"]:
