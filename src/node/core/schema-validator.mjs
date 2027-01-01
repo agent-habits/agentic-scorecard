@@ -72,11 +72,13 @@ function validateRubricSlots(slots, pathLabel, errors) {
     if (!slot.label || typeof slot.label !== 'string') {
       errors.push(`[${pathLabel} slot ${slot.score}] Missing 'label'.`);
     }
-    if (!slot.expectation || typeof slot.expectation !== 'string' || slot.expectation.length < 15) {
-      errors.push(`[${pathLabel} slot ${slot.score}] 'expectation' must be a clear explanation (>= 15 chars).`);
-    }
-    if (!Array.isArray(slot.examples) || slot.examples.length === 0) {
-      errors.push(`[${pathLabel} slot ${slot.score}] 'examples' must be a non-empty array.`);
+    if (!slot.isBlank) {
+      if (!slot.expectation || typeof slot.expectation !== 'string' || slot.expectation.length < 15) {
+        errors.push(`[${pathLabel} slot ${slot.score}] 'expectation' must be a clear explanation (>= 15 chars).`);
+      }
+      if (!Array.isArray(slot.examples) || slot.examples.length === 0) {
+        errors.push(`[${pathLabel} slot ${slot.score}] 'examples' must be a non-empty array.`);
+      }
     }
   }
 

@@ -95,7 +95,9 @@ export function buildAgentJudgePrompt(rubricPack, criterionId, targetSummary = '
   }
 
   const slotLines = ctx.rubricSlots
-    .map((s) => `  - [${s.score}/10 - ${s.label}]: ${s.expectation} (Examples: ${s.examples.join('; ')})`)
+    .map((s) => s.isBlank
+      ? `  - [${s.score}/10 - ${s.label}]: (Optional blank rank slot)`
+      : `  - [${s.score}/10 - ${s.label}]: ${s.expectation} (Examples: ${s.examples.join('; ')})`)
     .join('\n');
 
   return [

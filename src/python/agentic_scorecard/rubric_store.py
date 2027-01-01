@@ -9,6 +9,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
+from .criterion_params import explain_scoring_defaults, infer_criterion_parameters
+from .rank_guide import build_enablement_slots, infer_assessment_profile
 from .yaml_codec import dumps_yaml, loads_yaml
 
 _ALL_TIERS = ("lite", "standard", "comprehensive")
@@ -63,9 +65,14 @@ def build_slots(topic: str, msp: str, bench: str, aaa: str, low: str, high: str)
 
 def _hydrate_criterion_slots(cr: Dict[str, Any], build_slots_fn: Any) -> Dict[str, Any]:
     out = dict(cr)
-    anchors = out.pop("slotAnchors", None)
-    if anchors and not out.get("rubricSlots"):
-        out["rubricSlots"] = build_slots_fn(out["title"], anchors.get("msp", ""), anchors.get("benchmark", ""), anchors.get("aaa", ""), anchors.get("low", ""), anchors.get("high", ""))
+    if not out.get("assessmentProfile"):
+        out["assessmentProfile"] = infer_assessment_profile(out)
+    if not out.get("parameters"):
+        out["parameters"] = infer_criterion_parameters(out)
+    if not out.get("scoringRationale"):
+        out["scoringRationale"] = explain_scoring_defaults(out)
+    if not out.get("rubricSlots"):
+        out["rubricSlots"] = build_enablement_slots(out)
     return out
 
 

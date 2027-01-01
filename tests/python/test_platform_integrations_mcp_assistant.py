@@ -58,7 +58,7 @@ class PlatformIntegrationsMcpAssistantTests(unittest.TestCase):
             self.assertEqual(ecs["service"]["name"], "agentic-scorecard")
 
     def test_openapi_spec_and_mcp_server_guards(self) -> None:
-        spec = build_openapi_spec("0.3.0-alpha.5")
+        spec = build_openapi_spec("0.3.0-alpha.12")
         self.assertEqual(spec["openapi"], "3.1.0")
         self.assertIn("/api/v1/mcp", spec["paths"])
         self.assertIn("/api/v1/assistant/chat", spec["paths"])

@@ -364,7 +364,7 @@
   </header>
   <div class="alpha-banner" role="note" aria-label="Early Preview status">
     <div class="alpha-banner-inner">
-      <strong class="alpha-tag">Early Preview &middot; Alpha v0.3.0-alpha.5</strong>
+      <strong class="alpha-tag">Early Preview &middot; Alpha v0.4.0-alpha.1</strong>
       <span>Active early development &mdash; rubrics, CLI flags, schemas, and the local portal are still evolving and may change between releases.</span>
     </div>
   </div>
@@ -405,7 +405,7 @@
           <li><div class="register-row"><span class="reg-num">01</span><div class="reg-body"><span class="reg-title">Read-Only Evaluation</span><span class="reg-blurb">Do not edit application code just to raise a score without explicit human approval.</span></div><span class="reg-cat">Habit I</span></div></li>
           <li><div class="register-row"><span class="reg-num">02</span><div class="reg-body"><span class="reg-title">Git-Ignored Workspace</span><span class="reg-blurb">Keep scan reports, caches, and SQLite histories inside <code>.repo-scoring/</code> and add that path to <code>.gitignore</code>.</span></div><span class="reg-cat">Habit II</span></div></li>
           <li><div class="register-row"><span class="reg-num">03</span><div class="reg-body"><span class="reg-title">Honest Evidence</span><span class="reg-blurb">Never fake metrics, skip failing tests, disable checks, or write secrets into config or workflow files.</span></div><span class="reg-cat">Habit III</span></div></li>
-          <li><div class="register-row"><span class="reg-num">04</span><div class="reg-body"><span class="reg-title">Defer Irreversibility</span><span class="reg-blurb">Stop before committing or pushing. Show the human the baseline score, new config, and workflow diff for review.</span></div><span class="reg-cat">Habit IV</span></div></li>
+          <li><div class="register-row"><span class="reg-num">04</span><div class="reg-body"><span class="reg-title">Defer Irreversibility</span><span class="reg-blurb">Stop before committing, pushing, or adding CI automation. Never create GitHub Actions workflows, cloud/API integrations, or paid tooling without explicit opt-in from your human controller. Show the baseline score and config diff for review first.</span></div><span class="reg-cat">Habit IV</span></div></li>
         </ol>
       </div>
     </section>
@@ -417,7 +417,7 @@
           <span class="kicker">Implementation Steps</span>
           <h2 id="playbook-heading">Six-Step Setup Playbook</h2>
           <p>
-            Execute steps 1&ndash;4 in order. Step 5 is optional for teams that want a local browser dashboard or Docker stack.
+            Execute steps 1&ndash;3 in order. Steps 4 and 5 are strictly optional &mdash; ask your human controller to opt in before adding GitHub Actions workflows or launching services.
           </p>
         </header>
         <div>
@@ -429,14 +429,24 @@ git clone --depth 1 https://github.com/agent-habits/agentic-scorecard.git /tmp/a
   &quot;extends&quot;: &quot;standard&quot;,
   &quot;projectName&quot;: &quot;your-repo-name&quot;,
   &quot;minimumPassScore&quot;: 6.5,
-  &quot;blockOnRegression&quot;: true,
+  &quot;blockOnRegression&quot;: false,
   &quot;ignoreDirs&quot;: [],
   &quot;excludePaths&quot;: [&quot;.repo-scoring/**&quot;]
 }
 
 # Ensure .gitignore contains:
 .repo-scoring/</code></pre><button type="button" class="copy-btn">Copy</button></div>
-          <span class="qs-label">Step 4 — Add a PR Gate (.github/workflows/agentic-scorecard.yml)</span><div class="code-copy-box"><pre><code>name: Agentic Scorecard PR Gate
+          <div class="callout" style="margin:0 0 1.15rem">
+            <div class="callout-title">Step 4 (Optional &mdash; Ask Human Controller First) &mdash; GitHub Actions CI</div>
+            <p>
+              Do <strong>not</strong> create <code>.github/workflows/agentic-scorecard.yml</code> automatically. Ask your human controller to opt in first and disclose: <strong>(1) CI cost &amp; minutes</strong> (PR workflows consume GitHub Actions minutes and can incur charges on private repos or org quotas), <strong>(2) No LLM out of the box</strong> (GitHub-hosted runners lack local Ollama or LLM API keys, so default CI is deterministic <code>--static-only</code> and live AI review requires separate human-configured secrets/runners and recurring token cost), and <strong>(3) Observational vs. blocking</strong> (human chooses advisory output vs. failing PR builds with <code>--check</code>).
+            </p>
+          </div>
+          <span class="qs-label">Optional Reference Workflow (.github/workflows/agentic-scorecard.yml — Only After Human Opt-In)</span><div class="code-copy-box"><pre><code># OPTIONAL — add only after explicit human controller opt-in.
+# Runs deterministic static checks only ($0 LLM tokens).
+# GitHub-hosted runners have NO LLM out of the box; live AI review requires
+# separate human-configured secrets/endpoints or self-hosted runners.
+name: Agentic Scorecard (Optional Static Check)
 on:
   pull_request:
     branches: [main]
@@ -448,10 +458,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: &quot;3.11&quot;
-      - name: Run Agentic Scorecard
+      - name: Run Agentic Scorecard (static-only)
         run: |
           git clone --depth 1 https://github.com/agent-habits/agentic-scorecard.git /tmp/agentic-scorecard
-          python /tmp/agentic-scorecard/scorecard.py --target . --profile standard --check</code></pre><button type="button" class="copy-btn">Copy</button></div>
+          # Advisory by default. Add --check only if the human controller opts into blocking PRs.
+          python /tmp/agentic-scorecard/scorecard.py --target . --profile standard --static-only</code></pre><button type="button" class="copy-btn">Copy</button></div>
           <span class="qs-label">Step 5 (Optional) — Launch Local Portal or Docker Stack</span><div class="code-copy-box"><pre><code># Interactive browser dashboard on localhost (Windows, macOS, Linux):
 python /tmp/agentic-scorecard/scorecard.py --serve-portal . --port 8765
 
@@ -460,7 +471,7 @@ python /tmp/agentic-scorecard/scorecard.py docker --target . --mode byo-host</co
           <div class="callout">
             <div class="callout-title">Step 6 &mdash; Hand-Off Checklist for Human Review</div>
             <p>
-              Before finishing, report: (1) the baseline score and gate verdict, (2) which files you created or edited, (3) the top three realistic improvements from the report, and (4) confirmation that <code>git status</code> contains no files under <code>.repo-scoring/</code>.
+              Before finishing, report: (1) the baseline score and observational posture, (2) which files you created or edited, (3) the top three realistic improvements from the report, (4) confirmation that <code>git status</code> contains no files under <code>.repo-scoring/</code>, and (5) an explicit opt-in question asking whether the human controller wants to add the optional GitHub Actions static workflow (noting CI runner minutes and separate LLM setup requirements).
             </p>
           </div>
         </div>
@@ -513,7 +524,7 @@ python /tmp/agentic-scorecard/scorecard.py docker --target . --mode byo-host</co
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v0.3.0-alpha.5 (Early Preview / Alpha) &middot; MIT License</p>
+        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v0.4.0-alpha.1 (Early Preview / Alpha) &middot; MIT License</p>
         <a href="#top" class="kicker">Back to top &uarr;</a>
       </div>
     </div>

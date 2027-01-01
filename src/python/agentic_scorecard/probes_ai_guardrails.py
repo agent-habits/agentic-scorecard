@@ -70,13 +70,13 @@ def _read_ai_instruction_corpus(root: Path) -> Dict[str, Any]:
     return {"rootHits": root_hits, "modHits": mod_hits, "text": "\n".join(chunks)}
 
 
-def _inspect_git_atomicity(root: Path) -> Dict[str, Any]:
-    """Reads up to 20 recent non-merge commits to measure subject clarity & atomic file scope."""
+def _inspect_git_atomicity(root: Path, *, sample_size: int = 20, max_median: float = 12.0, min_clear: float = 0.6) -> Dict[str, Any]:
+    """Reads up to `sample_size` recent non-merge commits to measure subject clarity & atomic file scope."""
     if not (root / ".git").exists():
         return {"available": False, "count": 0, "conventionalPct": 0.0, "medianFiles": 0, "nonAtomic": False}
     try:
         proc = subprocess.run(
-            ["git", "-C", str(root), "log", "-n", "20", "--no-merges", "--numstat", "--format=@@@%H|%s"],
+            ["git", "-C", str(root), "log", "-n", str(max(5, int(sample_size))), "--no-merges", "--numstat", "--format=@@@%H|%s"],
             capture_output=True, text=True, timeout=3, check=False, encoding="utf-8", errors="ignore",
         )
     except (OSError, subprocess.SubprocessError):
@@ -116,20 +116,22 @@ def _inspect_git_atomicity(root: Path) -> Dict[str, Any]:
     return {
         "available": True, "count": len(commits), "conventionalPct": conv_pct,
         "medianFiles": med, "maxFiles": max(counts),
-        "nonAtomic": (med > 12 or conv_pct < 0.6),
+        "nonAtomic": (med > max_median or conv_pct < min_clear),
     }
 
 
 def _score_signals(signals: List[Tuple[str, bool, str, str]], scale: Tuple[float, ...], extra_note: str = "") -> Dict[str, Any]:
     met = sum(1 for _, ok, _, _ in signals if ok)
     score = scale[min(met, len(scale) - 1)]
-    ev = [f"Verified {met}/{len(signals)} guardrail signals."]
+    sig_names = ", ".join(lbl for lbl, _, _, _ in signals)
+    ev = [f"Verified {met}/{len(signals)} guardrail signals ({sig_names})."]
     dets: List[Dict[str, Any]] = []
     nxts: List[Dict[str, Any]] = []
     for label, ok, found, missing in signals:
         if ok:
-            ev.append(f"Found {label}: {found}.")
+            ev.append(f"[MET] {label}: {found}.")
         else:
+            ev.append(f"[MISSING] {label} — {missing}")
             dets.append({"severity": "high" if met <= 1 else "medium" if met < len(signals) - 1 else "minor", "issue": f"Missing {label}.", "impactPoints": round((9.0 - score) / max(1, len(signals) - met), 2)})
             nxts.append({"action": missing, "expectedDelta": round(min(1.5, (9.0 - score) / max(1, len(signals) - met)), 2), "targetScore": min(9.2, score + 1.0)})
     if extra_note:
@@ -139,9 +141,13 @@ def _score_signals(signals: List[Tuple[str, bool, str, str]], scale: Tuple[float
     return {"score": score, "evidence": ev, "detractors": dets, "nextSteps": nxts}
 
 
-def evaluate_ai_guardrails_probes(target_dir: str | Path) -> Dict[str, Dict[str, Any]]:
+def evaluate_ai_guardrails_probes(target_dir: str | Path, cfg: Dict[str, Any] | None = None) -> Dict[str, Dict[str, Any]]:
     """Evaluates AI instruction substance, blind-replay clarity & developer review guardrails."""
     root = Path(target_dir).resolve()
+    br_p = (((cfg or {}).get("criterionParameters") or {}).get("ai.gov.blind-replay-and-atomic-change-clarity") or {})
+    max_med_f = float(br_p.get("maxMedianCommitFiles", 12))
+    min_clr = float(br_p.get("minClearCommitPct", 60)) / 100.0
+    sample_n = int(br_p.get("gitHistorySampleSize", 20))
     has = lambda *parts: root.joinpath(*parts).exists()
     corp = _read_ai_instruction_corpus(root)
     txt = corp["text"]
@@ -169,12 +175,12 @@ def evaluate_ai_guardrails_probes(target_dir: str | Path) -> Dict[str, Dict[str,
     inst_eval = _score_signals(inst_sigs, (3.5, 5.2, 6.6, 7.6, 8.3, 8.8))
 
     # 2. New ai.gov.blind-replay-and-atomic-change-clarity (4 signals incl. live Git history)
-    git_stat = _inspect_git_atomicity(root)
+    git_stat = _inspect_git_atomicity(root, sample_size=sample_n, max_median=max_med_f, min_clear=min_clr)
     pr_intent_ok = bool(pr_txt and _PR_INTENT_RE.search(pr_txt))
     pr_blast_ok = bool(pr_txt and _PR_BLAST_RE.search(pr_txt))
     pr_rb_ok = bool(pr_txt and _PR_ROLLBACK_RE.search(pr_txt))
     pr_blind_ok = pr_intent_ok and pr_blast_ok and pr_rb_ok
-    git_ok = bool(git_stat["available"] and git_stat["count"] >= 3 and git_stat["conventionalPct"] >= 0.60 and git_stat["medianFiles"] <= 12)
+    git_ok = bool(git_stat["available"] and git_stat["count"] >= 3 and git_stat["conventionalPct"] >= min_clr and git_stat["medianFiles"] <= max_med_f)
     git_detail = (
         f"Recent Git history ({git_stat['count']} commits): {int(git_stat['conventionalPct'] * 100)}% clear/conventional intent, "
         f"median {git_stat['medianFiles']} non-generated files/commit (max {git_stat.get('maxFiles', 0)})"

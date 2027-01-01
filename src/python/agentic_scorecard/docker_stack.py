@@ -37,16 +37,22 @@ def detect_host_hardware_profile(
     os_name: Optional[str] = None,
     arch: Optional[str] = None,
     has_nvidia: Optional[bool] = None,
+    vram_gb: Optional[float] = None,
 ) -> Dict[str, Any]:
-    """Detects OS, CPU architecture, Docker CLI, NVIDIA GPU, and Apple Silicon Metal."""
+    """Detects OS, CPU arch, Docker CLI/daemon, container context, NVIDIA GPU/VRAM & Apple Metal."""
     sys_os = (os_name or platform.system()).strip()
     sys_arch = (arch or platform.machine()).strip().lower()
     is_apple_silicon = sys_os.lower() == "darwin" and sys_arch in ("arm64", "aarch64")
 
     docker_bin = shutil.which("docker")
     compose_ok = False
+    daemon_ok = False
+    docker_ver: Optional[str] = None
     nvidia_ok = bool(has_nvidia) if has_nvidia is not None else False
     nvidia_name: Optional[str] = "NVIDIA GPU" if nvidia_ok else None
+    det_vram_gb: Optional[float] = round(float(vram_gb), 1) if vram_gb is not None else None
+    inside_container = Path("/.dockerenv").exists()
+    docker_sock = Path("/var/run/docker.sock").exists()
 
     if probe_subprocesses:
         if docker_bin:
@@ -55,14 +61,28 @@ def detect_host_hardware_profile(
                 compose_ok = p.returncode == 0
             except (OSError, subprocess.SubprocessError):
                 compose_ok = False
+            try:
+                pi = subprocess.run([docker_bin, "info", "--format", "{{.ServerVersion}}"], capture_output=True, text=True, timeout=3, check=False)
+                if pi.returncode == 0 and pi.stdout.strip():
+                    daemon_ok = True
+                    docker_ver = pi.stdout.strip().splitlines()[0].strip()
+            except (OSError, subprocess.SubprocessError):
+                daemon_ok = False
         if has_nvidia is None and not is_apple_silicon:
             nv_bin = shutil.which("nvidia-smi")
             if nv_bin:
                 try:
-                    p = subprocess.run([nv_bin, "--query-gpu=name", "--format=csv,noheader"], capture_output=True, text=True, timeout=2, check=False)
+                    p = subprocess.run([nv_bin, "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=2, check=False)
                     if p.returncode == 0 and p.stdout.strip():
-                        nvidia_ok = True
-                        nvidia_name = p.stdout.strip().splitlines()[0].strip()
+                        parts = [x.strip() for x in p.stdout.strip().splitlines()[0].split(",")]
+                        if parts and parts[0]:
+                            nvidia_ok = True
+                            nvidia_name = parts[0]
+                        if len(parts) >= 2 and det_vram_gb is None:
+                            try:
+                                det_vram_gb = round(float(parts[1]) / 1024.0, 1)
+                            except ValueError:
+                                pass
                 except (OSError, subprocess.SubprocessError):
                     pass
 
@@ -72,9 +92,15 @@ def detect_host_hardware_profile(
         "cpuCount": os.cpu_count() or 1,
         "dockerInstalled": bool(docker_bin),
         "composeAvailable": compose_ok,
+        "dockerDaemonRunning": daemon_ok,
+        "dockerServerVersion": docker_ver,
+        "insideContainer": inside_container,
+        "dockerSocketAvailable": docker_sock,
+        "canControlDocker": bool(docker_bin and compose_ok and daemon_ok and (not inside_container or docker_sock)),
         "isAppleSilicon": is_apple_silicon,
         "nvidiaGpuDetected": nvidia_ok,
         "gpuName": nvidia_name if nvidia_ok else ("Apple Metal GPU (host-native)" if is_apple_silicon else None),
+        "vramGb": det_vram_gb,
         "recommendedMode": "byo-host" if is_apple_silicon else "bundled-llm",
         "gpuOverrideEnabled": nvidia_ok and not is_apple_silicon,
     }

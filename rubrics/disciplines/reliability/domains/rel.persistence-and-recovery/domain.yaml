@@ -51,3 +51,4 @@ categories:
     criteriaIds:
       - rel.persist.schema-migration-and-plan-locks
       - rel.persist.backup-and-idempotent-recovery
+      - rel.persist.scalability-robustness-and-dr

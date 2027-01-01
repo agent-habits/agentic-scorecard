@@ -5,7 +5,8 @@ import { platformClient } from '../api/platform-client';
 import type { CriterionOverrideConfig, PolicyCriterionDetailResponse } from '../api/policy-types';
 import { PageHeader } from './AppShell';
 import { SeverityBadge, StatusBadge } from './Badges';
-import { AnchorLadder } from './Charts';
+import { CriterionParametersPanel, buildParameterPatch } from './CriterionParametersPanel';
+import { RankProgressionTable } from './RankProgressionTable';
 import { Field, Select, Toggle } from './Controls';
 import { pushToast } from './Overlays';
 import { ScoreMeter } from './ScoreMeter';
@@ -35,6 +36,7 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
   const [gkDraft, setGkDraft] = useState<'default' | 'true' | 'false'>('default');
   const [sevDraft, setSevDraft] = useState('');
   const [notesDraft, setNotesDraft] = useState('');
+  const [paramDrafts, setParamDrafts] = useState<Record<string, string>>({});
 
   const [usageQ, setUsageQ] = useState('');
   const [usageStatus, setUsageStatus] = useState('');
@@ -64,6 +66,9 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
     setGkDraft(ov.isGatekeeper === true ? 'true' : ov.isGatekeeper === false ? 'false' : 'default');
     setSevDraft(ov.severity || '');
     setNotesDraft(ov.notes || '');
+    const pd: Record<string, string> = {};
+    for (const [k, v] of Object.entries(ov.parameters || {})) pd[k] = String(v);
+    setParamDrafts(pd);
   }, [data, cfgScope, cfgTarget, repoScope]);
 
   const backHref = repoScope ? `/repos/${encodeURIComponent(repoScope)}/policy` : '/policy';
@@ -72,7 +77,6 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
 
   const def = data.definition ?? {};
   const title = cleanDisplayTitle(String(def.title ?? data.criterionId));
-  const anchors = (def.slotAnchors ?? {}) as Record<string, unknown>;
   const playbook = Array.isArray(def.improvementPlaybook) ? def.improvementPlaybook.map(String) : [];
   const standards = Array.isArray(def.industryStandards) ? def.industryStandards.map(String) : [];
   const agentInst = typeof def.agentInstructions === 'string' ? def.agentInstructions.trim() : '';
@@ -131,6 +135,8 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
     if (gkDraft === 'true') patch.isGatekeeper = true; else if (gkDraft === 'false') patch.isGatekeeper = false;
     if (sevDraft) patch.severity = sevDraft as CriterionOverrideConfig['severity'];
     if (notesDraft.trim()) patch.notes = notesDraft.trim();
+    const pPatch = buildParameterPatch(paramDrafts);
+    if (Object.keys(pPatch).length > 0) patch.parameters = pPatch;
     applyOverrides(Object.keys(patch).length > 0 ? patch : null);
   };
   const filteredUsage = data.usageByRepo.filter((r) => (!usageStatus || r.status === usageStatus) && (!usageQ.trim() || r.repo.toLowerCase().includes(usageQ.trim().toLowerCase())));
@@ -178,24 +184,24 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
       </div>
 
       {tab === 'overview' && (
-        <div class="grid-2">
-          <div class="panel">
-            <h2 class="panel-title" style={{ marginBottom: '10px' }}>Anchor ladder (1–10)</h2>
-            <AnchorLadder score={sum.avgScore} anchors={anchors} />
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <RankProgressionTable score={sum.avgScore} definition={def} />
+          <CriterionParametersPanel mode="overview" parameters={data.policyConfig.parameters} scoringRationale={data.policyConfig.scoringRationale} effectiveMap={repoScope ? data.policyConfig.repos[repoScope]?.effectiveParameters : undefined} onCustomize={() => setTab('config')} />
+          <div class="grid-2">
             <div class="panel" style={{ marginBottom: 0 }}>
               <h2 class="panel-title" style={{ marginBottom: '8px' }}>Rubric defaults</h2>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', fontSize: '13px' }}>
                 <span class="muted">Default weight</span><span class="num">{data.policyConfig.defaults.weight.toFixed(2)}</span>
                 <span class="muted">Min required score</span><span class="num">{data.policyConfig.defaults.minRequiredScore.toFixed(2)}</span>
-                <span class="muted">Gatekeeper by default</span><span>{data.policyConfig.defaults.isGatekeeper ? 'Yes (required)' : 'No (advisory)'}</span>
+                <span class="muted">Required baseline by default</span><span>{data.policyConfig.defaults.isGatekeeper ? 'Yes (required)' : 'No (advisory)'}</span>
                 <span class="muted">Category ID</span><span class="mono">{data.categoryId}</span>
               </div>
             </div>
-            {agentInst && <div class="panel" style={{ marginBottom: 0 }}><h2 class="panel-title" style={{ marginBottom: '6px' }}>Agent instructions</h2><p class="sec-ink" style={{ margin: 0, fontSize: '13px' }}>{agentInst}</p></div>}
-            {playbook.length > 0 && <div class="panel" style={{ marginBottom: 0 }}><h2 class="panel-title" style={{ marginBottom: '8px' }}>Improvement playbook</h2><ol style={{ margin: 0, paddingLeft: '18px', fontSize: '13px' }}>{playbook.map((s, i) => <li key={i} class="sec-ink">{s}</li>)}</ol></div>}
-            {standards.length > 0 && <div class="panel" style={{ marginBottom: 0 }}><h2 class="panel-title" style={{ marginBottom: '8px' }}>Standards references</h2><ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px' }}>{standards.map((s, i) => <li key={i} class="muted">{s}</li>)}</ul></div>}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              {agentInst && <div class="panel" style={{ marginBottom: 0 }}><h2 class="panel-title" style={{ marginBottom: '6px' }}>Guidance notes</h2><p class="sec-ink" style={{ margin: 0, fontSize: '13px' }}>{agentInst}</p></div>}
+              {playbook.length > 0 && <div class="panel" style={{ marginBottom: 0 }}><h2 class="panel-title" style={{ marginBottom: '8px' }}>Improvement playbook</h2><ol style={{ margin: 0, paddingLeft: '18px', fontSize: '13px' }}>{playbook.map((s, i) => <li key={i} class="sec-ink">{s}</li>)}</ol></div>}
+              {standards.length > 0 && <div class="panel" style={{ marginBottom: 0 }}><h2 class="panel-title" style={{ marginBottom: '8px' }}>Standards references</h2><ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px' }}>{standards.map((s, i) => <li key={i} class="muted">{s}</li>)}</ul></div>}
+            </div>
           </div>
         </div>
       )}
@@ -244,6 +250,7 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
             <Field id="pc-notes" label="Policy rationale / notes">
               <input id="pc-notes" class="input" maxlength={300} placeholder="Why this weight, threshold, or gatekeeper setting applies..." value={notesDraft} onInput={(e) => setNotesDraft((e.target as HTMLInputElement).value)} />
             </Field>
+            <CriterionParametersPanel mode="edit" parameters={data.policyConfig.parameters} drafts={paramDrafts} onDraftChange={(k, v) => setParamDrafts((prev) => ({ ...prev, [k]: v }))} effectiveMap={cfgScope === 'repo' ? data.policyConfig.repos[repoScope || cfgTarget]?.effectiveParameters : undefined} />
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <button type="submit" class="btn primary" disabled={busy}>Save overrides</button>
               <button type="button" class="btn ghost" disabled={busy} onClick={() => applyOverrides(null)}>Reset to defaults</button>

@@ -54,3 +54,4 @@ categories:
       - prod.trace.adr-and-backlog-completeness
       - prod.trace.record-first-plan-persistence
       - prod.trace.release-notes-and-changelog-hygiene
+      - prod.trace.adr-guides-and-dev-playbook

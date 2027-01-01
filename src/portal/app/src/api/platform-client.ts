@@ -1,4 +1,4 @@
-import type { ApiEnvelope } from './types';
+import type { ApiEnvelope, FindingGuidance } from './types';
 import type { CustomPolicyDetailResponse, PolicyCriterionDetailResponse } from './policy-types';
 
 async function reqJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -63,33 +63,6 @@ export interface McpInfoResponse extends ApiEnvelope {
   toolCount: number;
   tools: Array<{ name: string; description: string; inputSchema: Record<string, unknown> }>;
   resources: Array<{ uri: string; name: string; mimeType: string }>;
-}
-
-export interface AssistantStatusResponse extends ApiEnvelope {
-  available: boolean;
-  provider: string;
-  model: string;
-  baseUrl: string;
-  installedModels: string[];
-  maxContextTokens: number;
-  defaultScopes: Record<string, boolean>;
-  allowedActions: string[];
-  error: string | null;
-}
-
-export interface AssistantContextMetrics {
-  estimatedTokens: number;
-  maxContextTokens: number;
-  budgetPct: number;
-  scopeTokens: Record<string, number>;
-  activeScopes: Record<string, boolean>;
-  truncated: boolean;
-}
-
-export interface AssistantProposedAction {
-  action: string;
-  label: string;
-  params: Record<string, unknown>;
 }
 
 export interface ScanHistoryKpis {
@@ -207,7 +180,8 @@ export interface FindingCollectorMember {
   score?: number | null; targetScore?: number | null; scoreDelta: number; estimatedGain: number;
   severity: 'critical' | 'high' | 'medium' | 'low'; status: string; statusReason?: string;
   appliesToScope?: 'applicable' | 'not_applicable'; labels: string[];
-  title: string; whatWeFound: string; whatToDo: string; remediation: string;
+  title: string; whatWeFound: string; whyItMatters?: string; whatToDo: string; remediation: string;
+  evidence?: string[]; missingSignals?: string[];
   actionGroupTitle?: string; actionSubId?: string; actionSubTitle?: string;
   effortTier: string; effortLabel: string; valueBand: string; valueLabel: string; resolvedAt?: string | null;
 }
@@ -225,6 +199,7 @@ export interface FindingCollector {
   criteriaCount: number; criteriaIds: string[]; maxSeverity: string;
   effortTier: string; effortLabel: string; combinedEstimatedGain: number; avgScoreDelta: number;
   compoundRoiScore: number; valueBand: string; valueLabel: string; leverageNote: string; remediation: string;
+  guidance?: FindingGuidance;
   members: FindingCollectorMember[];
 }
 
@@ -232,6 +207,7 @@ export interface CollectorsListResponse extends ApiEnvelope {
   items: FindingCollector[]; total: number; rawFindingCount: number;
   mode: 'by_rule' | 'by_action' | 'by_action_area'; scope: 'org' | 'repo'; page: number; pageSize: number;
   facets: Record<string, unknown>;
+  queryError?: string | null;
   summary?: { collectors: number; findings: number; dedupeRatio: number; multiRepoCollectors: number; multiCriterionCollectors: number; hiddenTrivialCount?: number };
 }
 
@@ -269,22 +245,6 @@ export const platformClient = {
     reqJson<{ jsonrpc: string; id: number; result?: Record<string, unknown>; error?: { code: number; message: string } }>('/api/v1/mcp', {
       method: 'POST',
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
-    }),
-  assistantStatus: () => reqJson<AssistantStatusResponse>('/api/v1/assistant/status'),
-  assistantContext: (scopes: Record<string, boolean>, activeRepo?: string) =>
-    reqJson<ApiEnvelope & AssistantContextMetrics>('/api/v1/assistant/context', {
-      method: 'POST',
-      body: JSON.stringify({ scopes, activeRepo }),
-    }),
-  assistantChat: (body: { message: string; history: Array<{ role: string; content: string }>; scopes: Record<string, boolean>; activeRepo?: string; allowActions: boolean }) =>
-    reqJson<ApiEnvelope & { reply?: string; proposedActions?: AssistantProposedAction[]; contextMetrics?: AssistantContextMetrics; model?: string; durationMs?: number; error?: string }>('/api/v1/assistant/chat', {
-      method: 'POST',
-      body: JSON.stringify(body),
-    }),
-  assistantExecute: (action: string, params: Record<string, unknown>, approved: boolean) =>
-    reqJson<ApiEnvelope & { ok: boolean; action: string; summary: string }>('/api/v1/assistant/execute', {
-      method: 'POST',
-      body: JSON.stringify({ action, params, approved }),
     }),
   scanHistory: (opts?: { repo?: string; mode?: string; limit?: number }) => {
     const p = new URLSearchParams();

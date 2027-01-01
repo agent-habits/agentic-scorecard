@@ -11,6 +11,7 @@ import { ScoreMeter } from '../components/ScoreMeter';
 import { ErrorPanel, Skeleton } from '../components/Widgets';
 import { relativeTime } from '../lib/format';
 import { readUrlParams } from '../lib/url-state';
+import { CopilotPage } from './CopilotPage';
 import { FindingsPage } from './FindingsPage';
 import { GatesPage } from './GatesPage';
 import { HabitsPage } from './HabitsPage';
@@ -19,7 +20,7 @@ import { RepoComponentsTab, RepoConfigTab, RepoHistoryTab, RepoScorecardTab, Rep
 import { RepoTelemetryTab } from './RepoTelemetryTab';
 import { ScansPage } from './ScansPage';
 
-export type RepoTabKey = 'summary' | 'scorecard' | 'findings' | 'components' | 'history' | 'telemetry' | 'policy' | 'habits' | 'scans' | 'gates' | 'config';
+export type RepoTabKey = 'summary' | 'scorecard' | 'findings' | 'components' | 'history' | 'telemetry' | 'policy' | 'habits' | 'scans' | 'gates' | 'copilot' | 'config';
 
 const TABS: Array<{ key: RepoTabKey; label: string; suffix: string }> = [
   { key: 'summary', label: 'Summary', suffix: '' },
@@ -32,6 +33,7 @@ const TABS: Array<{ key: RepoTabKey; label: string; suffix: string }> = [
   { key: 'gates', label: 'Branches & Gates', suffix: '/gates' },
   { key: 'scans', label: 'Scans', suffix: '/scans' },
   { key: 'history', label: 'History', suffix: '/history' },
+  { key: 'copilot', label: 'AI Copilot', suffix: '/copilot' },
   { key: 'config', label: 'Config', suffix: '/config' },
 ];
 
@@ -88,6 +90,7 @@ export function RepoDetailPage({ repo, tab = 'summary' }: { repo: string; tab?: 
             <button type="button" class="btn" disabled={busy} onClick={runLiveGate} title="Run a live PR non-regression check against the base branch (e.g. main) — shows preview verdict & PR comment without overwriting saved history">Run gate</button>
             <button type="button" class={ollamaOnline ? 'btn primary' : 'btn'} disabled={busy} onClick={() => runScan('live-ollama')} title="Start a Rules + AI review scan via local Ollama and save merged posture">Scan (AI)</button>
             <button type="button" class={ollamaOnline ? 'btn ghost' : 'btn primary'} disabled={busy} onClick={() => runScan('static')} title="Start a fast deterministic rules-only scan (will not run AI review)">Rules scan</button>
+            <a class="btn" href={`/repos/${encodeURIComponent(repo)}/copilot`} title="Open AI Copilot scoped to this repository">AI Copilot</a>
             <button type="button" class="btn" onClick={() => setExportOpen(true)} title="Export a coding-agent action brief, feedback report, backlog, or CSV">Export report</button>
             <a class="btn ghost" href={reportHref} target="_blank" rel="noreferrer" title="Open standalone offline HTML feedback report">Full report</a>
             <RepoExportDialog open={exportOpen} repo={repo} onClose={() => setExportOpen(false)} />
@@ -150,6 +153,7 @@ export function RepoDetailPage({ repo, tab = 'summary' }: { repo: string; tab?: 
       {tab === 'habits' && <HabitsPage repoScope={repo} />}
       {tab === 'scans' && <ScansPage repoScope={repo} />}
       {tab === 'gates' && <GatesPage repoScope={repo} />}
+      {tab === 'copilot' && <CopilotPage repoScope={repo} />}
       {tab === 'config' && <RepoConfigTab repo={repo} />}
 
       <Drawer open={Boolean(gateRes)} title={`Live PR gate — ${repo} (not saved)`} onClose={() => setGateRes(null)}>

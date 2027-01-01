@@ -92,32 +92,22 @@ def _make_finding(
     target_score: Optional[float] = None,
     priority_index: float = 0.0,
     effort: str = "S",
-    estimated_gain: float = 0.0,
-    evidence: Optional[List[str]] = None,
-    remediation: str = "",
-    state_map: Dict[str, Any],
+    estimated_gain: float = 0.0, evidence: Optional[List[str]] = None, remediation: str = "",
+    next_steps: Optional[List[str]] = None, state_map: Dict[str, Any],
 ) -> Dict[str, Any]:
     fid = compute_finding_id(repo_slug, ftype, rule_id, path, line_bucket)
     norm_path = str(path or "").replace("\\", "/").strip("/")
     item: Dict[str, Any] = {
-        "id": fid,
-        "repo": repo_slug,
-        "type": ftype,
-        "severity": severity,
-        "status": "open",
-        "statusReason": "",
-        "ruleId": rule_id,
-        "title": title,
-        "disciplineId": discipline_id,
-        "path": norm_path,
+        "id": fid, "repo": repo_slug, "type": ftype, "severity": severity, "status": "open", "statusReason": "",
+        "ruleId": rule_id, "title": title, "disciplineId": discipline_id, "path": norm_path,
         "lineBucket": int(line_bucket),
         "score": round(float(score), 2) if score is not None else None,
         "targetScore": round(float(target_score), 2) if target_score is not None else None,
-        "priorityIndex": round(float(priority_index), 2),
-        "effort": effort,
+        "priorityIndex": round(float(priority_index), 2), "effort": effort,
         "estimatedGain": round(max(0.0, float(estimated_gain)), 2),
         "evidence": [str(e) for e in (evidence or []) if str(e).strip()],
         "remediation": str(remediation or ""),
+        "nextSteps": [str(s).strip() for s in (next_steps or []) if str(s).strip()],
         "actions": _base_actions(ftype, norm_path),
     }
     return _apply_state(item, state_map)
@@ -173,20 +163,21 @@ def normalize_repo_findings(
         sc = parsed_sc if parsed_sc is not None else (float(cr["score"]) if cr.get("score") is not None else 0.0)
         target = parsed_req if parsed_req is not None else (float(cr["minRequiredScore"]) if cr.get("minRequiredScore") is not None else 6.5)
         title = CLEAN_CRITERION_TITLES.get(rule_id) or str(cr.get("title") or parsed_title or rule_id)
-        cr_ev = _as_str_list(cr.get("evidence"), 3)
+        cr_ev = _as_str_list(cr.get("evidence"), 6)
         raw_dets = cr.get("detractors")
         det_list = raw_dets if isinstance(raw_dets, list) else ([raw_dets] if raw_dets else [])
-        cr_det = [d.get("issue") if isinstance(d, dict) else str(d) for d in det_list[:2]]
+        cr_det = [d.get("issue") if isinstance(d, dict) else str(d) for d in det_list[:5]]
         ev_out = [e for e in (cr_ev + cr_det) if e] or [f"Scored {sc:.2f}/10 vs required baseline {target:.2f} in {repo_slug}."]
         nxt = cr.get("nextSteps") or []
-        rem = str(nxt[0].get("action") if nxt and isinstance(nxt[0], dict) else (nxt[0] if nxt else ""))
+        nxt_strs = [str(n.get("action") if isinstance(n, dict) else n).strip() for n in nxt[:5] if str(n.get("action") if isinstance(n, dict) else n).strip()]
+        rem = nxt_strs[0] if nxt_strs else ""
         est_gain = round(max(0.15, max(0.4, target - sc) * (d_w / 10.0)), 2)
         _add(_make_finding(
             repo_slug, "required_check", rule_id, title,
             severity="critical" if sc < 5.0 else "high", discipline_id=d_id,
             score=sc, target_score=target, priority_index=round(max(7.0, (10.0 - sc) * max(1.0, d_w)), 2),
             effort=_effort_from_gap(max(0.5, target - sc)), estimated_gain=est_gain,
-            evidence=ev_out, remediation=rem, state_map=smap,
+            evidence=ev_out, remediation=rem, next_steps=nxt_strs, state_map=smap,
         ))
 
     # 2. Criterion gaps + external operational gaps
@@ -215,22 +206,19 @@ def normalize_repo_findings(
                         continue
                     target = round(min(10.0, sc + min(1.5, max(0.5, 9.0 - sc))), 2)
                     gap = round(max(0.0, target - sc), 2)
-                    detractors = [
-                        d.get("issue") if isinstance(d, dict) else str(d)
-                        for d in (cr.get("detractors") or [])[:3]
-                    ]
+                    detractors = [d.get("issue") if isinstance(d, dict) else str(d) for d in (cr.get("detractors") or [])[:5]]
                     nxt = cr.get("nextSteps") or []
-                    rem = str(nxt[0].get("action") if nxt and isinstance(nxt[0], dict) else (nxt[0] if nxt else ""))
+                    nxt_strs = [str(n.get("action") if isinstance(n, dict) else n).strip() for n in nxt[:5] if str(n.get("action") if isinstance(n, dict) else n).strip()]
+                    rem = nxt_strs[0] if nxt_strs else ""
                     _add(_make_finding(
                         repo_slug, "criterion_gap", cid, str(cr.get("title") or cid),
                         severity=_severity_from_score(sc, weight=dw, is_gatekeeper=bool(cr.get("isGatekeeper"))),
                         discipline_id=did, score=sc, target_score=target,
-                        priority_index=round((10.0 - sc) * dw, 2),
-                        effort=_effort_from_gap(10.0 - sc),
+                        priority_index=round((10.0 - sc) * dw, 2), effort=_effort_from_gap(10.0 - sc),
                         estimated_gain=round(gap * (dw / 10.0), 2),
-                        evidence=(_as_str_list(cr.get("evidence"), 2) + detractors)[:4],
+                        evidence=(_as_str_list(cr.get("evidence"), 6) + detractors)[:10],
                         remediation=rem or f"Improve `{cid}` toward {target:.1f}/10.",
-                        state_map=smap,
+                        next_steps=nxt_strs, state_map=smap,
                     ))
 
     # 3. Component anomalies (de-duplicated across parent/child paths)

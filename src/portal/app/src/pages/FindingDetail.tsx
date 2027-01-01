@@ -1,9 +1,11 @@
 import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
 import { apiClient } from '../api/client';
+import { assistantClient, buildSendToCopilotPayload } from '../api/assistant-client';
 import { platformClient } from '../api/platform-client';
 import type { Finding } from '../api/types';
 import { SeverityBadge, StatusBadge } from '../components/Badges';
+import { GuidanceBrief } from '../components/GuidanceBrief';
 import { CopyCommand, pushToast } from '../components/Overlays';
 import { DiffView } from '../components/Widgets';
 import { formatDelta, formatScore } from '../lib/format';
@@ -167,6 +169,8 @@ export function FindingDetailBody({
         </div>
       )}
 
+      <GuidanceBrief guidance={finding.guidance} />
+
       <div>
         <h4 style={{ margin: '0 0 6px', fontSize: '13px' }}>Technical evidence</h4>
         {finding.evidence.length === 0 ? <p class="muted" style={{ margin: 0, fontSize: '13px' }}>No inline evidence lines recorded.</p> : (
@@ -182,6 +186,7 @@ export function FindingDetailBody({
       <div>
         <h4 style={{ margin: '0 0 8px', fontSize: '13px' }}>Actions</h4>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <button type="button" class="btn sm primary" disabled={busy} onClick={() => assistantClient.enqueue(buildSendToCopilotPayload('finding', finding as unknown as Record<string, unknown>)).then((r) => pushToast(`Sent to AI Copilot queue (${r.task.queueId}).`)).catch((e: unknown) => pushToast(e instanceof Error ? e.message : String(e)))}>Send to Copilot</button>
           {actions.map((act) => {
             if (act.kind === 'link' && act.href) return <a key={act.id} class="btn sm" href={act.href}>{act.label}</a>;
             if (act.kind === 'config_preview') return <button key={act.id} type="button" class="btn sm" disabled={busy} onClick={previewConfigFix}>{act.label}</button>;

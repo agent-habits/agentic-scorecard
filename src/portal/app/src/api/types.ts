@@ -17,6 +17,16 @@ export interface HealthResponse extends ApiEnvelope {
   distReady?: boolean;
 }
 
+export interface FindingCheckedSignal { label: string; status: 'met' | 'missing' | 'check'; detail: string; howTo: string; }
+export interface FindingRankMilestones {
+  currentRank: number; currentStage: string; nextRank: number; nextStage: string;
+  nextSummary: string; nextHowTo: string; targetRank: number; targetStage: string; targetSummary: string;
+}
+export interface FindingGuidance {
+  whyItMatters: string; howItIsScored: string; checkedSignals: FindingCheckedSignal[];
+  rankMilestones?: FindingRankMilestones | null; improvementPlan: string[]; rubricUrl: string;
+}
+
 export interface Finding {
   id: string;
   repo: string;
@@ -53,6 +63,8 @@ export interface Finding {
   valueLabel?: string;
   valueRationale?: string;
   plainSummary?: { headline: string; whatWeFound: string; whyItMatters: string; whatToDo: string };
+  guidance?: FindingGuidance;
+  nextSteps?: string[];
   roiScore?: number;
   estimatedGain: number;
   evidence: Array<string>;
@@ -66,6 +78,7 @@ export interface FindingsListResponse extends ApiEnvelope {
   page: number;
   pageSize: number;
   facets: Record<string, unknown>;
+  queryError?: string | null;
   summary?: {
     totalEstimatedGain: number;
     avgScoreDelta: number;

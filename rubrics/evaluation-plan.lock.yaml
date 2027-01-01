@@ -4,8 +4,8 @@
 lockId: agentic-scorecard-evaluation-plan-lock
 tier: comprehensive
 evidenceTrack: internal
-rubricFingerprint: 3ae8acda4a39deb38c86d0556aad7a70dcdc1e50457dc5e15aac058f965bc9f0
-includedCount: 85
+rubricFingerprint: 8bc63cb645a9b1f761ae2471173cc3c92283430b9acf234eb3ba600618d4f8fc
+includedCount: 91
 excludedCount: 6
 includedCriteria:
   - id: eng.solid.srp.file-cohesion
@@ -52,6 +52,17 @@ includedCriteria:
       - standard
       - comprehensive
     activeTierEvaluation: "Audits root directory count, zero duplicate instruction roots, zero stray scratch files, `.editorconfig`/`.markdownlint.json` configuration, and 0 Markdown lint violations across public docs."
+  - id: eng.solid.minimal-footprint-and-parsimony
+    disciplineId: engineering-design
+    domainId: eng.solid-principles
+    categoryId: eng.solid.srp-and-ocp
+    probeId: "probe:minimal-footprint-parsimony"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Longitudinal footprint ratio combining diff churn, module reuse, and zero-bloat purity.
   - id: eng.schemas.contract-integrity
     disciplineId: engineering-design
     domainId: eng.contracts-and-schemas
@@ -191,6 +202,17 @@ includedCriteria:
       - standard
       - comprehensive
     activeTierEvaluation: "Audits full end-to-end & integration test coverage with strict evidence verification."
+  - id: qual.testing.behavioral-vs-ephemeral-tests
+    disciplineId: quality
+    domainId: qual.automated-testing
+    categoryId: qual.testing.unit-and-integration
+    probeId: "probe:behavioral-vs-ephemeral-tests"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Verify core product contracts stay protected without hundreds of brittle ephemeral tests.
   - id: qual.drift.version-and-artifact-sync
     disciplineId: quality
     domainId: qual.drift-and-synchronization
@@ -287,6 +309,16 @@ includedCriteria:
       - standard
       - comprehensive
     activeTierEvaluation: "Verifies SRE phase latency telemetry (`fileDiscovery`, `probes`, `staticAnalyzers`, `astLint`, `rollup`), live vs. static timing separation (`docs/LIVE_OLLAMA_SCORING_REPORT.md`), and >= 85% repo file coverage."
+  - id: rel.obs.enterprise-supportability-and-siem
+    disciplineId: reliability
+    domainId: rel.observability-and-trends
+    categoryId: rel.obs.trend-ledger
+    probeId: "probe:enterprise-supportability-siem"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: Check structured audit events, SIEM export adapters, health diagnostics, and support/security docs.
   - id: rel.sec.boundary-and-secret-hygiene
     disciplineId: reliability
     domainId: rel.security-and-constraints
@@ -330,6 +362,17 @@ includedCriteria:
       - standard
       - comprehensive
     activeTierEvaluation: "Audits full idempotent storage & safe recovery with strict evidence verification."
+  - id: rel.persist.scalability-robustness-and-dr
+    disciplineId: reliability
+    domainId: rel.persistence-and-recovery
+    categoryId: rel.persist.migration-and-locks
+    probeId: "probe:scalability-robustness-dr"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Verify recovery playbooks, backup/restore tests, and predictable scaling behavior.
   - id: rel.resil.graceful-degradation-and-timeouts
     disciplineId: reliability
     domainId: rel.incident-and-resilience
@@ -456,6 +499,17 @@ includedCriteria:
     tiers:
       - comprehensive
     activeTierEvaluation: "Evaluates Windows PowerShell + POSIX (`pathlib`/`node:path` normalization, forward-slash report paths, `.ps1` + `.sh` installers) and human-readable remediation messages on CLI failures."
+  - id: ux.dx.collaboration-and-extensibility-readiness
+    disciplineId: user-experience
+    domainId: ux.developer-ergonomics
+    categoryId: ux.dx.cli-and-prompts
+    probeId: "probe:collaboration-extensibility"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Verify new contributors can run, extend, and safely contribute without tribal help.
   - id: prod.habits.vision-and-seven-habits
     disciplineId: product
     domainId: prod.vision-and-habits
@@ -511,6 +565,17 @@ includedCriteria:
     tiers:
       - comprehensive
     activeTierEvaluation: "Audits full release readiness & versioned change hygiene with strict evidence verification."
+  - id: prod.trace.adr-guides-and-dev-playbook
+    disciplineId: product
+    domainId: prod.lifecycle-traceability
+    categoryId: prod.trace.adrs-and-backlog
+    probeId: "probe:adr-guides-playbook"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Confirm unbroken decision-to-code traceability and up-to-date living guides.
   - id: prod.prio.sdlc-maturity-and-risk-ranking
     disciplineId: product
     domainId: prod.prioritization-and-maturity
@@ -928,20 +993,20 @@ excludedByTierOrScopeIds:
   - habits.ops.runtime-decision-auditability
 sourceManifest:
   - path: rubrics/registry.yaml
-    sha256: fb8364488532dd3e38198e3119f0d0f36987833bdc3738bf1b7f41d0d9dd8ac0
-    bytes: 9456
+    sha256: a507f4f469464db9a42227e75c94d49ad876b001e7507476cba5b6d7154cf863
+    bytes: 9457
     origin: core
   - path: rubrics/calibration.yaml
     sha256: 2d8afb3be59c911b71a41a7d727a7eaf292b9ab5026571e18db0bc2f89f3c621
     bytes: 1932
     origin: core
   - path: rubrics/tiers/full-catalog.manifest.yaml
-    sha256: 2dbc04acf98bceab401a8c1cb6e55945cbcfeee1200696662a1541e5a9336726
-    bytes: 24088
+    sha256: 5604d59f0c2bc964d1f96c5d6e40767916e1985f8b5371b18dfd9903251fdf2b
+    bytes: 24850
     origin: core
   - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
-    sha256: 54888b16e3fb3743bb4ca2925e0e344e110fcac80c97aa5e6258e1bdbd1db9e3
-    bytes: 2705
+    sha256: 728c3f88ae5ac1787958a07a4e44cd3074599517a2773f701ffd275d4642c9ae
+    bytes: 6723
     origin: core
   - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.yaml
     sha256: 01980e3228ce2446b02333801bf0bad1c57f82404fbf25edc5a771fffc463372
@@ -954,6 +1019,10 @@ sourceManifest:
   - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.org.repo-organization-and-hygiene.yaml
     sha256: c284066dbb88f57d5d297298bc1bf1c53b93dbc815c2e4a789ea86e769700ced
     bytes: 3016
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.minimal-footprint-and-parsimony.yaml
+    sha256: b33a88fb92e2d79fc24c3bdf51411ba22fa44edbdba14a10a2018b8344f2d7fa
+    bytes: 6526
     origin: core
   - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.contract-integrity.yaml
     sha256: e3b71977cedde5a1e7e9298b537ec86d0ae9ac6e1b63be4f36543c3f42861f8e
@@ -1007,6 +1076,10 @@ sourceManifest:
     sha256: 1d344e4faf54c19f8f06e8acda1d0f7e103fc379d0f5c35a8f8bdabaf5d84b53
     bytes: 1960
     origin: core
+  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.behavioral-vs-ephemeral-tests.yaml
+    sha256: 48b5423a608b67cd7fba37c597a1622790e82d13eb1033a3241fb55508830de3
+    bytes: 6066
+    origin: core
   - path: rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.version-and-artifact-sync.yaml
     sha256: 8c1b798b682330611e4d01d7fb506adddd60cab0fff9cbc1d721f98861a64553
     bytes: 2439
@@ -1043,6 +1116,10 @@ sourceManifest:
     sha256: 72f542938fe857190058059d5654f25077601d6794f1cca05d082a3c2af4a31a
     bytes: 2725
     origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.enterprise-supportability-and-siem.yaml
+    sha256: affdc615445fa1c27d6e9644dc3d7f3117538648f18c366985d55f2f8bdbcade
+    bytes: 5524
+    origin: core
   - path: rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.boundary-and-secret-hygiene.yaml
     sha256: 4300977babb0cbe9d97e3970e224f2e998df9fa087570f150838de7512217d0d
     bytes: 2718
@@ -1058,6 +1135,10 @@ sourceManifest:
   - path: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.backup-and-idempotent-recovery.yaml
     sha256: cd5aeb4a4ab808227da2d4832995fa420873b1e5acc9615b2f567df19f327a20
     bytes: 1950
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.scalability-robustness-and-dr.yaml
+    sha256: baee10fa253b715a19385dd5abf04feb932dd3846b7c57e1f1643bc435401e38
+    bytes: 5567
     origin: core
   - path: rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.ops.external-ci-stability-and-slas.yaml
     sha256: 1bd72393a3de2eac436c9279bb29d495394e18a0450ec29c1857aa110b1ca458
@@ -1111,6 +1192,10 @@ sourceManifest:
     sha256: 482bfd0f5f5286fa8c9e6d3e44182a884c87725bef608c04819e7fa59a3bfcbb
     bytes: 2531
     origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.collaboration-and-extensibility-readiness.yaml
+    sha256: c9e67359d83aacaf59e7b84d88112a9aa533a339eed68602db3dc55b9a5fe992
+    bytes: 5421
+    origin: core
   - path: rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.vision-and-seven-habits.yaml
     sha256: 259281ecb8e3c5cb33676b1862497aef5db1b7861093257df7bab9000e080dbe
     bytes: 2752
@@ -1130,6 +1215,10 @@ sourceManifest:
   - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.release-notes-and-changelog-hygiene.yaml
     sha256: ce9f48d6370d252f32621dda316defc59c09f7172f2dece96039fbe088c56cd6
     bytes: 1942
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.adr-guides-and-dev-playbook.yaml
+    sha256: 9e3248091c917e2b2b59922be2d34e66bb8078d3e5acdf13af40da360f024524
+    bytes: 5532
     origin: core
   - path: rubrics/disciplines/product/domains/prod.prioritization-and-maturity/criteria/prod.prio.sdlc-maturity-and-risk-ranking.yaml
     sha256: 99ae0810a6e68260fbce3790f10fec87f4309ab7513d8263cae8475149a91784
@@ -1204,8 +1293,8 @@ sourceManifest:
     bytes: 3772
     origin: core
   - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.blind-replay-and-atomic-change-clarity.yaml
-    sha256: 14ee55866e9e5cd5efa6fe3e6c10e41bf45807e95bd2663a4d42bbc5a3c2767a
-    bytes: 3755
+    sha256: 962c6e015a7fbc4741b1ed64d257c8c1a66c30f0a18fd4941975c7baa8aad3ad
+    bytes: 4514
     origin: core
   - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.developer-guardrails-and-review-process.yaml
     sha256: 6bf6afdc89e44cf904757b6f4e6ae5d421b0c452e0cff34d66e7e06bc57e025a

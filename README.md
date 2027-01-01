@@ -25,7 +25,7 @@
 ---
 
 > [!NOTE]
-> **Early Preview (Alpha — `v0.3.0-alpha.5`)**: Agentic Scorecard is in active early development. Rubrics, CLI options, schemas, and the local portal are still evolving and may change between releases.
+> **Early Preview (Alpha — `v0.3.0-alpha.12`)**: Agentic Scorecard is in active early development. Rubrics, CLI options, schemas, and the local portal are still evolving and may change between releases.
 
 AI coding agents write, refactor, and test code at a velocity where line-by-line human PR inspection breaks down. `Agentic Scorecard` shifts human effort **above the loop** — encoding architectural constraints, coding standards, security checks, and operational signals into a deterministic `1.00–10.00` scorecard (`Disciplines -> Domains -> Categories -> Criteria`) with zero runtime dependencies.
 

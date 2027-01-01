@@ -1,19 +1,20 @@
 # Evaluation Plan Lock (`docs/EVALUATION_PLAN_LOCK.md`)
 
-> **Tier:** `comprehensive` · **Track:** `internal` · **Fingerprint:** `3ae8acda4a39deb38c86d0556aad7a70dcdc1e50457dc5e15aac058f965bc9f0`
-> **Included Criteria:** **85** · **Excluded by Tier/Scope:** **6**
+> **Tier:** `comprehensive` · **Track:** `internal` · **Fingerprint:** `8bc63cb645a9b1f761ae2471173cc3c92283430b9acf234eb3ba600618d4f8fc`
+> **Included Criteria:** **91** · **Excluded by Tier/Scope:** **6**
 
 ## 1. Source Markdown Corpus Hashes
 
 | Source File | Origin | SHA-256 (16-char) | Bytes |
 |:--- |:---: |:--- |:---: |
-| `rubrics/registry.yaml` | `core` | `fb8364488532dd3e` | 9456 |
+| `rubrics/registry.yaml` | `core` | `a507f4f469464db9` | 9457 |
 | `rubrics/calibration.yaml` | `core` | `2d8afb3be59c911b` | 1932 |
-| `rubrics/tiers/full-catalog.manifest.yaml` | `core` | `2dbc04acf98bceab` | 24088 |
-| `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml` | `core` | `54888b16e3fb3743` | 2705 |
+| `rubrics/tiers/full-catalog.manifest.yaml` | `core` | `5604d59f0c2bc964` | 24850 |
+| `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml` | `core` | `728c3f88ae5ac178` | 6723 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.yaml` | `core` | `01980e3228ce2446` | 2701 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.lsp-isp-dip.interface-decoupling.yaml` | `core` | `56ab0fe8795b8339` | 2698 |
 | `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.org.repo-organization-and-hygiene.yaml` | `core` | `c284066dbb88f57d` | 3016 |
+| `rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.minimal-footprint-and-parsimony.yaml` | `core` | `b33a88fb92e2d79f` | 6526 |
 | `rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.contract-integrity.yaml` | `core` | `e3b71977cedde5a1` | 2433 |
 | `rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-dependency-purity.yaml` | `core` | `790443b4cd58895e` | 2465 |
 | `rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.fail-safe-error-contracts.yaml` | `core` | `13fb3984abc87130` | 1982 |
@@ -27,6 +28,7 @@
 | `rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.rollup-math-invariants.yaml` | `core` | `81326445474b04d6` | 2476 |
 | `rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.negative-and-boundary-density.yaml` | `core` | `85830bd401991eb7` | 2629 |
 | `rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.e2e-and-integration-coverage.yaml` | `core` | `1d344e4faf54c19f` | 1960 |
+| `rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.behavioral-vs-ephemeral-tests.yaml` | `core` | `48b5423a608b67cd` | 6066 |
 | `rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.version-and-artifact-sync.yaml` | `core` | `8c1b798b68233061` | 2439 |
 | `rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.docs-and-link-integrity.yaml` | `core` | `165e057c58b3522c` | 1918 |
 | `rubrics/disciplines/quality/domains/qual.simulation-and-chaos/criteria/qual.chaos.seeded-property-fuzzing.yaml` | `core` | `4f4f2afac9f34775` | 2316 |
@@ -36,10 +38,12 @@
 | `rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.longitudinal-trend-tracking.yaml` | `core` | `8f52ea47d90e2f7b` | 2504 |
 | `rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.actionable-diagnostics.yaml` | `core` | `b6b2336017950907` | 2690 |
 | `rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.sre-latency-and-coverage-telemetry.yaml` | `core` | `72f542938fe85719` | 2725 |
+| `rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.enterprise-supportability-and-siem.yaml` | `core` | `affdc615445fa1c2` | 5524 |
 | `rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.boundary-and-secret-hygiene.yaml` | `core` | `4300977babb0cbe9` | 2718 |
 | `rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.supply-chain-and-secret-scanning.yaml` | `core` | `d95d4bf5638fe244` | 2382 |
 | `rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.schema-migration-and-plan-locks.yaml` | `core` | `d360b0057933e3fe` | 2562 |
 | `rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.backup-and-idempotent-recovery.yaml` | `core` | `cd5aeb4a4ab80822` | 1950 |
+| `rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.scalability-robustness-and-dr.yaml` | `core` | `baee10fa253b715a` | 5567 |
 | `rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.ops.external-ci-stability-and-slas.yaml` | `core` | `1bd72393a3de2eac` | 2648 |
 | `rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.resil.graceful-degradation-and-timeouts.yaml` | `core` | `15a2e56f16f00e99` | 2005 |
 | `rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.interactive-governance-dashboard.yaml` | `core` | `9c9fae70e67f38a5` | 2781 |
@@ -53,11 +57,13 @@
 | `rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cli-workflow-ergonomics.yaml` | `core` | `1eef7278f2dc3a35` | 2683 |
 | `rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.config-dials-and-discoverability.yaml` | `core` | `30047893227a4c64` | 2692 |
 | `rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cross-platform-and-error-recovery.yaml` | `core` | `482bfd0f5f5286fa` | 2531 |
+| `rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.collaboration-and-extensibility-readiness.yaml` | `core` | `c9e67359d83aacaf` | 5421 |
 | `rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.vision-and-seven-habits.yaml` | `core` | `259281ecb8e3c5cb` | 2752 |
 | `rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.self-scoring-dogfooding.yaml` | `core` | `9c43d366dc87bbce` | 2618 |
 | `rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.adr-and-backlog-completeness.yaml` | `core` | `333ce10f91ee29e7` | 2397 |
 | `rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.record-first-plan-persistence.yaml` | `core` | `64b2245301b7e07e` | 2542 |
 | `rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.release-notes-and-changelog-hygiene.yaml` | `core` | `ce9f48d6370d252f` | 1942 |
+| `rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.adr-guides-and-dev-playbook.yaml` | `core` | `9e3248091c917e2b` | 5532 |
 | `rubrics/disciplines/product/domains/prod.prioritization-and-maturity/criteria/prod.prio.sdlc-maturity-and-risk-ranking.yaml` | `core` | `99ae0810a6e68260` | 2510 |
 | `rubrics/disciplines/product/domains/prod.prioritization-and-maturity/criteria/prod.gov.proposal-triage-and-scope-fidelity.yaml` | `core` | `abfe74c2e1a1bec5` | 2665 |
 | `rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.lightweight-profile-availability.yaml` | `core` | `30175d85bc3dcd8f` | 2640 |
@@ -76,7 +82,7 @@
 | `rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.extensible-user-rubric-hooks.yaml` | `core` | `68f0b2e47138cfa1` | 2756 |
 | `rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.ops.external-adoption-and-issue-velocity.yaml` | `core` | `7f6253de0f9550ea` | 2623 |
 | `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.agent-instructions-and-skills.yaml` | `core` | `a788e609ee0c56d8` | 3772 |
-| `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.blind-replay-and-atomic-change-clarity.yaml` | `core` | `14ee55866e9e5cd5` | 3755 |
+| `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.blind-replay-and-atomic-change-clarity.yaml` | `core` | `962c6e015a7fbc47` | 4514 |
 | `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.developer-guardrails-and-review-process.yaml` | `core` | `6bf6afdc89e44cf9` | 3544 |
 | `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.human-led-prompt-traceability.yaml` | `core` | `4441ff21cb2c3142` | 2586 |
 | `rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.knowledge-base-and-earned-autonomy.yaml` | `core` | `3770fdcd4eec51da` | 2632 |
@@ -192,6 +198,7 @@
 | `eng.solid.ocp.declarative-extensibility` | `engineering-design` | no | Verifies single-source Markdown rubric compilation, explicit tier subsets, schema validation, and user extension attachment hooks without editing engine code. |
 | `eng.solid.lsp-isp-dip.interface-decoupling` | `engineering-design` | no | Audits interface segregation across probes, orchestrators, reporters, and pluggable LLM/storage adapters so high-level policy never imports concrete HTTP transport or terminal I/O details directly. |
 | `eng.org.repo-organization-and-hygiene` | `engineering-design` | no | Audits root directory count, zero duplicate instruction roots, zero stray scratch files, `.editorconfig`/`.markdownlint.json` configuration, and 0 Markdown lint violations across public docs. |
+| `eng.solid.minimal-footprint-and-parsimony` | `engineering-design` | no | Longitudinal footprint ratio combining diff churn, module reuse, and zero-bloat purity. |
 | `eng.schemas.contract-integrity` | `engineering-design` | YES | Verifies formal Draft 2020-12 JSON schemas cover tiers, tierEvaluation, customComponents, and pass both positive preset checks and negative rejection fixtures. |
 | `eng.schemas.zero-dependency-purity` | `engineering-design` | no | Audits both manifests and source imports to confirm 100% Python 3.9+ stdlib and Node.js >= 18 ESM purity plus lockfile/SBOM supply-chain hygiene. |
 | `eng.schemas.fail-safe-error-contracts` | `engineering-design` | no | Audits full fail-safe validation & typed error contracts with strict evidence verification. |
@@ -205,6 +212,7 @@
 | `qual.testing.rollup-math-invariants` | `quality` | no | Verifies dedicated rollup math suites plus seeded randomized invariant checks across penalties, ceilings, and 4-level aggregation in both Python and Node. |
 | `qual.testing.negative-and-boundary-density` | `quality` | no | Quantifies adversarial/negative assertions across schema validation, secret rejection, plan-lock tampering, gatekeeper blocking, and trend degradation failures. |
 | `qual.testing.e2e-and-integration-coverage` | `quality` | no | Audits full end-to-end & integration test coverage with strict evidence verification. |
+| `qual.testing.behavioral-vs-ephemeral-tests` | `quality` | no | Verify core product contracts stay protected without hundreds of brittle ephemeral tests. |
 | `qual.drift.version-and-artifact-sync` | `quality` | YES | Verifies 4-way version parity, Python/Node compiled preset parity against single-source Markdown docs, and plan-lock drift status. |
 | `qual.drift.docs-and-link-integrity` | `quality` | no | Audits full documentation & relative link integrity with strict evidence verification. |
 | `qual.chaos.seeded-property-fuzzing` | `quality` | no | Verifies presence and execution of deterministic seeded PRNG property fuzz tests exercising randomized weights and scores against [1, 10] bounds and percentage invariants. |
@@ -214,10 +222,12 @@
 | `rel.obs.longitudinal-trend-tracking` | `reliability` | no | Verifies longitudinal history ledger, negative delta blocker, AND scheduled periodic CI snapshots (`.github/workflows/periodic-score.yml`). |
 | `rel.obs.actionable-diagnostics` | `reliability` | YES | Audits structured error handling, contextual logging, correlation/request IDs, and troubleshooting documentation across application and tooling code. |
 | `rel.obs.sre-latency-and-coverage-telemetry` | `reliability` | no | Verifies SRE phase latency telemetry (`fileDiscovery`, `probes`, `staticAnalyzers`, `astLint`, `rollup`), live vs. static timing separation (`docs/LIVE_OLLAMA_SCORING_REPORT.md`), and >= 85% repo file coverage. |
+| `rel.obs.enterprise-supportability-and-siem` | `reliability` | no | Check structured audit events, SIEM export adapters, health diagnostics, and support/security docs. |
 | `rel.sec.boundary-and-secret-hygiene` | `reliability` | YES | Audits pure-Python AST ban on `eval()`/`exec()`/`except:`, read-only target scanning, `.env` secret isolation, and explicit AGENTS.md permission boundaries. |
 | `rel.sec.supply-chain-and-secret-scanning` | `reliability` | no | Inspects `.github/workflows/` and repo manifests for dedicated secret scanning (`gitleaks`/`trufflehog`), SAST (`bandit`/`semgrep`), Dependabot, and signed provenance SBOMs. |
 | `rel.persist.schema-migration-and-plan-locks` | `reliability` | no | Verifies versioned schema migration (`version-migration-engine.mjs`) AND SHA-256 evaluation plan locking (`rubrics/evaluation-plan.lock.yaml` via `--lock-plan` / `--audit-plan`). |
 | `rel.persist.backup-and-idempotent-recovery` | `reliability` | no | Audits full idempotent storage & safe recovery with strict evidence verification. |
+| `rel.persist.scalability-robustness-and-dr` | `reliability` | no | Verify recovery playbooks, backup/restore tests, and predictable scaling behavior. |
 | `rel.resil.graceful-degradation-and-timeouts` | `reliability` | no | Audits full bounded timeouts & graceful degradation with strict evidence verification. |
 | `ux.vis.interactive-governance-dashboard` | `user-experience` | no | Evaluates multi-modal report clarity across Markdown registers, standalone HTML dashboards, static adoption src/portal (`docs/site/index.html`), and interactive filtering/trend charts. |
 | `ux.vis.responsive-and-print-fidelity` | `user-experience` | no | Audits full responsive layout & print/pdf report fidelity with strict evidence verification. |
@@ -230,11 +240,13 @@
 | `ux.dx.cli-workflow-ergonomics` | `user-experience` | no | Evaluates CLI completeness (`--compile-rubrics`, `--lock-plan`, `--audit-plan`, `--sre-report`, `--llm-live`, `--plugin-score`) plus CI `action.yml` PR-comment automation readiness. |
 | `ux.dx.config-dials-and-discoverability` | `user-experience` | no | Audits alignment between documented dials (`DEFAULT_ORCHESTRATION_KNOBS`, `agentic-scorecard.config.json`, `.env.example`) and actual CLI/runtime parameters. |
 | `ux.dx.cross-platform-and-error-recovery` | `user-experience` | no | Evaluates Windows PowerShell + POSIX (`pathlib`/`node:path` normalization, forward-slash report paths, `.ps1` + `.sh` installers) and human-readable remediation messages on CLI failures. |
+| `ux.dx.collaboration-and-extensibility-readiness` | `user-experience` | no | Verify new contributors can run, extend, and safely contribute without tribal help. |
 | `prod.habits.vision-and-seven-habits` | `product` | YES | Audits depth of all 7 Habit architectural mappings, `agent-habits.github.io` badges/attribution, and Earned Autonomy linkage across docs and code. |
 | `prod.habits.self-scoring-dogfooding` | `product` | YES | Verifies automated self-scoring across Python and Node suites at honest non-inflated MVP gates (`>= 7.50`), HTML dashboards, and live Ollama evaluation reports. |
 | `prod.trace.adr-and-backlog-completeness` | `product` | no | Audits unbroken traceability across `docs/VISION_AND_ORIGIN.md`, `docs/FRAMEWORK_ARCHITECTURE.md`, `src/portal/ROADMAP.md`, and structural CI verification. |
 | `prod.trace.record-first-plan-persistence` | `product` | no | Audits complete 1-to-1 coverage of stored `PLAN-XX` markdown files against `PROMPT-XX` entries, commit-first protocol, and evaluation plan-locks. |
 | `prod.trace.release-notes-and-changelog-hygiene` | `product` | no | Audits full release readiness & versioned change hygiene with strict evidence verification. |
+| `prod.trace.adr-guides-and-dev-playbook` | `product` | no | Confirm unbroken decision-to-code traceability and up-to-date living guides. |
 | `prod.prio.sdlc-maturity-and-risk-ranking` | `product` | no | Verifies both Python (`engine.py`) and Node (`prioritization-engine.mjs`) compute maturity inference and risk-weighted `priorityIndex` rankings (`Horizon 2` vs `Horizon 3`). |
 | `prod.gov.proposal-triage-and-scope-fidelity` | `product` | no | Verifies structured Knowledge & Proposal Triage Ledger (`src/python/agentic_scorecard/knowledge.py`, `docs/KNOWLEDGE_AND_PROPOSALS_REGISTER.md`, `reports/proposals-ledger.json`) separating aligned fixes from human-review decisions. |
 | `fin.econ.lightweight-profile-availability` | `financial` | no | Audits 5-gear sliding-scale transitions, single-source Markdown compilation into tier subsets, and CI token-cost budget controls. |

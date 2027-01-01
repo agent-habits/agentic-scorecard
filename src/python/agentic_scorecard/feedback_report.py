@@ -88,7 +88,7 @@ def generate_target_repo_feedback_report(
     eff_strict = str(strictness or cfg.get("scoringStrictness") or "enterprise-strict")
     eff_horizon = str(horizon or cfg.get("planningHorizon") or "next-step")
     tier_summaries, comp_report, comp_pack_used, comp_ov_summary = {}, {}, comp_pack, {}
-    _t0 = time.perf_counter(); probes = run_all_probes(root); _probes_ms = round((time.perf_counter() - _t0) * 1000.0, 2)
+    _t0 = time.perf_counter(); probes = run_all_probes(root, cfg_override=cfg); _probes_ms = round((time.perf_counter() - _t0) * 1000.0, 2)
     hook_res = evaluate_declarative_probe_hooks(root, cfg, run_commands=run_custom_hooks)
     if hook_res["probeOverrides"]:
         probes.update(hook_res["probeOverrides"])
@@ -123,7 +123,7 @@ def generate_target_repo_feedback_report(
     live_report = (
         run_unified_live_model_scoring(
             root, pack, profile=profile, max_batches=max_batches, write_report=False, db_path=eff_db,
-            primary_model=llm_ovr.get("primaryModel"), adversarial_model=llm_ovr.get("adversarialModel"),
+            primary_model=llm_ovr.get("primaryModel"), adversarial_model=llm_ovr.get("adversarialModel"), arbiter_model=llm_ovr.get("arbiterModel"),
             base_url=llm_ovr.get("ollamaUrl"), strictness=eff_strict, include_paths=llm_ovr.get("includePaths"), only_uncovered=bool(llm_ovr.get("onlyUncovered")), merge_existing_reviews=llm_ovr.get("priorBatchReviews"), scan_scope=str(llm_ovr.get("scanScope") or "full"),
         )
         if include_live_llm

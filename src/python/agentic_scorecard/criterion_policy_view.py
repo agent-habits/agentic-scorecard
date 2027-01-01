@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .action_taxonomy import classify_action_space
+from .criterion_params import explain_scoring_defaults, merge_override_dicts, normalize_param_overrides, resolve_effective_parameters
 from .finding_state import load_finding_states
 from .findings import normalize_repo_findings
 from .rubric_store import RubricStore
@@ -47,6 +48,10 @@ def normalize_criterion_override(raw: Any) -> Dict[str, Any]:
         note = str(raw["notes"]).strip()[:300]
         if note:
             out["notes"] = note
+    if isinstance(raw.get("parameters"), dict):
+        p_norm = normalize_param_overrides(raw["parameters"], str(raw.get("_criterionId") or ""))
+        if p_norm:
+            out["parameters"] = p_norm
     return out
 
 
@@ -60,13 +65,10 @@ def merge_criterion_overrides(existing: Optional[Dict[str, Any]], patch: Any) ->
         if not cid:
             continue
         if raw_val is None or raw_val == {}:
-            merged.pop(cid, None)
-            continue
-        norm = normalize_criterion_override(raw_val)
-        if not norm:
-            merged.pop(cid, None)
-        else:
-            merged[cid] = norm
+            merged.pop(cid, None); continue
+        norm = normalize_criterion_override({**raw_val, "_criterionId": cid} if isinstance(raw_val, dict) else raw_val)
+        if not norm: merged.pop(cid, None)
+        else: merged[cid] = merge_override_dicts(merged.get(cid) or {}, norm)
     return merged
 
 
@@ -170,7 +172,8 @@ def build_policy_criterion_detail_v1(
             source = "re-enabled (repo)" if (criterion_id in (eff.get("repoEnabledCriteria") or []) or disc_id in (eff.get("repoEnabledDisciplines") or [])) else ("override (repo)" if raw_repo_ov else ("override (inherited)" if eff_ov else "inherited"))
         else:
             source = f"disabled ({dis_src})"
-        repos_cfg[slug] = {"enabled": enabled, "source": source, "override": raw_repo_ov, "effectiveWeight": eff_w, "effectiveMinRequiredScore": eff_min, "effectiveIsGatekeeper": eff_gk, "effectiveSeverity": eff_sev}
+        eff_params_map = {p["key"]: {"value": p["effectiveValue"], "source": p["source"]} for p in resolve_effective_parameters(defn, org_ov, [(g["id"], g["override"]) for g in groups_cfg if slug in ((snap.get("groups") or {}).get(g["id"], {}).get("repos") or [])], raw_repo_ov)}
+        repos_cfg[slug] = {"enabled": enabled, "source": source, "override": raw_repo_ov, "effectiveWeight": eff_w, "effectiveMinRequiredScore": eff_min, "effectiveIsGatekeeper": eff_gk, "effectiveSeverity": eff_sev, "effectiveParameters": eff_params_map}
 
         fnds = normalize_repo_findings(slug, entry["dossier"], state_map=load_finding_states(entry["root"]), repo_root=entry["root"], include_resolved=True, persist_lifecycle=False)
         matched_fnds = [f for f in fnds if (f.get("criterionId") or str(f.get("ruleId") or "").split(" (", 1)[0].strip()) == criterion_id]
@@ -226,11 +229,13 @@ def build_policy_criterion_detail_v1(
         "maxScore": round(max(scored_vals), 2) if scored_vals else None,
         "openViolationsTotal": open_viol_total, "histogram": _bucket_histogram(scored_vals),
     }
+    org_params = resolve_effective_parameters(defn, org_ov, [], {})
+    sc_rat = defn.get("scoringRationale") or explain_scoring_defaults(defn)
     return {
         "criterionId": criterion_id, "disciplineId": disc_id, "disciplineTitle": found["disciplineTitle"],
         "domainId": found["domainId"], "domainTitle": found["domainTitle"], "categoryId": found["categoryId"],
         "definition": defn, "actionSpace": action_space,
-        "policyConfig": {"defaults": defaults, "org": {"enabled": not org_disabled, "override": org_ov}, "groups": groups_cfg, "repos": repos_cfg},
+        "policyConfig": {"defaults": defaults, "parameters": org_params, "scoringRationale": sc_rat, "org": {"enabled": not org_disabled, "override": org_ov}, "groups": groups_cfg, "repos": repos_cfg},
         "usageByRepo": usage_rows, "scoringSummary": summary, "violations": violations,
     }
 

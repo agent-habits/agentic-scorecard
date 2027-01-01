@@ -34,6 +34,7 @@ export function ScansPage({ scanId, repoScope }: { scanId?: string; repoScope?: 
   const [includePathsText, setIncludePathsText] = useState('');
   const [maxBatches, setMaxBatches] = useState('all');
   const [probeStatus, setProbeStatus] = useState<string | null>(null);
+  const [discoveredModels, setDiscoveredModels] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [histTick, setHistTick] = useState(0);
@@ -61,7 +62,9 @@ export function ScansPage({ scanId, repoScope }: { scanId?: string; repoScope?: 
         if (prv.baseUrl) setOllamaUrl(url);
         if (prv.primaryModel) setPrimaryModel(String(prv.primaryModel));
         if (prv.adversarialModel) setAdversarialModel(String(prv.adversarialModel));
-        apiClient.testProviders(url).then((st) => { if (st.reachable) setMode('live-ollama'); }).catch(() => undefined);
+        apiClient.testProviders(url).then((st) => {
+          if (st.reachable) { setMode('live-ollama'); setDiscoveredModels(((st.models as Array<{ name?: string }>) ?? []).map((m) => String(m.name || '')).filter(Boolean)); }
+        }).catch(() => undefined);
       })
       .catch(() => undefined);
   }, []);
@@ -98,6 +101,7 @@ export function ScansPage({ scanId, repoScope }: { scanId?: string; repoScope?: 
       .then((res) => {
         const ok = Boolean(res.reachable);
         const cnt = Number(res.installedCount ?? 0);
+        if (ok) setDiscoveredModels(((res.models as Array<{ name?: string }>) ?? []).map((m) => String(m.name || '')).filter(Boolean));
         setProbeStatus(ok ? `Reachable (${cnt} model${cnt === 1 ? '' : 's'} installed)` : `Unreachable: ${String(res.error ?? 'offline')}`);
       })
       .catch((err: unknown) => setProbeStatus(err instanceof Error ? err.message : String(err)));
@@ -299,11 +303,12 @@ export function ScansPage({ scanId, repoScope }: { scanId?: string; repoScope?: 
                   <input id="sc-url" class="input mono" value={ollamaUrl} onInput={(e) => setOllamaUrl((e.target as HTMLInputElement).value)} />
                 </Field>
                 <Field id="sc-m1" label="Reviewer model (optional)">
-                  <input id="sc-m1" class="input mono" value={primaryModel} placeholder="Auto" onInput={(e) => setPrimaryModel((e.target as HTMLInputElement).value)} />
+                  <input id="sc-m1" list="sc-discovered-models" class="input mono" value={primaryModel} placeholder="Auto" onInput={(e) => setPrimaryModel((e.target as HTMLInputElement).value)} />
                 </Field>
                 <Field id="sc-m2" label="Challenger model (optional)">
-                  <input id="sc-m2" class="input mono" value={adversarialModel} placeholder="Auto" onInput={(e) => setAdversarialModel((e.target as HTMLInputElement).value)} />
+                  <input id="sc-m2" list="sc-discovered-models" class="input mono" value={adversarialModel} placeholder="Auto" onInput={(e) => setAdversarialModel((e.target as HTMLInputElement).value)} />
                 </Field>
+                <datalist id="sc-discovered-models">{discoveredModels.map((m) => <option key={m} value={m} />)}</datalist>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px' }}>
                 <button type="button" class="btn sm" onClick={testProvider}>Test connection</button>

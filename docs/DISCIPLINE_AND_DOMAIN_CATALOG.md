@@ -186,3 +186,41 @@ Below is the comprehensive brainstorm catalog of Disciplines ($L_1$) and Domains
 * **Domains ($L_2$)**:
   1. `leg.license-compatibility`: Permissive/Copyleft License Audit, Third-Party Notice Attribution.
   2. `leg.contributor-and-editorial-authority`: Maintainer Editorial Charter, Code of Conduct, Trademark & Badge Usage Guidelines.
+
+---
+
+## 3. University Curriculum & Open-Syllabus Expansion Roadmap (Planned & Stub-Eligible Disciplines)
+
+To expand beyond software-centric checklists without diluting relevance or turning every repository into a noisy scorecard, future discipline packs draw directly from **university degree curricula, open courseware syllabi, and professional bodies** (such as MIT OCW, Stanford, CMU, Harvard/Yale Open Courses, ACM/IEEE CS2023, RISD, AMS/APS, ABA, AAMC, and APA).
+
+Academic structure maps naturally onto the 4-level hierarchy: **Degree / Department → `L1 Discipline`**, **Core Course Sequence → `L2 Domain`**, **Syllabus Unit → `L3 Category`**, and **Learning Outcome / Grading Rubric → `L4 Criterion`**. Every criterion keeps orthogonal 1–10 maturity ranks, horizontal depth tiers (`lite` / `standard` / `comprehensive` / `full-catalog`), explicit assessment modes (`deterministic-no-llm`, `static-plus-llm`, `hybrid-static-operational`, `operational-only`), and explainable configurable parameters.
+
+### Three-Tier Depth Strategy
+
+1. **Deep Technical & Creative-Tech (Full Depth)**: Software, AI/ML, design, and writing disciplines receive deep calibrated 1–10 rank progressions, deterministic checks where practical, and explainable parameter thresholds.
+2. **Moderate Cross-Over STEM & Governance (2–3 Domains, 4–6 Criteria)**: Adjacent quantitative, simulation, and licensing/regulatory disciplines receive focused practical packs suitable for research, scientific computing, and OSS repos.
+3. **Lightweight Acknowledged Stubs (Opt-In Only)**: Fields rarely hosted as software repositories on GitHub (such as literature, medicine, law, philosophy, and fine art) are acknowledged with compact, low-complexity opt-in stubs. Stubs are never auto-selected on software repos, never affect default core profiles, carry non-advisory scope disclaimers where regulated, and invite domain experts to deepen them via GitHub.
+
+### Curriculum-Derived Discipline Matrix
+
+| Degree / Field | Discipline ID (Active or Planned) | Reference Syllabi & Standards | Target Depth | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Computer Science & Systems | `engineering-design`, `quality`, `reliability` *(optional `computer-science-foundations`)* | MIT OCW 6.006/6.046, 6.1810, 6.824; CMU 15-445; Stanford CS143/CS144; ACM/IEEE CS2023 | Full Depth | Active · Deepening Planned |
+| Machine Learning & AI | `data-ml-engineering`, `ai-agent-development` | Stanford CS229/CS224N/CS231N; Sutton & Barto RL; NIST AI RMF | Full Depth | Active · Deepening Planned |
+| Graphic Design & Typography | `graphic-design-and-typography` *(extending `artistic-audiovisual` & `user-experience`)* | Bauhaus / Swiss Grid; RISD Graphic Design foundations | Moderate–Full | Planned (Moderate) |
+| Writing & Rhetoric | `narrative-writing`, `academic-scholarship` | Diátaxis technical documentation; classical rhetoric & editorial standards | Full Depth | Active · Deepening Planned |
+| Mathematics & Formal Methods | `mathematics-and-formal-methods` | MIT OCW 18.06/18.05/6.042; Lean/Coq/TLA+ formal specification | Moderate (2–3 domains) | Planned (Moderate) |
+| Physics & Numerical Simulation | `physics-and-numerical-simulation` | MIT OCW 8.01–8.04; computational physics & verification practices | Moderate (2–3 domains) | Planned (Moderate) |
+| Legal, Licensing & Regulatory | `legal-licensing-and-regulatory` *(from `legal-and-ip-governance`)* | SPDX/OSI OSS licensing; GDPR/privacy & regulatory engineering guides | Moderate (2–3 domains) | Planned (Moderate) |
+| Literature & Literary Criticism | `literature-and-literary-criticism` | Harvard / Yale Open Courses *Theory of Literature* | Lightweight Stub (opt-in) | Planned (Lightweight Stub) |
+| Medicine & Clinical Informatics | `medicine-and-clinical-informatics` | AAMC; Stanford Biomedical Informatics; HL7/FHIR; biostatistics *(non-diagnostic disclaimer)* | Lightweight Stub (opt-in) | Planned (Lightweight Stub) |
+| Law & Jurisprudence | `law-and-jurisprudence` | ABA / IRAC legal methodology; Bluebook citation rigor *(non-legal-advice disclaimer)* | Lightweight Stub (opt-in) | Planned (Lightweight Stub) |
+| Philosophy & Applied Ethics | `philosophy-and-applied-ethics` | MIT 24.00; Oxford PPE; Stanford Encyclopedia of Philosophy | Lightweight Stub (opt-in) | Planned (Lightweight Stub) |
+| Fine Art & Art History | `fine-art-and-art-history` | Studio art critique, provenance metadata & archival standards | Lightweight Stub (opt-in) | Planned (Lightweight Stub) |
+
+> **Community Watchlist (Future Stub Requests):** Economics & Policy, History & Archival Studies, Education & Pedagogy, Biology & Bioinformatics, and Hardware / Electrical / Mechanical Engineering.
+
+### Propose a Discipline or Expand a Stub
+
+Want to propose a new curriculum-backed discipline, expand one of the lightweight stubs above, or refine 1–10 rank anchors and configurable thresholds? Submit a structured proposal using [`.github/ISSUE_TEMPLATE/rubric_proposal.yml`](../.github/ISSUE_TEMPLATE/rubric_proposal.yml) via the repository's **Issues → New issue** chooser.
+

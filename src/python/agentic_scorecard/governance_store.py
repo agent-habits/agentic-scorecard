@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .criterion_params import merge_override_dicts
 from .criterion_policy_view import merge_criterion_overrides
 from .posture_reporting import DEFAULT_DECISION_POLICY, normalize_decision_policy
 from .repo_config import load_repo_config
@@ -221,14 +222,10 @@ class GovernancePolicyStore:
                 for pol in plist:
                     if pol.get("id") == policy_id:
                         for k in ("title", "description", "disciplineId", "rulePattern"):
-                            if k in updates and updates[k] is not None:
-                                pol[k] = str(updates[k]).strip()
-                        if "severity" in updates and str(updates["severity"]).lower() in _VALID_SEVERITIES:
-                            pol["severity"] = str(updates["severity"]).lower()
-                        if "enabled" in updates:
-                            pol["enabled"] = bool(updates["enabled"])
-                        self._flush_unlocked()
-                        return copy.deepcopy(pol)
+                            if k in updates and updates[k] is not None: pol[k] = str(updates[k]).strip()
+                        if "severity" in updates and str(updates["severity"]).lower() in _VALID_SEVERITIES: pol["severity"] = str(updates["severity"]).lower()
+                        if "enabled" in updates: pol["enabled"] = bool(updates["enabled"])
+                        self._flush_unlocked(); return copy.deepcopy(pol)
             return None
 
     def delete_custom_policy(self, policy_id: str) -> bool:
@@ -236,9 +233,7 @@ class GovernancePolicyStore:
             for plist in self._iter_policy_lists_unlocked():
                 for i, pol in enumerate(plist):
                     if pol.get("id") == policy_id:
-                        plist.pop(i)
-                        self._flush_unlocked()
-                        return True
+                        plist.pop(i); self._flush_unlocked(); return True
             return False
 
     def resolve_effective_policy(self, repo_slug: str, repo_root: Optional[Path] = None) -> Dict[str, Any]:
@@ -274,7 +269,7 @@ class GovernancePolicyStore:
         eff_ov: Dict[str, Dict[str, Any]] = {}
         for src_ov in ([org.get("criterionOverrides") or {}] + [g.get("criterionOverrides") or {} for g in matched_groups] + [repo_ov.get("criterionOverrides") or {}]):
             for cid, cval in src_ov.items():
-                if isinstance(cval, dict) and cval: eff_ov[cid] = {**eff_ov.get(cid, {}), **cval}
+                if isinstance(cval, dict) and cval: eff_ov[cid] = merge_override_dicts(eff_ov.get(cid, {}), cval)
         min_score = repo_ov["minimumPassScore"] if repo_ov.get("minimumPassScore") is not None else local_cfg.get("minimumPassScore", org.get("minimumPassScore", 6.5))
         strictness = repo_ov["strictness"] or local_cfg.get("scoringStrictness") or org.get("strictness") or "enterprise-strict"
         return {
@@ -306,6 +301,12 @@ def apply_runtime_policy_overlay(cfg: Dict[str, Any], policy_overlay: Optional[D
         if "weight" in cval: ov.setdefault("weights", {})[cid] = float(cval["weight"])
         if "minRequiredScore" in cval: ov.setdefault("minRequiredScores", {})[cid] = float(cval["minRequiredScore"])
         if "isGatekeeper" in cval: ov.setdefault("gatekeepers", {})[cid] = bool(cval["isGatekeeper"])
+        if isinstance(cval.get("parameters"), dict) and cval["parameters"]:
+            cp = merged.setdefault("criterionParameters", {}).setdefault(cid, {}); cp.update(cval["parameters"])
+            if cid == "eng.solid.srp.file-cohesion":
+                std = merged.setdefault("standards", {})
+                if "idealFileLines" in cval["parameters"]: std["idealFileLines"] = int(cval["parameters"]["idealFileLines"])
+                if "hardCeilingLines" in cval["parameters"]: std["hardCeilingLines"] = int(cval["parameters"]["hardCeilingLines"])
     merged["rubricOverrides"] = ov
     if policy_overlay.get("minimumPassScore") is not None: merged["minimumPassScore"] = float(policy_overlay["minimumPassScore"])
     if policy_overlay.get("strictness"): merged["scoringStrictness"] = str(policy_overlay["strictness"])

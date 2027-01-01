@@ -36,7 +36,7 @@ const DIST_DIR = path.join(REPO_ROOT, 'src', 'portal', 'dist');
 const DOCS_DIR = path.join(REPO_ROOT, 'docs');
 const OUT_DIR = path.join(DOCS_DIR, 'assets', 'screenshots');
 
-const PKG_VERSION = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')).version || '0.3.0-alpha.5';
+const PKG_VERSION = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')).version || '0.4.0-alpha.1';
 const NOW = new Date().toISOString();
 
 const MIME = {

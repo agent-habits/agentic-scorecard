@@ -1,0 +1,94 @@
+# Criterion Definition: rel.persist.scalability-robustness-and-dr
+# Enablement guide for scalability, fault-tolerant robustness, and disaster recovery readiness.
+
+id: rel.persist.scalability-robustness-and-dr
+title: "Scalability, Robustness & Disaster Recovery Readiness"
+weight: 1.0
+tiers:
+  - standard
+  - comprehensive
+isGatekeeper: false
+minRequiredScore: 5.5
+evidenceSource: internal-repo
+assessmentMode: hybrid-static-operational
+requiresLlm: false
+verificationTracks: [static, adversarial, operational]
+probeId: "probe:scalability-robustness-dr"
+origin: core
+sourceDoc: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.scalability-robustness-and-dr.yaml
+component: core-engine-and-presets
+tierEvaluation:
+  standard: Check atomic writes, timeouts, healthchecks, and bounded resource/pagination defaults.
+  comprehensive: Verify recovery playbooks, backup/restore tests, and predictable scaling behavior.
+persona:
+  role: "Resilience, Scale & Recovery Guide"
+  personality: Calm, constructive, preparing systems to recover gracefully before trouble strikes.
+  expertise:
+    - Fault Tolerance & Atomic Persistence
+    - Backup & Disaster Recovery (DR)
+    - Scalability & Resource Bounds
+docsToFollow:
+  - docs/FRAMEWORK_ARCHITECTURE.md
+  - docker/README.md
+bestPractices:
+  - Write state atomically, bound queries/queues/timeouts, and fail open safely with clear errors.
+  - Document and periodically practice backup, restore, and rollback steps.
+considerations:
+  - Proportional readiness matters: a local CLI needs atomic state and backups, while a SaaS adds HA and RPO/RTO drills.
+evaluationMethods:
+  - Check atomic write helpers, timeouts, healthchecks, pagination bounds, Docker/runtime specs, and DR/recovery docs.
+slotAnchors:
+  low: Unbounded operations, raw non-atomic writes, no timeouts, and no recovery path if state corrupts.
+  msp: Core I/O uses timeouts and atomic writes; basic restart and backup instructions exist.
+  benchmark: Bounded queues/pagination, healthchecks, containerized runtime option, and tested backup/restore flows.
+  high: Predictable degradation under load or failure with repeatable rollback and documented recovery objectives.
+  aaa: Enterprise-grade resilience with rehearsed DR drills, multi-tier scaling, and verified zero-data-loss recovery.
+rankGuide:
+  "1":
+    summary: Failures silently corrupt data or hang indefinitely; no backup or recovery path exists.
+    evidence: Non-atomic overwrites and missing request/process timeouts.
+    howTo: Add explicit timeouts to network/subprocess calls and fail with clear messages.
+  "2":
+    summary: Basic error handling catches crashes, though state recovery requires manual guesswork.
+    evidence: Ad-hoc try/except blocks with no documented restore steps.
+    howTo: Switch critical JSON/config saves to temp-file plus atomic rename.
+  "3":
+    summary: Most happy-path operations succeed, but queues, caches, or responses grow unbounded.
+    evidence: Missing pagination limits or cache eviction caps.
+    howTo: Add sensible default bounds (page size, LRU limit, max log lines).
+  "4":
+    summary: Timeouts and atomic persistence protect primary state files on single-node runs.
+    evidence: Atomic write helpers and explicit HTTP/subprocess timeouts.
+    howTo: Expose a lightweight /health endpoint or CLI self-check for readiness.
+  "5":
+    summary: Core I/O uses timeouts and atomic writes; basic restart and backup instructions exist.
+    evidence: Safe persistence, restart resilience, and brief backup guidance.
+    howTo: Add one automated test verifying state survives restart and malformed input.
+  "6":
+    summary: Graceful degradation handles offline dependencies cleanly without crashing workflows.
+    evidence: Fallback paths verified when optional external services are unreachable.
+    howTo: Test failure modes adversarially (offline API, full disk, corrupt config).
+  "7":
+    summary: Bounded queues/pagination, healthchecks, containerized runtime option, and tested backup/restore flows.
+    evidence: Healthchecks, Compose/deployment profiles, and restore/migration tests.
+    howTo: Document target RPO/RTO expectations appropriate to your deployment tier.
+  "8":
+    summary: Predictable degradation under load or failure with repeatable rollback and documented recovery objectives.
+    evidence: Benchmark/load baselines plus verified rollback and restore playbooks.
+    howTo: Run periodic restore checks from real exported backups/snapshots.
+  "9":
+    summary: Automated recovery checks and scaling guardrails alert early before saturation hits users.
+    evidence: Operational latency/memory trends with tested failover procedures.
+    howTo: Rehearse incident recovery scenarios as a brief tabletop or game-day.
+  "10":
+    summary: Enterprise-grade resilience with rehearsed DR drills, multi-tier scaling, and verified zero-data-loss recovery.
+    evidence: Audited DR drills, multi-instance scaling verification, and continuous reliability SLAs.
+    howTo: Publish post-drill learnings to continuously simplify recovery runbooks.
+industryStandards:
+  - Google SRE Reliability & Recovery Principles
+  - Well-Architected Framework (Reliability Pillar)
+  - Twelve-Factor App (Disposability & Logs)
+improvementPlaybook:
+  - "Step 1: Protect state writes atomically and add timeouts plus bounded queues/pagination"
+  - "Step 2: Expose healthchecks and verify graceful degradation when dependencies go offline"
+  - "Step 3: Document and test backup, restore, and rollback procedures regularly"

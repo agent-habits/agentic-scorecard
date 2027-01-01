@@ -6,7 +6,7 @@ registryVersion: 1.2.0
 frameworkVersion: 1.0.0
 calibrationPath: rubrics/calibration.yaml
 disciplineCount: 21
-totalCriteriaCount: 171
+totalCriteriaCount: 179
 disciplines:
   - id: engineering-design
     title: "Engineering Design & Architecture"
@@ -23,7 +23,7 @@ disciplines:
       - eng.contracts-and-schemas
       - eng.domain-driven-design
       - eng.performance-and-concurrency
-    criteriaCount: 13
+    criteriaCount: 14
   - id: quality
     title: "Quality, Testing & Verification"
     weight: 1.5
@@ -39,7 +39,7 @@ disciplines:
       - qual.drift-and-synchronization
       - qual.simulation-and-chaos
       - qual.static-analysis-and-types
-    criteriaCount: 10
+    criteriaCount: 11
   - id: reliability
     title: "Reliability, Observability & Operational Safety"
     weight: 1.2
@@ -55,7 +55,7 @@ disciplines:
       - rel.security-and-constraints
       - rel.persistence-and-recovery
       - rel.incident-and-resilience
-    criteriaCount: 9
+    criteriaCount: 11
   - id: user-experience
     title: "User Experience (UX), Visualization & Developer Ergonomics (DX)"
     weight: 1.2
@@ -71,7 +71,7 @@ disciplines:
       - ux.accessibility-and-inclusivity
       - ux.information-architecture
       - ux.developer-ergonomics
-    criteriaCount: 11
+    criteriaCount: 12
   - id: product
     title: "Product Vision, Agent Habits & Lifecycle Governance"
     weight: 1.3
@@ -86,7 +86,7 @@ disciplines:
       - prod.vision-and-habits
       - prod.lifecycle-traceability
       - prod.prioritization-and-maturity
-    criteriaCount: 7
+    criteriaCount: 8
   - id: financial
     title: "Financial, Token & Computational Efficiency"
     weight: 1.0

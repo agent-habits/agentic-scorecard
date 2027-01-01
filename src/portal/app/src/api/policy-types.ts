@@ -1,11 +1,25 @@
 import type { ApiEnvelope } from './types';
 
+export interface CriterionParameterSpec {
+  key: string;
+  label: string;
+  default: number;
+  unit: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  rationale: string;
+  effectiveValue?: number;
+  source?: string;
+}
+
 export interface CriterionOverrideConfig {
   weight?: number;
   minRequiredScore?: number;
   isGatekeeper?: boolean;
   severity?: 'critical' | 'high' | 'medium' | 'low';
   notes?: string;
+  parameters?: Record<string, number>;
 }
 
 export interface PolicyCriterionUsageRow {
@@ -68,9 +82,11 @@ export interface PolicyCriterionDetailResponse extends ApiEnvelope {
   };
   policyConfig: {
     defaults: { weight: number; minRequiredScore: number; isGatekeeper: boolean; evidenceSource: string; tiers: string[] };
+    parameters?: CriterionParameterSpec[];
+    scoringRationale?: { minRequiredScore: string; weight: string };
     org: { enabled: boolean; override: CriterionOverrideConfig };
     groups: Array<{ id: string; name: string; repoCount: number; enabled: boolean; override: CriterionOverrideConfig }>;
-    repos: Record<string, { enabled: boolean; source: string; override: CriterionOverrideConfig; effectiveWeight: number; effectiveMinRequiredScore: number; effectiveIsGatekeeper: boolean; effectiveSeverity: string | null }>;
+    repos: Record<string, { enabled: boolean; source: string; override: CriterionOverrideConfig; effectiveWeight: number; effectiveMinRequiredScore: number; effectiveIsGatekeeper: boolean; effectiveSeverity: string | null; effectiveParameters?: Record<string, { value: number; source: string }> }>;
   };
   usageByRepo: PolicyCriterionUsageRow[];
   scoringSummary: {

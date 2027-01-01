@@ -3,14 +3,17 @@ import { useEffect, useState } from 'preact/hooks';
 import { apiClient } from '../api/client';
 import type { HealthResponse } from '../api/types';
 import { PageHeader } from '../components/AppShell';
-import { Field, Select } from '../components/Controls';
+import { Select } from '../components/Controls';
+import { DockerRuntimePanel } from '../components/DockerRuntimePanel';
 import { GitHubAuthCard } from '../components/GitHubAuthCard';
 import { IntegrationsManager } from '../components/IntegrationsManager';
 import { CopyCommand, pushToast } from '../components/Overlays';
+import { ProvidersSettingsPanel } from '../components/ProvidersSettingsPanel';
 import { ErrorPanel, Skeleton } from '../components/Widgets';
 
 const SECTIONS = [
-  { key: 'providers', label: 'Providers' },
+  { key: 'providers', label: 'Providers & Models' },
+  { key: 'runtime', label: 'Runtime & Docker' },
   { key: 'workspaces', label: 'Workspaces' },
   { key: 'integrations', label: 'Integrations' },
   { key: 'exports', label: 'Exports' },
@@ -19,8 +22,6 @@ const SECTIONS = [
 
 export function SettingsPage({ section = 'providers' }: { section?: string }): JSX.Element {
   const active = SECTIONS.some((s) => s.key === section) ? section : 'providers';
-  const [providerCfg, setProviderCfg] = useState<{ provider: string; baseUrl: string; primaryModel: string; adversarialModel: string } | null>(null);
-  const [testResult, setTestResult] = useState<string | null>(null);
   const [workspaces, setWorkspaces] = useState<Array<Record<string, unknown>> | null>(null);
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [zipTier, setZipTier] = useState('full-catalog');
@@ -28,40 +29,16 @@ export function SettingsPage({ section = 'providers' }: { section?: string }): J
 
   useEffect(() => {
     setError(null);
-    if (active === 'providers') {
-      apiClient.providers()
-        .then((res) => setProviderCfg({
-          provider: String(res.provider ?? 'ollama'),
-          baseUrl: String(res.baseUrl ?? 'http://127.0.0.1:11434'),
-          primaryModel: String(res.primaryModel ?? ''),
-          adversarialModel: String(res.adversarialModel ?? ''),
-        }))
-        .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
-    } else if (active === 'workspaces') {
+    if (active === 'workspaces') {
       apiClient.repos().then((res) => setWorkspaces(res.repos ?? [])).catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
     } else if (active === 'diagnostics') {
       apiClient.health().then(setHealth).catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
     }
   }, [active]);
 
-  const saveProviders = (e: Event) => {
-    e.preventDefault();
-    if (!providerCfg) return;
-    apiClient.saveProviders(providerCfg)
-      .then(() => pushToast('Saved model provider settings.'))
-      .catch((err: unknown) => pushToast(err instanceof Error ? err.message : String(err)));
-  };
-
-  const testConn = () => {
-    setTestResult('Testing…');
-    apiClient.testProviders(providerCfg?.baseUrl)
-      .then((res) => setTestResult(res.reachable ? `Reachable (${String(res.installedCount ?? 0)} model(s) installed)` : `Unreachable: ${String(res.error ?? 'offline')}`))
-      .catch((err: unknown) => setTestResult(err instanceof Error ? err.message : String(err)));
-  };
-
   return (
     <>
-      <PageHeader title="Settings" question="How are providers, workspaces, and exports configured?" />
+      <PageHeader title="Settings" question="How are providers, Docker runtime, workspaces, and exports configured?" />
       <nav class="tabs" role="tablist" aria-label="Settings sections">
         {SECTIONS.map((s) => (
           <a key={s.key} href={`/settings/${s.key}`} role="tab" aria-selected={active === s.key} class={`tab-link${active === s.key ? ' active' : ''}`}>
@@ -71,37 +48,8 @@ export function SettingsPage({ section = 'providers' }: { section?: string }): J
       </nav>
       {error && <ErrorPanel message={error} />}
 
-      {active === 'providers' && (
-        <div class="panel" style={{ maxWidth: '680px' }}>
-          {!providerCfg ? <Skeleton rows={4} /> : (
-            <form onSubmit={saveProviders} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <div class="form-grid">
-                <Field id="prv-type" label="Provider">
-                  <Select id="prv-type" value={providerCfg.provider} onChange={(v) => setProviderCfg({ ...providerCfg, provider: v })} options={[
-                    { value: 'ollama', label: 'ollama' },
-                    { value: 'openai-compatible', label: 'openai-compatible' },
-                    { value: 'bundled-docker', label: 'bundled-docker' },
-                  ]} />
-                </Field>
-                <Field id="prv-url" label="Endpoint URL">
-                  <input id="prv-url" class="input mono" value={providerCfg.baseUrl} onInput={(e) => setProviderCfg({ ...providerCfg, baseUrl: (e.target as HTMLInputElement).value })} />
-                </Field>
-                <Field id="prv-m1" label="Reviewer model">
-                  <input id="prv-m1" class="input mono" value={providerCfg.primaryModel} onInput={(e) => setProviderCfg({ ...providerCfg, primaryModel: (e.target as HTMLInputElement).value })} />
-                </Field>
-                <Field id="prv-m2" label="Challenger model">
-                  <input id="prv-m2" class="input mono" value={providerCfg.adversarialModel} onInput={(e) => setProviderCfg({ ...providerCfg, adversarialModel: (e.target as HTMLInputElement).value })} />
-                </Field>
-              </div>
-              <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-                <button type="submit" class="btn primary">Save settings</button>
-                <button type="button" class="btn" onClick={testConn}>Test connection</button>
-                {testResult && <span class="muted" style={{ fontSize: '12px' }}>{testResult}</span>}
-              </div>
-            </form>
-          )}
-        </div>
-      )}
+      {active === 'providers' && <ProvidersSettingsPanel />}
+      {active === 'runtime' && <DockerRuntimePanel />}
 
       {active === 'workspaces' && (
         <div class="panel">

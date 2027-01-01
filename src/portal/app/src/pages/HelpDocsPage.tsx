@@ -108,7 +108,7 @@ export function HelpDocsPage({ tab = 'onboarding' }: { tab?: string }): JSX.Elem
             </div>
           ))}
           <div class="muted" style={{ fontSize: '12px', paddingTop: '6px', borderTop: '1px solid var(--rule)' }}>
-            Shortcuts: <strong>Ctrl+K</strong> Command Palette · <strong>Ask AI</strong> (top bar) opens the grounded governance assistant · <strong>Paper / Console</strong> toggles theme.
+            Shortcuts: <strong>Ctrl+K</strong> Command Palette · <strong>AI Copilot</strong> (top bar &amp; sidebar) opens the unified governance agent workspace · <strong>Paper / Console</strong> toggles theme.
           </div>
         </div>
       )}

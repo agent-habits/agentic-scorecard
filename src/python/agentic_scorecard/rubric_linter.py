@@ -5,6 +5,8 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List
 
+from .criterion_params import validate_criterion_parameters
+from .rank_guide import validate_assessment_fields, validate_rank_guide
 from .yaml_codec import lint_yaml_text, loads_yaml
 
 _REQ_CRIT_FIELDS = ("id", "title", "weight", "tiers", "evidenceSource", "slotAnchors", "improvementPlaybook", "industryStandards")
@@ -112,6 +114,11 @@ def lint_rubric_corpus(root_dir: str | Path) -> Dict[str, Any]:
                 stats["thinPlaybooks"] += 1
             if len(data.get("industryStandards") or []) < 2:
                 stats["thinStandards"] += 1
+            schema_issues.extend(validate_assessment_fields(data, rel))
+            if "parameters" in data and data["parameters"] is not None:
+                schema_issues.extend(validate_criterion_parameters(data["parameters"], rel))
+            if "rankGuide" in data and data["rankGuide"] is not None:
+                schema_issues.extend(validate_rank_guide(data["rankGuide"], rel))
             _validate_docs_refs(data, root, rel, doc_issues)
 
     total_violations = len(yaml_issues) + len(schema_issues) + len(doc_issues) + len(clean_issues)

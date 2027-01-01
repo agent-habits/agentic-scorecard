@@ -113,7 +113,16 @@ class PublicDocsAndExamplesTests(unittest.TestCase):
         agents_path = ROOT_DIR / "docs" / "site" / "agent-quickstart.html"
         self.assertTrue(agents_path.is_file(), "Missing sub-page: docs/site/agent-quickstart.html")
         agents_html = agents_path.read_text(encoding="utf-8")
-        for token in ("agent-quickstart.html", ".github/workflows/agentic-scorecard.yml", "Operating Constraints", "Defer Irreversibility"):
+        for token in (
+            "agent-quickstart.html",
+            ".github/workflows/agentic-scorecard.yml",
+            "Operating Constraints",
+            "Defer Irreversibility",
+            "Ask Human Controller First",
+            "--static-only",
+            "No LLM out of the box",
+            "opt in",
+        ):
             self.assertIn(token, agents_html)
 
         rubrics_path = ROOT_DIR / "docs" / "site" / "rubrics.html"
