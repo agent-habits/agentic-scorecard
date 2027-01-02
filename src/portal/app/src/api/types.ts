@@ -1,5 +1,6 @@
 /* Auto-generated from src/portal/api-schema/*.schema.json via `npm run gen:types`. Do not edit manually. */
 import type { FindingCollector } from './platform-client';
+import type { HierarchicalRollupSummary } from './components-client';
 
 export interface ApiEnvelope {
   apiVersion: string;
@@ -253,6 +254,7 @@ export interface RepoSummaryResponse extends ApiEnvelope {
   liveLlm?: LiveLlmSummary;
   discoverySetup?: Record<string, unknown>;
   telemetry?: ScanTelemetry;
+  hierarchicalRollup?: HierarchicalRollupSummary;
 }
 
 export interface ScanJob {
@@ -306,6 +308,7 @@ export interface RepoListItem {
   delta?: number | null;
   trendScores?: number[];
   severityCounts?: { critical: number; high: number; medium: number; low: number };
+  topComponents?: Array<{ id: string; path: string; score: number | null; effectiveScore: number | null; maturity: string; childrenCount: number; status: string }>;
   tier?: string | null;
   lastScannedAt?: string | null;
   openFindings: number;

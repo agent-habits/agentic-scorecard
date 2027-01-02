@@ -198,7 +198,7 @@ def compile_rubrics_from_source(root_dir: str | Path, extension_paths: Optional[
     if store.is_hierarchical:
         if write_presets:
             store.rebuild_tier_manifests(compute_canonical_rubric_fingerprint)
-        base_full = store.load_tier_pack("full-catalog")
+        base_full = store.load_tier_pack("full-catalog", use_disk_cache=False)
         core_docs = base_full["disciplines"]
         manifest = store.build_source_manifest("full-catalog")
     else:

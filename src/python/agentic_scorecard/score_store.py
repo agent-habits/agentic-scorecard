@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
+from .component_rollup import ensure_component_scores_v4_schema, persist_component_scores_v4, query_component_history_v4
 from .telemetry_adapters import persist_artifact_scores_sqlite
 from .versioning import compare_versioned_runs
 
@@ -145,6 +146,7 @@ class SQLiteScoreStore:
                     c.execute(f"ALTER TABLE runs ADD COLUMN {col_name} {col_type}")
             c.execute("INSERT OR IGNORE INTO schema_migrations (version, applied_at, note) VALUES (?, ?, ?)", (2, _utc_now(), "v2 version envelope + component_scores"))
             c.execute("INSERT OR IGNORE INTO schema_migrations (version, applied_at, note) VALUES (?, ?, ?)", (3, _utc_now(), "v3 artifact_scores content roster"))
+            ensure_component_scores_v4_schema(c)
 
     @staticmethod
     def make_cache_key(file_sha256: str, chunk_index: int, model: str, pass_mode: str) -> str:
@@ -247,10 +249,14 @@ class SQLiteScoreStore:
                     for cat in dom_obj.get("categories") or []:
                         for cr in cat.get("criteria") or []:
                             c.execute("INSERT OR REPLACE INTO criterion_scores (run_id, criterion_id, discipline_id, score, is_gatekeeper) VALUES (?, ?, ?, ?, ?)", (run_id, cr["id"], d["id"], float(cr.get("score", 0.0)), 1 if cr.get("isGatekeeper") else 0))
-            for cm in (dossier.get("componentAudit") or {}).get("components") or []:
-                c.execute("INSERT OR REPLACE INTO component_scores (run_id, component_id, path, maturity, score, allow_score_dip, tags_json) VALUES (?, ?, ?, ?, ?, ?, ?)", (run_id, cm["id"], cm["path"], cm.get("maturity", "unclassified"), float(cm.get("score", 0.0)), 1 if cm.get("allowScoreDip") else 0, json.dumps(cm.get("tags") or [])))
+            persist_component_scores_v4(c, run_id, (dossier.get("componentAudit") or {}).get("components") or [])
             persist_artifact_scores_sqlite(c, run_id, dossier.get("contentRoster"))
         return run_id
+
+    def get_component_history(self, component_id: str, limit: int = 30) -> List[Dict[str, Any]]:
+        """Returns chronological trend history for a single component from SQLite v4."""
+        with self._conn() as c:
+            return query_component_history_v4(c, component_id, limit=limit)
 
     def get_repo_history(self, repo_name_or_path: str, limit: int = 30) -> List[Dict[str, Any]]:
         """Returns chronological completed run records plus discipline breakdown for longitudinal graphs."""
@@ -265,20 +271,10 @@ class SQLiteScoreStore:
             for r in reversed(rows):
                 d_rows = c.execute("SELECT discipline_id, score FROM discipline_scores WHERE run_id = ?", (r["run_id"],)).fetchall()
                 out.append({
-                    "runId": r["run_id"],
-                    "repoName": r["repo_name"],
-                    "branch": r["branch"],
-                    "commitSha": r["commit_sha"],
-                    "profile": r["profile"],
-                    "scanStrategy": r["scan_strategy"],
-                    "staticScore": r["static_score"],
-                    "liveScore": r["live_score"],
-                    "hybridScore": r["hybrid_score"],
-                    "tier": r["tier"],
-                    "verdict": r["verdict"],
-                    "filesScanned": r["files_scanned"],
-                    "chunksScanned": r["chunks_scanned"],
-                    "createdAt": r["created_at"],
+                    "runId": r["run_id"], "repoName": r["repo_name"], "branch": r["branch"], "commitSha": r["commit_sha"],
+                    "profile": r["profile"], "scanStrategy": r["scan_strategy"], "staticScore": r["static_score"],
+                    "liveScore": r["live_score"], "hybridScore": r["hybrid_score"], "tier": r["tier"], "verdict": r["verdict"],
+                    "filesScanned": r["files_scanned"], "chunksScanned": r["chunks_scanned"], "createdAt": r["created_at"],
                     "schemaVersion": r["schema_version"] if "schema_version" in r.keys() else None,
                     "rubricVersion": r["rubric_version"] if "rubric_version" in r.keys() else None,
                     "rubricFingerprint": r["rubric_fingerprint"] if "rubric_fingerprint" in r.keys() else None,

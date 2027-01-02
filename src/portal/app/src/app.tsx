@@ -4,6 +4,7 @@ import { LocationProvider, Route, Router, useLocation } from 'preact-iso';
 import { apiClient } from './api/client';
 import type { RepoListItem } from './api/types';
 import { AppShell } from './components/AppShell';
+import { ComponentDetailPage, type ComponentTabKey } from './pages/ComponentDetailPage';
 import { CopilotPage } from './pages/CopilotPage';
 import { CriterionDetailPage } from './pages/CriterionDetailPage';
 import { FindingsPage } from './pages/FindingsPage';
@@ -46,7 +47,11 @@ function ShellRouter(): JSX.Element {
     if (segs[1] === 'new') breadcrumbs.push({ label: 'Add repository' });
     else if (segs[1]) {
       breadcrumbs.push({ label: segs[1], href: segs.length > 2 ? `/repos/${encodeURIComponent(segs[1])}` : undefined });
-      if (segs[2]) breadcrumbs.push({ label: segs[3] ? segs[3] : segs[2].replace(/\b\w/g, (c) => c.toUpperCase()) });
+      if (segs[2] === 'components' && segs[3]) {
+        breadcrumbs.push({ label: 'Components', href: `/repos/${encodeURIComponent(segs[1])}/components` });
+        breadcrumbs.push({ label: segs[3], href: segs[4] ? `/repos/${encodeURIComponent(segs[1])}/components/${encodeURIComponent(segs[3])}` : undefined });
+        if (segs[4]) breadcrumbs.push({ label: segs[4].replace(/\b\w/g, (c) => c.toUpperCase()) });
+      } else if (segs[2]) breadcrumbs.push({ label: segs[3] ? segs[3] : segs[2].replace(/\b\w/g, (c) => c.toUpperCase()) });
     }
   } else if (segs[0] === 'findings') {
     breadcrumbs.push({ label: 'Findings', href: segs.length > 1 ? '/findings' : undefined });
@@ -109,6 +114,8 @@ function ShellRouter(): JSX.Element {
         <Route path="/repos/:repo/scorecard/:criterionId" component={({ repo, criterionId }: { repo?: string; criterionId?: string }) => <CriterionDetailPage repo={decodeURIComponent(repo ?? '')} criterionId={decodeURIComponent(criterionId ?? '')} />} />
         <Route path="/repos/:repo/scorecard" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="scorecard" />} />
         <Route path="/repos/:repo/findings" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="findings" />} />
+        <Route path="/repos/:repo/components/:compId/:tab" component={({ repo, compId, tab }: { repo?: string; compId?: string; tab?: string }) => <ComponentDetailPage repo={decodeURIComponent(repo ?? '')} compId={decodeURIComponent(compId ?? '')} tab={(tab as ComponentTabKey) || 'summary'} />} />
+        <Route path="/repos/:repo/components/:compId" component={({ repo, compId }: { repo?: string; compId?: string }) => <ComponentDetailPage repo={decodeURIComponent(repo ?? '')} compId={decodeURIComponent(compId ?? '')} tab="summary" />} />
         <Route path="/repos/:repo/components" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="components" />} />
         <Route path="/repos/:repo/history" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="history" />} />
         <Route path="/repos/:repo/telemetry" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="telemetry" />} />

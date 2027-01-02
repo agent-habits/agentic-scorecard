@@ -1,15 +1,4 @@
-"""
-Independent Component Scoring, Architecture File Discovery, Auto-Tagging & Anomaly Detection.
-
-Provides immediate out-of-the-box structural insight with zero required config:
-  - Merges `agentic-scorecard.config.json` (`components` / `moduleScopes`), repo architecture docs
-    (`ARCHITECTURE.md`, `docs/ARCHITECTURE.md`, etc.), and auto-discovered repository subsystems.
-  - Auto-tags components (`core-engine`, `ui-web`, `tests`, `docs`, `experimental`, etc.).
-  - Computes an independent calibrated 1-10 score per component & supports intentional score dips
-    for early-stage (`experimental` / `beta` / `allowScoreDip`) features.
-  - Flags structural & classification anomalies (`UNCATEGORIZED_COMPONENT`, `UNTAGGED_COMPONENT`,
-    `NO_MATCHING_TESTS`, `OVERSIZED_COMPONENT_FILE`, `MATURITY_MISMATCH`).
-"""
+"""Independent Component Scoring, Architecture File Discovery, Auto-Tagging & Anomaly Detection."""
 
 from __future__ import annotations
 
@@ -21,13 +10,8 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from .component_scoring import EXTENDED_TAG_RULES, score_non_code_component
-from .repo_config import (
-    DEFAULT_IGNORE_DIRS,
-    load_repo_config,
-    resolve_effective_project_root,
-    resolve_line_limits_for_file,
-    should_exclude_relpath,
-)
+from .component_tree import build_component_tree
+from .repo_config import DEFAULT_IGNORE_DIRS, load_repo_config, resolve_effective_project_root, resolve_line_limits_for_file, should_exclude_relpath
 
 DEFAULT_ARCH_FILES = ("ARCHITECTURE.md", "docs/ARCHITECTURE.md", "docs/FRAMEWORK_ARCHITECTURE.md", ".repo-scoring/architecture.json")
 CODE_EXTS = {".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".go", ".rs", ".java", ".cs", ".rb", ".php", ".html", ".css"}
@@ -131,24 +115,25 @@ def _discover_component_specs(root: Path, eff_root: Path, cfg: Dict[str, Any]) -
     ignore = set(DEFAULT_IGNORE_DIRS) | set(cfg.get("ignoreDirs") or [])
     wrapper_names = {"src", "python", "packages", "apps", "services", "js"}
 
-    def _merge(entry: Dict[str, Any], from_cfg: bool = False, from_arch: bool = False) -> None:
+    def _merge(entry: Dict[str, Any], from_cfg: bool = False, from_arch: bool = False, parent_rel: str = "") -> None:
         raw_p = str(entry.get("path") or "").strip("/")
-        if not raw_p:
-            return
+        if parent_rel and raw_p and not raw_p.startswith(f"{parent_rel}/") and (root / parent_rel / raw_p).exists():
+            raw_p = f"{parent_rel}/{raw_p}"
+        if not raw_p: return
         full = (root / raw_p) if (root / raw_p).exists() else (eff_root / raw_p)
-        if not full.exists():
-            return
+        if not full.exists(): return
         rel = _norm_rel(full, root)
         cur = specs.get(rel, {"id": str(entry.get("id") or rel.replace("/", "-")), "path": rel, "tags": [], "declaredInConfig": False, "declaredInArchitecture": False, "scoreIndependently": True})
         cur["id"] = str(entry.get("id") or cur["id"])
         cur["maturity"] = entry.get("maturity") or cur.get("maturity")
         cur["tags"] = sorted(set(cur["tags"]) | set(entry.get("tags") or []))
         cur["allowScoreDip"] = bool(entry.get("allowScoreDip") or cur.get("allowScoreDip"))
-        if "scoreIndependently" in entry:
-            cur["scoreIndependently"] = bool(entry["scoreIndependently"])
+        if "scoreIndependently" in entry: cur["scoreIndependently"] = bool(entry["scoreIndependently"])
         cur["declaredInConfig"] = bool(cur["declaredInConfig"] or from_cfg)
         cur["declaredInArchitecture"] = bool(cur["declaredInArchitecture"] or from_arch)
         specs[rel] = cur
+        for ch in entry.get("children") or []:
+            if isinstance(ch, dict): _merge(ch, from_cfg=from_cfg, from_arch=from_arch, parent_rel=rel)
 
     for entry in (cfg.get("moduleScopes") or []) + (cfg.get("components") or []):
         _merge(entry, from_cfg=True)
@@ -184,6 +169,8 @@ def evaluate_components_and_anomalies(
     active_cfg = cfg if cfg is not None else load_repo_config(root)
     eff_root = resolve_effective_project_root(root)
     specs, arch_files = _discover_component_specs(root, eff_root, active_cfg)
+    tree_data = build_component_tree(root, active_cfg, arch_entries=[{"id": s["id"], "path": s["path"], "tags": s.get("tags") or [], "maturity": s.get("maturity")} for s in specs.values() if s.get("declaredInArchitecture")], auto_discover=True)
+    tree_by_path = tree_data["byPath"]
 
     all_repo_files = _walk_files(root, root, active_cfg)
     test_corpus = [f for f in all_repo_files if "test" in f.name.lower() or "/tests/" in str(f).replace("\\", "/").lower()]
@@ -254,8 +241,12 @@ def evaluate_components_and_anomalies(
 
         categorized = bool(spec.get("declaredInConfig") or spec.get("declaredInArchitecture"))
         status = "DIP_TOLERATED" if allow_dip and score < 6.0 else ("HEALTHY" if score >= 6.5 else "NEEDS_ATTENTION")
+        tn = tree_by_path.get(rel) or {}
         comp_entry = {
-            "id": spec["id"], "path": rel, "maturity": maturity, "tags": tags, "autoTagged": was_untagged,
+            "id": spec["id"], "path": rel, "parentId": tn.get("parentId"), "ancestors": tn.get("ancestors", []),
+            "depth": tn.get("depth", 0), "childrenIds": tn.get("childrenIds", []), "weight": tn.get("weight", 1.0),
+            "rollupMode": tn.get("rollupMode", "isolated" if allow_dip else "weighted"), "source": tn.get("source", "auto-discovered"),
+            "configPath": tn.get("configPath"), "maturity": maturity, "tags": tags, "autoTagged": was_untagged,
             "categorized": categorized, "declaredInConfig": spec["declaredInConfig"], "declaredInArchitecture": spec["declaredInArchitecture"],
             "allowScoreDip": allow_dip, "fileCount": len(files), "codeFileCount": len(code_files), "totalLines": total_lines,
             "maxFileLines": max_lines, "oversizedFiles": oversized, "syntaxErrors": syntax_err,
@@ -286,6 +277,13 @@ def evaluate_components_and_anomalies(
             anomalies.append({"code": "MATURITY_READY_TO_PROMOTE", "severity": "info", "componentId": spec["id"], "message": f"`{rel}` ({maturity}) scored {score}/10 with passing checks.", "recommendation": "Consider promoting maturity level in `agentic-scorecard.config.json`."})
 
     avg_score = round(sum(c["score"] for c in components) / max(len(components), 1), 2)
+    from .component_rollup import compute_hierarchical_rollup
+    rollup_in = {c["id"]: {"ownScore": c["score"], "fileCount": c["fileCount"], "codeFileCount": c["codeFileCount"], "totalLines": c["totalLines"], "maxFileLines": c["maxFileLines"], "oversizedFiles": c["oversizedFiles"], "syntaxErrors": c["syntaxErrors"], "matchingTestsCount": c["matchingTestsCount"]} for c in components}
+    h_rollup = compute_hierarchical_rollup(tree_data, rollup_in, avg_score, rollup_weights=active_cfg.get("rollupWeights"))
+    h_by_id = {hc["id"]: hc for hc in h_rollup["components"]}
+    for c in components:
+        hr = h_by_id.get(c["id"]) or {}
+        c.update({"ownScore": hr.get("ownScore", c["score"]), "childrenRollupScore": hr.get("childrenRollupScore"), "effectiveScore": hr.get("effectiveScore", c["score"]), "rollupContribution": hr.get("rollupContribution", 0.0), "isolatedChildren": hr.get("isolatedChildren", [])})
     dip_components: List[Dict[str, Any]] = []
     for c in components:
         if c["allowScoreDip"] and c["score"] < avg_score:
@@ -298,6 +296,8 @@ def evaluate_components_and_anomalies(
         "uncategorizedCount": sum(1 for c in components if c["codeFileCount"] > 0 and not c["categorized"] and "docs" not in (c.get("tags") or []) and "tests" not in (c.get("tags") or [])),
         "autoTaggedCount": sum(1 for c in components if c["autoTagged"]), "anomalyCount": len(anomalies),
         "intentionalDipComponents": dip_components, "components": components, "anomalies": anomalies, "suggestedComponentsConfig": suggested,
+        "componentTree": {"maxDepth": tree_data["maxDepth"], "colocatedConfigCount": tree_data["colocatedConfigCount"], "valid": tree_data["valid"], "validationErrors": tree_data["validationErrors"], "tree": tree_data["tree"]},
+        "hierarchicalRollup": {"repoWideScore": h_rollup["repoWideScore"], "componentRollupScore": h_rollup["componentRollupScore"], "compositeScore": h_rollup["compositeScore"], "rollupWeights": h_rollup["rollupWeights"], "isolatedDips": h_rollup["isolatedDips"], "tree": h_rollup["tree"]},
     }
 def render_components_and_anomalies_html(comp_audit: Dict[str, Any], esc: Callable[[Any], str]) -> str:
     """Renders compact, jargon-free HTML tables for independent components and detected anomalies."""

@@ -1,3 +1,4 @@
+import type { ComponentNodeItem, HierarchicalRollupSummary } from './components-client';
 import type {
   ApiEnvelope,
   Finding,
@@ -64,7 +65,7 @@ export const apiClient = {
       `/api/v1/repos/${enc(repo)}/criteria/${enc(criterionId)}`,
     ),
   repoComponents: (repo: string) =>
-    requestJson<ApiEnvelope & { repoName: string; componentCount: number; anomalyCount: number; components: Array<Record<string, unknown>>; anomalies: Array<Record<string, unknown>> }>(
+    requestJson<ApiEnvelope & { repoName: string; componentCount: number; anomalyCount: number; components: Array<ComponentNodeItem>; anomalies: Array<Record<string, unknown>>; componentTree?: Record<string, unknown>; hierarchicalRollup?: HierarchicalRollupSummary }>(
       `/api/v1/repos/${enc(repo)}/components`,
     ),
   repoHistory: (repo: string) =>

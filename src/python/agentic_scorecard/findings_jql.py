@@ -61,8 +61,22 @@ def _finding_search_blob(f: Dict[str, Any]) -> str:
     ).lower()
 
 
+def _comp_matches(f: Dict[str, Any], target: str, *, include_descendants: bool = False) -> bool:
+    t = str(target or "").strip().replace("\\", "/").strip("/")
+    prefix_mode = include_descendants or t.endswith("/*")
+    if t.endswith("/*"): t = t[:-2].rstrip("/")
+    cid, cp = str(f.get("componentId") or f.get("component") or ""), str(f.get("componentPath") or f.get("directory") or "").replace("\\", "/").strip("/")
+    anc = [str(a) for a in (f.get("componentAncestors") or [])]
+    tl = t.lower()
+    if cid.lower() == tl or (cp and cp.lower() == tl): return True
+    if prefix_mode and t:
+        return tl in [a.lower() for a in anc] or (cp and cp.lower().startswith(f"{tl}/")) or cid.lower().startswith(f"{tl}/")
+    return False
+
+
 def matches_filters(
     f: Dict[str, Any], *, repos: Sequence[str] = (), components: Sequence[str] = (),
+    include_descendants: bool = False,
     directories: Sequence[str] = (), files: Sequence[str] = (), disciplines: Sequence[str] = (),
     domains: Sequence[str] = (), criteria: Sequence[str] = (), severities: Sequence[str] = (),
     effort_tiers: Sequence[str] = (), efforts: Sequence[str] = (), value_bands: Sequence[str] = (),
@@ -72,7 +86,7 @@ def matches_filters(
 ) -> bool:
     """Checks whether a finding matches all active multi-value filters."""
     if repos and f.get("repo") not in repos: return False
-    if components and f.get("component") not in components: return False
+    if components and not any(_comp_matches(f, c, include_descendants=include_descendants) for c in components): return False
     if directories and f.get("directory") not in directories: return False
     if files and f.get("file") not in files: return False
     if disciplines and f.get("disciplineId") not in disciplines: return False
@@ -122,9 +136,9 @@ def _tokenize_fql(raw: str) -> Tuple[List[Tuple[str, str]], Optional[str]]:
             if not closed:
                 return [], f"Unterminated string literal starting at position {i}."
             tokens.append(("STR", "".join(buf)))
-        elif ch.isalnum() or ch in "_.:/-":
+        elif ch.isalnum() or ch in "_.:/-*":
             start = i
-            while i < n and (raw[i].isalnum() or raw[i] in "_.:/-"):
+            while i < n and (raw[i].isalnum() or raw[i] in "_.:/-*"):
                 i += 1
             word = raw[start:i]
             tokens.append(("KW", word.upper()) if word.upper() in _KEYWORDS else ("WORD", word))
@@ -246,6 +260,8 @@ def _eval_cmp(f: Dict[str, Any], field: str, op: str, raw_val: Any) -> bool:
         return {"=": lhs == rhs, "!=": lhs != rhs, ">": lhs > rhs, ">=": lhs >= rhs, "<": lhs < rhs, "<=": lhs <= rhs}.get(op, False)
     if field == "text" and op in ("=", "~"): return str(raw_val).lower() in _finding_search_blob(f)
     if field == "text" and op in ("!=", "!~"): return str(raw_val).lower() not in _finding_search_blob(f)
+    if field == "component" and op == "=": return _comp_matches(f, str(raw_val))
+    if field == "component" and op == "!=": return not _comp_matches(f, str(raw_val))
     vals = [v.lower() for v in _field_values(f, field, for_search=op in ("~", "!~"))]
     if op == "IN": return any(v in {str(x).lower() for x in raw_val} for v in vals)
     if op == "NOT IN": return all(v not in {str(x).lower() for x in raw_val} for v in vals)

@@ -1,0 +1,11 @@
+# Co-located component configuration for the Governance Console Portal
+maturity: production
+weight: 1.5
+sizing:
+  idealLines: 350  # Portal TypeScript/TSX modules stay concise and reviewable
+  hardCeiling: 600
+disciplines:
+  - engineering-design
+  - quality
+  - user-experience
+  - graphic-design-and-typography

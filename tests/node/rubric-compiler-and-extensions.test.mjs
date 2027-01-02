@@ -17,6 +17,7 @@ import {
   validateRubricPack
 } from '../../src/node/index.mjs';
 import { loadRepoConfigFile, GOVERNANCE_PRESETS } from '../../src/node/core/config-loader.mjs';
+import { buildComponentTree, assignFilesToComponents } from '../../src/node/core/component-tree.mjs';
 import { parseRubricMarkdown, validateNarrativeFields } from '../../src/node/core/rubric-md.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -162,6 +163,13 @@ export function runRubricCompilerAndExtensionsTests() {
     const jCfg = loadRepoConfigFile(cfgTmp);
     assert.equal(jCfg.extends, 'standard');
     assert.equal(jCfg.minimumPassScore, 6.8);
+
+    const tree = buildComponentTree(ROOT_DIR);
+    assert.equal(tree.valid, true);
+    assert.ok(tree.colocatedConfigCount >= 1);
+    assert.equal(tree.byPath['src/node/core'].parentId, 'src/node');
+    const owned = assignFilesToComponents(['src/node/core/component-tree.mjs', 'README.md'], tree.nodes);
+    assert.equal(owned.fileToComponent['src/node/core/component-tree.mjs'], 'src/node/core');
   } finally {
     fs.rmSync(cfgTmp, { recursive: true, force: true });
   }

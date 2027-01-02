@@ -47,19 +47,17 @@ def _dedupe(items: Any) -> List[str]:
 def resolve_governance_state_path(state_path: str | Path | None = None) -> Optional[Path]:
     """Resolves `governance-policies.json` alongside `portal-state.json`, or `None` if isolated."""
     env_p = os.getenv("REPO_SCORE_GOVERNANCE_STATE_PATH", "").strip()
-    if env_p:
-        return Path(env_p).expanduser().resolve()
-    if not state_path:
-        return None
+    if env_p: return Path(env_p).expanduser().resolve()
+    if not state_path: return None
     p = Path(state_path).expanduser().resolve()
     return (p / "governance-policies.json") if p.is_dir() else (p.parent / "governance-policies.json")
 
 
 def _default_state() -> Dict[str, Any]:
     return {
-        "version": 1,
+        "version": 2,
         "org": {"name": "Local Workspace Org", "minimumPassScore": 6.5, "strictness": "enterprise-strict", "defaultBaseBranch": "main", "decisionPolicy": dict(DEFAULT_DECISION_POLICY), "disabledDisciplines": [], "disabledCriteria": [], "criterionOverrides": {}, "customPolicies": []},
-        "groups": {}, "repos": {},
+        "groups": {}, "repos": {}, "components": {},
     }
 
 
@@ -80,15 +78,13 @@ class GovernancePolicyStore:
                 if isinstance(loaded, dict):
                     base = _default_state()
                     base["org"].update(dict(loaded.get("org") or {}))
-                    base["groups"] = dict(loaded.get("groups") or {})
-                    base["repos"] = dict(loaded.get("repos") or {})
+                    base["groups"], base["repos"], base["components"] = dict(loaded.get("groups") or {}), dict(loaded.get("repos") or {}), dict(loaded.get("components") or {})
                     self._state = base
             except (OSError, json.JSONDecodeError):
                 pass
 
     def _flush_unlocked(self) -> None:
-        if self.path is None:
-            return
+        if self.path is None: return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(self.path.suffix + ".tmp")
         tmp.write_text(json.dumps(self._state, indent=2) + "\n", encoding="utf-8")
@@ -137,16 +133,12 @@ class GovernancePolicyStore:
 
     def delete_group(self, group_id: str) -> bool:
         with self._lock:
-            if group_id not in self._state["groups"]:
-                return False
-            self._state["groups"].pop(group_id)
-            self._flush_unlocked()
-            return True
+            if group_id not in self._state["groups"]: return False
+            self._state["groups"].pop(group_id); self._flush_unlocked(); return True
 
     def update_repo_policy(self, repo_slug: str, updates: Dict[str, Any]) -> Dict[str, Any]:
         slug = str(repo_slug or "").strip()
-        if not slug:
-            raise ValueError("Repository slug is required.")
+        if not slug: raise ValueError("Repository slug is required.")
         with self._lock:
             entry = {**_default_repo_entry(), **dict(self._state["repos"].get(slug) or {})}
             for k in ("disabledDisciplines", "enabledDisciplines", "disabledCriteria", "enabledCriteria", "disabledCustomPolicies"):
@@ -158,59 +150,63 @@ class GovernancePolicyStore:
             if "strictness" in updates:
                 val = str(updates["strictness"] or "").strip()
                 entry["strictness"] = val if val in _VALID_STRICTNESS else None
-            if "defaultBaseBranch" in updates:
-                entry["defaultBaseBranch"] = str(updates["defaultBaseBranch"] or "").strip() or None
+            if "defaultBaseBranch" in updates: entry["defaultBaseBranch"] = str(updates["defaultBaseBranch"] or "").strip() or None
             if "preset" in updates: entry["preset"] = str(updates["preset"] or "").strip() or None
             if "groups" in updates and isinstance(updates["groups"], list):
                 target_grps = set(_dedupe(updates["groups"]))
                 for gid, grp in self._state["groups"].items():
                     members = list(grp.get("repos") or [])
-                    if gid in target_grps and slug not in members:
-                        members.append(slug)
-                    elif gid not in target_grps and slug in members:
-                        members = [m for m in members if m != slug]
+                    if gid in target_grps and slug not in members: members.append(slug)
+                    elif gid not in target_grps and slug in members: members = [m for m in members if m != slug]
                     grp["repos"] = members
-            self._state["repos"][slug] = entry
-            self._flush_unlocked()
-            return copy.deepcopy(entry)
+            self._state["repos"][slug] = entry; self._flush_unlocked(); return copy.deepcopy(entry)
+
+    def get_component_policy(self, repo_slug: str, component_id: str) -> Dict[str, Any]:
+        with self._lock:
+            return copy.deepcopy(self._state.setdefault("components", {}).get(f"{str(repo_slug).strip()}::{str(component_id).strip()}") or {})
+
+    def update_component_policy(self, repo_slug: str, component_id: str, updates: Dict[str, Any]) -> Dict[str, Any]:
+        from .component_policy import normalize_component_override
+        slug, cid = str(repo_slug or "").strip(), str(component_id or "").strip()
+        if not slug or not cid: raise ValueError("Repository slug and component ID are required.")
+        key = f"{slug}::{cid}"
+        with self._lock:
+            comps = self._state.setdefault("components", {})
+            entry = normalize_component_override(comps.get(key) or {}, updates or {})
+            if entry: comps[key] = entry
+            else: comps.pop(key, None)
+            self._flush_unlocked(); return copy.deepcopy(entry)
+
+    def reset_component_policy(self, repo_slug: str, component_id: str) -> bool:
+        key = f"{str(repo_slug or '').strip()}::{str(component_id or '').strip()}"
+        with self._lock:
+            removed = self._state.setdefault("components", {}).pop(key, None) is not None
+            if removed: self._flush_unlocked()
+            return removed
 
     def add_custom_policy(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         title = str(payload.get("title") or "").strip()
-        if not title:
-            raise ValueError("Policy `title` is required.")
+        if not title: raise ValueError("Policy `title` is required.")
         scope = str(payload.get("scope") or "org").strip().lower()
-        if scope not in _VALID_SCOPES:
-            raise ValueError(f"Invalid scope `{scope}`. Choose one of {_VALID_SCOPES}.")
+        if scope not in _VALID_SCOPES: raise ValueError(f"Invalid scope `{scope}`. Choose one of {_VALID_SCOPES}.")
         target = str(payload.get("scopeTarget") or "").strip()
         sev = str(payload.get("severity") or "medium").strip().lower()
         sev = sev if sev in _VALID_SEVERITIES else "medium"
         rec = {
-            "id": f"pol-{uuid.uuid4().hex[:8]}",
-            "title": title,
-            "description": str(payload.get("description") or "").strip(),
-            "scope": scope,
-            "scopeTarget": target if scope != "org" else "",
-            "disciplineId": str(payload.get("disciplineId") or "engineering-design").strip(),
-            "severity": sev,
-            "rulePattern": str(payload.get("rulePattern") or "").strip(),
-            "enabled": bool(payload.get("enabled", True)),
-            "createdAt": _utc_now(),
+            "id": f"pol-{uuid.uuid4().hex[:8]}", "title": title, "description": str(payload.get("description") or "").strip(),
+            "scope": scope, "scopeTarget": target if scope != "org" else "", "disciplineId": str(payload.get("disciplineId") or "engineering-design").strip(),
+            "severity": sev, "rulePattern": str(payload.get("rulePattern") or "").strip(), "enabled": bool(payload.get("enabled", True)), "createdAt": _utc_now(),
         }
         with self._lock:
-            if scope == "org":
-                self._state["org"]["customPolicies"].append(rec)
+            if scope == "org": self._state["org"]["customPolicies"].append(rec)
             elif scope == "group":
-                if target not in self._state["groups"]:
-                    raise ValueError(f"Unknown group: {target}")
+                if target not in self._state["groups"]: raise ValueError(f"Unknown group: {target}")
                 self._state["groups"][target]["customPolicies"].append(rec)
             else:
-                if not target:
-                    raise ValueError("Repository `scopeTarget` is required for repo-scoped policy.")
+                if not target: raise ValueError("Repository `scopeTarget` is required for repo-scoped policy.")
                 repo_e = {**_default_repo_entry(), **dict(self._state["repos"].get(target) or {})}
-                repo_e["customPolicies"].append(rec)
-                self._state["repos"][target] = repo_e
-            self._flush_unlocked()
-            return copy.deepcopy(rec)
+                repo_e["customPolicies"].append(rec); self._state["repos"][target] = repo_e
+            self._flush_unlocked(); return copy.deepcopy(rec)
 
     def _iter_policy_lists_unlocked(self) -> List[List[Dict[str, Any]]]:
         lists = [self._state["org"]["customPolicies"]]

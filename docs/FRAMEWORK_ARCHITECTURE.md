@@ -146,3 +146,30 @@ Because a weekend prototype or small CLI utility does not need the same ceremony
 | **`lite` (Lightweight)** | Small projects, scripts, prototypes, cheap/fast CI gates | 3 Core Disciplines (`Engineering`, `Quality`, `UX/DX`), ~6–10 Core Criteria, 100% deterministic + fast checks | `< 2 seconds`, `$0` token cost (pure static/AST probes + compact markdown report) |
 | **`standard` (Balanced)** | Active web apps, games, libraries (web apps, games, libraries) | 4–6 Disciplines, 10–15 Domains, ~24–36 Criteria (hybrid deterministic probes + agent rubric assessments) | `< 10 seconds` local probes + targeted agent PR delta grading |
 | **`comprehensive` (Enterprise / Full Product)** | Full multi-discipline products (multi-subsystem platforms, SaaS platforms) | All 7+ Disciplines (`Engineering Design`, `Quality`, `Reliability`, `UX`, `Product`, `Financial`, `Customer Success`) | Full panel evaluation, historical trend ledger, and interactive dashboard |
+
+---
+
+## 7. Hierarchical Multi-Level Component Scoring
+
+Large monorepos and multi-surface repositories (such as `agentic-scorecard` itself: Python engine, Node companion, Governance Console portal, rubrics, and docs) can define arbitrary-depth component trees where every node participates in configuration, policy inheritance, scoring, findings attribution, and rollup reporting.
+
+### 7.1 Composable Tree Declaration & Longest-Prefix Ownership
+
+* **Root Configuration**: Declare nested `components:` trees inside root `scorecard.yaml` or `agentic-scorecard.config.json`.
+* **Co-Located Overrides**: Optionally place `<dir>/scorecard.yaml` inside any sub-directory; co-located declarations merge on top of the root tree with validation against cycles, duplicate IDs, dangling parents, invalid weights, and paths escaping the repository root.
+* **Merge Precedence**: `auto-discovered -> architecture-doc -> root-config -> colocated-yaml`.
+* **Zero Double-Counting**: Every repository file maps to exactly one component node via longest-prefix directory ownership (`resolve_file_owner`).
+
+### 7.2 N-Layer Config & Policy Cascade
+
+Effective settings resolve deterministically from global defaults down to the leaf component:
+
+`default -> preset -> org -> group -> repo-file -> repo-app -> ancestor(s) (file+app) -> component (file+app)`
+
+Every knob exposes provenance (`--config explain --component <id>`), supports 1-click reset to parent in the Governance Console, and accepts human-approved AI Copilot Policy Diff Cards (`scope: "component"`).
+
+### 7.3 Bottom-Up Weighted Composite Rollup & Dip Isolation
+
+* **Sibling Weighting**: Sibling components default to equal weight (`1.0`) with explicit per-component `weight` overrides.
+* **Dip Isolation**: Components marked `maturity: "experimental"` or `allowScoreDip: true` (or `rollupMode: "isolated"`) are reported independently (`DIP_TOLERATED`) without dragging down production parent rollups.
+* **Transparent Composite Blend**: The repository score blends **30% Repo-Wide Governance + 70% Component Tree Rollup** by default (configurable via `rollupWeights`), displaying both numbers side-by-side alongside historical SQLite `component_scores` snapshots and per-component coding-agent briefs (`--export-agent-report --component <id>`).

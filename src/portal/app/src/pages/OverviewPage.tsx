@@ -147,11 +147,26 @@ export function OverviewPage(): JSX.Element {
                     const name = String(r.repoName);
                     const isAi = r.scanMode === 'live-ollama';
                     const hy = r.hybridScore as number | null | undefined;
+                    const topComps = (r.topComponents as RepoListItem['topComponents']) ?? [];
                     return (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <a class="u-link repo-name-cell" style={{ fontWeight: 500 }} title={name} href={`/repos/${encodeURIComponent(name)}`}>{name}</a>
-                        {isAi && <span class="badge tone-advisory" style={{ padding: '1px 4px', fontSize: '10px' }} title={hy != null ? `Live AI hybrid score: ${hy.toFixed(2)}` : 'Includes live AI review'}>AI</span>}
-                      </span>
+                      <div>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <a class="u-link repo-name-cell" style={{ fontWeight: 500 }} title={name} href={`/repos/${encodeURIComponent(name)}`}>{name}</a>
+                          {isAi && <span class="badge tone-advisory" style={{ padding: '1px 4px', fontSize: '10px' }} title={hy != null ? `Live AI hybrid score: ${hy.toFixed(2)}` : 'Includes live AI review'}>AI</span>}
+                        </span>
+                        {topComps.length > 0 && (
+                          <details style={{ marginTop: '3px', fontSize: '11px' }}>
+                            <summary class="muted" style={{ cursor: 'pointer' }}>{topComps.length} top component{topComps.length === 1 ? '' : 's'}</summary>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '3px' }}>
+                              {topComps.map((tc) => (
+                                <a key={tc.id} class="badge tone-neutral mono" style={{ textDecoration: 'none', fontSize: '10px', padding: '1px 5px' }} href={`/repos/${encodeURIComponent(name)}/components/${encodeURIComponent(tc.id)}`}>
+                                  {tc.id}: {formatScore(tc.effectiveScore ?? tc.score)}
+                                </a>
+                              ))}
+                            </div>
+                          </details>
+                        )}
+                      </div>
                     );
                   },
                 },
