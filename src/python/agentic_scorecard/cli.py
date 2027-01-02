@@ -83,8 +83,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.suggest_config:
         print(json.dumps(suggest_repo_config_and_integrations(args.target), indent=2)); return 0
     if args.config_action:
-        from .config_presets import run_config_cli
-        print(json.dumps(run_config_cli(args.config_action, args.target), indent=2)); return 0
+        if args.component and args.config_action != "presets":
+            from .component_policy import explain_component_config, export_component_config_yaml_with_diff
+            out = export_component_config_yaml_with_diff(args.target, args.component) if args.config_action == "export-yaml" else explain_component_config(args.target, args.component)
+        else:
+            from .config_presets import run_config_cli; out = run_config_cli(args.config_action, args.target)
+        print(json.dumps(out, indent=2)); return 0
     if args.pr_gate:
         d = generate_target_repo_feedback_report(args.target, profile=args.profile, include_live_llm=False, save_to_db=False, include_ops_live=False, strictness=args.strictness, horizon=args.horizon)
         gate = evaluate_pr_non_regression_gate(d, db_path=args.db_path or (Path(args.target).resolve() / ".repo-scoring" / "scores.db"), base_branch=args.base_branch, min_score=args.min_score)
@@ -106,19 +110,21 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(scaffold_custom_rubric_stub(args.target, args.scaffold_rubric), indent=2))
         return 0
 
-    if args.score_components:
-        print(json.dumps(evaluate_components_and_anomalies(args.target), indent=2))
-        return 0
+    if args.score_components or args.rollup_report:
+        from .component_rollup import evaluate_hierarchical_components
+        if args.rollup_report: print(json.dumps(evaluate_hierarchical_components(args.target), indent=2)); return 0
+        res = evaluate_components_and_anomalies(args.target)
+        if args.component:
+            hit = next((c for c in res["components"] if c["id"] == args.component or c["path"] == args.component), None)
+            print(json.dumps(hit or {"error": f"Unknown component: {args.component}"}, indent=2)); return 0 if hit else 1
+        print(json.dumps(res, indent=2)); return 0
 
     if args.compare_runs:
-        prev_d = json.loads(Path(args.compare_runs[0]).read_text(encoding="utf-8"))
-        curr_d = json.loads(Path(args.compare_runs[1]).read_text(encoding="utf-8"))
-        p_sum = (prev_d.get("comprehensiveReport") or {}).get("summary") or {}
-        c_sum = (curr_d.get("comprehensiveReport") or {}).get("summary") or {}
+        prev_d, curr_d = json.loads(Path(args.compare_runs[0]).read_text(encoding="utf-8")), json.loads(Path(args.compare_runs[1]).read_text(encoding="utf-8"))
+        p_sum, c_sum = (prev_d.get("comprehensiveReport") or {}).get("summary") or {}, (curr_d.get("comprehensiveReport") or {}).get("summary") or {}
         p_run = {"staticScore": p_sum.get("finalScore", 0.0), "versionMetadata": prev_d.get("versionMetadata") or {}, "disciplines": {d["id"]: d["score"] for d in (prev_d.get("comprehensiveReport") or {}).get("disciplines") or []}}
         c_run = {"currentScore": c_sum.get("finalScore", 0.0), "versionMetadata": curr_d.get("versionMetadata") or {}, "disciplines": {d["id"]: d["score"] for d in (curr_d.get("comprehensiveReport") or {}).get("disciplines") or []}}
-        print(json.dumps(compare_versioned_runs(p_run, c_run, intentional_dip_components=(curr_d.get("componentAudit") or {}).get("intentionalDipComponents")), indent=2))
-        return 0
+        print(json.dumps(compare_versioned_runs(p_run, c_run, intentional_dip_components=(curr_d.get("componentAudit") or {}).get("intentionalDipComponents")), indent=2)); return 0
 
     if args.export_backlog:
         from .agent_report_exporter import export_repo_report
@@ -134,7 +140,7 @@ def main(argv: list[str] | None = None) -> int:
         from .agent_report_exporter import export_repo_report
         dossier = generate_target_repo_feedback_report(args.target, profile=args.profile, include_live_llm=args.llm_live, max_batches=6, include_ops_live=not args.no_ops_live, run_custom_hooks=args.run_custom_hooks, strictness=args.strictness, horizon=args.horizon)
         afmt = resolve_format(args.agent_report_format or args.output_format, None if args.export_agent_report == "-" else args.export_agent_report, default="agent-md", kind="agent")
-        exp = export_repo_report(dossier, fmt=afmt, repo_root=Path(args.target).resolve())
+        exp = export_repo_report(dossier, fmt=afmt, repo_root=Path(args.target).resolve(), component_id=args.component)
         if args.export_agent_report == "-":
             print(exp["content"], end="" if exp["content"].endswith("\n") else "\n"); return 0
         out_p = Path(args.export_agent_report).resolve()

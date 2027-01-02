@@ -1,0 +1,10 @@
+# Co-located component configuration for the Primary Python Core Engine
+maturity: production
+weight: 2.0
+sizing:
+  idealLines: 320  # Core engine modules strictly enforce <= 320 lines (SRP)
+  hardCeiling: 320
+disciplines:
+  - engineering-design
+  - quality
+  - reliability

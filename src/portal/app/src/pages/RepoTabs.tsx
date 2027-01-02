@@ -3,6 +3,8 @@ import { useEffect, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { apiClient } from '../api/client';
 import type { RepoSummaryResponse } from '../api/types';
+import type { ComponentNodeItem, HierarchicalRollupSummary } from '../api/components-client';
+import { ComponentTreeTable } from '../components/ComponentTreeTable';
 import { formatDisciplineShort, Sparkline } from '../components/Charts';
 import { Select, Toggle } from '../components/Controls';
 import { DataTable } from '../components/DataTable';
@@ -60,6 +62,19 @@ export function RepoSummaryTab({ repo, summary }: { repo: string; summary: RepoS
         toolingPosture={summary.toolingPosture}
         liveLlm={summary.liveLlm}
       />
+      {summary.hierarchicalRollup && summary.hierarchicalRollup.compositeScore != null && (
+        <div class="panel">
+          <div class="panel-hdr">
+            <h2 class="panel-title">Repo vs. Component Rollup</h2>
+            <a class="u-link" style={{ fontSize: '12px' }} href={`/repos/${encodeURIComponent(repo)}/components`}>Open tree →</a>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
+            <div><div class="muted" style={{ fontSize: '11px' }}>Composite</div><div class="num" style={{ fontSize: '18px', fontWeight: 600 }}>{formatScore(summary.hierarchicalRollup.compositeScore)}</div></div>
+            <div><div class="muted" style={{ fontSize: '11px' }}>Repo-Wide ({Math.round((summary.hierarchicalRollup.rollupWeights?.repoWide ?? 0.3) * 100)}%)</div><div class="num">{formatScore(summary.hierarchicalRollup.repoWideScore ?? null)}</div></div>
+            <div><div class="muted" style={{ fontSize: '11px' }}>Components ({Math.round((summary.hierarchicalRollup.rollupWeights?.components ?? 0.7) * 100)}%)</div><div class="num">{formatScore(summary.hierarchicalRollup.componentRollupScore ?? null)}</div></div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -127,21 +142,21 @@ export function RepoScorecardTab({ repo, initialDiscipline = '', threshold = 6.5
 
 export function RepoComponentsTab({ repo }: { repo: string }): JSX.Element {
   const loc = useLocation();
-  const [data, setData] = useState<{ components: Array<Record<string, unknown>>; anomalies: Array<Record<string, unknown>> } | null>(null);
+  const [data, setData] = useState<{ components: ComponentNodeItem[]; anomalies: Array<Record<string, unknown>>; rollup?: HierarchicalRollupSummary } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const scanComponent = (compPath: string) => {
+  const scanSubtree = (compPath: string) => {
     setBusy(true);
     apiClient.startScan({ repo, profile: 'comprehensive', mode: 'live-ollama', scanScope: 'selective', includePaths: [compPath], maxBatches: 'all', asyncRun: true })
-      .then((job) => { pushToast(`Queued component AI scan for ${compPath}.`); loc.route(`/scans/${encodeURIComponent(job.jobId)}`); })
+      .then((job) => { pushToast(`Queued subtree AI scan for ${compPath}.`); loc.route(`/scans/${encodeURIComponent(job.jobId)}`); })
       .catch((err: unknown) => pushToast(err instanceof Error ? err.message : String(err)))
       .finally(() => setBusy(false));
   };
 
   useEffect(() => {
     apiClient.repoComponents(repo)
-      .then((res) => setData({ components: res.components, anomalies: res.anomalies }))
+      .then((res) => setData({ components: res.components, anomalies: res.anomalies, rollup: res.hierarchicalRollup }))
       .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
   }, [repo]);
 
@@ -149,28 +164,14 @@ export function RepoComponentsTab({ repo }: { repo: string }): JSX.Element {
   if (!data) return <div class="panel"><Skeleton rows={4} /></div>;
 
   return (
-    <div class="panel">
-      <div class="panel-hdr">
-        <h2 class="panel-title">Subsystems ({data.components.length})</h2>
-        <span class="muted" style={{ fontSize: '12px' }}>{data.anomalies.length} anomal{data.anomalies.length === 1 ? 'y' : 'ies'}</span>
-      </div>
-      <DataTable
-        rows={data.components}
-        rowKey={(r) => String(r.id ?? r.path)}
-        columns={[
-          { key: 'id', label: 'Component', sortable: true, sortValue: (r) => String(r.id ?? r.path), render: (r) => <span class="mono">{String(r.id ?? r.path)}</span> },
-          { key: 'maturity', label: 'Maturity', render: (r) => <span class="badge tone-neutral">{String(r.maturity ?? 'unknown')}</span> },
-          { key: 'score', label: 'Score', sortable: true, sortValue: (r) => Number(r.score ?? 0), render: (r) => <span class="num">{formatScore(r.score as number | null)}</span> },
-          { key: 'tags', label: 'Tags', render: (r) => <span class="muted" style={{ fontSize: '12px' }}>{Array.isArray(r.tags) ? r.tags.join(', ') : '—'}</span> },
-          { key: 'action', label: 'Action', render: (r) => (
-            <div class="row-actions">
-              <button type="button" class="btn sm ghost" disabled={busy} onClick={() => scanComponent(String(r.path ?? r.id))}>Scan component</button>
-              <a class="btn sm ghost" href={`/repos/${encodeURIComponent(repo)}/config`}>Edit config</a>
-            </div>
-          ) },
-        ]}
-      />
-    </div>
+    <ComponentTreeTable
+      repo={repo}
+      components={data.components}
+      anomaliesCount={data.anomalies.length}
+      rollup={data.rollup}
+      busy={busy}
+      onScanSubtree={scanSubtree}
+    />
   );
 }
 

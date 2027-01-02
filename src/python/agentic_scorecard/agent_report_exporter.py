@@ -16,12 +16,8 @@ from typing import Any, Dict, List, Optional
 from .finding_aggregator import aggregate_findings_into_collectors
 from .finding_state import load_finding_states
 from .findings import normalize_repo_findings
-from .report_formats import (
-    SUPPORTED_EXPORT_FORMATS,
-    render_criterion_scorecard_csv,
-    render_pure_scores_csv,
-    render_yaml_document,
-)
+from .findings_query import matches_filters
+from .report_formats import SUPPORTED_EXPORT_FORMATS, render_criterion_scorecard_csv, render_pure_scores_csv, render_yaml_document
 from .rubric_breakdown import render_portable_backlog_json, render_portable_backlog_markdown
 
 AGENT_HABITS_URL = "https://agent-habits.github.io"
@@ -69,9 +65,18 @@ def _priority_band(col: Dict[str, Any], has_gk: bool) -> str:
     return "P2"
 
 
+def _comp_scope_meta(dossier: Dict[str, Any], component_id: Optional[str]) -> Optional[Dict[str, Any]]:
+    cid = str(component_id or "").strip()
+    if not cid:
+        return None
+    rec = next((c for c in ((dossier.get("componentAudit") or {}).get("components") or []) if c.get("id") == cid or c.get("path") == cid), {})
+    return {"id": str(rec.get("id") or cid), "path": str(rec.get("path") or cid), "maturity": str(rec.get("maturity") or "unclassified"), "score": rec.get("effectiveScore", rec.get("score")), "ancestors": list(rec.get("ancestors") or [])}
+
+
 def build_coding_agent_brief_data(
     dossier: Dict[str, Any], *, repo_root: Optional[Path] = None,
     run_context: Optional[Dict[str, Any]] = None, hide_trivial: bool = True, max_actions: int = 15,
+    component_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Builds structured coding-agent action brief payload from a repository dossier."""
     repo_name = str(dossier.get("repoName") or (repo_root.name if repo_root else "repo"))
@@ -81,9 +86,12 @@ def build_coding_agent_brief_data(
     failed_gks = list(csum.get("failedGatekeepers") or [])
     failed_gk_ids = {str(g).split(" (", 1)[0].strip() for g in failed_gks}
     crit_idx = _index_criteria(dossier)
+    c_scope = _comp_scope_meta(dossier, component_id)
 
     state_map = load_finding_states(repo_root) if (repo_root and repo_root.is_dir()) else None
     all_f = normalize_repo_findings(repo_name, dossier, state_map=state_map, repo_root=repo_root, include_resolved=False, persist_lifecycle=False)
+    if c_scope:
+        all_f = [f for f in all_f if matches_filters(f, components=[c_scope["id"]], include_descendants=True)]
     open_f = [f for f in all_f if f.get("status") == "open"]
     cap = max(1, min(50, int(max_actions)))
     col_res = aggregate_findings_into_collectors(all_f, mode="by_action", scope="repo", repo=repo_name, hide_trivial=hide_trivial, sort="roi", page_size=cap)
@@ -162,9 +170,10 @@ def build_coding_agent_brief_data(
         for b in ((dossier.get("liveLlmEvaluation") or {}).get("batchReviews") or [])[:8]
         if (b.get("primaryChair") or {}).get("proposedChange")
     ]
+    comp_flag = f" --component {c_scope['id']}" if c_scope else ""
     return {
         "schemaVersion": "1.0", "reportType": "coding-agent-action-brief", "repoName": repo_name, "targetRepo": target_path,
-        "generatedAt": _utc_now(), "archetypes": list(dossier.get("detectedArchetypes") or ["software-engineering"]),
+        "componentScope": c_scope, "generatedAt": _utc_now(), "archetypes": list(dossier.get("detectedArchetypes") or ["software-engineering"]),
         "runContext": run_context, "contextLinks": dict(CONTEXT_LINKS),
         "posture": {
             "score": round(float(csum.get("finalScore") or 0.0), 2), "projectedFutureScore": round(float(csum.get("projectedFutureScore") or csum.get("finalScore") or 0.0), 2),
@@ -177,8 +186,9 @@ def build_coding_agent_brief_data(
         "verificationCommands": [
             "python scorecard.py --target . --profile comprehensive --check --min-score 6.5",
             "python scorecard.py --target . --lint-structure --check",
-            "python scorecard.py --target . --export-agent-report AGENT_BRIEF.md",
-            "python scorecard.py --target . --export-agent-report AGENT_BRIEF.yaml --agent-report-format yaml",
+            *([f"python scorecard.py --target . --score-components{comp_flag}"] if c_scope else []),
+            f"python scorecard.py --target . --export-agent-report AGENT_BRIEF.md{comp_flag}",
+            f"python scorecard.py --target . --export-agent-report AGENT_BRIEF.yaml --agent-report-format yaml{comp_flag}",
             "python scorecard.py --target . --profile comprehensive --format scores-csv -o scores.csv",
         ],
     }
@@ -187,10 +197,12 @@ def build_coding_agent_brief_data(
 def render_coding_agent_brief_markdown(
     dossier: Dict[str, Any], *, repo_root: Optional[Path] = None,
     run_context: Optional[Dict[str, Any]] = None, hide_trivial: bool = True, max_actions: int = 15,
+    component_id: Optional[str] = None,
 ) -> str:
     """Renders a self-contained Markdown brief ready to feed directly into a coding agent."""
-    b = build_coding_agent_brief_data(dossier, repo_root=repo_root, run_context=run_context, hide_trivial=hide_trivial, max_actions=max_actions)
-    p, lk, rc = b["posture"], b["contextLinks"], b.get("runContext")
+    b = build_coding_agent_brief_data(dossier, repo_root=repo_root, run_context=run_context, hide_trivial=hide_trivial, max_actions=max_actions, component_id=component_id)
+    p, lk, rc, cs = b["posture"], b["contextLinks"], b.get("runContext"), b.get("componentScope")
+    comp_line = f"\n> **Component Scope:** `{cs['id']}` (`{cs['path']}`) · Maturity `{cs['maturity']}`" + (f" · Ancestors `{ ' / '.join(cs['ancestors']) }`" if cs["ancestors"] else "") if cs else ""
     run_line = f"\n> **Scan Run:** `{rc.get('runId')}` · Mode `{rc.get('mode')}` · Branch `{rc.get('branch') or '—'}` · Δ `{rc.get('scoreDelta')}`" if rc else ""
     disc_tbl = "\n".join(f"| `{d['id']}` | {d['title']} | **{d['score']:.2f}** | {d['futureScore']:.2f} | `+{d['delta']:.2f}` | `{d['status']}` |" for d in p["disciplines"]) or "| *(none)* | — | — | — | — | — |"
     gk_md = "\n".join(f"- {g}" for g in p["failedGatekeepers"]) or "- None (all gatekeepers currently passing)"
@@ -225,7 +237,7 @@ def render_coding_agent_brief_markdown(
     vcmds = "\n".join(b["verificationCommands"])
     return (
         f"# Coding-Agent Action Brief — `{b['repoName']}`\n\n"
-        f"> **Target:** `{b['targetRepo']}` · **Generated:** `{b['generatedAt']}` · **Archetypes:** `{', '.join(b['archetypes'])}`\n"
+        f"> **Target:** `{b['targetRepo']}` · **Generated:** `{b['generatedAt']}` · **Archetypes:** `{', '.join(b['archetypes'])}`{comp_line}\n"
         f"> **Posture Score:** **{p['score']:.2f} / 10.00 ({p['tier']}-Tier)** → **Target:** **{p['projectedFutureScore']:.2f}** (`+{p['potentialGain']:.2f}`) · **Open Findings:** `{p['openFindingsCount']}` ({p['hiddenTrivialCount']} trivial omitted){run_line}\n\n"
         f"## Framework Context (Read First)\n\n"
         f"- **Agent Habits Home:** {lk['agentHabits']}\n"
@@ -246,17 +258,18 @@ def render_coding_agent_brief_markdown(
 def export_repo_report(
     dossier: Dict[str, Any], *, fmt: str = "agent-md", repo_root: Optional[Path] = None,
     run_context: Optional[Dict[str, Any]] = None, hide_trivial: bool = True, max_actions: int = 15,
-    feedback_md_renderer: Any = None, html_renderer: Any = None,
+    component_id: Optional[str] = None, feedback_md_renderer: Any = None, html_renderer: Any = None,
 ) -> Dict[str, Any]:
     """Exports a repository or scan-run report in any supported format (`agent-md` default)."""
     norm_fmt = str(fmt or "agent-md").strip().lower()
     if norm_fmt not in SUPPORTED_EXPORT_FORMATS:
         raise ValueError(f"Unsupported export format '{fmt}'. Choose from: {', '.join(SUPPORTED_EXPORT_FORMATS)}")
     slug = str(dossier.get("repoName") or (repo_root.name if repo_root else "repo"))
-    suffix = f"-{run_context['runId']}" if (run_context and run_context.get("runId")) else ""
-    brief = build_coding_agent_brief_data(dossier, repo_root=repo_root, run_context=run_context, hide_trivial=hide_trivial, max_actions=max_actions)
+    safe_comp = str(component_id).strip().replace("/", "-").replace(":", "-") if component_id else ""
+    suffix = (f"-{safe_comp}" if safe_comp else "") + (f"-{run_context['runId']}" if (run_context and run_context.get("runId")) else "")
+    brief = build_coding_agent_brief_data(dossier, repo_root=repo_root, run_context=run_context, hide_trivial=hide_trivial, max_actions=max_actions, component_id=component_id)
     if norm_fmt == "agent-md":
-        content = render_coding_agent_brief_markdown(dossier, repo_root=repo_root, run_context=run_context, hide_trivial=hide_trivial, max_actions=max_actions)
+        content = render_coding_agent_brief_markdown(dossier, repo_root=repo_root, run_context=run_context, hide_trivial=hide_trivial, max_actions=max_actions, component_id=component_id)
         fname, mime = f"{slug}{suffix}-agent-brief.md", "text/markdown; charset=utf-8"
     elif norm_fmt == "agent-json":
         content, fname, mime = json.dumps(brief, indent=2) + "\n", f"{slug}{suffix}-agent-brief.json", "application/json; charset=utf-8"

@@ -141,6 +141,10 @@ def build_portfolio_v1(entries: List[Dict[str, Any]], *, min_score: float = 6.5,
             "openFindings": open_cnt, "highOrCriticalFindings": crit_cnt,
             "componentCount": int((d.get("componentAudit") or {}).get("componentCount") or 0),
             "anomalyCount": int((d.get("componentAudit") or {}).get("anomalyCount") or 0),
+            "topComponents": [
+                {"id": c.get("id"), "path": c.get("path"), "score": c.get("score"), "effectiveScore": c.get("effectiveScore", c.get("score")), "maturity": c.get("maturity", "unclassified"), "childrenCount": len(c.get("childrenIds") or []), "status": c.get("status", "UNKNOWN")}
+                for c in ((d.get("componentAudit") or {}).get("hierarchicalRollup") or {}).get("tree", [])[:6]
+            ],
             "rubricFingerprint": (d.get("versionMetadata") or {}).get("rubricFingerprint", ""),
         })
         heatmap.append({"repoName": slug, "disciplines": {str(disc.get("id")): round(float(disc.get("score") or 0.0), 2) for disc in (d.get("comprehensiveReport") or {}).get("disciplines") or []}})
@@ -177,6 +181,7 @@ def build_repo_summary_v1(entry: Dict[str, Any], *, min_score: float = 6.5, gov_
         "summary": csum, "disciplines": disciplines, "trend": trend, "findingCounts": counts,
         "versionMetadata": d.get("versionMetadata") or {}, "liveLlm": extract_live_llm_summary(d),
         "discoverySetup": d.get("discoverySetup") or {}, "telemetry": extract_scan_telemetry(d),
+        "hierarchicalRollup": (d.get("componentAudit") or {}).get("hierarchicalRollup") or {},
     }, source="saved-run")
 
 
@@ -231,6 +236,8 @@ def build_components_v1(entry: Dict[str, Any]) -> Dict[str, Any]:
         "anomalyCount": int(ca.get("anomalyCount") or 0),
         "components": ca.get("components") or [],
         "anomalies": ca.get("anomalies") or [],
+        "componentTree": ca.get("componentTree") or {},
+        "hierarchicalRollup": ca.get("hierarchicalRollup") or {},
     }, source="saved-run")
 
 

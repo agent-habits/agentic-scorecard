@@ -131,7 +131,8 @@ export function renderGuidePages({ stylesDepth1 }) {
         <ol class="register">
           <li><div class="register-row"><span class="reg-num">01</span><div class="reg-body"><span class="reg-title">Governance Cockpit &amp; Presets</span><span class="reg-blurb">Switch between 4 named presets, enforcement modes, evaluation depth, and target reference score with a 6-layer cascade pill bar and 1-click Reset.</span></div><span class="reg-cat">Policy</span></div></li>
           <li><div class="register-row"><span class="reg-num">02</span><div class="reg-body"><span class="reg-title">Live Impact Preview &amp; Reading Rooms</span><span class="reg-blurb">Simulate score and finding deltas before saving. Read discipline, domain, and criterion guides overlaid with live violations.</span></div><span class="reg-cat">Inspect</span></div></li>
-          <li><div class="register-row"><span class="reg-num">03</span><div class="reg-body"><span class="reg-title">AI Copilot Policy Diff Cards</span><span class="reg-blurb">Translate plain-English team intent into reviewable before/after policy diffs. Changes only apply after explicit human approval.</span></div><span class="reg-cat">Co-Author</span></div></li>
+          <li><div class="register-row"><span class="reg-num">03</span><div class="reg-body"><span class="reg-title">AI Copilot Policy Diff Cards</span><span class="reg-blurb">Translate plain-English team intent into reviewable before/after policy diffs (org, repo, or component). Changes only apply after explicit human approval.</span></div><span class="reg-cat">Co-Author</span></div></li>
+          <li><div class="register-row"><span class="reg-num">04</span><div class="reg-body"><span class="reg-title">Hierarchical Component Trees &amp; Rollups</span><span class="reg-blurb">Browse nested multi-level monorepo components, N-layer policy overrides, weighted 30/70 rollups, selective subtree scans, and per-component agent briefs.</span></div><span class="reg-cat">Components</span></div></li>
         </ol>
         <div class="callout"><div class="callout-title">Deep Portal Docs Live Inside /help/*</div><p>Open the running Console&rsquo;s built-in <strong>Help &amp; Docs</strong> section (<code>/help/*</code>) for the interactive Onboarding checklist, Glossary, live OpenAPI 3.1 explorer, MCP server setup/tester, and AI Copilot settings.</p></div>
       </div>
@@ -144,6 +145,7 @@ export function renderGuidePages({ stylesDepth1 }) {
       <div>
         ${renderCodeBlock('Baseline Scan & Report', 'python scorecard.py --target . --feedback-report')}
         ${renderCodeBlock('Human-First Config & Presets', 'python scorecard.py --config presets\npython scorecard.py --target . --config explain\npython scorecard.py --target . --config export-yaml')}
+        ${renderCodeBlock('Hierarchical Components & Scoped Briefs', 'python scorecard.py --target . --score-components --rollup-report\npython scorecard.py --target . --config explain --component src/portal\npython scorecard.py --target . --export-agent-report brief.md --component src/portal')}
         ${renderCodeBlock('Markdown Rubric Readability & Scaffolding', 'python scorecard.py --human-readability\npython scorecard.py --scaffold-criterion my.domain.rule --title "Rule Title"')}
         ${renderCodeBlock('Companion Node.js CLI', 'node src/node/bin/agentic-scorecard.mjs --target . --mode once --profile standard')}
         <ul class="dl-list">

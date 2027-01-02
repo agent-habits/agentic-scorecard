@@ -352,7 +352,7 @@
   </header>
   <div class="alpha-banner" role="note" aria-label="Early Preview status">
     <div class="alpha-banner-inner">
-      <strong class="alpha-tag">Early Preview &middot; Alpha v0.5.0-alpha.1</strong>
+      <strong class="alpha-tag">Early Preview &middot; Alpha v0.6.0-alpha.1</strong>
       <span>Active early development &mdash; rubrics, CLI flags, schemas, and the local Governance Console are still evolving.</span>
     </div>
   </div>
@@ -376,6 +376,9 @@
         <span class="qs-label">Human-First Config &amp; Presets</span><div class="code-copy-box"><pre><code>python scorecard.py --config presets
 python scorecard.py --target . --config explain
 python scorecard.py --target . --config export-yaml</code></pre><button type="button" class="copy-btn">Copy</button></div>
+        <span class="qs-label">Hierarchical Components &amp; Scoped Briefs</span><div class="code-copy-box"><pre><code>python scorecard.py --target . --score-components --rollup-report
+python scorecard.py --target . --config explain --component src/portal
+python scorecard.py --target . --export-agent-report brief.md --component src/portal</code></pre><button type="button" class="copy-btn">Copy</button></div>
         <span class="qs-label">Markdown Rubric Readability &amp; Scaffolding</span><div class="code-copy-box"><pre><code>python scorecard.py --human-readability
 python scorecard.py --scaffold-criterion my.domain.rule --title &quot;Rule Title&quot;</code></pre><button type="button" class="copy-btn">Copy</button></div>
         <span class="qs-label">Companion Node.js CLI</span><div class="code-copy-box"><pre><code>node src/node/bin/agentic-scorecard.mjs --target . --mode once --profile standard</code></pre><button type="button" class="copy-btn">Copy</button></div>
@@ -403,7 +406,7 @@ python scorecard.py --scaffold-criterion my.domain.rule --title &quot;Rule Title
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v0.5.0-alpha.1 (Early Preview / Alpha) &middot; MIT License</p>
+        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v0.6.0-alpha.1 (Early Preview / Alpha) &middot; MIT License</p>
         <a href="#top" class="kicker">Back to top &uarr;</a>
       </div>
     </div>

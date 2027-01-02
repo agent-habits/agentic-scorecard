@@ -123,6 +123,10 @@ def enrich_repo_findings(findings: List[Dict[str, Any]], dossier: Dict[str, Any]
         [(str(c.get("path") or "").replace("\\", "/").strip("/"), str(c.get("id") or c.get("path") or "")) for c in ((dossier.get("componentAudit") or {}).get("components") or []) if c.get("path")],
         key=lambda kv: -len(kv[0]),
     )
+    comp_meta = {
+        str(c.get("id") or c.get("path") or ""): (str(c.get("path") or "").replace("\\", "/").strip("/"), list(c.get("ancestors") or []))
+        for c in ((dossier.get("componentAudit") or {}).get("components") or [])
+    }
     for f in findings:
         raw_rule = str(f.get("ruleId") or "")
         crit_key = raw_rule.split(" (", 1)[0].strip() if f.get("type") == "required_check" else raw_rule
@@ -142,6 +146,12 @@ def enrich_repo_findings(findings: List[Dict[str, Any]], dossier: Dict[str, Any]
             f["criterionId"] = crit_key if "." in crit_key else ""
         comp, dpath, fpath = _extract_location(f, comp_paths)
         f["component"], f["directory"], f["file"] = comp, dpath, fpath
+        f["componentId"] = comp
+        if comp in comp_meta:
+            f["componentPath"], f["componentAncestors"] = comp_meta[comp]
+        else:
+            f["componentPath"] = "" if comp == "(repo-wide)" else dpath
+            f["componentAncestors"] = []
         if not f.get("path") and fpath:
             f["path"] = fpath
         tier, s_m_l = _classify_effort(f)
@@ -202,6 +212,7 @@ def query_findings_extended(
     status: Optional[str] = None, label: Optional[str] = None, action_group: Optional[str] = None,
     action_sub: Optional[str] = None, q: Optional[str] = None, fql: Optional[str] = None,
     sort: str = "priority", hide_trivial: bool = False, include_resolved: bool = False,
+    include_descendants: bool = False,
     facet_include_resolved: Optional[bool] = None, page: int = 1, page_size: int = 50, unpaged: bool = False,
 ) -> Dict[str, Any]:
     """Filters (multi-value + FQL), builds accurate facets, computes ROI summary, sorts, and paginates."""
@@ -228,7 +239,7 @@ def query_findings_extended(
         pre_matched = [
             f for f in findings
             if matches_filters(
-                f, repos=repos, components=components, directories=directories, files=files,
+                f, repos=repos, components=components, include_descendants=include_descendants, directories=directories, files=files,
                 disciplines=disciplines, domains=domains, criteria=criteria, severities=severities,
                 effort_tiers=effort_tiers, efforts=efforts, value_bands=value_bands,
                 min_delta=min_delta, min_gain=min_gain, ftypes=ftypes, statuses=statuses,
@@ -295,6 +306,7 @@ def query_findings_from_qs(findings: List[Dict[str, Any]], qs: Dict[str, List[st
         q=g("q"), fql=g("fql"), sort=g("sort") or "priority",
         hide_trivial=str(g("hideTrivial") or "").strip().lower() in ("1", "true", "yes"),
         include_resolved=str(g("includeResolved") or "").strip().lower() in ("1", "true", "yes"),
+        include_descendants=str(g("includeDescendants") or "").strip().lower() in ("1", "true", "yes"),
         page=int(g("page") or "1"), page_size=int(g("pageSize") or "50"),
     )
 

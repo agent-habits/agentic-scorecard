@@ -1,4 +1,4 @@
-# Agentic Scorecard — @agent-habits/agentic-scorecard (v0.5.0-alpha.1) — Downloadable Master Agent Instruction Set Bundle
+# Agentic Scorecard — @agent-habits/agentic-scorecard (v0.6.0-alpha.1) — Downloadable Master Agent Instruction Set Bundle
 
 > **Purpose:** Drop this single file into your repository or AI Coding Agent context window (or unpack its sections into `AGENTS.md`, `.agents/skills/agentic-scorecard/SKILL.md`, `.agents/rules/agentic-scorecard-governance.md`, and `agentic-scorecard.config.json`) to enforce 4-Level Human-Above-the-Loop Governance.  
 > **Source Repository:** https://github.com/agent-habits/agentic-scorecard
@@ -256,29 +256,37 @@ This repository is governed by **Agentic Scorecard** (`@agent-habits/agentic-sco
   "ignoreDirs": [],
   "excludePaths": [".scorecard/**"],
   "versionMigrations": {"renamedCriteria": {}, "deprecatedCriteria": []},
+  "rollupWeights": {"repoWide": 0.30, "components": 0.70},
   "components": [
-    {"id": "src/python", "path": "src/python", "maturity": "production", "tags": ["core-engine", "python"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "src/python/agentic_scorecard", "path": "src/python/agentic_scorecard", "maturity": "production", "tags": ["core-engine", "python"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "src/node", "path": "src/node", "maturity": "production", "tags": ["core-engine", "node"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "src/node/core", "path": "src/node/core", "maturity": "production", "tags": ["core-engine", "node"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "src/node/presets", "path": "src/node/presets", "maturity": "production", "tags": ["core-engine", "rubrics"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "src/node/probes", "path": "src/node/probes", "maturity": "production", "tags": ["core-engine", "probes"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "src/node/reporters", "path": "src/node/reporters", "maturity": "production", "tags": ["core-engine", "reporters"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "src/node/bin", "path": "src/node/bin", "maturity": "production", "tags": ["cli"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "src/portal", "path": "src/portal", "maturity": "production", "tags": ["ui-web", "command-center", "portal"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "src/scripts", "path": "src/scripts", "maturity": "production", "tags": ["scripts", "automation"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "docs", "path": "docs", "maturity": "production", "tags": ["docs", "governance"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "docs/site", "path": "docs/site", "maturity": "production", "tags": ["ui-web", "docs-site"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "docs/assets", "path": "docs/assets", "maturity": "production", "tags": ["brand", "assets"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "docs/templates", "path": "docs/templates", "maturity": "production", "tags": ["templates"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "rubrics", "path": "rubrics", "maturity": "production", "tags": ["rubrics", "docs"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "examples", "path": "examples", "maturity": "production", "tags": ["examples", "docs"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "docker", "path": "docker", "maturity": "production", "tags": ["infra-ci", "docker", "runtime"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "tests/python", "path": "tests/python", "maturity": "production", "tags": ["tests", "python"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "tests/node", "path": "tests/node", "maturity": "production", "tags": ["tests", "node"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": "tests/e2e", "path": "tests/e2e", "maturity": "production", "tags": ["tests", "e2e", "python"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": ".agents", "path": ".agents", "maturity": "production", "tags": ["agent-kit", "skills", "rules"], "scoreIndependently": true, "allowScoreDip": false},
-    {"id": ".github", "path": ".github", "maturity": "production", "tags": ["infra-ci"], "scoreIndependently": true, "allowScoreDip": false}
+    {"id": "src/python", "path": "src/python", "maturity": "production", "weight": 2.0, "tags": ["core-engine", "python"], "scoreIndependently": true, "allowScoreDip": false, "children": [
+      {"id": "src/python/agentic_scorecard", "path": "agentic_scorecard", "maturity": "production", "weight": 2.0, "tags": ["core-engine", "python"], "scoreIndependently": true, "allowScoreDip": false}
+    ]},
+    {"id": "src/node", "path": "src/node", "maturity": "production", "weight": 1.5, "tags": ["core-engine", "node"], "scoreIndependently": true, "allowScoreDip": false, "children": [
+      {"id": "src/node/core", "path": "core", "maturity": "production", "weight": 1.5, "tags": ["core-engine", "node"], "scoreIndependently": true, "allowScoreDip": false},
+      {"id": "src/node/presets", "path": "presets", "maturity": "production", "weight": 1.0, "tags": ["core-engine", "rubrics"], "scoreIndependently": true, "allowScoreDip": false},
+      {"id": "src/node/probes", "path": "probes", "maturity": "production", "weight": 1.0, "tags": ["core-engine", "probes"], "scoreIndependently": true, "allowScoreDip": false},
+      {"id": "src/node/reporters", "path": "reporters", "maturity": "production", "weight": 1.0, "tags": ["core-engine", "reporters"], "scoreIndependently": true, "allowScoreDip": false},
+      {"id": "src/node/bin", "path": "bin", "maturity": "production", "weight": 0.8, "tags": ["cli"], "scoreIndependently": true, "allowScoreDip": false}
+    ]},
+    {"id": "src/portal", "path": "src/portal", "maturity": "production", "weight": 1.5, "tags": ["ui-web", "command-center", "portal"], "scoreIndependently": true, "allowScoreDip": false, "children": [
+      {"id": "src/portal/app", "path": "app", "maturity": "production", "weight": 1.5, "tags": ["ui-web", "portal"], "scoreIndependently": true, "allowScoreDip": false}
+    ]},
+    {"id": "src/scripts", "path": "src/scripts", "maturity": "production", "weight": 0.8, "tags": ["scripts", "automation"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "docs", "path": "docs", "maturity": "production", "weight": 0.8, "tags": ["docs", "governance"], "scoreIndependently": true, "allowScoreDip": false, "children": [
+      {"id": "docs/site", "path": "site", "maturity": "production", "weight": 1.0, "tags": ["ui-web", "docs-site"], "scoreIndependently": true, "allowScoreDip": false},
+      {"id": "docs/assets", "path": "assets", "maturity": "production", "weight": 0.5, "tags": ["brand", "assets"], "scoreIndependently": true, "allowScoreDip": false},
+      {"id": "docs/templates", "path": "templates", "maturity": "production", "weight": 0.5, "tags": ["templates"], "scoreIndependently": true, "allowScoreDip": false}
+    ]},
+    {"id": "rubrics", "path": "rubrics", "maturity": "production", "weight": 1.5, "tags": ["rubrics", "docs", "rubric-corpus"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "examples", "path": "examples", "maturity": "production", "weight": 0.6, "tags": ["examples", "docs"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "docker", "path": "docker", "maturity": "production", "weight": 0.8, "tags": ["infra-ci", "docker", "runtime"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": "tests", "path": "tests", "maturity": "production", "weight": 1.2, "tags": ["tests"], "scoreIndependently": true, "allowScoreDip": false, "children": [
+      {"id": "tests/python", "path": "python", "maturity": "production", "weight": 1.2, "tags": ["tests", "python"], "scoreIndependently": true, "allowScoreDip": false},
+      {"id": "tests/node", "path": "node", "maturity": "production", "weight": 1.0, "tags": ["tests", "node"], "scoreIndependently": true, "allowScoreDip": false},
+      {"id": "tests/e2e", "path": "e2e", "maturity": "production", "weight": 1.0, "tags": ["tests", "e2e", "python"], "scoreIndependently": true, "allowScoreDip": false}
+    ]},
+    {"id": ".agents", "path": ".agents", "maturity": "production", "weight": 0.8, "tags": ["agent-kit", "skills", "rules"], "scoreIndependently": true, "allowScoreDip": false},
+    {"id": ".github", "path": ".github", "maturity": "production", "weight": 0.8, "tags": ["infra-ci"], "scoreIndependently": true, "allowScoreDip": false}
   ],
   "moduleScopes": [
     {

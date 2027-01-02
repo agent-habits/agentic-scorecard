@@ -32,6 +32,7 @@ from .api_v1_views import (
     preview_config_diff_v1,
     utc_now_iso,
 )
+from .component_api import handle_component_delete, handle_component_get, handle_component_put
 from .criterion_policy_view import build_custom_policy_detail_v1, build_policy_criterion_detail_v1
 from .feedback_report import generate_target_repo_feedback_report
 from .finding_state import apply_finding_triage, load_finding_states
@@ -103,7 +104,7 @@ class ApiV1Router:
         from . import __version__
 
         parts = [p for p in path[len("/api/v1/"):].split("/") if p]
-        gov_resp = handle_governance_get(parts, qs, self.gov_store, self.registry, envelope) or handle_github_branch_get(parts, qs, self.registry, self.gov_store, self._gh_auth, envelope) or handle_platform_get(parts, self, envelope, qs)
+        gov_resp = handle_component_get(parts, qs, self, envelope) or handle_governance_get(parts, qs, self.gov_store, self.registry, envelope) or handle_github_branch_get(parts, qs, self.registry, self.gov_store, self._gh_auth, envelope) or handle_platform_get(parts, self, envelope, qs)
         if gov_resp is not None: return gov_resp
         if parts == ["health"]:
             dist_ready = bool(self.dist_dir and (self.dist_dir / "index.html").is_file())
@@ -269,7 +270,7 @@ class ApiV1Router:
         if not path.startswith("/api/v1/"):
             return None
         parts = [p for p in path[len("/api/v1/"):].split("/") if p]
-        gov_resp = handle_governance_put(parts, body, self.gov_store, self.registry, envelope) or handle_platform_put(parts, body, self, envelope)
+        gov_resp = handle_component_put(parts, body, self, envelope) or handle_governance_put(parts, body, self.gov_store, self.registry, envelope) or handle_platform_put(parts, body, self, envelope)
         if gov_resp is not None: return gov_resp
         if parts[0] == "repos" and len(parts) == 3 and parts[2] == "config":
             r_root = self.registry.get_path(parts[1])
@@ -295,7 +296,7 @@ class ApiV1Router:
         if not path.startswith("/api/v1/"):
             return None
         parts = [p for p in path[len("/api/v1/"):].split("/") if p]
-        gov_resp = handle_governance_delete(parts, self.gov_store, envelope) or handle_platform_delete(parts, self, envelope)
+        gov_resp = handle_component_delete(parts, self, envelope) or handle_governance_delete(parts, self.gov_store, envelope) or handle_platform_delete(parts, self, envelope)
         if gov_resp is not None: return gov_resp
         if parts[0] == "repos" and len(parts) == 2:
             ok = self.registry.remove_workspace(parts[1])

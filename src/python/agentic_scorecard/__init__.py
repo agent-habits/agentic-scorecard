@@ -34,6 +34,7 @@ from .rubric_breakdown import build_hierarchical_scorecard, render_portable_back
 from .probes_industry import detect_industry_archetypes, run_industry_discipline_probes
 from .extensibility import apply_local_rubric_overrides, enrich_improvement_items_with_playbooks, evaluate_declarative_probe_hooks, scaffold_custom_rubric_stub
 from .components import evaluate_components_and_anomalies, parse_architecture_components
+from .component_tree import assign_files_to_components, build_component_tree, resolve_file_owner, validate_component_tree
 from .versioning import build_version_envelope, compare_versioned_runs, format_subtle_trend_note, migrate_config_dict, migrate_score_snapshot
 from .provenance import audit_collaborative_loop, build_assessment_provenance_ledger, evaluate_workspace_portfolio, generate_mvp_improvement_proposals
 from .js_static_analyzer import analyze_js_esm_complexity_and_cycles, scan_static_external_cdn_links
@@ -79,7 +80,7 @@ from .verdicts import normalize_verdict, score_band
 from .finding_state import apply_finding_triage, load_finding_states
 from .findings import compute_finding_id, export_findings, normalize_repo_findings, query_findings
 
-__version__ = "0.5.0-alpha.1"
+__version__ = "0.6.0-alpha.1"
 FRAMEWORK_NAME = "@agent-habits/agentic-scorecard"
 PRIMARY_LANGUAGE = "python"
 AGENT_HABITS_FAMILY = "agent-habits"

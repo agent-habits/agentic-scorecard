@@ -87,6 +87,7 @@ def build_cli_parser(version: str) -> argparse.ArgumentParser:
     rub.add_argument("--title", metavar="TITLE", help="Optional human title for --scaffold-criterion")
     rub.add_argument("--score-rubrics", action="store_true", help="Self-score the rubrics/ component across 6 quality dimensions")
     rub.add_argument("--score-components", action="store_true", help="Score discovered/declared subsystems independently with auto-tags and anomalies")
+    rub.add_argument("--rollup-report", action="store_true", help="Print hierarchical component tree and 30/70 composite rollup report as JSON")
     rub.add_argument("--scaffold-rubric", metavar="DISCIPLINE_ID", help="Scaffold a starter custom discipline rubric in <target>/.repo-scoring/rubrics/")
     rub.add_argument("--extensions", help="Comma-separated custom Markdown rubric files/directories to merge")
     rub.add_argument("--print-preset", action="store_true", help="Print the selected rubric preset metadata as JSON")
@@ -147,5 +148,6 @@ def build_cli_parser(version: str) -> argparse.ArgumentParser:
     diag.add_argument("--audit-loop-only", action="store_true", help="Run pure-Python 8-stage collaborative loop audit")
     diag.add_argument("--print-integrations", action="store_true", help="Print CI, config, LLM & planned stub integrations as JSON")
     diag.add_argument("--config", dest="config_action", choices=["explain", "export-yaml", "presets"], help="Inspect config provenance (`explain`), export compact commented `scorecard.yaml` (`export-yaml`), or list presets (`presets`)")
+    diag.add_argument("--component", metavar="COMPONENT_ID", default=None, help="Target component ID or path for --config explain/export-yaml, scoped scoring, or agent report export")
 
     return parser

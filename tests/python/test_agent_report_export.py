@@ -136,6 +136,39 @@ class TestAgentReportExport(unittest.TestCase):
         with self.assertRaises(ValueError):
             export_repo_report(_make_dossier("x", "."), fmt="invalid")
 
+    def test_component_scoped_brief_cli_and_api_export(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "comp-demo"
+            (repo / "src").mkdir(parents=True)
+            (repo / "src" / "big.py").write_text("x = 1\n", encoding="utf-8")
+            (repo / "scorecard.yaml").write_text("components:\n  - id: src\n    path: src\n", encoding="utf-8")
+            (repo / ".repo-scoring" / "reports").mkdir(parents=True)
+            dossier = _make_dossier("comp-demo", str(repo).replace("\\", "/"))
+            data = build_coding_agent_brief_data(dossier, repo_root=repo, component_id="src")
+            self.assertEqual(data["componentScope"]["id"], "src")
+            self.assertTrue(any("--component src" in c for c in data["verificationCommands"]))
+            md = render_coding_agent_brief_markdown(dossier, repo_root=repo, component_id="src")
+            self.assertIn("**Component Scope:** `src`", md)
+
+            with patch("agentic_scorecard.cli.generate_target_repo_feedback_report", return_value=dossier):
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    rc = cli_main(["--target", str(repo), "--export-agent-report", "-", "--component", "src"])
+                self.assertEqual(rc, 0)
+                self.assertIn("**Component Scope:** `src`", buf.getvalue())
+
+            reg = WorkspaceRegistry([repo])
+            router = ApiV1Router(reg, PortalScanManager(reg, None), lambda paths: [{"root": Path(p), "reportsDir": Path(p) / ".repo-scoring" / "reports", "dossier": dossier} for p in paths])
+            code, _, raw = router.handle_get("/api/v1/repos/comp-demo/components/src/export", {"format": ["agent-md"]})
+            self.assertEqual(code, 200)
+            payload = json.loads(raw)
+            self.assertEqual(payload["filename"], "comp-demo-src-agent-brief.md")
+            self.assertIn("**Component Scope:** `src`", payload["content"])
+            code_dl, ctype_dl, raw_dl = router.handle_get("/api/v1/repos/comp-demo/components/src/export", {"format": ["agent-md"], "download": ["1"]})
+            self.assertEqual(code_dl, 200)
+            self.assertTrue(ctype_dl.startswith("text/markdown"))
+            self.assertIn(b"**Component Scope:** `src`", raw_dl)
+
 
 if __name__ == "__main__":
     unittest.main()
