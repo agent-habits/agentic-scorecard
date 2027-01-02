@@ -112,6 +112,8 @@ function ShellRouter(): JSX.Element {
         <Route path="/repos/:repo/components" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="components" />} />
         <Route path="/repos/:repo/history" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="history" />} />
         <Route path="/repos/:repo/telemetry" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="telemetry" />} />
+        <Route path="/repos/:repo/policy/disciplines/:disciplineId" component={({ repo, disciplineId }: { repo?: string; disciplineId?: string }) => <PolicyPage repoScope={decodeURIComponent(repo ?? '')} disciplineId={decodeURIComponent(disciplineId ?? '')} />} />
+        <Route path="/repos/:repo/policy/domains/:domainId" component={({ repo, domainId }: { repo?: string; domainId?: string }) => <PolicyPage repoScope={decodeURIComponent(repo ?? '')} domainId={decodeURIComponent(domainId ?? '')} />} />
         <Route path="/repos/:repo/policy/criteria/:criterionId" component={({ repo, criterionId }: { repo?: string; criterionId?: string }) => <PolicyPage repoScope={decodeURIComponent(repo ?? '')} criterionId={decodeURIComponent(criterionId ?? '')} />} />
         <Route path="/repos/:repo/policy" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="policy" />} />
         <Route path="/repos/:repo/habits" component={({ repo }: { repo?: string }) => <RepoDetailPage repo={decodeURIComponent(repo ?? '')} tab="habits" />} />
@@ -126,6 +128,8 @@ function ShellRouter(): JSX.Element {
         <Route path="/scans" component={() => <ScansPage />} />
         <Route path="/gates/:gateId" component={({ gateId }: { gateId?: string }) => <GatesPage gateId={decodeURIComponent(gateId ?? '')} />} />
         <Route path="/gates" component={() => <GatesPage />} />
+        <Route path="/policy/disciplines/:disciplineId" component={({ disciplineId }: { disciplineId?: string }) => <PolicyPage disciplineId={decodeURIComponent(disciplineId ?? '')} />} />
+        <Route path="/policy/domains/:domainId" component={({ domainId }: { domainId?: string }) => <PolicyPage domainId={decodeURIComponent(domainId ?? '')} />} />
         <Route path="/policy/custom/:policyId" component={({ policyId }: { policyId?: string }) => <PolicyPage customPolicyId={decodeURIComponent(policyId ?? '')} />} />
         <Route path="/policy/criteria/:criterionId" component={({ criterionId }: { criterionId?: string }) => <PolicyPage criterionId={decodeURIComponent(criterionId ?? '')} />} />
         <Route path="/policy" component={() => <PolicyPage />} />

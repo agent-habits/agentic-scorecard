@@ -4,15 +4,15 @@ import { apiClient, type GovernanceSnapshot } from '../api/client';
 import { platformClient } from '../api/platform-client';
 import type { CriterionOverrideConfig, PolicyCriterionDetailResponse } from '../api/policy-types';
 import { PageHeader } from './AppShell';
-import { SeverityBadge, StatusBadge } from './Badges';
 import { CriterionParametersPanel, buildParameterPatch } from './CriterionParametersPanel';
+import { PolicyCriterionUsageTab, PolicyCriterionViolationsTab } from './PolicyCriterionUsageAndViolations';
 import { RankProgressionTable } from './RankProgressionTable';
+import { RubricKnowledgeCard } from './RubricKnowledgeCard';
 import { Field, Select, Toggle } from './Controls';
 import { pushToast } from './Overlays';
-import { ScoreMeter } from './ScoreMeter';
-import { EmptyState, ErrorPanel, Skeleton } from './Widgets';
-import { cleanDisplayTitle, formatDelta } from '../lib/format';
-import { effortTone, valueTone } from '../lib/findings-helpers';
+import { ErrorPanel, Skeleton } from './Widgets';
+import { cleanDisplayTitle } from '../lib/format';
+import type { RubricPerspective, RubricReference } from '../api/policy-types';
 
 type TabKey = 'overview' | 'config' | 'usage' | 'violations';
 
@@ -37,12 +37,6 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
   const [sevDraft, setSevDraft] = useState('');
   const [notesDraft, setNotesDraft] = useState('');
   const [paramDrafts, setParamDrafts] = useState<Record<string, string>>({});
-
-  const [usageQ, setUsageQ] = useState('');
-  const [usageStatus, setUsageStatus] = useState('');
-  const [violRepo, setViolRepo] = useState(repoScope || '');
-  const [violSev, setViolSev] = useState('');
-  const [showResolved, setShowResolved] = useState(false);
 
   const load = () => {
     setError(null);
@@ -81,7 +75,8 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
   const standards = Array.isArray(def.industryStandards) ? def.industryStandards.map(String) : [];
   const agentInst = typeof def.agentInstructions === 'string' ? def.agentInstructions.trim() : '';
   const sum = data.scoringSummary;
-  const maxHist = Math.max(1, ...sum.histogram.map((b) => b.count));
+  const discHref = repoScope ? `/repos/${encodeURIComponent(repoScope)}/policy/disciplines/${encodeURIComponent(data.disciplineId)}` : `/policy/disciplines/${encodeURIComponent(data.disciplineId)}`;
+  const domHref = repoScope ? `/repos/${encodeURIComponent(repoScope)}/policy/domains/${encodeURIComponent(data.domainId)}` : `/policy/domains/${encodeURIComponent(data.domainId)}`;
 
   const scopeEnabled = (() => {
     if (cfgScope === 'org') return data.policyConfig.org.enabled;
@@ -139,10 +134,8 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
     if (Object.keys(pPatch).length > 0) patch.parameters = pPatch;
     applyOverrides(Object.keys(patch).length > 0 ? patch : null);
   };
-  const filteredUsage = data.usageByRepo.filter((r) => (!usageStatus || r.status === usageStatus) && (!usageQ.trim() || r.repo.toLowerCase().includes(usageQ.trim().toLowerCase())));
-  const filteredViolations = data.violations.filter((v) => (!violRepo || v.repo === violRepo) && (!violSev || v.severity === violSev) && (showResolved || (v.status !== 'resolved' && v.status !== 'hidden')));
   const tabs: Array<{ key: TabKey; label: string }> = [
-    { key: 'overview', label: 'Overview & Rubric' }, { key: 'config', label: 'Configuration & Toggles' },
+    { key: 'overview', label: 'Overview & Guide' }, { key: 'config', label: 'Configuration & Toggles' },
     { key: 'usage', label: `Usage & Scoring (${sum.reposTotal})` }, { key: 'violations', label: `Violations (${sum.openViolationsTotal})` },
   ];
 
@@ -150,11 +143,14 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
     <>
       <PageHeader
         title={title}
-        question={`${data.disciplineTitle} › ${data.domainTitle} · ${data.criterionId}`}
+        question={data.criterionId}
         actions={<a class="btn ghost" href={backHref}>← Back to policy catalog</a>}
       />
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px', alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px', alignItems: 'center', fontSize: '12.5px' }}>
+        <a class="badge tone-neutral u-link" href={discHref}>{data.disciplineTitle}</a>
+        <span class="muted">›</span>
+        <a class="badge tone-neutral u-link" href={domHref}>{data.domainTitle}</a>
         <span class="badge tone-advisory" title={data.actionSpace.actionSummary}>
           {data.actionSpace.actionGroupTitle} › {data.actionSpace.actionSubTitle}
         </span>
@@ -185,6 +181,15 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
 
       {tab === 'overview' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <RubricKnowledgeCard
+            heading="Plain-English Guide"
+            summary={typeof def.summary === 'string' ? def.summary : undefined}
+            whatItMeans={typeof def.whatItMeans === 'string' ? def.whatItMeans : undefined}
+            whyItMatters={typeof def.whyItMatters === 'string' ? def.whyItMatters : undefined}
+            justification={typeof def.justification === 'string' ? def.justification : undefined}
+            perspectives={Array.isArray(def.perspectives) ? (def.perspectives as RubricPerspective[]) : []}
+            references={Array.isArray(def.references) ? (def.references as RubricReference[]) : []}
+          />
           <RankProgressionTable score={sum.avgScore} definition={def} />
           <CriterionParametersPanel mode="overview" parameters={data.policyConfig.parameters} scoringRationale={data.policyConfig.scoringRationale} effectiveMap={repoScope ? data.policyConfig.repos[repoScope]?.effectiveParameters : undefined} onCustomize={() => setTab('config')} />
           <div class="grid-2">
@@ -259,89 +264,8 @@ export function PolicyCriterionDetail({ criterionId, repoScope }: { criterionId:
         </div>
       )}
 
-      {tab === 'usage' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <div class="panel" style={{ marginBottom: 0 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
-              <h2 class="panel-title">Score distribution</h2>
-              <span class="mono muted" style={{ fontSize: '12px' }}>
-                Avg {sum.avgScore != null ? sum.avgScore.toFixed(2) : '—'} · Min {sum.minScore != null ? sum.minScore.toFixed(2) : '—'} · Max {sum.maxScore != null ? sum.maxScore.toFixed(2) : '—'}
-              </span>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '10px' }}>
-              {sum.histogram.map((b) => (
-                <div key={b.band}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', marginBottom: '4px' }}>
-                    <span class="muted">{b.band}</span><span class="num">{b.count}</span>
-                  </div>
-                  <div style={{ height: '8px', borderRadius: '4px', background: 'var(--bg-2)', overflow: 'hidden' }}>
-                    <div style={{ width: `${(b.count / maxHist) * 100}%`, height: '100%', background: b.band === '< 5.0' ? 'var(--bad, #d14343)' : b.band === '5.0–6.49' ? 'var(--warn, #c98a12)' : 'var(--good, #2e8b57)' }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div class="panel" style={{ marginBottom: 0 }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
-              <input class="input" style={{ minWidth: '190px', flex: 1 }} type="search" aria-label="Filter repositories" placeholder="Search repository..." value={usageQ} onInput={(e) => setUsageQ((e.target as HTMLInputElement).value)} />
-              <Select id="pc-usage-status" ariaLabel="Filter by status" value={usageStatus} onChange={setUsageStatus} options={[
-                { value: '', label: 'All statuses' }, { value: 'below_threshold', label: 'Below threshold' },
-                { value: 'passing', label: 'Passing' }, { value: 'disabled', label: 'Disabled' }, { value: 'not_in_scope', label: 'Not in scope' },
-              ]} />
-            </div>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Repository</th><th>Status</th><th>Policy source &amp; effective config</th><th>Score</th><th>Violations</th><th>Active</th></tr></thead>
-                <tbody>
-                  {filteredUsage.map((r) => (
-                    <tr key={r.repo}>
-                      <td>{r.score != null ? <a class="u-link mono" href={`/repos/${encodeURIComponent(r.repo)}/scorecard/${encodeURIComponent(criterionId)}`}>{r.repo}</a> : <span class="mono">{r.repo}</span>}</td>
-                      <td><span class={`badge tone-${r.status === 'passing' ? 'pass' : r.status === 'below_threshold' ? 'block' : r.status === 'disabled' ? 'hold' : 'neutral'}`}>{r.status.replace('_', ' ')}</span></td>
-                      <td style={{ fontSize: '12px' }}><div>{r.source}</div><div class="mono muted" style={{ fontSize: '11px' }}>w={r.effectiveWeight.toFixed(1)} · min={r.effectiveMinRequiredScore.toFixed(1)} · {r.effectiveIsGatekeeper ? 'GK' : 'adv'}{r.effectiveSeverity ? ` · ${r.effectiveSeverity}` : ''}</div></td>
-                      <td>{r.score != null ? <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><ScoreMeter score={r.score} threshold={r.effectiveMinRequiredScore} size="sm" /><span class="num muted" style={{ fontSize: '11px' }}>{r.deltaToThreshold != null ? `${r.deltaToThreshold >= 0 ? '+' : ''}${r.deltaToThreshold.toFixed(2)}` : ''}</span></div> : <span class="muted">—</span>}</td>
-                      <td class="num">{r.openViolations}</td>
-                      <td><Toggle id={`usage-tog-${r.repo}`} label={r.enabled ? 'On' : 'Off'} checked={r.enabled} onChange={(v) => saveToggle('repo', r.repo, v)} /></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {tab === 'violations' && (
-        <div class="panel">
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-              {!repoScope && <Select id="pc-viol-repo" ariaLabel="Filter violations by repo" value={violRepo} onChange={setViolRepo} options={[{ value: '', label: 'All repos' }, ...data.usageByRepo.map((r) => ({ value: r.repo, label: r.repo }))]} />}
-              <Select id="pc-viol-sev" ariaLabel="Filter violations by severity" value={violSev} onChange={setViolSev} options={[{ value: '', label: 'All severities' }, { value: 'critical', label: 'Critical' }, { value: 'high', label: 'High' }, { value: 'medium', label: 'Medium' }, { value: 'low', label: 'Low' }]} />
-              <Toggle id="pc-viol-res" label="Show resolved & hidden" checked={showResolved} onChange={setShowResolved} />
-            </div>
-            <a class="u-link" style={{ fontSize: '12.5px' }} href={`/findings?criterion=${encodeURIComponent(criterionId)}${violRepo ? `&repo=${encodeURIComponent(violRepo)}` : ''}`}>Open in Findings →</a>
-          </div>
-          {filteredViolations.length === 0 ? <EmptyState title="No matching violations" reason="No findings match the current repository, severity, and lifecycle filters." /> : (
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Severity</th><th>Repo &amp; path</th><th>Detail</th><th>Value / Effort</th><th>Δ / Gain</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody>
-                  {filteredViolations.map((v) => (
-                    <tr key={v.id}>
-                      <td><SeverityBadge severity={v.severity} /></td>
-                      <td class="mono" style={{ fontSize: '11.5px' }}><div>{v.repo}</div><div class="muted">{v.path || v.component}</div></td>
-                      <td class="sec-ink" style={{ fontSize: '12.5px', maxWidth: '280px' }}>{v.whatWeFound}</td>
-                      <td><div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}><span class={`badge tone-${valueTone(v.valueBand)}`}>{v.valueLabel}</span><span class={`badge tone-${effortTone(v.effortTier)}`}>{v.effortLabel}</span></div></td>
-                      <td class="num" style={{ fontSize: '12px', whiteSpace: 'nowrap' }}>{v.scoreDelta ? `Δ +${v.scoreDelta.toFixed(2)}` : '—'} <span class="muted">{formatDelta(v.estimatedGain)}</span></td>
-                      <td><StatusBadge status={v.status} /></td>
-                      <td><a class="btn sm ghost" href={`/findings/${encodeURIComponent(v.id)}`}>Open</a></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-      )}
+      {tab === 'usage' && <PolicyCriterionUsageTab criterionId={criterionId} data={data} onToggleRepo={(repo, nextOn) => saveToggle('repo', repo, nextOn)} />}
+      {tab === 'violations' && <PolicyCriterionViolationsTab criterionId={criterionId} data={data} repoScope={repoScope} />}
     </>
   );
 }

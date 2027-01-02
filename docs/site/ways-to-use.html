@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ways to Use — Agentic Scorecard</title>
+  <meta name="description" content="Choose how to run Agentic Scorecard: Governance Console, Python or Node CLI, machine-readable reports, or opt-in CI and Docker." />
+  <link rel="canonical" href="https://agent-habits.github.io/agentic-scorecard/ways-to-use.html" />
+  <meta property="og:site_name" content="Agentic Systems Habits" />
+  <meta property="og:title" content="Ways to Use — Agentic Scorecard" />
+  <meta property="og:description" content="Choose how to run Agentic Scorecard: Governance Console, Python or Node CLI, machine-readable reports, or opt-in CI and Docker." />
+  <meta property="og:url" content="https://agent-habits.github.io/agentic-scorecard/ways-to-use.html" />
+  <meta property="og:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ways to Use — Agentic Scorecard" />
+  <meta name="twitter:description" content="Choose how to run Agentic Scorecard: Governance Console, Python or Node CLI, machine-readable reports, or opt-in CI and Docker." />
+  <meta name="twitter:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="../assets/brand/agentic-scorecard-mark.svg" type="image/svg+xml" />
+  <style>
+    @font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('../assets/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('../assets/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('../assets/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('../assets/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+
+    :root {
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --paper: #fcfcfa; --paper-2: #f3f3ef; --paper-3: #e9e9e3;
+      --ink: #141414; --ink-2: #333331; --ink-3: #6b6b66;
+      --rule: #d9d9d2; --rule-strong: #141414;
+      --seal: #8a1c2e; --seal-ink: #6e1524; --seal-wash: rgba(138, 28, 46, 0.06);
+      --header-h: 60px;
+    }
+    [data-theme="dark"] {
+      --paper: #111111; --paper-2: #1a1a19; --paper-3: #242423;
+      --ink: #ecebe6; --ink-2: #c9c8c1; --ink-3: #a09f97;
+      --rule: #2e2e2c; --rule-strong: #ecebe6;
+      --seal: #d9727f; --seal-ink: #e9939e; --seal-wash: rgba(217, 114, 127, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--font-sans); color: var(--ink); background: var(--paper); scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1.5rem); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: 'kern', 'liga'; }
+    body { min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; font-size: 1rem; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+    ::selection { background: var(--seal); color: var(--paper); }
+    :focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+    a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.12s ease, text-decoration-color 0.12s ease; }
+    a:hover { color: var(--seal); text-decoration-thickness: 2px; }
+    img, svg { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 200; padding: 0.65rem 1rem; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.78rem; text-decoration: none; }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; color: var(--paper); }
+
+    h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--ink); font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; font-optical-sizing: auto; }
+    p { margin-bottom: 1.15rem; color: var(--ink-2); }
+    strong { color: var(--ink); font-weight: 600; }
+    code, kbd { font-family: var(--font-mono); font-size: 0.86em; background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule); padding: 0.08em 0.35em; border-radius: 0; overflow-wrap: anywhere; }
+    pre { font-family: var(--font-mono); font-size: 0.82rem; background: var(--paper-2); border: 1px solid var(--rule); border-left: 2px solid var(--ink); padding: 1rem 1.25rem; overflow-x: auto; margin-bottom: 1.25rem; line-height: 1.6; color: var(--ink); }
+    pre code { background: none; border: none; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .rule-double { border: 0; height: 5px; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); margin: 0; }
+    .kicker { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); line-height: 1.4; }
+    .kicker.muted { color: var(--ink-3); }
+    .tag-mono { display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.11em; color: var(--ink-3); white-space: nowrap; }
+    .tag-mono.seal { color: var(--seal); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; font-family: var(--font-sans); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.01em; padding: 0.7rem 1.2rem; border: 1px solid var(--ink); transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; text-decoration: none !important; line-height: 1.2; }
+    .btn-sm { padding: 0.35rem 0.65rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .btn-primary { background: var(--ink); color: var(--paper); }
+    .btn-primary:hover { background: var(--seal); border-color: var(--seal); color: var(--paper); }
+    .btn-secondary { background: transparent; color: var(--ink); }
+    .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+    .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: var(--paper); border-bottom: 3px double var(--rule-strong); }
+    .header-inner { max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .header-left { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-link { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--ink); }
+    .brand-link:hover { color: var(--ink); }
+    .brand-title { font-family: var(--font-serif); font-size: 0.92rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink); white-space: nowrap; }
+    .desktop-nav { display: flex; align-items: stretch; gap: 1.65rem; height: 100%; }
+    .nav-link { position: relative; display: flex; align-items: center; font-size: 0.875rem; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: transparent; }
+    .nav-link:hover { color: var(--ink); }
+    .nav-link:hover::after { background: var(--rule); }
+    .nav-link.active { color: var(--ink); font-weight: 500; }
+    .nav-link.active::after { background: var(--seal); }
+    .header-right { display: flex; align-items: center; gap: 1.15rem; }
+    .source-link { display: inline-flex; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .source-link:hover { color: var(--seal); }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--rule); color: var(--ink-2); flex-shrink: 0; transition: border-color 0.12s ease, color 0.12s ease; }
+    .icon-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .theme-toggle-btn .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle-btn .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle-btn .icon-sun { display: none; }
+    .mobile-toggle-btn { display: none; }
+    .mobile-nav { display: none; flex-direction: column; background: var(--paper); border-bottom: 1px solid var(--rule-strong); padding: 0.5rem 1.5rem 1rem; margin-top: 3px; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav-link { font-family: var(--font-serif); font-size: 1.1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+    .mobile-nav-link:last-child { border-bottom: 0; }
+
+    .title-page { padding: 4.5rem 0 4rem; border-bottom: 1px solid var(--rule); }
+    .title-page.subpage { padding: 2.75rem 0 3rem; }
+    .title-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .title-grid > *, .section-grid > * { min-width: 0; }
+    .title-meta { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--rule-strong); margin-top: 0.6rem; }
+    .title-main { max-width: 52rem; }
+    .title { font-size: clamp(2.6rem, 6.2vw, 4.75rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 2rem; }
+    .title-page.subpage .title { font-size: clamp(2.1rem, 4.4vw, 3.25rem); margin-bottom: 1.25rem; }
+    .title em { font-style: italic; font-weight: 400; }
+    .title-rule { margin-bottom: 2rem; }
+    .title-page.subpage .title-rule { margin-bottom: 1.25rem; }
+    .title-lead { font-family: var(--font-serif); font-size: clamp(1.12rem, 1.85vw, 1.38rem); line-height: 1.55; color: var(--ink-2); max-width: 44rem; margin-bottom: 2.25rem; }
+    .title-page.subpage .title-lead { margin-bottom: 0; }
+    .title-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .breadcrumbs { margin-bottom: 1.6rem; }
+    .breadcrumbs ol { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; list-style: none; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); }
+    .breadcrumbs a { color: var(--ink-2); text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--seal); text-decoration: underline; }
+    .manual-pagination { display: flex; justify-content: space-between; align-items: stretch; gap: 1.5rem; margin-top: 3rem; padding-top: 1.75rem; border-top: 2px solid var(--rule-strong); flex-wrap: wrap; }
+    .page-nav { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1.25rem; border: 1px solid var(--rule); text-decoration: none; color: var(--ink); min-width: 240px; transition: border-color 0.12s ease, background-color 0.12s ease; }
+    .page-nav:hover { border-color: var(--ink); background: var(--paper-2); color: var(--ink); }
+    .nav-direction { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); }
+    .nav-title { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; }
+
+    .prose p, .prose li { font-family: var(--font-serif); font-size: 1.06rem; line-height: 1.7; }
+    .front-section { padding: 4.25rem 0; border-bottom: 1px solid var(--rule); }
+    .front-section.last { border-bottom: 0; }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; align-items: start; }
+    .section-head, .section-head-full { display: flex; flex-direction: column; align-items: flex-start; }
+    .section-head-full { margin-bottom: 1.85rem; max-width: 54rem; }
+    .section-mark { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); margin-bottom: 0.4rem; }
+    .section-head h2, .section-head-full h2 { font-size: clamp(1.7rem, 2.8vw, 2.25rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.12; margin: 0.55rem 0 0.9rem; }
+    .section-head p { font-size: 1rem; color: var(--ink-2); max-width: 30rem; }
+    .section-head-full p { font-size: 1rem; color: var(--ink-2); }
+    .section-head .btn { margin-top: 0.5rem; }
+
+    figure { margin: 0; }
+    figcaption { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-3); margin-top: 0.65rem; line-height: 1.5; }
+    figcaption b { color: var(--ink); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; margin-right: 0.5em; }
+
+    .schematic-card { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 1.75rem; }
+    .schematic-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.9rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+    .controls-label { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); white-space: nowrap; }
+    .station-pills-bar { display: flex; gap: 0; flex-wrap: wrap; }
+    .station-tab-btn { display: inline-flex; align-items: baseline; gap: 0.38rem; padding: 0.32rem 0.7rem; border-left: 1px solid var(--rule); color: var(--ink-2); font-size: 0.8rem; white-space: nowrap; transition: background-color 0.12s ease, color 0.12s ease; }
+    .station-tab-btn:hover { color: var(--ink); background: var(--paper-2); }
+    .station-tab-btn.active { background: var(--ink); color: var(--paper); }
+    .station-tab-btn:last-child { border-right: 1px solid var(--rule); }
+    .tab-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--seal); }
+    .station-tab-btn.active .tab-num { color: inherit; }
+    .schematic-canvas { background: var(--paper-2); padding: 1.15rem 1rem; border-bottom: 1px solid var(--rule); }
+    .schematic-canvas g[data-stage] { cursor: pointer; }
+    .schematic-canvas g[data-stage].is-active .stage-bar { fill: var(--seal); }
+    .schematic-canvas g[data-stage].is-active .stage-box { stroke: var(--seal); stroke-width: 2; }
+    .schematic-note { display: flex; gap: 0.85rem; align-items: baseline; padding: 0.75rem 0; font-size: 0.9rem; color: var(--ink-2); flex-wrap: wrap; }
+    .schematic-note strong { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); white-space: nowrap; }
+
+    .tier-scale { margin: 0.25rem 0 1.75rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+    .tier-scale-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .tier-legend { display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); }
+    .legend-swatch { display: inline-block; width: 10px; height: 8px; margin-right: 0.35rem; vertical-align: middle; }
+    .legend-swatch.int { background: var(--ink); }
+    .legend-swatch.ext { background: var(--seal); }
+    .tier-bar-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4.8rem; gap: 0.85rem; align-items: center; padding: 0.35rem 0; }
+    .tier-bar-label { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink); }
+    .tier-bar-track { display: flex; height: 12px; background: var(--paper-2); border: 1px solid var(--rule); }
+    .tier-seg-int { height: 100%; background: var(--ink); }
+    .tier-seg-ext { height: 100%; background: var(--seal); }
+    .tier-bar-val { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    .callout { border: 1px solid var(--rule); border-top: 2px solid var(--ink); background: var(--paper-2); padding: 1.1rem 1.3rem 0.35rem; margin: 1.25rem 0 0; width: 100%; }
+    .callout-title { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); margin-bottom: 0.5rem; }
+    .callout p { color: var(--ink); font-size: 0.94rem; }
+
+    .register { list-style: none; border-top: 2px solid var(--rule-strong); }
+    .register li { border-bottom: 1px solid var(--rule); }
+    .register-row { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: 1.15rem; align-items: baseline; padding: 1.15rem 0.25rem; }
+    .register-row.link-row { text-decoration: none; color: var(--ink); transition: background-color 0.12s ease; }
+    .register-row.link-row:hover { background: var(--paper-2); }
+    .register-row.link-row:hover .reg-title { text-decoration: underline; text-decoration-color: var(--seal); text-underline-offset: 0.2em; }
+    .reg-num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; color: var(--seal); }
+    .reg-body { display: flex; flex-direction: column; gap: 0.28rem; min-width: 0; }
+    .reg-title { font-family: var(--font-serif); font-size: 1.22rem; font-weight: 500; line-height: 1.25; color: var(--ink); }
+    .reg-blurb { font-size: 0.92rem; color: var(--ink-2); line-height: 1.55; }
+    .reg-lead { font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; color: var(--ink); }
+    .reg-cat { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.25rem; }
+    .plate a { display: block; border: 1px solid var(--rule-strong); padding: 0.45rem; background: var(--paper); cursor: zoom-in; }
+    .plate a:hover { border-color: var(--seal); }
+    .plate img { width: 100%; height: auto; filter: grayscale(0.06); transition: filter 0.2s ease; }
+    .plate a:hover img { filter: none; }
+
+    dialog.lightbox { margin: auto; max-width: min(1160px, 94vw); width: 94vw; padding: 0; border: 1px solid var(--ink); border-top-width: 3px; background: var(--paper); color: var(--ink); }
+    dialog.lightbox::backdrop { background: rgba(17, 17, 17, 0.82); }
+    .lb-bar, .lb-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 1rem; flex-wrap: wrap; }
+    .lb-bar { border-bottom: 1px solid var(--rule); }
+    .lb-controls { display: flex; }
+    .lb-body { padding: 0.85rem; background: var(--paper-2); display: flex; justify-content: center; }
+    .lb-body img { max-height: 74vh; width: auto; border: 1px solid var(--rule-strong); }
+    .lb-foot { border-top: 1px solid var(--rule); font-size: 0.86rem; color: var(--ink-2); }
+
+    .ledger { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2rem; border-top: 2px solid var(--rule-strong); }
+    .ledger-col { padding: 1.2rem 1.4rem 0 0; }
+    .ledger-col + .ledger-col { padding-left: 1.4rem; border-left: 1px solid var(--rule); }
+    .ledger-col h3 { font-size: 1.05rem; margin: 0 0 0.85rem; display: flex; align-items: baseline; gap: 0.55rem; }
+    .ledger-mark { font-family: var(--font-mono); color: var(--seal); }
+    .ledger-col ul { list-style: none; }
+    .ledger-col li { font-size: 0.9rem; line-height: 1.55; margin-bottom: 0.8rem; color: var(--ink-2); }
+
+    .table-wrap { width: 100%; overflow-x: auto; margin: 1.25rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    th, td { padding: 0.65rem 0.9rem 0.65rem 0; vertical-align: top; }
+    th { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); border-bottom: 1px solid var(--ink); white-space: nowrap; }
+    td { border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+    tr:last-child td { border-bottom: none; }
+
+    .filter-strip { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 1rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; padding: 0.6rem 0; }
+    .search-input { flex: 1 1 240px; max-width: 340px; padding: 0.42rem 0.65rem; font-family: var(--font-mono); font-size: 0.76rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+    .search-input:focus { border-color: var(--ink); outline: none; }
+    .catalog-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+
+    /* Reading Rooms, discipline cards & global search */
+    .disc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1.25rem; }
+    .disc-card { display: flex; flex-direction: column; gap: 0.55rem; padding: 1.2rem; border: 1px solid var(--rule); border-top: 2px solid var(--rule-strong); background: var(--paper); text-decoration: none; transition: border-color 0.12s ease, background-color 0.12s ease; }
+    .disc-card:hover { border-color: var(--seal); background: var(--paper-2); }
+    .disc-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    .disc-card h3 { font-size: 1.22rem; font-weight: 500; margin: 0; }
+    .disc-card p { font-size: 0.88rem; color: var(--ink-2); margin: 0; line-height: 1.5; }
+    .disc-card-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-top: auto; padding-top: 0.45rem; border-top: 1px solid var(--rule); }
+    .search-results { list-style: none; border: 1px solid var(--rule); border-top: 2px solid var(--seal); background: var(--paper-2); margin: 0.5rem 0 1rem; }
+    .search-results li { border-bottom: 1px solid var(--rule); }
+    .search-results li:last-child { border-bottom: 0; }
+    .search-results a { display: block; padding: 0.65rem 0.9rem; text-decoration: none; font-size: 0.86rem; }
+    .search-results a:hover { background: var(--paper-3); }
+
+    .rr-narrative { margin: 1rem 0 1.25rem; width: 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .rr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; width: 100%; }
+    .rr-box { border-left: 2px solid var(--rule-strong); padding: 0.25rem 0 0.25rem 0.9rem; min-width: 0; overflow-wrap: anywhere; }
+    .rr-box p { font-size: 0.92rem; margin: 0.25rem 0 0; }
+    .persp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0.75rem 0 1rem; width: 100%; }
+    .persp-card { border: 1px solid var(--rule); background: var(--paper-2); padding: 0.75rem 0.9rem; font-size: 0.86rem; min-width: 0; overflow-wrap: anywhere; }
+    .persp-card strong { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--seal); margin-bottom: 0.3rem; }
+    .ref-list { list-style: none; border-top: 1px solid var(--rule); margin: 0.65rem 0 1rem; }
+    .ref-item { padding: 0.55rem 0; border-bottom: 1px dashed var(--rule); font-size: 0.86rem; min-width: 0; overflow-wrap: anywhere; }
+    .ref-item .tag-mono { white-space: normal; overflow-wrap: anywhere; }
+    .ref-why { color: var(--ink-2); margin: 0.2rem 0 0; font-size: 0.83rem; }
+    .hint-det summary { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); cursor: pointer; margin-top: 0.25rem; }
+    .crit-meta-strip { display: flex; flex-wrap: wrap; gap: 0.45rem 1.25rem; padding: 0.65rem 0.85rem; border: 1px solid var(--rule); background: var(--paper-2); font-family: var(--font-mono); font-size: 0.72rem; margin: 0.85rem 0; }
+    .crit-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+    .rank-table td:first-child { font-family: var(--font-mono); font-weight: 500; color: var(--seal); width: 2.5rem; }
+
+    details.crit-det { border: 1px solid var(--rule); border-top: 2px solid var(--rule-strong); margin-bottom: 0.9rem; background: var(--paper); max-width: 100%; }
+    details.crit-det > summary { padding: 0.85rem 1rem; cursor: pointer; user-select: none; list-style: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.85rem; }
+    details.crit-det > summary::-webkit-details-marker { display: none; }
+    details.crit-det > summary::after { content: '+'; font-family: var(--font-mono); color: var(--seal); font-size: 1.05rem; flex-shrink: 0; }
+    details.crit-det[open] > summary::after { content: '−'; }
+    details.crit-det[open] > summary { border-bottom: 1px solid var(--rule); background: var(--paper-2); }
+    .crit-sum-main { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+    .crit-sum-title { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 500; color: var(--ink); }
+    .crit-sum-tags { display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: center; }
+    .crit-body { padding: 1rem 1.15rem; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .crit-list { list-style: none; padding: 0.25rem 0 0.5rem; font-size: 0.84rem; }
+    .crit-list li { padding: 0.35rem 0; border-top: 1px dashed var(--rule); display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: baseline; }
+
+    .dl-list { list-style: none; border-top: 2px solid var(--rule-strong); margin: 0 0 1.5rem; }
+    .dl-list li { padding: 0.72rem 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.92rem; flex-wrap: wrap; }
+    .qs-label { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); margin: 0.25rem 0 0.45rem; }
+    .code-copy-box { position: relative; margin-bottom: 1.25rem; }
+    .code-copy-box pre { margin: 0; padding: 1rem 5.5rem 1rem 1.25rem; font-size: 0.8rem; }
+    .code-copy-box.wrap-copy pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
+    .copy-btn { position: absolute; top: 0.75rem; right: 0.75rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 0.38rem 0.65rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+    .copy-btn:hover { background: var(--ink); color: var(--paper); }
+    .badge-block { display: flex; flex-direction: column; gap: 0.75rem; border-top: 2px solid var(--rule-strong); padding-top: 1.5rem; }
+    .badge-specimen { display: inline-flex; align-self: flex-start; align-items: center; padding: 1.25rem 1.5rem; border: 1px dashed var(--ink-3); margin-bottom: 0.5rem; }
+
+    .site-footer { border-top: 3px double var(--rule-strong); background: var(--paper); padding: 3.25rem 1.5rem 2rem; margin-top: auto; }
+    .footer-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem; }
+    .footer-top { display: flex; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+    .footer-brand { max-width: 340px; }
+    .brand-line { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; }
+    .brand-name { font-family: var(--font-serif); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; }
+    .brand-tagline { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--ink-2); line-height: 1.55; margin: 0; }
+    .footer-links-group { display: flex; gap: 3.5rem; flex-wrap: wrap; }
+    .link-col { display: flex; flex-direction: column; gap: 0.5rem; min-width: 140px; }
+    .col-title { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-3); padding-bottom: 0.5rem; margin-bottom: 0.2rem; border-bottom: 1px solid var(--rule); }
+    .link-col a { font-size: 0.88rem; color: var(--ink-2); text-decoration: none; }
+    .link-col a:hover { color: var(--seal); text-decoration: underline; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+    .copyright-text { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); margin: 0; }
+    .alpha-banner { background: var(--paper-2); border-bottom: 1px solid var(--rule); padding: 0.5rem 1.5rem; font-size: 0.8rem; color: var(--ink-2); }
+    .alpha-banner-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; }
+    .alpha-tag { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--seal); white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .desktop-nav { display: none; }
+      .mobile-toggle-btn { display: inline-flex; }
+      .title-grid, .section-grid, .gallery-grid, .disc-cards, .rr-grid, .persp-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .title-meta { flex-direction: row; flex-wrap: wrap; gap: 1.25rem; border-top: 0; padding-top: 0; margin-top: 0; }
+    }
+    @media (max-width: 640px) {
+      .title-page { padding: 2.75rem 0 2.5rem; }
+      .front-section { padding: 3rem 0; }
+      .page-nav { width: 100%; min-width: 0; }
+      .register-row { grid-template-columns: 2.4rem minmax(0, 1fr); }
+      .reg-cat { display: none; }
+      .ledger { grid-template-columns: 1fr; }
+      .ledger-col + .ledger-col { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+      .schematic-canvas { display: none; }
+      .tier-bar-row { grid-template-columns: 6rem minmax(0, 1fr) 4rem; }
+      .code-copy-box pre { padding-right: 1rem; padding-top: 2.75rem; }
+      .footer-top { flex-direction: column; gap: 2rem; }
+      .footer-links-group { gap: 2rem; }
+    }
+    @media (max-width: 520px) { .brand-title { font-size: 0.78rem; letter-spacing: 0.1em; } .source-link { display: none; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+    @media print { .site-header, .alpha-banner, .filter-strip, .copy-btn, #theme-toggle-btn, .skip-link, dialog.lightbox, .schematic-controls { display: none !important; } body { background: #fff; color: #000; } .front-section { padding: 1.4rem 0; break-inside: avoid; } }
+  </style>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-toggle" type="button" class="icon-btn mobile-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <a href="index.html" class="brand-link" aria-label="Agentic Scorecard — home"><svg role="img" aria-label="Agentic Scorecard Emblem" width="30" height="30" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-title">Agentic Scorecard</span></a>
+      </div>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="philosophy.html" class="nav-link">Philosophy</a><a href="habits.html" class="nav-link">7 Habits</a><a href="ways-to-use.html" class="nav-link active" aria-current="page">Ways to Use</a><a href="rubrics.html" class="nav-link">Rubrics</a><a href="agent-quickstart.html" class="nav-link">For Agents</a></nav>
+      <div class="header-right">
+        <a href="https://agent-habits.github.io/" target="_blank" rel="noopener" class="source-link">Agent Habits <span aria-hidden="true">&nearr;</span></a>
+        <a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener" class="source-link">GitHub <span aria-hidden="true">&nearr;</span></a>
+        <button id="theme-toggle-btn" type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle dark or light theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"><a href="philosophy.html" class="mobile-nav-link">Philosophy</a><a href="habits.html" class="mobile-nav-link">7 Habits</a><a href="ways-to-use.html" class="mobile-nav-link">Ways to Use</a><a href="rubrics.html" class="mobile-nav-link">Rubrics</a><a href="agent-quickstart.html" class="mobile-nav-link">For Agents</a></nav>
+  </header>
+  <div class="alpha-banner" role="note" aria-label="Early Preview status">
+    <div class="alpha-banner-inner">
+      <strong class="alpha-tag">Early Preview &middot; Alpha v0.5.0-alpha.1</strong>
+      <span>Active early development &mdash; rubrics, CLI flags, schemas, and the local Governance Console are still evolving.</span>
+    </div>
+  </div>
+  <main id="main-content">
+    <section class="title-page subpage">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Ways to Use</span></li></ol></nav>
+        <div class="title-main">
+          <span class="kicker">Adoption Pathways</span>
+          <h1 class="title" style="margin-top:0.5rem">Ways to <em>Use</em></h1>
+          <hr class="rule-double title-rule" />
+          <p class="title-lead">
+            Every workflow runs the same deterministic pipeline against your repository. Pick the brief guide that fits your team today.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="front-section" aria-labelledby="pipeline-heading">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 1</span>
+          <span class="kicker">Four-Stage Pipeline</span>
+          <h2 id="pipeline-heading">How Every Evaluation Runs</h2>
+          <p>Select any stage below to inspect its inputs, verification step, and outputs.</p>
+        </header>
+        
+          <figure class="schematic-card">
+            <div class="schematic-controls" role="tablist" aria-label="Pipeline stages">
+              <span class="controls-label">Pipeline Stages:</span>
+              <div class="station-pills-bar">
+                <button type="button" class="station-tab-btn active" data-stage-btn="0" role="tab" aria-selected="true" onclick="selectPipelineStage(0)">
+                  <span class="tab-num">01</span>
+                  <span>Inputs</span>
+                </button>
+                <button type="button" class="station-tab-btn" data-stage-btn="1" role="tab" aria-selected="false" onclick="selectPipelineStage(1)">
+                  <span class="tab-num">02</span>
+                  <span>Evaluate</span>
+                </button>
+                <button type="button" class="station-tab-btn" data-stage-btn="2" role="tab" aria-selected="false" onclick="selectPipelineStage(2)">
+                  <span class="tab-num">03</span>
+                  <span>Verify</span>
+                </button>
+                <button type="button" class="station-tab-btn" data-stage-btn="3" role="tab" aria-selected="false" onclick="selectPipelineStage(3)">
+                  <span class="tab-num">04</span>
+                  <span>Outputs</span>
+                </button>
+              </div>
+            </div>
+            <div class="schematic-canvas">
+              <svg role="img" aria-label="Agentic Scorecard 4-stage governance pipeline" viewBox="0 0 820 126" width="100%" style="display:block;height:auto">
+                <defs>
+                  <marker id="sc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--seal)"/>
+                  </marker>
+                </defs>
+                <g data-stage="0" class="is-active" onclick="selectPipelineStage(0)">
+                  <rect class="stage-box" x="6" y="18" width="176" height="90" fill="var(--paper)" stroke="var(--rule-strong)" stroke-width="1.5"/>
+                  <rect class="stage-bar" x="6" y="18" width="176" height="4" fill="var(--ink)"/>
+                  <text x="20" y="42" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.2" fill="var(--seal)">01 &middot; INPUTS</text>
+                  <text x="20" y="64" font-family="Source Serif 4, Georgia, serif" font-size="14" font-weight="600" fill="var(--ink)">Repo + MD Rubrics</text>
+                  <text x="20" y="84" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="var(--ink-3)">Markdown + scorecard.yaml</text>
+                  <text x="20" y="99" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="var(--ink-3)">Optional ops JSON feeds</text>
+                </g>
+                <line x1="184" y1="63" x2="210" y2="63" stroke="var(--seal)" stroke-width="1.5" marker-end="url(#sc-arrow)"/>
+                <g data-stage="1" onclick="selectPipelineStage(1)">
+                  <rect class="stage-box" x="216" y="18" width="176" height="90" fill="var(--paper)" stroke="var(--rule-strong)" stroke-width="1.5"/>
+                  <rect class="stage-bar" x="216" y="18" width="176" height="4" fill="var(--ink)"/>
+                  <text x="230" y="42" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.2" fill="var(--seal)">02 &middot; EVALUATE</text>
+                  <text x="230" y="64" font-family="Source Serif 4, Georgia, serif" font-size="14" font-weight="600" fill="var(--ink)">Probes + Local LLM</text>
+                  <text x="230" y="84" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="var(--ink-3)">Zero-dep Python &amp; Node</text>
+                  <text x="230" y="99" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="var(--ink-3)">Opt-in Ollama / Docker</text>
+                </g>
+                <line x1="394" y1="63" x2="420" y2="63" stroke="var(--seal)" stroke-width="1.5" marker-end="url(#sc-arrow)"/>
+                <g data-stage="2" onclick="selectPipelineStage(2)">
+                  <rect class="stage-box" x="426" y="18" width="176" height="90" fill="var(--paper)" stroke="var(--rule-strong)" stroke-width="1.5"/>
+                  <rect class="stage-bar" x="426" y="18" width="176" height="4" fill="var(--ink)"/>
+                  <text x="440" y="42" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.2" fill="var(--seal)">03 &middot; VERIFY</text>
+                  <text x="440" y="64" font-family="Source Serif 4, Georgia, serif" font-size="14" font-weight="600" fill="var(--ink)">Audit + Plan-Lock</text>
+                  <text x="440" y="84" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="var(--ink-3)">Anti-inflation challenges</text>
+                  <text x="440" y="99" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="var(--ink-3)">SHA-256 drift check</text>
+                </g>
+                <line x1="604" y1="63" x2="630" y2="63" stroke="var(--seal)" stroke-width="1.5" marker-end="url(#sc-arrow)"/>
+                <g data-stage="3" onclick="selectPipelineStage(3)">
+                  <rect class="stage-box" x="636" y="18" width="178" height="90" fill="var(--paper)" stroke="var(--rule-strong)" stroke-width="1.5"/>
+                  <rect class="stage-bar" x="636" y="18" width="178" height="4" fill="var(--ink)"/>
+                  <text x="650" y="42" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.2" fill="var(--seal)">04 &middot; OUTPUTS</text>
+                  <text x="650" y="64" font-family="Source Serif 4, Georgia, serif" font-size="14" font-weight="600" fill="var(--ink)">CLI / Reports / Console</text>
+                  <text x="650" y="84" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="var(--ink-3)">Local SQLite + HTML tabs</text>
+                  <text x="650" y="99" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="var(--ink-3)">Git-ignored .repo-scoring/</text>
+                </g>
+              </svg>
+            </div>
+            <div class="schematic-note" id="pipeline-stage-note">
+              <strong id="pipeline-stage-label">Stage 01 &middot; Inputs</strong>
+              <span id="pipeline-stage-text">Reads your source tree, human-readable Markdown rubrics (.md + YAML frontmatter), commented scorecard.yaml, and optional local operational JSON feeds.</span>
+            </div>
+            <figcaption style="padding-bottom:0.75rem"><b>Fig. 1</b>Deterministic governance pipeline from single-source Markdown rubrics to local posture telemetry and optional gates. Select a stage to inspect.</figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <section class="front-section last" aria-labelledby="guides-dir-heading">
+      <div class="container section-grid">
+        <header class="section-head">
+          <span class="section-mark">&sect; 2</span>
+          <span class="kicker">Focused Guides</span>
+          <h2 id="guides-dir-heading">Choose Your Interface</h2>
+          <p>Each guide stays brief here and links straight to the authoritative repository docs or local Console Help.</p>
+        </header>
+        <ol class="register">
+          <li><a class="register-row link-row" href="guides/governance-console.html"><span class="reg-num">01</span><span class="reg-body"><span class="reg-title">Governance Console</span><span class="reg-blurb">Interactive local web app with presets, dials, scope cascade resets, impact previews, Reading Rooms, and AI Copilot diff cards.</span></span><span class="reg-cat">Guide &rarr;</span></a></li>
+          <li><a class="register-row link-row" href="guides/cli.html"><span class="reg-num">02</span><span class="reg-body"><span class="reg-title">Python &amp; Node CLI</span><span class="reg-blurb">Run local scans, explain config inheritance, check rubric readability, and scaffold new Markdown criteria.</span></span><span class="reg-cat">Guide &rarr;</span></a></li>
+          <li><a class="register-row link-row" href="guides/machine-readable-reports.html"><span class="reg-num">03</span><span class="reg-body"><span class="reg-title">Machine-Readable Reports</span><span class="reg-blurb">Export JSON, YAML, pure-scores CSV, full scorecard CSV, and compact coding-agent briefs.</span></span><span class="reg-cat">Guide &rarr;</span></a></li>
+          <li><a class="register-row link-row" href="guides/ci-and-docker.html"><span class="reg-num">04</span><span class="reg-body"><span class="reg-title">CI, Docker &amp; Offline ZIP</span><span class="reg-blurb">Optional human-opt-in GitHub Actions, self-hosted Docker Compose stacks, and air-gapped rubric bundles.</span></span><span class="reg-cat">Guide &rarr;</span></a></li>
+          <li><a class="register-row link-row" href="agent-quickstart.html"><span class="reg-num">05</span><span class="reg-body"><span class="reg-title">Agent Quickstart Guide</span><span class="reg-blurb">Copy one prompt for Cursor, Claude Code, Codex, Antigravity, or Copilot with read-only safety constraints.</span></span><span class="reg-cat">Adopt &rarr;</span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="container" style="padding-bottom:3.5rem"><nav class="manual-pagination" aria-label="Page navigation"><a href="habits.html" class="page-nav"><span class="nav-direction">&larr; Back</span><span class="nav-title">The Seven Agent Habits</span></a><a href="rubrics.html" class="page-nav"><span class="nav-direction">Next &rarr;</span><span class="nav-title">Rubric Reading Rooms</span></a></nav></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-line"><svg role="img" aria-label="Agentic Scorecard Emblem" width="26" height="26" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-name">Agentic Scorecard</span></div>
+          <p class="brand-tagline">Human-Above-the-Loop governance and evidence-backed posture scoring for agentic repositories.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="link-col"><span class="col-title">Documentation</span><a href="philosophy.html">Philosophy</a><a href="habits.html">The 7 Habits</a><a href="ways-to-use.html">Ways to Use</a><a href="rubrics.html">Rubrics</a><a href="agent-quickstart.html">Agent Quickstart</a></div>
+          <div class="link-col"><span class="col-title">Agent Habits</span><a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Framework Home &nearr;</a><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener">The 7 Habits &nearr;</a><a href="https://agent-habits.github.io/badge/" target="_blank" rel="noopener">Adopt the Badge &nearr;</a><a href="https://agent-habits.github.io/resources/" target="_blank" rel="noopener">Resources &nearr;</a></div>
+          <div class="link-col"><span class="col-title">Project</span><a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener">GitHub Repository &nearr;</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a><a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose &nearr;</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v0.5.0-alpha.1 (Early Preview / Alpha) &middot; MIT License</p>
+        <a href="#top" class="kicker">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+  <span id="copy-live-region" class="sr-only" aria-live="polite"></span>
+  <script>
+    (function () {
+      var PLATES = [];
+      var STAGES = [{"num":"01","label":"Inputs","note":"Reads your source tree, human-readable Markdown rubrics (.md + YAML frontmatter), commented scorecard.yaml, and optional local operational JSON feeds."},{"num":"02","label":"Evaluate","note":"Pure Python (>= 3.9) and Node (>= 18) checks inspect files, tests, security, and docs. Local Ollama or Docker LLM review is opt-in."},{"num":"03","label":"Verify","note":"An anti-inflation audit caps unsupported high scores. SHA-256 plan locks flag unreviewed rubric edits before an opt-in PR gate runs."},{"num":"04","label":"Outputs","note":"Outputs observational scores, concrete detractors, machine-readable reports, HTML dashboards, and SQLite trend history under git-ignored .repo-scoring/."}];
+      var SHOT_BASE = '../assets/screenshots/';
+      var activePlate = 0;
+
+      function announce(msg) {
+        var live = document.getElementById('copy-live-region');
+        if (!live) return;
+        live.textContent = '';
+        setTimeout(function () { live.textContent = msg; }, 20);
+      }
+
+      function copyText(text, btn, doneLabel) {
+        var orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        function ok() {
+          btn.textContent = doneLabel || 'Copied';
+          announce('Copied to clipboard');
+          setTimeout(function () { btn.textContent = orig; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(function () { fallbackCopy(text, ok); });
+        } else {
+          fallbackCopy(text, ok);
+        }
+      }
+      function fallbackCopy(text, done) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      window.selectPipelineStage = function (idx) {
+        if (!STAGES.length) return;
+        var st = STAGES[Math.max(0, Math.min(idx, STAGES.length - 1))];
+        document.querySelectorAll('[data-stage-btn]').forEach(function (btn) {
+          var isOn = Number(btn.getAttribute('data-stage-btn')) === idx;
+          btn.classList.toggle('active', isOn);
+          btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+        });
+        document.querySelectorAll('g[data-stage]').forEach(function (g) {
+          g.classList.toggle('is-active', Number(g.getAttribute('data-stage')) === idx);
+        });
+        var lbl = document.getElementById('pipeline-stage-label');
+        var txt = document.getElementById('pipeline-stage-text');
+        if (lbl) lbl.textContent = 'Stage ' + st.num + ' · ' + st.label;
+        if (txt) txt.textContent = st.note;
+      };
+
+      var dlg = document.getElementById('plate-lightbox');
+      function renderPlate(idx) {
+        if (!PLATES.length || !dlg) return;
+        activePlate = (idx + PLATES.length) % PLATES.length;
+        var p = PLATES[activePlate];
+        var src = SHOT_BASE + p.file;
+        document.getElementById('lb-img').src = src;
+        document.getElementById('lb-img').alt = p.alt;
+        document.getElementById('lb-fig').textContent = p.fig + ' (' + (activePlate + 1) + ' / ' + PLATES.length + ') — ' + p.alt;
+        document.getElementById('lb-caption').textContent = p.caption;
+        document.getElementById('lb-raw').href = src;
+      }
+      window.openLightbox = function (idx) {
+        if (!dlg || typeof dlg.showModal !== 'function') return true;
+        renderPlate(idx);
+        dlg.showModal();
+        return false;
+      };
+      window.stepLightbox = function (delta) { renderPlate(activePlate + delta); };
+      window.closeLightbox = function () { if (dlg && dlg.open) dlg.close(); };
+      if (dlg) {
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!dlg.open) return;
+          if (e.key === 'ArrowRight') renderPlate(activePlate + 1);
+          if (e.key === 'ArrowLeft') renderPlate(activePlate - 1);
+        });
+      }
+
+      var mobBtn = document.getElementById('mobile-menu-toggle');
+      var mobNav = document.getElementById('mobile-nav');
+      function closeMob() {
+        if (mobNav && mobBtn) { mobNav.classList.remove('open'); mobBtn.setAttribute('aria-expanded', 'false'); }
+      }
+      if (mobBtn && mobNav) {
+        mobBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = mobNav.classList.toggle('open');
+          mobBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        mobNav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMob); });
+        document.addEventListener('click', function (e) { if (mobNav.classList.contains('open') && !mobNav.contains(e.target) && e.target !== mobBtn) closeMob(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMob(); });
+      }
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var explicit = btn.getAttribute('data-copy-text');
+          if (explicit) { copyText(explicit, btn, 'Copied Link'); return; }
+          var codeEl = btn.closest('.code-copy-box')?.querySelector('code');
+          if (codeEl) copyText(codeEl.textContent || '', btn, 'Copied');
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

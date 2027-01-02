@@ -66,8 +66,8 @@ if (!fs.existsSync(regPath)) {
   errors.push('Missing rubric registry: rubrics/registry.yaml');
 } else {
   const reg = parseYaml(fs.readFileSync(regPath, 'utf8'));
-  if ((reg.disciplines || []).length !== 21) {
-    errors.push(`Expected 21 disciplines in rubrics/registry.yaml, got ${(reg.disciplines || []).length}`);
+  if ((reg.disciplines || []).length !== 30) {
+    errors.push(`Expected 30 disciplines in rubrics/registry.yaml, got ${(reg.disciplines || []).length}`);
   }
 }
 const store = new RubricStore(ROOT_DIR);

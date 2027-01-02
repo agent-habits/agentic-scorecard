@@ -57,7 +57,45 @@ Every Discipline in `agentic-scorecard` can have both **Internal Repo Criteria**
 
 ---
 
-## 4. Active Discipline Enhancement Roadmap (Backlog Wave 1 – Wave 3)
+## 4. Stage 0 — Syllabus-to-Rubric Extraction Pipeline
+
+When introducing or deepening a discipline from academic or professional curricula, map syllabus structure directly into the 4-level hierarchy without blurring orthogonal axes:
+
+| Curriculum Artifact | Framework Level | Authoring Artifact |
+|:--- |:---: |:--- |
+| University Degree / Department | **L1 Discipline** | `rubrics/disciplines/<id>/discipline.md` |
+| Core Course Sequence / Concentration | **L2 Domain** | `domains/<domain-id>/domain.md` |
+| Syllabus Unit / Module | **L3 Category** | `categories[]` inside `domain.md` |
+| Learning Outcome / Grading Rubric | **L4 Criterion** | `domains/<domain-id>/criteria/<id>.md` |
+
+### Open-Syllabus Reference Registry
+
+| Field | Authoritative Open Curricula & Standards |
+|:--- |:--- |
+| CS & Systems | MIT OCW (6.006/6.046, 6.1810 OS, 6.824 Distributed Systems), CMU 15-445, Stanford CS143/CS144, ACM/IEEE CS2023 |
+| ML & AI | Stanford CS229/CS224N/CS231N, Sutton & Barto RL, NIST AI RMF, alignment & evaluation harnesses |
+| Math & Physics | MIT OCW 18.06/18.05/6.042, Lean/Coq/TLA+ formal specs, MIT 8.01–8.04 & computational physics |
+| Design & Rhetoric | Bauhaus/Swiss Grid, RISD foundations, Diataxis technical writing, Harvard/Yale Open Courses *Theory of Literature* |
+| Legal, Medicine & Philosophy | ABA/IRAC methodology, SPDX/GDPR, AAMC/Stanford Biomedical Informatics (HL7/FHIR, HIPAA/PHI), MIT 24.00 / Oxford PPE / SEP |
+
+### Extraction Checklist
+
+- Tag each criterion with an honest `assessmentMode` (`deterministic-no-llm`, `static-plus-llm`, `hybrid-static-operational`, or `operational-only`).
+- Document every threshold or "magic number" inside `parameters` with `default`, `unit`, `[min, max, step]`, and plain-English `rationale`.
+- Author complete Markdown narrative (`summary`, `whatItMeans`, `whyItMatters`, `justification`, `>= 2` `perspectives`, `>= 2` annotated `references` with `whyRead` & `agentResearchHint`) and a constructive 1–10 `rankGuide`.
+- Attach mandatory non-advisory `disclaimer` notices on regulated domains (medicine, law).
+
+### Discipline Maturity Graduation (`stub -> beta -> mature`)
+
+| `maturityStatus` | Minimum Structure | Default Activation | Required Metadata |
+|:--- |:--- |:--- |:--- |
+| **`stub`** | 1+ domain, 1+ criterion | **Opt-in only** (never auto-detected or in core tiers) | `curriculumSources`, `enhancementUrl`, mandatory `disclaimer` if regulated |
+| **`beta`** | 2+ domains, 2+ criteria per domain | Extended opt-in / archetype-scoped | Full narrative, `curriculumSources`, `parameters`, `1–10` enablement guides |
+| **`mature`** | 2+ domains, full probes & operational split | Core or mature extended | Full narrative, verified probes, adversarial calibration, zero lint violations |
+
+---
+
+## 5. Active Discipline Enhancement Roadmap (Backlog Wave 1 – Wave 3)
 
 Tracked across the public release roadmap (`src/node/core/evidence-track-engine.mjs`, `docs/templates/operational/`, and `src/python/agentic_scorecard/ops_connectors.py`):
 

@@ -9,6 +9,10 @@ export interface PolicyDisciplineItem {
   id: string;
   title?: string;
   scope?: string;
+  maturityStatus?: 'mature' | 'beta' | 'stub';
+  disclaimer?: string;
+  enhancementUrl?: string;
+  curriculumSources?: string[];
   criteria?: PolicyCriterionItem[];
 }
 

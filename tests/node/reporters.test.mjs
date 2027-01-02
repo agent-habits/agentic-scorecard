@@ -35,6 +35,13 @@ export function runReportersTests() {
   assert.ok(fs.existsSync(indexPath) && typeof htmlReturned === 'string', 'Expected static docs/site index.html to be generated');
   const html = fs.readFileSync(indexPath, 'utf8');
   assert.ok(html.includes('practices-agent-habits.svg'), 'Expected Agent Habits badge in generated docs/site HTML');
+  assert.ok(!html.includes('fonts.googleapis.com'), 'Expected zero Google Fonts CDN links');
+  for (const rel of ['philosophy.html', 'habits.html', 'ways-to-use.html', 'agent-quickstart.html', 'rubrics.html', 'guides/governance-console.html', 'guides/cli.html', 'guides/machine-readable-reports.html', 'guides/ci-and-docker.html', 'rubrics/search-index.json']) {
+    assert.ok(fs.existsSync(path.join(tmpSite, rel)), `Expected generated docs/site/${rel}`);
+  }
+  const idx = JSON.parse(fs.readFileSync(path.join(tmpSite, 'rubrics', 'search-index.json'), 'utf8'));
+  assert.ok(Array.isArray(idx) && idx.length > 0, 'Expected populated rubrics/search-index.json');
+  assert.ok(fs.existsSync(path.join(tmpSite, 'rubrics', 'engineering-design.html')), 'Expected sharded Reading Room page');
   fs.rmSync(tmpSite, { recursive: true, force: true });
 
   // Machine-readable YAML, pure-scores CSV (15 cols), and scorecard CSV (18 cols)

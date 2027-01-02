@@ -9,6 +9,7 @@ import path from 'node:path';
 import { CALIBRATION_ANCHORS, TIER_THRESHOLDS, buildSlots } from '../presets/rubric-builders.mjs';
 import { buildEvaluationPlanLockWithCompiler, auditEvaluationPlanLockWithCompiler } from './plan-lock.mjs';
 import { RubricStore } from './rubric-store.mjs';
+import { loadRepoConfigFile } from './config-loader.mjs';
 
 const HEADING_RE = /^(#{1,4})\s+(Discipline|Domain|Category|Criterion):\s*`([^`]+)`\s*[—-]\s*(.+)$/;
 const META_RE = /^-\s+\*\*([^*]+)\*\*:\s*(.+)$/;
@@ -177,10 +178,7 @@ export function filterDisciplinesByTier(disciplines, tier) {
 
 export function compileRubricsFromSource(rootDir, options = {}) {
   const root = path.resolve(rootDir);
-  const cfgPath = fs.existsSync(path.join(root, 'agentic-scorecard.config.json'))
-    ? path.join(root, 'agentic-scorecard.config.json')
-   : path.join(root, 'repo-score.config.json');
-  const ownerConfig = options.ownerConfig ?? (fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, 'utf8')): {});
+  const ownerConfig = options.ownerConfig ?? loadRepoConfigFile(root);
   const store = new RubricStore(root);
   let coreDocs = [];
   let manifest = [];

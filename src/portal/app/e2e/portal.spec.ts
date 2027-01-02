@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { installApiFixtures } from './portal-fixtures';
 
-const ROUTES = ['/', '/findings', '/repos', '/repos/alpha-service', '/repos/new', '/copilot', '/scans', '/gates', '/policy', '/policy/criteria/eng.solid.srp.file-cohesion', '/habits', '/settings', '/settings/runtime'];
+const ROUTES = ['/', '/findings', '/repos', '/repos/alpha-service', '/repos/new', '/copilot', '/scans', '/gates', '/policy', '/policy/disciplines/engineering-design', '/policy/domains/eng.solid-principles', '/policy/criteria/eng.solid.srp.file-cohesion', '/habits', '/settings', '/settings/runtime'];
 const THEMES = ['console', 'paper'] as const;
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
@@ -36,6 +36,28 @@ test.describe('Portal E2E, axe accessibility & performance matrix', () => {
     expect(bodyText).not.toMatch(SELF_BADGE_RE);
   });
 
+  test('Reading Rooms, Governance Cockpit simulator & Settings task groups render cleanly', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/policy/disciplines/engineering-design');
+    await expect(page.getByRole('heading', { name: 'Engineering Design & Architecture' })).toBeVisible();
+    await expect(page.getByText('Why this discipline exists')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'SOLID Principles & Modularity' })).toBeVisible();
+
+    await page.getByRole('link', { name: 'SOLID Principles & Modularity' }).click();
+    await expect(page.getByText('About this domain')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'File Cohesion & SRP Bounds' })).toBeVisible();
+
+    await page.goto('/policy');
+    await expect(page.getByText('Governance Cockpit')).toBeVisible();
+    await page.getByRole('button', { name: 'Preview impact' }).click();
+    await expect(page.getByText(/Live Impact Preview/)).toBeVisible();
+
+    await page.goto('/settings');
+    await expect(page.getByRole('tab', { name: 'AI Models & Cost Throttle' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Scan Depth & Speed Throttle' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Backup & Export' })).toBeVisible();
+  });
+
   test('AI Copilot full-page workspace renders sessions, memory, queue, approvals & settings', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/copilot');
@@ -45,8 +67,10 @@ test.describe('Portal E2E, axe accessibility & performance matrix', () => {
     await expect(page.getByText('~1240 / 8192 tok (15%)')).toBeVisible();
     await page.getByRole('button', { name: 'Context' }).click();
     await expect(page.getByRole('checkbox', { name: /Agent Habits/ })).toBeVisible();
-    await expect(page.getByText('Pending approvals (1)')).toBeVisible();
+    await expect(page.getByText('Pending approvals (2)')).toBeVisible();
     await expect(page.getByText('Unlock Top Findings context')).toBeVisible();
+    await expect(page.getByText('Policy diff proposal')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Approve & apply' })).toBeVisible();
     await page.getByRole('tab', { name: /Memory/ }).click();
     await expect(page.getByText('Prioritize quick wins.')).toBeVisible();
     await page.getByRole('tab', { name: /Queue/ }).click();

@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Systems Habits &amp; Governance (agent-habits.github.io) — Rubric Reading Room</title>
+  <meta name="description" content="Maps repository posture directly to the Seven Habits of Effective Agentic Systems: bounded roles, workflow embedding, explicit constraints, deferred irreversibility, system outcomes, structured progress, and visible accountability." />
+  <link rel="canonical" href="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html" />
+  <meta property="og:site_name" content="Agentic Systems Habits" />
+  <meta property="og:title" content="Agentic Systems Habits &amp; Governance (agent-habits.github.io) — Rubric Reading Room" />
+  <meta property="og:description" content="Maps repository posture directly to the Seven Habits of Effective Agentic Systems: bounded roles, workflow embedding, explicit constraints, deferred irreversibility, system outcomes, structured progress, and visible accountability." />
+  <meta property="og:url" content="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html" />
+  <meta property="og:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agentic Systems Habits &amp; Governance (agent-habits.github.io) — Rubric Reading Room" />
+  <meta name="twitter:description" content="Maps repository posture directly to the Seven Habits of Effective Agentic Systems: bounded roles, workflow embedding, explicit constraints, deferred irreversibility, system outcomes, structured progress, and visible accountability." />
+  <meta name="twitter:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="../../assets/brand/agentic-scorecard-mark.svg" type="image/svg+xml" />
+  <style>
+    @font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('../../assets/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('../../assets/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+
+    :root {
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --paper: #fcfcfa; --paper-2: #f3f3ef; --paper-3: #e9e9e3;
+      --ink: #141414; --ink-2: #333331; --ink-3: #6b6b66;
+      --rule: #d9d9d2; --rule-strong: #141414;
+      --seal: #8a1c2e; --seal-ink: #6e1524; --seal-wash: rgba(138, 28, 46, 0.06);
+      --header-h: 60px;
+    }
+    [data-theme="dark"] {
+      --paper: #111111; --paper-2: #1a1a19; --paper-3: #242423;
+      --ink: #ecebe6; --ink-2: #c9c8c1; --ink-3: #a09f97;
+      --rule: #2e2e2c; --rule-strong: #ecebe6;
+      --seal: #d9727f; --seal-ink: #e9939e; --seal-wash: rgba(217, 114, 127, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--font-sans); color: var(--ink); background: var(--paper); scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1.5rem); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: 'kern', 'liga'; }
+    body { min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; font-size: 1rem; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+    ::selection { background: var(--seal); color: var(--paper); }
+    :focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+    a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.12s ease, text-decoration-color 0.12s ease; }
+    a:hover { color: var(--seal); text-decoration-thickness: 2px; }
+    img, svg { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 200; padding: 0.65rem 1rem; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.78rem; text-decoration: none; }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; color: var(--paper); }
+
+    h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--ink); font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; font-optical-sizing: auto; }
+    p { margin-bottom: 1.15rem; color: var(--ink-2); }
+    strong { color: var(--ink); font-weight: 600; }
+    code, kbd { font-family: var(--font-mono); font-size: 0.86em; background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule); padding: 0.08em 0.35em; border-radius: 0; overflow-wrap: anywhere; }
+    pre { font-family: var(--font-mono); font-size: 0.82rem; background: var(--paper-2); border: 1px solid var(--rule); border-left: 2px solid var(--ink); padding: 1rem 1.25rem; overflow-x: auto; margin-bottom: 1.25rem; line-height: 1.6; color: var(--ink); }
+    pre code { background: none; border: none; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .rule-double { border: 0; height: 5px; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); margin: 0; }
+    .kicker { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); line-height: 1.4; }
+    .kicker.muted { color: var(--ink-3); }
+    .tag-mono { display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.11em; color: var(--ink-3); white-space: nowrap; }
+    .tag-mono.seal { color: var(--seal); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; font-family: var(--font-sans); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.01em; padding: 0.7rem 1.2rem; border: 1px solid var(--ink); transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; text-decoration: none !important; line-height: 1.2; }
+    .btn-sm { padding: 0.35rem 0.65rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .btn-primary { background: var(--ink); color: var(--paper); }
+    .btn-primary:hover { background: var(--seal); border-color: var(--seal); color: var(--paper); }
+    .btn-secondary { background: transparent; color: var(--ink); }
+    .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+    .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: var(--paper); border-bottom: 3px double var(--rule-strong); }
+    .header-inner { max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .header-left { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-link { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--ink); }
+    .brand-link:hover { color: var(--ink); }
+    .brand-title { font-family: var(--font-serif); font-size: 0.92rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink); white-space: nowrap; }
+    .desktop-nav { display: flex; align-items: stretch; gap: 1.65rem; height: 100%; }
+    .nav-link { position: relative; display: flex; align-items: center; font-size: 0.875rem; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: transparent; }
+    .nav-link:hover { color: var(--ink); }
+    .nav-link:hover::after { background: var(--rule); }
+    .nav-link.active { color: var(--ink); font-weight: 500; }
+    .nav-link.active::after { background: var(--seal); }
+    .header-right { display: flex; align-items: center; gap: 1.15rem; }
+    .source-link { display: inline-flex; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .source-link:hover { color: var(--seal); }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--rule); color: var(--ink-2); flex-shrink: 0; transition: border-color 0.12s ease, color 0.12s ease; }
+    .icon-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .theme-toggle-btn .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle-btn .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle-btn .icon-sun { display: none; }
+    .mobile-toggle-btn { display: none; }
+    .mobile-nav { display: none; flex-direction: column; background: var(--paper); border-bottom: 1px solid var(--rule-strong); padding: 0.5rem 1.5rem 1rem; margin-top: 3px; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav-link { font-family: var(--font-serif); font-size: 1.1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+    .mobile-nav-link:last-child { border-bottom: 0; }
+
+    .title-page { padding: 4.5rem 0 4rem; border-bottom: 1px solid var(--rule); }
+    .title-page.subpage { padding: 2.75rem 0 3rem; }
+    .title-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .title-grid > *, .section-grid > * { min-width: 0; }
+    .title-meta { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--rule-strong); margin-top: 0.6rem; }
+    .title-main { max-width: 52rem; }
+    .title { font-size: clamp(2.6rem, 6.2vw, 4.75rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 2rem; }
+    .title-page.subpage .title { font-size: clamp(2.1rem, 4.4vw, 3.25rem); margin-bottom: 1.25rem; }
+    .title em { font-style: italic; font-weight: 400; }
+    .title-rule { margin-bottom: 2rem; }
+    .title-page.subpage .title-rule { margin-bottom: 1.25rem; }
+    .title-lead { font-family: var(--font-serif); font-size: clamp(1.12rem, 1.85vw, 1.38rem); line-height: 1.55; color: var(--ink-2); max-width: 44rem; margin-bottom: 2.25rem; }
+    .title-page.subpage .title-lead { margin-bottom: 0; }
+    .title-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .breadcrumbs { margin-bottom: 1.6rem; }
+    .breadcrumbs ol { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; list-style: none; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); }
+    .breadcrumbs a { color: var(--ink-2); text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--seal); text-decoration: underline; }
+    .manual-pagination { display: flex; justify-content: space-between; align-items: stretch; gap: 1.5rem; margin-top: 3rem; padding-top: 1.75rem; border-top: 2px solid var(--rule-strong); flex-wrap: wrap; }
+    .page-nav { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1.25rem; border: 1px solid var(--rule); text-decoration: none; color: var(--ink); min-width: 240px; transition: border-color 0.12s ease, background-color 0.12s ease; }
+    .page-nav:hover { border-color: var(--ink); background: var(--paper-2); color: var(--ink); }
+    .nav-direction { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); }
+    .nav-title { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; }
+
+    .prose p, .prose li { font-family: var(--font-serif); font-size: 1.06rem; line-height: 1.7; }
+    .front-section { padding: 4.25rem 0; border-bottom: 1px solid var(--rule); }
+    .front-section.last { border-bottom: 0; }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; align-items: start; }
+    .section-head, .section-head-full { display: flex; flex-direction: column; align-items: flex-start; }
+    .section-head-full { margin-bottom: 1.85rem; max-width: 54rem; }
+    .section-mark { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); margin-bottom: 0.4rem; }
+    .section-head h2, .section-head-full h2 { font-size: clamp(1.7rem, 2.8vw, 2.25rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.12; margin: 0.55rem 0 0.9rem; }
+    .section-head p { font-size: 1rem; color: var(--ink-2); max-width: 30rem; }
+    .section-head-full p { font-size: 1rem; color: var(--ink-2); }
+    .section-head .btn { margin-top: 0.5rem; }
+
+    figure { margin: 0; }
+    figcaption { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-3); margin-top: 0.65rem; line-height: 1.5; }
+    figcaption b { color: var(--ink); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; margin-right: 0.5em; }
+
+    .schematic-card { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 1.75rem; }
+    .schematic-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.9rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+    .controls-label { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); white-space: nowrap; }
+    .station-pills-bar { display: flex; gap: 0; flex-wrap: wrap; }
+    .station-tab-btn { display: inline-flex; align-items: baseline; gap: 0.38rem; padding: 0.32rem 0.7rem; border-left: 1px solid var(--rule); color: var(--ink-2); font-size: 0.8rem; white-space: nowrap; transition: background-color 0.12s ease, color 0.12s ease; }
+    .station-tab-btn:hover { color: var(--ink); background: var(--paper-2); }
+    .station-tab-btn.active { background: var(--ink); color: var(--paper); }
+    .station-tab-btn:last-child { border-right: 1px solid var(--rule); }
+    .tab-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--seal); }
+    .station-tab-btn.active .tab-num { color: inherit; }
+    .schematic-canvas { background: var(--paper-2); padding: 1.15rem 1rem; border-bottom: 1px solid var(--rule); }
+    .schematic-canvas g[data-stage] { cursor: pointer; }
+    .schematic-canvas g[data-stage].is-active .stage-bar { fill: var(--seal); }
+    .schematic-canvas g[data-stage].is-active .stage-box { stroke: var(--seal); stroke-width: 2; }
+    .schematic-note { display: flex; gap: 0.85rem; align-items: baseline; padding: 0.75rem 0; font-size: 0.9rem; color: var(--ink-2); flex-wrap: wrap; }
+    .schematic-note strong { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); white-space: nowrap; }
+
+    .tier-scale { margin: 0.25rem 0 1.75rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+    .tier-scale-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .tier-legend { display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); }
+    .legend-swatch { display: inline-block; width: 10px; height: 8px; margin-right: 0.35rem; vertical-align: middle; }
+    .legend-swatch.int { background: var(--ink); }
+    .legend-swatch.ext { background: var(--seal); }
+    .tier-bar-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4.8rem; gap: 0.85rem; align-items: center; padding: 0.35rem 0; }
+    .tier-bar-label { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink); }
+    .tier-bar-track { display: flex; height: 12px; background: var(--paper-2); border: 1px solid var(--rule); }
+    .tier-seg-int { height: 100%; background: var(--ink); }
+    .tier-seg-ext { height: 100%; background: var(--seal); }
+    .tier-bar-val { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    .callout { border: 1px solid var(--rule); border-top: 2px solid var(--ink); background: var(--paper-2); padding: 1.1rem 1.3rem 0.35rem; margin: 1.25rem 0 0; width: 100%; }
+    .callout-title { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); margin-bottom: 0.5rem; }
+    .callout p { color: var(--ink); font-size: 0.94rem; }
+
+    .register { list-style: none; border-top: 2px solid var(--rule-strong); }
+    .register li { border-bottom: 1px solid var(--rule); }
+    .register-row { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: 1.15rem; align-items: baseline; padding: 1.15rem 0.25rem; }
+    .register-row.link-row { text-decoration: none; color: var(--ink); transition: background-color 0.12s ease; }
+    .register-row.link-row:hover { background: var(--paper-2); }
+    .register-row.link-row:hover .reg-title { text-decoration: underline; text-decoration-color: var(--seal); text-underline-offset: 0.2em; }
+    .reg-num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; color: var(--seal); }
+    .reg-body { display: flex; flex-direction: column; gap: 0.28rem; min-width: 0; }
+    .reg-title { font-family: var(--font-serif); font-size: 1.22rem; font-weight: 500; line-height: 1.25; color: var(--ink); }
+    .reg-blurb { font-size: 0.92rem; color: var(--ink-2); line-height: 1.55; }
+    .reg-lead { font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; color: var(--ink); }
+    .reg-cat { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.25rem; }
+    .plate a { display: block; border: 1px solid var(--rule-strong); padding: 0.45rem; background: var(--paper); cursor: zoom-in; }
+    .plate a:hover { border-color: var(--seal); }
+    .plate img { width: 100%; height: auto; filter: grayscale(0.06); transition: filter 0.2s ease; }
+    .plate a:hover img { filter: none; }
+
+    dialog.lightbox { margin: auto; max-width: min(1160px, 94vw); width: 94vw; padding: 0; border: 1px solid var(--ink); border-top-width: 3px; background: var(--paper); color: var(--ink); }
+    dialog.lightbox::backdrop { background: rgba(17, 17, 17, 0.82); }
+    .lb-bar, .lb-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 1rem; flex-wrap: wrap; }
+    .lb-bar { border-bottom: 1px solid var(--rule); }
+    .lb-controls { display: flex; }
+    .lb-body { padding: 0.85rem; background: var(--paper-2); display: flex; justify-content: center; }
+    .lb-body img { max-height: 74vh; width: auto; border: 1px solid var(--rule-strong); }
+    .lb-foot { border-top: 1px solid var(--rule); font-size: 0.86rem; color: var(--ink-2); }
+
+    .ledger { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2rem; border-top: 2px solid var(--rule-strong); }
+    .ledger-col { padding: 1.2rem 1.4rem 0 0; }
+    .ledger-col + .ledger-col { padding-left: 1.4rem; border-left: 1px solid var(--rule); }
+    .ledger-col h3 { font-size: 1.05rem; margin: 0 0 0.85rem; display: flex; align-items: baseline; gap: 0.55rem; }
+    .ledger-mark { font-family: var(--font-mono); color: var(--seal); }
+    .ledger-col ul { list-style: none; }
+    .ledger-col li { font-size: 0.9rem; line-height: 1.55; margin-bottom: 0.8rem; color: var(--ink-2); }
+
+    .table-wrap { width: 100%; overflow-x: auto; margin: 1.25rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    th, td { padding: 0.65rem 0.9rem 0.65rem 0; vertical-align: top; }
+    th { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); border-bottom: 1px solid var(--ink); white-space: nowrap; }
+    td { border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+    tr:last-child td { border-bottom: none; }
+
+    .filter-strip { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 1rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; padding: 0.6rem 0; }
+    .search-input { flex: 1 1 240px; max-width: 340px; padding: 0.42rem 0.65rem; font-family: var(--font-mono); font-size: 0.76rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+    .search-input:focus { border-color: var(--ink); outline: none; }
+    .catalog-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+
+    /* Reading Rooms, discipline cards & global search */
+    .disc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1.25rem; }
+    .disc-card { display: flex; flex-direction: column; gap: 0.55rem; padding: 1.2rem; border: 1px solid var(--rule); border-top: 2px solid var(--rule-strong); background: var(--paper); text-decoration: none; transition: border-color 0.12s ease, background-color 0.12s ease; }
+    .disc-card:hover { border-color: var(--seal); background: var(--paper-2); }
+    .disc-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    .disc-card h3 { font-size: 1.22rem; font-weight: 500; margin: 0; }
+    .disc-card p { font-size: 0.88rem; color: var(--ink-2); margin: 0; line-height: 1.5; }
+    .disc-card-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-top: auto; padding-top: 0.45rem; border-top: 1px solid var(--rule); }
+    .search-results { list-style: none; border: 1px solid var(--rule); border-top: 2px solid var(--seal); background: var(--paper-2); margin: 0.5rem 0 1rem; }
+    .search-results li { border-bottom: 1px solid var(--rule); }
+    .search-results li:last-child { border-bottom: 0; }
+    .search-results a { display: block; padding: 0.65rem 0.9rem; text-decoration: none; font-size: 0.86rem; }
+    .search-results a:hover { background: var(--paper-3); }
+
+    .rr-narrative { margin: 1rem 0 1.25rem; width: 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .rr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; width: 100%; }
+    .rr-box { border-left: 2px solid var(--rule-strong); padding: 0.25rem 0 0.25rem 0.9rem; min-width: 0; overflow-wrap: anywhere; }
+    .rr-box p { font-size: 0.92rem; margin: 0.25rem 0 0; }
+    .persp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0.75rem 0 1rem; width: 100%; }
+    .persp-card { border: 1px solid var(--rule); background: var(--paper-2); padding: 0.75rem 0.9rem; font-size: 0.86rem; min-width: 0; overflow-wrap: anywhere; }
+    .persp-card strong { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--seal); margin-bottom: 0.3rem; }
+    .ref-list { list-style: none; border-top: 1px solid var(--rule); margin: 0.65rem 0 1rem; }
+    .ref-item { padding: 0.55rem 0; border-bottom: 1px dashed var(--rule); font-size: 0.86rem; min-width: 0; overflow-wrap: anywhere; }
+    .ref-item .tag-mono { white-space: normal; overflow-wrap: anywhere; }
+    .ref-why { color: var(--ink-2); margin: 0.2rem 0 0; font-size: 0.83rem; }
+    .hint-det summary { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); cursor: pointer; margin-top: 0.25rem; }
+    .crit-meta-strip { display: flex; flex-wrap: wrap; gap: 0.45rem 1.25rem; padding: 0.65rem 0.85rem; border: 1px solid var(--rule); background: var(--paper-2); font-family: var(--font-mono); font-size: 0.72rem; margin: 0.85rem 0; }
+    .crit-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+    .rank-table td:first-child { font-family: var(--font-mono); font-weight: 500; color: var(--seal); width: 2.5rem; }
+
+    details.crit-det { border: 1px solid var(--rule); border-top: 2px solid var(--rule-strong); margin-bottom: 0.9rem; background: var(--paper); max-width: 100%; }
+    details.crit-det > summary { padding: 0.85rem 1rem; cursor: pointer; user-select: none; list-style: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.85rem; }
+    details.crit-det > summary::-webkit-details-marker { display: none; }
+    details.crit-det > summary::after { content: '+'; font-family: var(--font-mono); color: var(--seal); font-size: 1.05rem; flex-shrink: 0; }
+    details.crit-det[open] > summary::after { content: '−'; }
+    details.crit-det[open] > summary { border-bottom: 1px solid var(--rule); background: var(--paper-2); }
+    .crit-sum-main { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+    .crit-sum-title { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 500; color: var(--ink); }
+    .crit-sum-tags { display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: center; }
+    .crit-body { padding: 1rem 1.15rem; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .crit-list { list-style: none; padding: 0.25rem 0 0.5rem; font-size: 0.84rem; }
+    .crit-list li { padding: 0.35rem 0; border-top: 1px dashed var(--rule); display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: baseline; }
+
+    .dl-list { list-style: none; border-top: 2px solid var(--rule-strong); margin: 0 0 1.5rem; }
+    .dl-list li { padding: 0.72rem 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.92rem; flex-wrap: wrap; }
+    .qs-label { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); margin: 0.25rem 0 0.45rem; }
+    .code-copy-box { position: relative; margin-bottom: 1.25rem; }
+    .code-copy-box pre { margin: 0; padding: 1rem 5.5rem 1rem 1.25rem; font-size: 0.8rem; }
+    .code-copy-box.wrap-copy pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
+    .copy-btn { position: absolute; top: 0.75rem; right: 0.75rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 0.38rem 0.65rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+    .copy-btn:hover { background: var(--ink); color: var(--paper); }
+    .badge-block { display: flex; flex-direction: column; gap: 0.75rem; border-top: 2px solid var(--rule-strong); padding-top: 1.5rem; }
+    .badge-specimen { display: inline-flex; align-self: flex-start; align-items: center; padding: 1.25rem 1.5rem; border: 1px dashed var(--ink-3); margin-bottom: 0.5rem; }
+
+    .site-footer { border-top: 3px double var(--rule-strong); background: var(--paper); padding: 3.25rem 1.5rem 2rem; margin-top: auto; }
+    .footer-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem; }
+    .footer-top { display: flex; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+    .footer-brand { max-width: 340px; }
+    .brand-line { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; }
+    .brand-name { font-family: var(--font-serif); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; }
+    .brand-tagline { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--ink-2); line-height: 1.55; margin: 0; }
+    .footer-links-group { display: flex; gap: 3.5rem; flex-wrap: wrap; }
+    .link-col { display: flex; flex-direction: column; gap: 0.5rem; min-width: 140px; }
+    .col-title { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-3); padding-bottom: 0.5rem; margin-bottom: 0.2rem; border-bottom: 1px solid var(--rule); }
+    .link-col a { font-size: 0.88rem; color: var(--ink-2); text-decoration: none; }
+    .link-col a:hover { color: var(--seal); text-decoration: underline; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+    .copyright-text { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); margin: 0; }
+    .alpha-banner { background: var(--paper-2); border-bottom: 1px solid var(--rule); padding: 0.5rem 1.5rem; font-size: 0.8rem; color: var(--ink-2); }
+    .alpha-banner-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; }
+    .alpha-tag { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--seal); white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .desktop-nav { display: none; }
+      .mobile-toggle-btn { display: inline-flex; }
+      .title-grid, .section-grid, .gallery-grid, .disc-cards, .rr-grid, .persp-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .title-meta { flex-direction: row; flex-wrap: wrap; gap: 1.25rem; border-top: 0; padding-top: 0; margin-top: 0; }
+    }
+    @media (max-width: 640px) {
+      .title-page { padding: 2.75rem 0 2.5rem; }
+      .front-section { padding: 3rem 0; }
+      .page-nav { width: 100%; min-width: 0; }
+      .register-row { grid-template-columns: 2.4rem minmax(0, 1fr); }
+      .reg-cat { display: none; }
+      .ledger { grid-template-columns: 1fr; }
+      .ledger-col + .ledger-col { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+      .schematic-canvas { display: none; }
+      .tier-bar-row { grid-template-columns: 6rem minmax(0, 1fr) 4rem; }
+      .code-copy-box pre { padding-right: 1rem; padding-top: 2.75rem; }
+      .footer-top { flex-direction: column; gap: 2rem; }
+      .footer-links-group { gap: 2rem; }
+    }
+    @media (max-width: 520px) { .brand-title { font-size: 0.78rem; letter-spacing: 0.1em; } .source-link { display: none; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+    @media print { .site-header, .alpha-banner, .filter-strip, .copy-btn, #theme-toggle-btn, .skip-link, dialog.lightbox, .schematic-controls { display: none !important; } body { background: #fff; color: #000; } .front-section { padding: 1.4rem 0; break-inside: avoid; } }
+  </style>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-toggle" type="button" class="icon-btn mobile-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <a href="../index.html" class="brand-link" aria-label="Agentic Scorecard — home"><svg role="img" aria-label="Agentic Scorecard Emblem" width="30" height="30" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-title">Agentic Scorecard</span></a>
+      </div>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../philosophy.html" class="nav-link">Philosophy</a><a href="../habits.html" class="nav-link">7 Habits</a><a href="../ways-to-use.html" class="nav-link">Ways to Use</a><a href="../rubrics.html" class="nav-link active" aria-current="page">Rubrics</a><a href="../agent-quickstart.html" class="nav-link">For Agents</a></nav>
+      <div class="header-right">
+        <a href="https://agent-habits.github.io/" target="_blank" rel="noopener" class="source-link">Agent Habits <span aria-hidden="true">&nearr;</span></a>
+        <a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener" class="source-link">GitHub <span aria-hidden="true">&nearr;</span></a>
+        <button id="theme-toggle-btn" type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle dark or light theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"><a href="../philosophy.html" class="mobile-nav-link">Philosophy</a><a href="../habits.html" class="mobile-nav-link">7 Habits</a><a href="../ways-to-use.html" class="mobile-nav-link">Ways to Use</a><a href="../rubrics.html" class="mobile-nav-link">Rubrics</a><a href="../agent-quickstart.html" class="mobile-nav-link">For Agents</a></nav>
+  </header>
+  <div class="alpha-banner" role="note" aria-label="Early Preview status">
+    <div class="alpha-banner-inner">
+      <strong class="alpha-tag">Early Preview &middot; Alpha v0.5.0-alpha.1</strong>
+      <span>Active early development &mdash; rubrics, CLI flags, schemas, and the local Governance Console are still evolving.</span>
+    </div>
+  </div>
+  <main id="main-content">
+    <section class="title-page subpage">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span class="crumb-sep" aria-hidden="true">/</span><a href="../rubrics.html">Rubrics</a></li><li><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Agentic Systems Habits &amp; Governance (agent-habits.github.io)</span></li></ol></nav>
+        <div class="title-main" style="max-width:60rem">
+          <span class="kicker">Core Discipline &middot; <code>agent-habits</code> &middot; 7 domains &middot; 16 criteria</span>
+          <h1 class="title" style="margin-top:0.5rem">Agentic Systems Habits &amp; Governance (agent-habits.github.io)</h1>
+          <hr class="rule-double title-rule" />
+          
+          <div class="rr-narrative"><p class="prose"><strong>Maps repository posture directly to the Seven Habits of Effective Agentic Systems: bounded roles, workflow embedding, explicit constraints, deferred irreversibility, system outcomes, structured progress, and visible accountability.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>A repo practicing all seven habits defines clear roles (H1), embeds checks in CI/CLI (H2), enforces explicit guardrails (H3), requires human approval for risky changes (H4), tracks system-level outcomes (H5), progresses via structured rubrics/plans (H6), and exposes auditable evidence (H7). Both configuration readiness and operational evidence are evaluated cleanly.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Individual technical checks can all pass while the overall human-agent system remains unsafe or opaque. The seven habits provide a single holistic mental model that keeps autonomy earned, reversible, and accountable.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Scoring tools can inadvertently encourage metric gaming if they lack a behavioral compass. Anchoring governance to the seven habits keeps every rule tied to real human-above-the-loop outcomes.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Originates directly from the Seven Habits of Effective Agentic Systems (<code>agent-habits.github.io</code>), synthesizing reliability engineering, safety governance, and human-factors design.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Measure configuration readiness first (plans, policies, escalation rules), then layer live operational evidence (CI pass trends, override logs) as repositories mature.</span></div><div class="persp-card"><strong>When to relax</strong><span>Low-stakes personal experiments can satisfy H4 and H5 with simple local backups and manual review rather than enterprise-grade approval workflows.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Map each repo guardrail, workflow gate, and evidence artifact explicitly to its corresponding habit (H1-H7).</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+          
+          <p style="font-size:0.9rem;color:var(--ink-3)"><strong>Chair Persona:</strong> Agent Habits Principal Steward &amp; Governance Architect &mdash; Governance-first, system-outcome oriented; evaluates whether agents are governed components rather than unbounded autonomous actors.</p>
+          <div class="crit-actions"><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/discipline.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:1.5rem 0 0">
+      <div class="container">
+        <div class="filter-strip">
+          <div class="filter-bar">
+            <input id="disc-crit-filter" class="search-input" type="search" placeholder="Filter criteria in this discipline..." aria-label="Filter criteria" oninput="filterDisciplineCriteria()" />
+            <button type="button" class="btn btn-secondary btn-sm" onclick="clearDisciplineFilter()">Clear</button>
+            <div class="station-pills-bar" role="group" aria-label="Filter criteria by tier or mode">
+              <button type="button" class="station-tab-btn btn-filter active" data-filter="ALL" onclick="setDisciplineFilter('ALL', this)">All</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="lite" onclick="setDisciplineFilter('lite', this)">Lite</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="standard" onclick="setDisciplineFilter('standard', this)">Standard</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="comprehensive" onclick="setDisciplineFilter('comprehensive', this)">Comprehensive</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="nollm" onclick="setDisciplineFilter('nollm', this)">No-LLM ($0)</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="gatekeeper" onclick="setDisciplineFilter('gatekeeper', this)">Gatekeepers</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="EXT" onclick="setDisciplineFilter('EXT', this)">External Ops</button>
+            </div>
+          </div>
+          <div class="catalog-meta">
+            <span id="disc-crit-count" class="kicker muted">Showing 16 of 16 criteria</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAllCriteria(this)">Expand All</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="front-section" id="habits.h1-clearly-bounded-role" data-domain-sec="1" aria-labelledby="dom-habits.h1-clearly-bounded-role">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 1</span>
+          <span class="kicker">habits.h1-clearly-bounded-role &middot; 2 criteria</span>
+          <h2 id="dom-habits.h1-clearly-bounded-role">Habit 1: Clearly Bounded Role</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Habit H1: Evaluates whether agents and automated tools operate inside explicitly declared scopes, personas, and blast-radius boundaries.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Every agent knows what directories it owns, what tools it may invoke, and which subsystems remain off-limits.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Clear role boundaries reduce accidental side effects and make multi-agent collaboration predictable.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Jack-of-all-trades agents with unrestricted write access create subtle cross-cutting regressions.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Core pillar H1 of the Seven Habits of Effective Agentic Systems (<code>agent-habits.github.io</code>).</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Define crisp role scopes in <code>AGENTS.md</code>, config <code>moduleScopes</code>, and rubric personas rather than giant rulebooks.</span></div><div class="persp-card"><strong>When to relax</strong><span>Solo read-only analysis scripts require lighter scoping than autonomous write-capable coding agents.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>Habit 1: Clearly Bounded Role</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1</span><p class="ref-why"><em>Why read:</em> Explains why well-scoped agents outperform unconstrained generalists.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect declared personas, directory scopes, and blast-radius isolation rules.</p></details></li><li class="ref-item"><a href="https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final" target="_blank" rel="noopener"><strong>Principle of Least Privilege</strong> &nearr;</a> <span class="tag-mono">NIST SP 800-53 &middot; standard &middot; AC-6</span><p class="ref-why"><em>Why read:</em> Security foundation for restricting agent/process permissions to task scope.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check whether write tools and scopes are explicitly bounded.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="habits.cfg.bounded-role-and-explicit-constraints" data-tiers="lite,standard,comprehensive" data-ext="0" data-gk="1" data-nollm="0" data-search="habits.cfg.bounded-role-and-explicit-constraints habit 1 bounded roles &amp; persona scope habit h1 &amp; h3 anchor: verifies explicit role scopes, permission boundaries, gatekeeper rules, and policy thresholds are declared cleanly in config. good: `agents.md`, `modulescopes`, and rubric policies state explicitly what each role owns, what files are out-of-bounds, and what checks must pass. bad: unrestricted write access and implicit norms. lite standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 1 Bounded Roles &amp; Persona Scope</span>
+                <div class="crit-sum-tags">
+                  <code>habits.cfg.bounded-role-and-explicit-constraints</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  <span class="tag-mono seal">Floor 8.5</span>
+                  <span class="tag-mono">lite / standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Habit H1 &amp; H3 Anchor: Verifies explicit role scopes, permission boundaries, gatekeeper rules, and policy thresholds are declared cleanly in config.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Good: <code>AGENTS.md</code>, <code>moduleScopes</code>, and rubric policies state explicitly what each role owns, what files are out-of-bounds, and what checks must pass. Bad: unrestricted write access and implicit norms.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Bounded roles and explicit constraints prevent accidental cross-module breakage and make autonomy predictable.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Both humans and AI agents behave far more reliably when boundaries are written plainly before execution begins.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Core anchor criterion uniting H1 (Clearly Bounded Role) and H3 (Explicit Constraints) of the Seven Habits.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Declare concise scope ownership and few high-signal hard constraints; allow org/repo tuning where risk differs.</span></div><div class="persp-card"><strong>When to relax</strong><span>Read-only exploration scripts naturally need fewer constraints than write-enabled autonomous automation.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>Seven Habits — H1 &amp; H3</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; Bounded Role &amp; Explicit Constraints</span><p class="ref-why"><em>Why read:</em> Explains why clear limits unlock safer, faster delegation.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect role specs, scoped config limits, and explicit constraint declarations.</p></details></li><li class="ref-item"><a href="https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final" target="_blank" rel="noopener"><strong>NIST SP 800-53: Least Privilege</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Access Control (AC-6)</span><p class="ref-why"><em>Why read:</em> Security basis for matching permissions strictly to bounded responsibilities.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check whether policies explicitly document allowed/disallowed actions.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> Yes (floor 8.5)</span>
+                <span><strong>Tiers:</strong> lite, standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Declare explicit repository scope, forbidden mutations, and escalation triggers in rules</li><li>Step 2: Complete a structured Agent Habits self-evaluation checked into docs</li><li>Step 3: Keep role boundaries synchronized between human agreements and agent config files</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.cfg.bounded-role-and-explicit-constraints">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.cfg.bounded-role-and-explicit-constraints.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="habits.h1.blast-radius-isolation" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.h1.blast-radius-isolation habit 1 blast-radius isolation &amp; read-only defaults evaluates habit 1 blast-radius isolation &amp; read-only defaults within habit 1: clearly bounded role (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: read-only probes and isolated git-ignored `.repo-scoring/` workspaces bound writes. weak posture looks like: agent scripts write freely across arbitrary host or target repository paths. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 1 Blast-Radius Isolation &amp; Read-Only Defaults</span>
+                <div class="crit-sum-tags">
+                  <code>habits.h1.blast-radius-isolation</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 1 blast-radius isolation &amp; read-only defaults within Habit 1: Clearly Bounded Role (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Read-only probes and isolated git-ignored <code>.repo-scoring/</code> workspaces bound writes. Weak posture looks like: Agent scripts write freely across arbitrary host or target repository paths.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 1: clearly bounded role outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 1 blast-radius isolation &amp; read-only defaults represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits Habit 1, Principle of Least Privilege.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Read-only probes and isolated git-ignored <code>.repo-scoring/</code> workspaces bound writes.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Verify concrete evidence for habit 1 blast-radius isolation &amp; read-only defaults rather than aspirational prose.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.h1.blast-radius-isolation</code> (internal-repo) against: Read-only probes and isolated git-ignored <code>.repo-scoring/</code> workspaces bound writes.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Keep static probes read-only on target repositories</li><li>Step 2: Store runtime state inside a dedicated git-ignored workspace</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.h1.blast-radius-isolation">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.h1.blast-radius-isolation.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <section class="front-section" id="habits.h2-embedded-in-workflows" data-domain-sec="1" aria-labelledby="dom-habits.h2-embedded-in-workflows">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 2</span>
+          <span class="kicker">habits.h2-embedded-in-workflows &middot; 2 criteria</span>
+          <h2 id="dom-habits.h2-embedded-in-workflows">Habit 2: Embedded in Workflows</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Habit H2: Evaluates whether governance checks run automatically inside real developer loops (CLI, hooks, CI) rather than sitting unused in a wiki.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Developers encounter feedback inside the exact PRs, test commands, and consoles they already use every day.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Disconnected policies get forgotten; embedded checks catch issues automatically while context is fresh.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Even excellent rubrics deliver zero outcome change if nobody runs them during actual development.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Core pillar H2 of the Seven Habits and DORA shift-left continuous integration.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Start with one fast local CLI check and opt-in CI workflow before adding complex multi-stage automation.</span></div><div class="persp-card"><strong>When to relax</strong><span>Early experiments can run manual on-demand CLI checks until workflows stabilize.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>Habit 2: Embedded in Workflows</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H2</span><p class="ref-why"><em>Why read:</em> Connects habit formation directly to existing CLI and PR rituals.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify checks integrate with <code>npm test</code>, Python CLI, or opt-in CI workflows.</p></details></li><li class="ref-item"><a href="https://dora.dev/capabilities/continuous-integration/" target="_blank" rel="noopener"><strong>DORA: Continuous Integration</strong> &nearr;</a> <span class="tag-mono">DORA &middot; guide &middot; Fast Automated Feedback</span><p class="ref-why"><em>Why read:</em> Shows measurable quality gains from embedding checks inside PR flow.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Look for repeatable local/CI commands with deterministic exit codes.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="habits.code.workflow-embedded-and-structured-progress" data-tiers="standard,comprehensive" data-ext="0" data-gk="1" data-nollm="0" data-search="habits.code.workflow-embedded-and-structured-progress habit 2 workflow-embedded routines &amp; ci integration habit h2 &amp; h6 anchor: verifies governance runs inside real developer workflows (cli/tests/ci) and guides multi-step work through structured rubrics and plans. good: checks execute via `npm test`/cli/ci and complex changes follow concise phased plans with measurable exit criteria. bad: pdf checklists forgotten in a drive folder. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 2 Workflow-Embedded Routines &amp; CI Integration</span>
+                <div class="crit-sum-tags">
+                  <code>habits.code.workflow-embedded-and-structured-progress</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  <span class="tag-mono seal">Floor 8.5</span>
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Habit H2 &amp; H6 Anchor: Verifies governance runs inside real developer workflows (CLI/tests/CI) and guides multi-step work through structured rubrics and plans.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Good: checks execute via <code>npm test</code>/CLI/CI and complex changes follow concise phased plans with measurable exit criteria. Bad: PDF checklists forgotten in a drive folder.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Embedded workflows guarantee feedback arrives automatically while structured plans reduce dropped requirements and drift.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Even great standards fail if disconnected from daily commands or improvised differently on every task.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Core anchor criterion uniting H2 (Embedded in Workflows) and H6 (Progress Through Structure) of the Seven Habits.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Embed one fast local command plus structured PR/plan templates before layering heavier orchestration.</span></div><div class="persp-card"><strong>When to relax</strong><span>Quick single-line fixes should stay nimble without heavyweight multi-phase plan documents.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>Seven Habits — H2 &amp; H6</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; Workflow Embedding &amp; Structure</span><p class="ref-why"><em>Why read:</em> Links habit persistence to real workflows and lightweight structure.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect CLI scripts, CI triggers, plan/checklist conventions, and rubric schemas.</p></details></li><li class="ref-item"><a href="https://atulgawande.com/book/the-checklist-manifesto/" target="_blank" rel="noopener"><strong>The Checklist Manifesto</strong> &nearr;</a> <span class="tag-mono">Atul Gawande &middot; guide &middot; Structured Execution</span><p class="ref-why"><em>Why read:</em> Empirical evidence that short structured checklists prevent costly misses.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify workflows are repeatable, concise, and verified in CI.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> Yes (floor 8.5)</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Replace prose-only checklists with executable CLI and CI gatekeepers</li><li>Step 2: Guard unrelated subsystems with cross-module structural tests</li><li>Step 3: Measure collateral breakage rate cleanly across commits</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.code.workflow-embedded-and-structured-progress">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/criteria/habits.code.workflow-embedded-and-structured-progress.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="habits.h2.ci-workflow-signal-integration" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.h2.ci-workflow-signal-integration habit 2 ci pipeline &amp; structured signal integration evaluates habit 2 ci pipeline &amp; structured signal integration within habit 2: embedded in workflows (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: ci workflows execute structural lint, plan-lock, and pr gates automatically. weak posture looks like: agent assessments exist only as ad-hoc manual chat transcripts. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 2 CI Pipeline &amp; Structured Signal Integration</span>
+                <div class="crit-sum-tags">
+                  <code>habits.h2.ci-workflow-signal-integration</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 2 ci pipeline &amp; structured signal integration within Habit 2: Embedded in Workflows (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: CI workflows execute structural lint, plan-lock, and PR gates automatically. Weak posture looks like: Agent assessments exist only as ad-hoc manual chat transcripts.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 2: embedded in workflows outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 2 ci pipeline &amp; structured signal integration represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits Habit 2, Structured CI Telemetry.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: CI workflows execute structural lint, plan-lock, and PR gates automatically.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Verify concrete evidence for habit 2 ci pipeline &amp; structured signal integration rather than aspirational prose.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.h2.ci-workflow-signal-integration</code> (internal-repo) against: CI workflows execute structural lint, plan-lock, and PR gates automatically.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Emit deterministic JSON reports and exit codes for CI</li><li>Step 2: Run governance checks on every PR to main</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.h2.ci-workflow-signal-integration">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/criteria/habits.h2.ci-workflow-signal-integration.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <section class="front-section" id="habits.h3-explicit-constraints" data-domain-sec="1" aria-labelledby="dom-habits.h3-explicit-constraints">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 3</span>
+          <span class="kicker">habits.h3-explicit-constraints &middot; 2 criteria</span>
+          <h2 id="dom-habits.h3-explicit-constraints">Habit 3: Explicit Constraints</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Habit H3: Evaluates whether hard limits, permission boundaries, policy thresholds, and escalation paths are written explicitly in code and config.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Constraints like max file size, read-only probes, secret blocking, and escalation rules live in enforced configuration rather than vague verbal norms.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Prevents silent drift and ensures both humans and agents share identical non-negotiable guardrails.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Unspoken constraints are invisible to AI agents and inconsistently enforced across human reviewers.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Core pillar H3 of the Seven Habits paired with Policy-as-Code engineering.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Keep hard constraints few, transparent, rationale-backed, and configurable by org/repo policy.</span></div><div class="persp-card"><strong>When to relax</strong><span>Relaxed presets like <code>prototype-solo</code> may run advisory warnings instead of hard blocking constraints.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>Habit 3: Explicit Constraints</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H3</span><p class="ref-why"><em>Why read:</em> Details why visible, explicit guardrails enable safe autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect permission checks, policy schemas, and escalation paths.</p></details></li><li class="ref-item"><a href="https://www.openpolicyagent.org/docs/latest/" target="_blank" rel="noopener"><strong>Open Policy Agent Concepts</strong> &nearr;</a> <span class="tag-mono">OPA / CNCF &middot; guide &middot; Policy as Code</span><p class="ref-why"><em>Why read:</em> Shows how declarative policies stay testable, auditable, and versioned.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Confirm constraints are readable, configurable, and enforced deterministically.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="habits.h3.explicit-permission-boundaries" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.h3.explicit-permission-boundaries habit 3 explicit constraints &amp; permission boundaries evaluates habit 3 explicit constraints &amp; permission boundaries within habit 3: explicit constraints (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: explicit permission boundaries, scoped rules, and a completed agent habits self-evaluation are present. weak posture looks like: unbounded autonomous agent prompt with implicit permissions and no escalation rules. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 3 Explicit Constraints &amp; Permission Boundaries</span>
+                <div class="crit-sum-tags">
+                  <code>habits.h3.explicit-permission-boundaries</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 3 explicit constraints &amp; permission boundaries within Habit 3: Explicit Constraints (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Explicit permission boundaries, scoped rules, and a completed Agent Habits Self-Evaluation are present. Weak posture looks like: Unbounded autonomous agent prompt with implicit permissions and no escalation rules.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 3: explicit constraints outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 3 explicit constraints &amp; permission boundaries represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits 1 &amp; 3 (Explicit Constraints &amp; Bounded Roles), Least-Privilege Agent Configs.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Declare bounded roles, explicit constraints, deferral rules, and completed Agent Habits Self-Evaluation.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Evaluates Configuration + Governance evidence inside the repository.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.h3.explicit-permission-boundaries</code> (internal-repo) against: Explicit permission boundaries, scoped rules, and a completed Agent Habits Self-Evaluation are present.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Declare explicit repository scope, forbidden mutations, and escalation triggers in rules</li><li>Step 2: Complete a structured Agent Habits self-evaluation checked into docs</li><li>Step 3: Keep role boundaries synchronized between human agreements and agent config files</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.h3.explicit-permission-boundaries">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.explicit-permission-boundaries.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="habits.h3.escalation-path-enforcement" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.h3.escalation-path-enforcement habit 3 escalation path &amp; policy enforcement evaluates habit 3 escalation path &amp; policy enforcement within habit 3: explicit constraints (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: automated gates block merges or exports when privacy/policy invariants fail. weak posture looks like: constraints exist only as vague reminders with zero enforcement. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 3 Escalation Path &amp; Policy Enforcement</span>
+                <div class="crit-sum-tags">
+                  <code>habits.h3.escalation-path-enforcement</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 3 escalation path &amp; policy enforcement within Habit 3: Explicit Constraints (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Automated gates block merges or exports when privacy/policy invariants fail. Weak posture looks like: Constraints exist only as vague reminders with zero enforcement.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 3: explicit constraints outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 3 escalation path &amp; policy enforcement represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits Habit 3, Fail-Closed Governance.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Automated gates block merges or exports when privacy/policy invariants fail.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Verify concrete evidence for habit 3 escalation path &amp; policy enforcement rather than aspirational prose.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.h3.escalation-path-enforcement</code> (internal-repo) against: Automated gates block merges or exports when privacy/policy invariants fail.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Document forbidden actions and escalation triggers clearly</li><li>Step 2: Enforce critical constraints via fail-closed CI checks</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.h3.escalation-path-enforcement">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.escalation-path-enforcement.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <section class="front-section" id="habits.h4-defers-irreversibility" data-domain-sec="1" aria-labelledby="dom-habits.h4-defers-irreversibility">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 4</span>
+          <span class="kicker">habits.h4-defers-irreversibility &middot; 2 criteria</span>
+          <h2 id="dom-habits.h4-defers-irreversibility">Habit 4: Defers Irreversibility</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Habit H4: Evaluates whether destructive, public, costly, or irreversible actions default to dry-run/preview and require explicit human approval.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Publishing to <code>main</code>, deleting files, pushing public repos, or mutating org policy shows a preview/diff first and waits for a human yes.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Eliminates catastrophic automated mistakes while keeping low-risk reversible work fast and fluid.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>AI confidence does not equal correctness; irreversible errors carry massive recovery cost.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Core pillar H4 of the Seven Habits and human-above-the-loop safety design.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Make dry-run the default, protect <code>main</code> via PRs, and gate risky mutations with explicit diff-and-approve steps.</span></div><div class="persp-card"><strong>When to relax</strong><span>Fully reversible local formatting or read-only checks do not need manual approval prompts.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>Habit 4: Defers Irreversibility</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H4</span><p class="ref-why"><em>Why read:</em> Separates safe reversible autonomy from human-approved commitments.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify dry-run flags, PR-only branch protection, and approval gates.</p></details></li><li class="ref-item"><a href="https://aws.amazon.com/executive-insights/content/how-amazon-defines-and-responds-to-a-culture-of-innovation/" target="_blank" rel="noopener"><strong>Reversible vs Irreversible Decisions</strong> &nearr;</a> <span class="tag-mono">Jeff Bezos / AWS &middot; guide &middot; Two-Way vs One-Way Doors</span><p class="ref-why"><em>Why read:</em> Practical heuristic for sizing review rigor to reversibility.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check whether destructive/external mutations preview diffs before applying.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="habits.gov.irreversibility-deferral-gates" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.gov.irreversibility-deferral-gates habit 4 deferral of irreversible actions &amp; escalation gates evaluates habit 4 deferral of irreversible actions &amp; escalation gates within habit 4: defers irreversibility (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: deterministic gatekeepers, regression blockers, and human review escalations defer risky merges cleanly. weak posture looks like: auto-pushing straight to main and bypassing failing gates or swallowing exceptions. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 4 Deferral of Irreversible Actions &amp; Escalation Gates</span>
+                <div class="crit-sum-tags">
+                  <code>habits.gov.irreversibility-deferral-gates</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 4 deferral of irreversible actions &amp; escalation gates within Habit 4: Defers Irreversibility (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Deterministic gatekeepers, regression blockers, and human review escalations defer risky merges cleanly. Weak posture looks like: Auto-pushing straight to main and bypassing failing gates or swallowing exceptions.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 4: defers irreversibility outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 4 deferral of irreversible actions &amp; escalation gates represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habit 4 (Defer Irreversible Actions), Human-in-the-Loop Escalation Gates.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Gate irreversible merges/publishes on non-bypassable checks and route non-trivial design choices to human approval.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Agents never silently merge broken gates or override human authority.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.gov.irreversibility-deferral-gates</code> (internal-repo) against: Deterministic gatekeepers, regression blockers, and human review escalations defer risky merges cleanly.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Identify irreversible actions (deploy, force-push, publish, auto-merge) and enforce hard gates</li><li>Step 2: Route ambiguous architectural or scope changes explicitly to human review</li><li>Step 3: Verify blocked gates trigger crisp non-zero exit codes in CI and CLI</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.gov.irreversibility-deferral-gates">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.gov.irreversibility-deferral-gates.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="habits.h4.reversible-dry-run-defaults" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.h4.reversible-dry-run-defaults habit 4 dry-run defaults &amp; reversible proposals evaluates habit 4 dry-run defaults &amp; reversible proposals within habit 4: defers irreversibility (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: sync plans, pr gates, and mirror scripts default to dry-run requiring explicit `--apply`. weak posture looks like: scripts immediately overwrite repositories or push remote changes with no preview. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 4 Dry-Run Defaults &amp; Reversible Proposals</span>
+                <div class="crit-sum-tags">
+                  <code>habits.h4.reversible-dry-run-defaults</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 4 dry-run defaults &amp; reversible proposals within Habit 4: Defers Irreversibility (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Sync plans, PR gates, and mirror scripts default to dry-run requiring explicit <code>--apply</code>. Weak posture looks like: Scripts immediately overwrite repositories or push remote changes with no preview.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 4: defers irreversibility outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 4 dry-run defaults &amp; reversible proposals represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits Habit 4, Human-Above-the-Loop Safety.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Sync plans, PR gates, and mirror scripts default to dry-run requiring explicit <code>--apply</code>.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Verify concrete evidence for habit 4 dry-run defaults &amp; reversible proposals rather than aspirational prose.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.h4.reversible-dry-run-defaults</code> (internal-repo) against: Sync plans, PR gates, and mirror scripts default to dry-run requiring explicit <code>--apply</code>.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Default mutation scripts to --dry-run preview mode</li><li>Step 2: Require explicit --apply flag and human review for irreversible ops</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.h4.reversible-dry-run-defaults">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.h4.reversible-dry-run-defaults.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <section class="front-section" id="habits.h5-optimizes-for-system-outcomes" data-domain-sec="1" aria-labelledby="dom-habits.h5-optimizes-for-system-outcomes">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 5</span>
+          <span class="kicker">habits.h5-optimizes-for-system-outcomes &middot; 3 criteria</span>
+          <h2 id="dom-habits.h5-optimizes-for-system-outcomes">Habit 5: Optimizes for System Outcomes</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Habit H5: Evaluates both config/planning readiness and operational evidence showing teams optimize holistic system outcomes instead of gaming one metric.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Balances reliability, security, cost, UX, and velocity together — rewarding repos that plan for outcome tracking even before live telemetry accumulates.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Stops local metric gaming where raising one number quietly breaks another discipline.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Goodhart's Law guarantees single-metric scoring gets gamed; multi-discipline outcome tracking protects real user value.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Core pillar H5 of the Seven Habits and systems-thinking engineering governance.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Evaluate static outcome-planning signals immediately (config, SLO docs, balance rules) and layer live ops telemetry separately.</span></div><div class="persp-card"><strong>When to relax</strong><span>Small repos without live production users should score cleanly on planning readiness rather than failing unfairly for lacking SaaS telemetry.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>Habit 5: Optimizes for System Outcomes</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H5</span><p class="ref-why"><em>Why read:</em> Explains balancing system health over isolated vanity metrics.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static outcome-planning configs and external operational telemetry.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/service-level-objectives/" target="_blank" rel="noopener"><strong>Goodhart's Law &amp; Metrics</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; book &middot; Service Level Objectives</span><p class="ref-why"><em>Why read:</em> Frames balanced outcome measures that reflect real user experience.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Look for cross-discipline regression checks and documented outcome goals.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="habits.ops.system-outcomes-and-deferral-telemetry" data-tiers="standard,comprehensive" data-ext="1" data-gk="0" data-nollm="0" data-search="habits.ops.system-outcomes-and-deferral-telemetry operational evidence: live deferral compliance &amp; system outcomes evaluates operational evidence: live deferral compliance &amp; system outcomes within habit 5: optimizes for system outcomes (external-operational) to ensure teams move reliably beyond baseline gaps. strong posture looks like: structured operational attestation or template tracks pr deferral compliance and rollback rates. weak posture looks like: agents silently push breaking changes to production with no operational audit trail. standard comprehensive external ops">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Operational Evidence: Live Deferral Compliance &amp; System Outcomes</span>
+                <div class="crit-sum-tags">
+                  <code>habits.ops.system-outcomes-and-deferral-telemetry</code>
+                  <span class="tag-mono">External Ops</span>
+                  <span class="tag-mono seal">External Ops</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates operational evidence: live deferral compliance &amp; system outcomes within Habit 5: Optimizes for System Outcomes (external-operational) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Structured operational attestation or template tracks PR deferral compliance and rollback rates. Weak posture looks like: Agents silently push breaking changes to production with no operational audit trail.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 5: optimizes for system outcomes outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because operational evidence: live deferral compliance &amp; system outcomes represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits Operational Attestation, Live Telemetry Reinforcement.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Register operational data via <code>docs/templates/operational/</code> to verify live Habit 4, 5 &amp; 7 compliance.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Logically separated into <code>.repo-scoring/reports/external-operational.report.json</code> and connected under <code>agent-habits</code>.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.ops.system-outcomes-and-deferral-telemetry</code> (external-operational) against: Structured operational attestation or template tracks PR deferral compliance and rollback rates.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> External Ops</span>
+                <span><strong>Track:</strong> External / Operational</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Export operational deferral, rollback, and review-turn stats from runtime pipelines</li><li>Step 2: Ingest signed summaries via `docs/templates/operational/` or `/v1/operational`</li><li>Step 3: Reconcile static Habit 1-7 scores against observed production behavior</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.ops.system-outcomes-and-deferral-telemetry">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.ops.system-outcomes-and-deferral-telemetry.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="habits.h5.system-health-and-handoff-clarity" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.h5.system-health-and-handoff-clarity habit 5 system health &amp; cross-team handoff clarity evaluates habit 5 system health &amp; cross-team handoff clarity within habit 5: optimizes for system outcomes (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: portable backlog exports and single-score rollups reduce reviewer cognitive load. weak posture looks like: outputs optimize local score numbers while confusing downstream maintainers. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 5 System Health &amp; Cross-Team Handoff Clarity</span>
+                <div class="crit-sum-tags">
+                  <code>habits.h5.system-health-and-handoff-clarity</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 5 system health &amp; cross-team handoff clarity within Habit 5: Optimizes for System Outcomes (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Portable backlog exports and single-score rollups reduce reviewer cognitive load. Weak posture looks like: Outputs optimize local score numbers while confusing downstream maintainers.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 5: optimizes for system outcomes outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 5 system health &amp; cross-team handoff clarity represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits Habit 5, Systems Thinking.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Portable backlog exports and single-score rollups reduce reviewer cognitive load.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Verify concrete evidence for habit 5 system health &amp; cross-team handoff clarity rather than aspirational prose.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.h5.system-health-and-handoff-clarity</code> (internal-repo) against: Portable backlog exports and single-score rollups reduce reviewer cognitive load.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Pair scores with focused, low-noise remediation items</li><li>Step 2: Keep user-facing reports concise and jargon-free</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.h5.system-health-and-handoff-clarity">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.h5.system-health-and-handoff-clarity.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="habits.h5.outcome-config-and-planning" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.h5.outcome-config-and-planning habit 5 outcome-oriented configs, slos &amp; handoff planning evaluates habit 5 outcome-oriented configs, slos &amp; handoff planning within habit 5: optimizes for system outcomes (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: pr/issue handoff templates and governance configs explicitly capture quality targets and operational checks. weak posture looks like: no outcome goals, handoff templates, governance configs, or ci health checks exist in the repository. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 5 Outcome-Oriented Configs, SLOs &amp; Handoff Planning</span>
+                <div class="crit-sum-tags">
+                  <code>habits.h5.outcome-config-and-planning</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 5 outcome-oriented configs, slos &amp; handoff planning within Habit 5: Optimizes for System Outcomes (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: PR/issue handoff templates and governance configs explicitly capture quality targets and operational checks. Weak posture looks like: No outcome goals, handoff templates, governance configs, or CI health checks exist in the repository.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 5: optimizes for system outcomes outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 5 outcome-oriented configs, slos &amp; handoff planning represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits Habit 5 (Optimizes for System Outcomes), SLO &amp; Handoff-Driven Engineering.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Encode outcome targets, handoff checklists, and governance configs directly in the repository before connecting live runtime telemetry.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Measures configuration and planning readiness (considered -&gt; templated -&gt; CI-backed). Live outcome proof remains tracked separately under external-operational telemetry.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.h5.outcome-config-and-planning</code> (internal-repo) against: PR/issue handoff templates and governance configs explicitly capture quality targets and operational checks.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Add outcome and handoff guidelines in `AGENTS.md`, `CONTRIBUTING.md`, or `docs/`</li><li>Step 2: Add `.github/PULL_REQUEST_TEMPLATE.md` capturing verification, risk, and handoff notes</li><li>Step 3: Add `agentic-scorecard.config.json` (or SLO/telemetry templates) and wire automated test/health checks in CI</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.h5.outcome-config-and-planning">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.h5.outcome-config-and-planning.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <section class="front-section" id="habits.h6-progress-through-structure" data-domain-sec="1" aria-labelledby="dom-habits.h6-progress-through-structure">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 6</span>
+          <span class="kicker">habits.h6-progress-through-structure &middot; 2 criteria</span>
+          <h2 id="dom-habits.h6-progress-through-structure">Habit 6: Progress Through Structure</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Habit H6: Evaluates whether complex work progresses through structured rubrics, calibrated plans, schemas, and phased checklists rather than ad-hoc improvising.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Multi-step initiatives use explicit plans, ranked milestones, and structured playbooks so progress stays inspectable from start to finish.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Reduces dropped requirements, hidden scope creep, and lost context during long human-agent collaborations.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Unstructured prompts produce inconsistent outcomes that are hard to repeat, audit, or hand off.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Core pillar H6 of the Seven Habits and structured engineering workflow design.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Use compact schemas, phased checklists, and reusable templates that accelerate real work instead of adding red tape.</span></div><div class="persp-card"><strong>When to relax</strong><span>Quick one-line fixes should stay lightweight without ceremonial multi-phase planning docs.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>Habit 6: Progress Through Structure</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H6</span><p class="ref-why"><em>Why read:</em> Shows how lightweight structure enables faster, safer iteration.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect rubric schemas, phased playbooks, and structured escalation ladders.</p></details></li><li class="ref-item"><a href="https://atulgawande.com/book/the-checklist-manifesto/" target="_blank" rel="noopener"><strong>The Checklist Manifesto</strong> &nearr;</a> <span class="tag-mono">Atul Gawande &middot; guide &middot; Simple Checklists for Complex Work</span><p class="ref-why"><em>Why read:</em> Demonstrates how short structured checklists cut critical omissions.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify playbooks and 1-10 guides are concrete, short, and actionable.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="habits.gov.progress-through-structure-escalation" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.gov.progress-through-structure-escalation habit 6 progress through structure (tighter schemas with higher autonomy) evaluates habit 6 progress through structure (tighter schemas with higher autonomy) within habit 6: progress through structure (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: automated ast structural lint, json schemas, and single-source compilers govern repository growth. weak posture looks like: growing from 10 checks to 75 checks via copy-pasted src/scripts with no schema or structural enforcement. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 6 Progress Through Structure (Tighter Schemas with Higher Autonomy)</span>
+                <div class="crit-sum-tags">
+                  <code>habits.gov.progress-through-structure-escalation</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 6 progress through structure (tighter schemas with higher autonomy) within Habit 6: Progress Through Structure (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Automated AST structural lint, JSON schemas, and single-source compilers govern repository growth. Weak posture looks like: Growing from 10 checks to 75 checks via copy-pasted src/scripts with no schema or structural enforcement.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 6: progress through structure outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 6 progress through structure (tighter schemas with higher autonomy) represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habit 6 (Progress Through Structure), Schema-Tightened Autonomy Scaling.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Every increase in scoring scope or automation must be matched by formal schemas, compilers, and automated structural tests.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Captures the core Agent Habits insight that structured artifacts compound agent reliability.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.gov.progress-through-structure-escalation</code> (internal-repo) against: Automated AST structural lint, JSON schemas, and single-source compilers govern repository growth.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 0.95</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Match every increase in autonomous agent scope with tighter schemas and AST linters</li><li>Step 2: Require plan locks and drift checks before higher-tier execution</li><li>Step 3: Audit structural compliance continuously in pre-commit and PR gates</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.gov.progress-through-structure-escalation">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.gov.progress-through-structure-escalation.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="habits.h6.schema-enforced-playbooks" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.h6.schema-enforced-playbooks habit 6 schema-enforced playbooks &amp; format linting evaluates habit 6 schema-enforced playbooks &amp; format linting within habit 6: progress through structure (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: commented yaml rubrics, json schemas, and automated linters verify every shard. weak posture looks like: unstructured prose docs grow unchecked without schemas or linting. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 6 Schema-Enforced Playbooks &amp; Format Linting</span>
+                <div class="crit-sum-tags">
+                  <code>habits.h6.schema-enforced-playbooks</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 6 schema-enforced playbooks &amp; format linting within Habit 6: Progress Through Structure (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Commented YAML rubrics, JSON Schemas, and automated linters verify every shard. Weak posture looks like: Unstructured prose docs grow unchecked without schemas or linting.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 6: progress through structure outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 6 schema-enforced playbooks &amp; format linting represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits Habit 6, Policy-as-Code.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Commented YAML rubrics, JSON Schemas, and automated linters verify every shard.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Verify concrete evidence for habit 6 schema-enforced playbooks &amp; format linting rather than aspirational prose.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.h6.schema-enforced-playbooks</code> (internal-repo) against: Commented YAML rubrics, JSON Schemas, and automated linters verify every shard.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Store rubric definitions in schema-validated YAML files</li><li>Step 2: Enforce linter and plan-lock checks in CI</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.h6.schema-enforced-playbooks">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.h6.schema-enforced-playbooks.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <section class="front-section last" id="habits.h7-visible-accountability" data-domain-sec="1" aria-labelledby="dom-habits.h7-visible-accountability">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 7</span>
+          <span class="kicker">habits.h7-visible-accountability &middot; 3 criteria</span>
+          <h2 id="dom-habits.h7-visible-accountability">Habit 7: Visible Accountability</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Habit H7: Evaluates both static accountability configuration and runtime evidence showing who changed what, why, with what proof, and how it was verified.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Every score cites clickable evidence, detractors, next steps, and provenance; every change explains intent and rollback cleanly.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Builds human trust because decisions remain inspectable and challengeable after the fact.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Opaque black-box scores or unattributed agent edits make governance impossible to audit or improve.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Core pillar H7 of the Seven Habits and auditable provenance engineering.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Score config/traceability readiness statically AND surface live decision/audit logs when operational feeds exist.</span></div><div class="persp-card"><strong>When to relax</strong><span>Personal repos need clear git commits and evidence-backed reports rather than heavy enterprise compliance vaults.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>Habit 7: Visible Accountability</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H7</span><p class="ref-why"><em>Why read:</em> Connects verifiable evidence and provenance directly to earned human trust.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check evidence citations, provenance ledgers, and accountability planning configs.</p></details></li><li class="ref-item"><a href="https://scorecard.dev/" target="_blank" rel="noopener"><strong>OpenSSF Scorecard</strong> &nearr;</a> <span class="tag-mono">OpenSSF &middot; guide &middot; Transparent Repository Checks</span><p class="ref-why"><em>Why read:</em> Model for transparent, reproducible repository governance reporting.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify every score explains its exact evidence, detractors, and rationale.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="habits.gov.visible-accountability-and-provenance" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.gov.visible-accountability-and-provenance habit 7 visible accountability &amp; cryptographic provenance evaluates habit 7 visible accountability &amp; cryptographic provenance within habit 7: visible accountability (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: structured provenance ledger records exact assessed files, sha-256 hashes, and line counts per criterion. weak posture looks like: unattributed numeric summary with no log of which files, tests, or prompts produced it. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 7 Visible Accountability &amp; Cryptographic Provenance</span>
+                <div class="crit-sum-tags">
+                  <code>habits.gov.visible-accountability-and-provenance</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 7 visible accountability &amp; cryptographic provenance within Habit 7: Visible Accountability (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Structured provenance ledger records exact assessed files, SHA-256 hashes, and line counts per criterion. Weak posture looks like: Unattributed numeric summary with no log of which files, tests, or prompts produced it.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 7: visible accountability outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 7 visible accountability &amp; cryptographic provenance represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habit 7 (Visible Accountability), Cryptographic Audit Provenance (<code>SHA-256</code>).</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Make every score, inspected file hash, plan lock, and proposal publicly auditable in repo artifacts.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Directly counters opaque &quot;black-box score&quot; critiques.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.gov.visible-accountability-and-provenance</code> (internal-repo) against: Structured provenance ledger records exact assessed files, SHA-256 hashes, and line counts per criterion.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Hash all evaluated inputs and lock evaluation plans before scoring starts</li><li>Step 2: Link every composite grade to verbatim file citations and timings</li><li>Step 3: Publish accessible human dashboards exposing detractors cleanly alongside wins</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.gov.visible-accountability-and-provenance">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.gov.visible-accountability-and-provenance.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="habits.ops.runtime-decision-auditability" data-tiers="comprehensive" data-ext="1" data-gk="0" data-nollm="0" data-search="habits.ops.runtime-decision-auditability habit 7 runtime decision auditability &amp; incident ownership evaluates habit 7 runtime decision auditability &amp; incident ownership within habit 7: visible accountability (external-operational) to ensure teams move reliably beyond baseline gaps. strong posture looks like: structured operational attestation or template tracks pr deferral compliance and rollback rates. weak posture looks like: agents silently push breaking changes to production with no operational audit trail. comprehensive external ops">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 7 Runtime Decision Auditability &amp; Incident Ownership</span>
+                <div class="crit-sum-tags">
+                  <code>habits.ops.runtime-decision-auditability</code>
+                  <span class="tag-mono">External Ops</span>
+                  <span class="tag-mono seal">External Ops</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 7 runtime decision auditability &amp; incident ownership within Habit 7: Visible Accountability (external-operational) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Structured operational attestation or template tracks PR deferral compliance and rollback rates. Weak posture looks like: Agents silently push breaking changes to production with no operational audit trail.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 7: visible accountability outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 7 runtime decision auditability &amp; incident ownership represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits Operational Attestation, Live Telemetry Reinforcement.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Register operational data via <code>docs/templates/operational/</code> to verify live Habit 4, 5 &amp; 7 compliance.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Logically separated into <code>.repo-scoring/reports/external-operational.report.json</code> and connected under <code>agent-habits</code>.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.ops.runtime-decision-auditability</code> (external-operational) against: Structured operational attestation or template tracks PR deferral compliance and rollback rates.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> External Ops</span>
+                <span><strong>Track:</strong> External / Operational</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Export operational deferral, rollback, and review-turn stats from runtime pipelines</li><li>Step 2: Ingest signed summaries via `docs/templates/operational/` or `/v1/operational`</li><li>Step 3: Reconcile static Habit 1-7 scores against observed production behavior</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.ops.runtime-decision-auditability">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.ops.runtime-decision-auditability.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="habits.h7.accountability-config-and-planning" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="habits.h7.accountability-config-and-planning habit 7 ownership, audit trail &amp; accountability configuration evaluates habit 7 ownership, audit trail &amp; accountability configuration within habit 7: visible accountability (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: explicit ownership rules paired with decision records/changelogs and ci workflow audit trails. weak posture looks like: no ownership files, changelogs, decision records, audit hooks, or ci trails exist to attribute changes. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Habit 7 Ownership, Audit Trail &amp; Accountability Configuration</span>
+                <div class="crit-sum-tags">
+                  <code>habits.h7.accountability-config-and-planning</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates habit 7 ownership, audit trail &amp; accountability configuration within Habit 7: Visible Accountability (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Explicit ownership rules paired with decision records/changelogs and CI workflow audit trails. Weak posture looks like: No ownership files, changelogs, decision records, audit hooks, or CI trails exist to attribute changes.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens habit 7: visible accountability outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because habit 7 ownership, audit trail &amp; accountability configuration represents a distinct, verifiable capability inside Agentic Systems Habits &amp; Governance (<code>agent-habits.github.io</code>) that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits Habit 7 (Visible Accountability), Auditability &amp; Ownership-by-Design.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Declare explicit ownership, change traceability, and audit/provenance configuration in the repository so accountability is built in from day one.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Measures configuration and planning readiness (owned -&gt; traceable -&gt; audit-configured -&gt; CI-backed). Live production decision traces remain tracked separately under external-operational telemetry.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>The Seven Habits of Effective Agentic Systems</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H1 through H7 Overview</span><p class="ref-why"><em>Why read:</em> Canonical definition and rationale for all seven behavioral habits evaluated across this discipline.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>habits.h7.accountability-config-and-planning</code> (internal-repo) against: Explicit ownership rules paired with decision records/changelogs and CI workflow audit trails.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/automation-at-google/" target="_blank" rel="noopener"><strong>Human-in-the-Loop &amp; Operational Safety — Google SRE</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; guide &middot; Automation &amp; Toil Reduction</span><p class="ref-why"><em>Why read:</em> Explains why safe automation preserves operator visibility, overrides, and gradual autonomy.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check both static configuration signals and operational evidence tracks separately without conflating them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Add `.github/CODEOWNERS`, `SECURITY.md`, or `CONTRIBUTING.md` establishing explicit ownership</li><li>Step 2: Maintain `CHANGELOG.md` and decision records (`docs/adr/` or `AGENTS.md` governance notes)</li><li>Step 3: Configure provenance, structured audit logging, or operational templates and verify changes through CI</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/agent-habits.html#habits.h7.accountability-config-and-planning">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.h7.accountability-config-and-planning.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <div class="container" style="padding-bottom:3.5rem"><nav class="manual-pagination" aria-label="Page navigation"><a href="ai-agent-development.html" class="page-nav"><span class="nav-direction">&larr; Back</span><span class="nav-title">AI &amp; Agentic Development Governance</span></a><a href="gameplay-mechanics.html" class="page-nav"><span class="nav-direction">Next &rarr;</span><span class="nav-title">Gameplay Mechanics, Balance &amp; Spatial Design</span></a></nav></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-line"><svg role="img" aria-label="Agentic Scorecard Emblem" width="26" height="26" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-name">Agentic Scorecard</span></div>
+          <p class="brand-tagline">Human-Above-the-Loop governance and evidence-backed posture scoring for agentic repositories.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="link-col"><span class="col-title">Documentation</span><a href="../philosophy.html">Philosophy</a><a href="../habits.html">The 7 Habits</a><a href="../ways-to-use.html">Ways to Use</a><a href="../rubrics.html">Rubrics</a><a href="../agent-quickstart.html">Agent Quickstart</a></div>
+          <div class="link-col"><span class="col-title">Agent Habits</span><a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Framework Home &nearr;</a><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener">The 7 Habits &nearr;</a><a href="https://agent-habits.github.io/badge/" target="_blank" rel="noopener">Adopt the Badge &nearr;</a><a href="https://agent-habits.github.io/resources/" target="_blank" rel="noopener">Resources &nearr;</a></div>
+          <div class="link-col"><span class="col-title">Project</span><a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener">GitHub Repository &nearr;</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a><a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose &nearr;</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v0.5.0-alpha.1 (Early Preview / Alpha) &middot; MIT License</p>
+        <a href="#top" class="kicker">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+  <span id="copy-live-region" class="sr-only" aria-live="polite"></span>
+  <script>
+    (function () {
+      var PLATES = [];
+      var STAGES = [];
+      var SHOT_BASE = '../../assets/screenshots/';
+      var activePlate = 0;
+
+      function announce(msg) {
+        var live = document.getElementById('copy-live-region');
+        if (!live) return;
+        live.textContent = '';
+        setTimeout(function () { live.textContent = msg; }, 20);
+      }
+
+      function copyText(text, btn, doneLabel) {
+        var orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        function ok() {
+          btn.textContent = doneLabel || 'Copied';
+          announce('Copied to clipboard');
+          setTimeout(function () { btn.textContent = orig; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(function () { fallbackCopy(text, ok); });
+        } else {
+          fallbackCopy(text, ok);
+        }
+      }
+      function fallbackCopy(text, done) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      window.selectPipelineStage = function (idx) {
+        if (!STAGES.length) return;
+        var st = STAGES[Math.max(0, Math.min(idx, STAGES.length - 1))];
+        document.querySelectorAll('[data-stage-btn]').forEach(function (btn) {
+          var isOn = Number(btn.getAttribute('data-stage-btn')) === idx;
+          btn.classList.toggle('active', isOn);
+          btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+        });
+        document.querySelectorAll('g[data-stage]').forEach(function (g) {
+          g.classList.toggle('is-active', Number(g.getAttribute('data-stage')) === idx);
+        });
+        var lbl = document.getElementById('pipeline-stage-label');
+        var txt = document.getElementById('pipeline-stage-text');
+        if (lbl) lbl.textContent = 'Stage ' + st.num + ' · ' + st.label;
+        if (txt) txt.textContent = st.note;
+      };
+
+      var dlg = document.getElementById('plate-lightbox');
+      function renderPlate(idx) {
+        if (!PLATES.length || !dlg) return;
+        activePlate = (idx + PLATES.length) % PLATES.length;
+        var p = PLATES[activePlate];
+        var src = SHOT_BASE + p.file;
+        document.getElementById('lb-img').src = src;
+        document.getElementById('lb-img').alt = p.alt;
+        document.getElementById('lb-fig').textContent = p.fig + ' (' + (activePlate + 1) + ' / ' + PLATES.length + ') — ' + p.alt;
+        document.getElementById('lb-caption').textContent = p.caption;
+        document.getElementById('lb-raw').href = src;
+      }
+      window.openLightbox = function (idx) {
+        if (!dlg || typeof dlg.showModal !== 'function') return true;
+        renderPlate(idx);
+        dlg.showModal();
+        return false;
+      };
+      window.stepLightbox = function (delta) { renderPlate(activePlate + delta); };
+      window.closeLightbox = function () { if (dlg && dlg.open) dlg.close(); };
+      if (dlg) {
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!dlg.open) return;
+          if (e.key === 'ArrowRight') renderPlate(activePlate + 1);
+          if (e.key === 'ArrowLeft') renderPlate(activePlate - 1);
+        });
+      }
+
+      var mobBtn = document.getElementById('mobile-menu-toggle');
+      var mobNav = document.getElementById('mobile-nav');
+      function closeMob() {
+        if (mobNav && mobBtn) { mobNav.classList.remove('open'); mobBtn.setAttribute('aria-expanded', 'false'); }
+      }
+      if (mobBtn && mobNav) {
+        mobBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = mobNav.classList.toggle('open');
+          mobBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        mobNav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMob); });
+        document.addEventListener('click', function (e) { if (mobNav.classList.contains('open') && !mobNav.contains(e.target) && e.target !== mobBtn) closeMob(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMob(); });
+      }
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var explicit = btn.getAttribute('data-copy-text');
+          if (explicit) { copyText(explicit, btn, 'Copied Link'); return; }
+          var codeEl = btn.closest('.code-copy-box')?.querySelector('code');
+          if (codeEl) copyText(codeEl.textContent || '', btn, 'Copied');
+        });
+      });
+
+      var activeCritFilter = 'ALL';
+      function applyCritFilter() {
+        var q = (document.getElementById('disc-crit-filter')?.value || '').toLowerCase().trim();
+        var cards = document.querySelectorAll('details.crit-card');
+        var shown = 0;
+        cards.forEach(function (el) {
+          var tiers = (el.getAttribute('data-tiers') || '').split(',');
+          var isExt = el.getAttribute('data-ext') === '1';
+          var isGk = el.getAttribute('data-gk') === '1';
+          var isNoLlm = el.getAttribute('data-nollm') === '1';
+          var txt = (el.getAttribute('data-search') || el.textContent || '').toLowerCase();
+          var fOk = activeCritFilter === 'ALL'
+            || (activeCritFilter === 'EXT' ? isExt
+              : activeCritFilter === 'gatekeeper' ? isGk
+              : activeCritFilter === 'nollm' ? isNoLlm
+              : tiers.indexOf(activeCritFilter) !== -1);
+          var vis = fOk && (!q || txt.indexOf(q) !== -1);
+          el.style.display = vis ? '' : 'none';
+          if (vis) shown += 1;
+        });
+        document.querySelectorAll('section[data-domain-sec]').forEach(function (sec) {
+          var anyVis = Array.from(sec.querySelectorAll('details.crit-card')).some(function (c) { return c.style.display !== 'none'; });
+          sec.style.display = anyVis ? '' : 'none';
+        });
+        var cnt = document.getElementById('disc-crit-count');
+        if (cnt) cnt.textContent = 'Showing ' + shown + ' of ' + cards.length + ' criteria';
+      }
+      window.filterDisciplineCriteria = applyCritFilter;
+      window.setDisciplineFilter = function (f, btn) {
+        activeCritFilter = f || 'ALL';
+        document.querySelectorAll('.filter-bar .btn-filter').forEach(function (b) { b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+        applyCritFilter();
+      };
+      window.clearDisciplineFilter = function () {
+        var inp = document.getElementById('disc-crit-filter');
+        if (inp) inp.value = '';
+        activeCritFilter = 'ALL';
+        document.querySelectorAll('.filter-bar .btn-filter').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === 'ALL'); });
+        applyCritFilter();
+      };
+      window.toggleAllCriteria = function (btn) {
+        var dets = Array.from(document.querySelectorAll('details.crit-card')).filter(function (d) { return d.style.display !== 'none'; });
+        var openAny = dets.some(function (d) { return !d.open; });
+        dets.forEach(function (d) { d.open = openAny; });
+        if (btn) btn.textContent = openAny ? 'Collapse All' : 'Expand All';
+      };
+      function openHashCriterion() {
+        var h = (location.hash || '').replace(/^#/, '');
+        if (!h) return;
+        var el = document.getElementById(h);
+        if (el && el.tagName === 'DETAILS') {
+          el.style.display = '';
+          el.open = true;
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      openHashCriterion();
+      window.addEventListener('hashchange', openHashCriterion);
+    })();
+  </script>
+</body>
+</html>

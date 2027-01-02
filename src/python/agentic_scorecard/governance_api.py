@@ -21,7 +21,18 @@ def handle_governance_get(
     registry: Any,
     envelope_fn: Callable[..., Dict[str, Any]],
 ) -> Optional[ApiResponse]:
-    """Handles `GET /api/v1/governance` and `GET /api/v1/governance/effective?repo=<slug>`."""
+    """Handles `GET /api/v1/governance*`, `/policy/presets`, and `/repos/:repo/config/{explain|export-yaml}`."""
+    from .config_presets import explain_effective_config, export_repo_config_yaml_with_diff, list_governance_presets
+
+    if parts == ["policy", "presets"]:
+        return _j(200, {"presets": list_governance_presets()}, envelope_fn)
+    if len(parts) == 4 and parts[0] == "repos" and parts[2] == "config" and parts[3] in ("explain", "export-yaml"):
+        slug = parts[1]
+        r_root = registry.get_path(slug)
+        if r_root is None:
+            return _j(404, {"error": f"Unknown repository: {slug}"}, envelope_fn)
+        data = explain_effective_config(r_root, gov_store=gov_store, repo_slug=slug) if parts[3] == "explain" else export_repo_config_yaml_with_diff(r_root, gov_store=gov_store, repo_slug=slug)
+        return _j(200, data, envelope_fn)
     if not parts or parts[0] != "governance":
         return None
     if len(parts) == 1:

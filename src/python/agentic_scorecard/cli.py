@@ -82,6 +82,9 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(route_models_for_repo(args.target, discipline=disc, host_vram_gb=args.vram_gb), indent=2)); return 0
     if args.suggest_config:
         print(json.dumps(suggest_repo_config_and_integrations(args.target), indent=2)); return 0
+    if args.config_action:
+        from .config_presets import run_config_cli
+        print(json.dumps(run_config_cli(args.config_action, args.target), indent=2)); return 0
     if args.pr_gate:
         d = generate_target_repo_feedback_report(args.target, profile=args.profile, include_live_llm=False, save_to_db=False, include_ops_live=False, strictness=args.strictness, horizon=args.horizon)
         gate = evaluate_pr_non_regression_gate(d, db_path=args.db_path or (Path(args.target).resolve() / ".repo-scoring" / "scores.db"), base_branch=args.base_branch, min_score=args.min_score)
@@ -212,8 +215,19 @@ def main(argv: list[str] | None = None) -> int:
         lint_res = run_python_structural_and_lint_audit(args.target)
         print(json.dumps(lint_res, indent=2))
         return 0 if (not args.check or lint_res["passed"]) else 1
-    if args.lint_rubrics:
-        rb = lint_rubric_corpus(args.target); print(json.dumps(rb, indent=2)); return 0 if (not args.check or rb["passed"]) else 1
+    if args.lint_rubrics or args.human_readability:
+        from .rubric_authoring import audit_rubric_human_readability
+        rb = lint_rubric_corpus(args.target) if args.lint_rubrics else {"passed": True}
+        if args.human_readability:
+            rb["humanReadability"] = audit_rubric_human_readability(args.target)
+        print(json.dumps(rb, indent=2)); return 0 if (not args.check or rb["passed"]) else 1
+    if args.migrate_rubric_md:
+        from .rubric_authoring import migrate_yaml_to_markdown
+        res = migrate_yaml_to_markdown(args.target, args.migrate_rubric_md, apply=args.apply, remove_yaml=args.remove_yaml)
+        print(json.dumps(res, indent=2)); return 0 if res["passed"] else 1
+    if args.scaffold_criterion:
+        from .rubric_authoring import scaffold_criterion_markdown
+        print(json.dumps(scaffold_criterion_markdown(args.target, args.scaffold_criterion, title=args.title), indent=2)); return 0
     if args.score_rubrics:
         sr = score_rubric_corpus(args.target); print(json.dumps(sr, indent=2)); return 0 if (not args.check or sr["passed"]) else 1
 

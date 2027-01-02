@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reliability, Observability &amp; Operational Safety — Rubric Reading Room</title>
+  <meta name="description" content="Evaluates whether the system behaves safely under real-world faults, exposes actionable diagnostics, protects secrets and boundaries, and recovers cleanly from failures." />
+  <link rel="canonical" href="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html" />
+  <meta property="og:site_name" content="Agentic Systems Habits" />
+  <meta property="og:title" content="Reliability, Observability &amp; Operational Safety — Rubric Reading Room" />
+  <meta property="og:description" content="Evaluates whether the system behaves safely under real-world faults, exposes actionable diagnostics, protects secrets and boundaries, and recovers cleanly from failures." />
+  <meta property="og:url" content="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html" />
+  <meta property="og:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reliability, Observability &amp; Operational Safety — Rubric Reading Room" />
+  <meta name="twitter:description" content="Evaluates whether the system behaves safely under real-world faults, exposes actionable diagnostics, protects secrets and boundaries, and recovers cleanly from failures." />
+  <meta name="twitter:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="../../assets/brand/agentic-scorecard-mark.svg" type="image/svg+xml" />
+  <style>
+    @font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('../../assets/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('../../assets/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+
+    :root {
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --paper: #fcfcfa; --paper-2: #f3f3ef; --paper-3: #e9e9e3;
+      --ink: #141414; --ink-2: #333331; --ink-3: #6b6b66;
+      --rule: #d9d9d2; --rule-strong: #141414;
+      --seal: #8a1c2e; --seal-ink: #6e1524; --seal-wash: rgba(138, 28, 46, 0.06);
+      --header-h: 60px;
+    }
+    [data-theme="dark"] {
+      --paper: #111111; --paper-2: #1a1a19; --paper-3: #242423;
+      --ink: #ecebe6; --ink-2: #c9c8c1; --ink-3: #a09f97;
+      --rule: #2e2e2c; --rule-strong: #ecebe6;
+      --seal: #d9727f; --seal-ink: #e9939e; --seal-wash: rgba(217, 114, 127, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--font-sans); color: var(--ink); background: var(--paper); scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1.5rem); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: 'kern', 'liga'; }
+    body { min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; font-size: 1rem; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+    ::selection { background: var(--seal); color: var(--paper); }
+    :focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+    a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.12s ease, text-decoration-color 0.12s ease; }
+    a:hover { color: var(--seal); text-decoration-thickness: 2px; }
+    img, svg { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 200; padding: 0.65rem 1rem; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.78rem; text-decoration: none; }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; color: var(--paper); }
+
+    h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--ink); font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; font-optical-sizing: auto; }
+    p { margin-bottom: 1.15rem; color: var(--ink-2); }
+    strong { color: var(--ink); font-weight: 600; }
+    code, kbd { font-family: var(--font-mono); font-size: 0.86em; background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule); padding: 0.08em 0.35em; border-radius: 0; overflow-wrap: anywhere; }
+    pre { font-family: var(--font-mono); font-size: 0.82rem; background: var(--paper-2); border: 1px solid var(--rule); border-left: 2px solid var(--ink); padding: 1rem 1.25rem; overflow-x: auto; margin-bottom: 1.25rem; line-height: 1.6; color: var(--ink); }
+    pre code { background: none; border: none; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .rule-double { border: 0; height: 5px; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); margin: 0; }
+    .kicker { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); line-height: 1.4; }
+    .kicker.muted { color: var(--ink-3); }
+    .tag-mono { display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.11em; color: var(--ink-3); white-space: nowrap; }
+    .tag-mono.seal { color: var(--seal); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; font-family: var(--font-sans); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.01em; padding: 0.7rem 1.2rem; border: 1px solid var(--ink); transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; text-decoration: none !important; line-height: 1.2; }
+    .btn-sm { padding: 0.35rem 0.65rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .btn-primary { background: var(--ink); color: var(--paper); }
+    .btn-primary:hover { background: var(--seal); border-color: var(--seal); color: var(--paper); }
+    .btn-secondary { background: transparent; color: var(--ink); }
+    .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+    .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: var(--paper); border-bottom: 3px double var(--rule-strong); }
+    .header-inner { max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .header-left { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-link { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--ink); }
+    .brand-link:hover { color: var(--ink); }
+    .brand-title { font-family: var(--font-serif); font-size: 0.92rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink); white-space: nowrap; }
+    .desktop-nav { display: flex; align-items: stretch; gap: 1.65rem; height: 100%; }
+    .nav-link { position: relative; display: flex; align-items: center; font-size: 0.875rem; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: transparent; }
+    .nav-link:hover { color: var(--ink); }
+    .nav-link:hover::after { background: var(--rule); }
+    .nav-link.active { color: var(--ink); font-weight: 500; }
+    .nav-link.active::after { background: var(--seal); }
+    .header-right { display: flex; align-items: center; gap: 1.15rem; }
+    .source-link { display: inline-flex; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .source-link:hover { color: var(--seal); }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--rule); color: var(--ink-2); flex-shrink: 0; transition: border-color 0.12s ease, color 0.12s ease; }
+    .icon-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .theme-toggle-btn .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle-btn .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle-btn .icon-sun { display: none; }
+    .mobile-toggle-btn { display: none; }
+    .mobile-nav { display: none; flex-direction: column; background: var(--paper); border-bottom: 1px solid var(--rule-strong); padding: 0.5rem 1.5rem 1rem; margin-top: 3px; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav-link { font-family: var(--font-serif); font-size: 1.1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+    .mobile-nav-link:last-child { border-bottom: 0; }
+
+    .title-page { padding: 4.5rem 0 4rem; border-bottom: 1px solid var(--rule); }
+    .title-page.subpage { padding: 2.75rem 0 3rem; }
+    .title-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .title-grid > *, .section-grid > * { min-width: 0; }
+    .title-meta { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--rule-strong); margin-top: 0.6rem; }
+    .title-main { max-width: 52rem; }
+    .title { font-size: clamp(2.6rem, 6.2vw, 4.75rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 2rem; }
+    .title-page.subpage .title { font-size: clamp(2.1rem, 4.4vw, 3.25rem); margin-bottom: 1.25rem; }
+    .title em { font-style: italic; font-weight: 400; }
+    .title-rule { margin-bottom: 2rem; }
+    .title-page.subpage .title-rule { margin-bottom: 1.25rem; }
+    .title-lead { font-family: var(--font-serif); font-size: clamp(1.12rem, 1.85vw, 1.38rem); line-height: 1.55; color: var(--ink-2); max-width: 44rem; margin-bottom: 2.25rem; }
+    .title-page.subpage .title-lead { margin-bottom: 0; }
+    .title-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .breadcrumbs { margin-bottom: 1.6rem; }
+    .breadcrumbs ol { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; list-style: none; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); }
+    .breadcrumbs a { color: var(--ink-2); text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--seal); text-decoration: underline; }
+    .manual-pagination { display: flex; justify-content: space-between; align-items: stretch; gap: 1.5rem; margin-top: 3rem; padding-top: 1.75rem; border-top: 2px solid var(--rule-strong); flex-wrap: wrap; }
+    .page-nav { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1.25rem; border: 1px solid var(--rule); text-decoration: none; color: var(--ink); min-width: 240px; transition: border-color 0.12s ease, background-color 0.12s ease; }
+    .page-nav:hover { border-color: var(--ink); background: var(--paper-2); color: var(--ink); }
+    .nav-direction { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); }
+    .nav-title { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; }
+
+    .prose p, .prose li { font-family: var(--font-serif); font-size: 1.06rem; line-height: 1.7; }
+    .front-section { padding: 4.25rem 0; border-bottom: 1px solid var(--rule); }
+    .front-section.last { border-bottom: 0; }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; align-items: start; }
+    .section-head, .section-head-full { display: flex; flex-direction: column; align-items: flex-start; }
+    .section-head-full { margin-bottom: 1.85rem; max-width: 54rem; }
+    .section-mark { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); margin-bottom: 0.4rem; }
+    .section-head h2, .section-head-full h2 { font-size: clamp(1.7rem, 2.8vw, 2.25rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.12; margin: 0.55rem 0 0.9rem; }
+    .section-head p { font-size: 1rem; color: var(--ink-2); max-width: 30rem; }
+    .section-head-full p { font-size: 1rem; color: var(--ink-2); }
+    .section-head .btn { margin-top: 0.5rem; }
+
+    figure { margin: 0; }
+    figcaption { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-3); margin-top: 0.65rem; line-height: 1.5; }
+    figcaption b { color: var(--ink); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; margin-right: 0.5em; }
+
+    .schematic-card { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 1.75rem; }
+    .schematic-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.9rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+    .controls-label { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); white-space: nowrap; }
+    .station-pills-bar { display: flex; gap: 0; flex-wrap: wrap; }
+    .station-tab-btn { display: inline-flex; align-items: baseline; gap: 0.38rem; padding: 0.32rem 0.7rem; border-left: 1px solid var(--rule); color: var(--ink-2); font-size: 0.8rem; white-space: nowrap; transition: background-color 0.12s ease, color 0.12s ease; }
+    .station-tab-btn:hover { color: var(--ink); background: var(--paper-2); }
+    .station-tab-btn.active { background: var(--ink); color: var(--paper); }
+    .station-tab-btn:last-child { border-right: 1px solid var(--rule); }
+    .tab-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--seal); }
+    .station-tab-btn.active .tab-num { color: inherit; }
+    .schematic-canvas { background: var(--paper-2); padding: 1.15rem 1rem; border-bottom: 1px solid var(--rule); }
+    .schematic-canvas g[data-stage] { cursor: pointer; }
+    .schematic-canvas g[data-stage].is-active .stage-bar { fill: var(--seal); }
+    .schematic-canvas g[data-stage].is-active .stage-box { stroke: var(--seal); stroke-width: 2; }
+    .schematic-note { display: flex; gap: 0.85rem; align-items: baseline; padding: 0.75rem 0; font-size: 0.9rem; color: var(--ink-2); flex-wrap: wrap; }
+    .schematic-note strong { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); white-space: nowrap; }
+
+    .tier-scale { margin: 0.25rem 0 1.75rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+    .tier-scale-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .tier-legend { display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); }
+    .legend-swatch { display: inline-block; width: 10px; height: 8px; margin-right: 0.35rem; vertical-align: middle; }
+    .legend-swatch.int { background: var(--ink); }
+    .legend-swatch.ext { background: var(--seal); }
+    .tier-bar-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4.8rem; gap: 0.85rem; align-items: center; padding: 0.35rem 0; }
+    .tier-bar-label { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink); }
+    .tier-bar-track { display: flex; height: 12px; background: var(--paper-2); border: 1px solid var(--rule); }
+    .tier-seg-int { height: 100%; background: var(--ink); }
+    .tier-seg-ext { height: 100%; background: var(--seal); }
+    .tier-bar-val { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    .callout { border: 1px solid var(--rule); border-top: 2px solid var(--ink); background: var(--paper-2); padding: 1.1rem 1.3rem 0.35rem; margin: 1.25rem 0 0; width: 100%; }
+    .callout-title { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); margin-bottom: 0.5rem; }
+    .callout p { color: var(--ink); font-size: 0.94rem; }
+
+    .register { list-style: none; border-top: 2px solid var(--rule-strong); }
+    .register li { border-bottom: 1px solid var(--rule); }
+    .register-row { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: 1.15rem; align-items: baseline; padding: 1.15rem 0.25rem; }
+    .register-row.link-row { text-decoration: none; color: var(--ink); transition: background-color 0.12s ease; }
+    .register-row.link-row:hover { background: var(--paper-2); }
+    .register-row.link-row:hover .reg-title { text-decoration: underline; text-decoration-color: var(--seal); text-underline-offset: 0.2em; }
+    .reg-num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; color: var(--seal); }
+    .reg-body { display: flex; flex-direction: column; gap: 0.28rem; min-width: 0; }
+    .reg-title { font-family: var(--font-serif); font-size: 1.22rem; font-weight: 500; line-height: 1.25; color: var(--ink); }
+    .reg-blurb { font-size: 0.92rem; color: var(--ink-2); line-height: 1.55; }
+    .reg-lead { font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; color: var(--ink); }
+    .reg-cat { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.25rem; }
+    .plate a { display: block; border: 1px solid var(--rule-strong); padding: 0.45rem; background: var(--paper); cursor: zoom-in; }
+    .plate a:hover { border-color: var(--seal); }
+    .plate img { width: 100%; height: auto; filter: grayscale(0.06); transition: filter 0.2s ease; }
+    .plate a:hover img { filter: none; }
+
+    dialog.lightbox { margin: auto; max-width: min(1160px, 94vw); width: 94vw; padding: 0; border: 1px solid var(--ink); border-top-width: 3px; background: var(--paper); color: var(--ink); }
+    dialog.lightbox::backdrop { background: rgba(17, 17, 17, 0.82); }
+    .lb-bar, .lb-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 1rem; flex-wrap: wrap; }
+    .lb-bar { border-bottom: 1px solid var(--rule); }
+    .lb-controls { display: flex; }
+    .lb-body { padding: 0.85rem; background: var(--paper-2); display: flex; justify-content: center; }
+    .lb-body img { max-height: 74vh; width: auto; border: 1px solid var(--rule-strong); }
+    .lb-foot { border-top: 1px solid var(--rule); font-size: 0.86rem; color: var(--ink-2); }
+
+    .ledger { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2rem; border-top: 2px solid var(--rule-strong); }
+    .ledger-col { padding: 1.2rem 1.4rem 0 0; }
+    .ledger-col + .ledger-col { padding-left: 1.4rem; border-left: 1px solid var(--rule); }
+    .ledger-col h3 { font-size: 1.05rem; margin: 0 0 0.85rem; display: flex; align-items: baseline; gap: 0.55rem; }
+    .ledger-mark { font-family: var(--font-mono); color: var(--seal); }
+    .ledger-col ul { list-style: none; }
+    .ledger-col li { font-size: 0.9rem; line-height: 1.55; margin-bottom: 0.8rem; color: var(--ink-2); }
+
+    .table-wrap { width: 100%; overflow-x: auto; margin: 1.25rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    th, td { padding: 0.65rem 0.9rem 0.65rem 0; vertical-align: top; }
+    th { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); border-bottom: 1px solid var(--ink); white-space: nowrap; }
+    td { border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+    tr:last-child td { border-bottom: none; }
+
+    .filter-strip { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 1rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; padding: 0.6rem 0; }
+    .search-input { flex: 1 1 240px; max-width: 340px; padding: 0.42rem 0.65rem; font-family: var(--font-mono); font-size: 0.76rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+    .search-input:focus { border-color: var(--ink); outline: none; }
+    .catalog-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+
+    /* Reading Rooms, discipline cards & global search */
+    .disc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1.25rem; }
+    .disc-card { display: flex; flex-direction: column; gap: 0.55rem; padding: 1.2rem; border: 1px solid var(--rule); border-top: 2px solid var(--rule-strong); background: var(--paper); text-decoration: none; transition: border-color 0.12s ease, background-color 0.12s ease; }
+    .disc-card:hover { border-color: var(--seal); background: var(--paper-2); }
+    .disc-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    .disc-card h3 { font-size: 1.22rem; font-weight: 500; margin: 0; }
+    .disc-card p { font-size: 0.88rem; color: var(--ink-2); margin: 0; line-height: 1.5; }
+    .disc-card-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-top: auto; padding-top: 0.45rem; border-top: 1px solid var(--rule); }
+    .search-results { list-style: none; border: 1px solid var(--rule); border-top: 2px solid var(--seal); background: var(--paper-2); margin: 0.5rem 0 1rem; }
+    .search-results li { border-bottom: 1px solid var(--rule); }
+    .search-results li:last-child { border-bottom: 0; }
+    .search-results a { display: block; padding: 0.65rem 0.9rem; text-decoration: none; font-size: 0.86rem; }
+    .search-results a:hover { background: var(--paper-3); }
+
+    .rr-narrative { margin: 1rem 0 1.25rem; width: 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .rr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; width: 100%; }
+    .rr-box { border-left: 2px solid var(--rule-strong); padding: 0.25rem 0 0.25rem 0.9rem; min-width: 0; overflow-wrap: anywhere; }
+    .rr-box p { font-size: 0.92rem; margin: 0.25rem 0 0; }
+    .persp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0.75rem 0 1rem; width: 100%; }
+    .persp-card { border: 1px solid var(--rule); background: var(--paper-2); padding: 0.75rem 0.9rem; font-size: 0.86rem; min-width: 0; overflow-wrap: anywhere; }
+    .persp-card strong { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--seal); margin-bottom: 0.3rem; }
+    .ref-list { list-style: none; border-top: 1px solid var(--rule); margin: 0.65rem 0 1rem; }
+    .ref-item { padding: 0.55rem 0; border-bottom: 1px dashed var(--rule); font-size: 0.86rem; min-width: 0; overflow-wrap: anywhere; }
+    .ref-item .tag-mono { white-space: normal; overflow-wrap: anywhere; }
+    .ref-why { color: var(--ink-2); margin: 0.2rem 0 0; font-size: 0.83rem; }
+    .hint-det summary { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); cursor: pointer; margin-top: 0.25rem; }
+    .crit-meta-strip { display: flex; flex-wrap: wrap; gap: 0.45rem 1.25rem; padding: 0.65rem 0.85rem; border: 1px solid var(--rule); background: var(--paper-2); font-family: var(--font-mono); font-size: 0.72rem; margin: 0.85rem 0; }
+    .crit-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+    .rank-table td:first-child { font-family: var(--font-mono); font-weight: 500; color: var(--seal); width: 2.5rem; }
+
+    details.crit-det { border: 1px solid var(--rule); border-top: 2px solid var(--rule-strong); margin-bottom: 0.9rem; background: var(--paper); max-width: 100%; }
+    details.crit-det > summary { padding: 0.85rem 1rem; cursor: pointer; user-select: none; list-style: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.85rem; }
+    details.crit-det > summary::-webkit-details-marker { display: none; }
+    details.crit-det > summary::after { content: '+'; font-family: var(--font-mono); color: var(--seal); font-size: 1.05rem; flex-shrink: 0; }
+    details.crit-det[open] > summary::after { content: '−'; }
+    details.crit-det[open] > summary { border-bottom: 1px solid var(--rule); background: var(--paper-2); }
+    .crit-sum-main { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+    .crit-sum-title { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 500; color: var(--ink); }
+    .crit-sum-tags { display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: center; }
+    .crit-body { padding: 1rem 1.15rem; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .crit-list { list-style: none; padding: 0.25rem 0 0.5rem; font-size: 0.84rem; }
+    .crit-list li { padding: 0.35rem 0; border-top: 1px dashed var(--rule); display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: baseline; }
+
+    .dl-list { list-style: none; border-top: 2px solid var(--rule-strong); margin: 0 0 1.5rem; }
+    .dl-list li { padding: 0.72rem 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.92rem; flex-wrap: wrap; }
+    .qs-label { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); margin: 0.25rem 0 0.45rem; }
+    .code-copy-box { position: relative; margin-bottom: 1.25rem; }
+    .code-copy-box pre { margin: 0; padding: 1rem 5.5rem 1rem 1.25rem; font-size: 0.8rem; }
+    .code-copy-box.wrap-copy pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
+    .copy-btn { position: absolute; top: 0.75rem; right: 0.75rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 0.38rem 0.65rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+    .copy-btn:hover { background: var(--ink); color: var(--paper); }
+    .badge-block { display: flex; flex-direction: column; gap: 0.75rem; border-top: 2px solid var(--rule-strong); padding-top: 1.5rem; }
+    .badge-specimen { display: inline-flex; align-self: flex-start; align-items: center; padding: 1.25rem 1.5rem; border: 1px dashed var(--ink-3); margin-bottom: 0.5rem; }
+
+    .site-footer { border-top: 3px double var(--rule-strong); background: var(--paper); padding: 3.25rem 1.5rem 2rem; margin-top: auto; }
+    .footer-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem; }
+    .footer-top { display: flex; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+    .footer-brand { max-width: 340px; }
+    .brand-line { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; }
+    .brand-name { font-family: var(--font-serif); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; }
+    .brand-tagline { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--ink-2); line-height: 1.55; margin: 0; }
+    .footer-links-group { display: flex; gap: 3.5rem; flex-wrap: wrap; }
+    .link-col { display: flex; flex-direction: column; gap: 0.5rem; min-width: 140px; }
+    .col-title { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-3); padding-bottom: 0.5rem; margin-bottom: 0.2rem; border-bottom: 1px solid var(--rule); }
+    .link-col a { font-size: 0.88rem; color: var(--ink-2); text-decoration: none; }
+    .link-col a:hover { color: var(--seal); text-decoration: underline; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+    .copyright-text { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); margin: 0; }
+    .alpha-banner { background: var(--paper-2); border-bottom: 1px solid var(--rule); padding: 0.5rem 1.5rem; font-size: 0.8rem; color: var(--ink-2); }
+    .alpha-banner-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; }
+    .alpha-tag { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--seal); white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .desktop-nav { display: none; }
+      .mobile-toggle-btn { display: inline-flex; }
+      .title-grid, .section-grid, .gallery-grid, .disc-cards, .rr-grid, .persp-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .title-meta { flex-direction: row; flex-wrap: wrap; gap: 1.25rem; border-top: 0; padding-top: 0; margin-top: 0; }
+    }
+    @media (max-width: 640px) {
+      .title-page { padding: 2.75rem 0 2.5rem; }
+      .front-section { padding: 3rem 0; }
+      .page-nav { width: 100%; min-width: 0; }
+      .register-row { grid-template-columns: 2.4rem minmax(0, 1fr); }
+      .reg-cat { display: none; }
+      .ledger { grid-template-columns: 1fr; }
+      .ledger-col + .ledger-col { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+      .schematic-canvas { display: none; }
+      .tier-bar-row { grid-template-columns: 6rem minmax(0, 1fr) 4rem; }
+      .code-copy-box pre { padding-right: 1rem; padding-top: 2.75rem; }
+      .footer-top { flex-direction: column; gap: 2rem; }
+      .footer-links-group { gap: 2rem; }
+    }
+    @media (max-width: 520px) { .brand-title { font-size: 0.78rem; letter-spacing: 0.1em; } .source-link { display: none; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+    @media print { .site-header, .alpha-banner, .filter-strip, .copy-btn, #theme-toggle-btn, .skip-link, dialog.lightbox, .schematic-controls { display: none !important; } body { background: #fff; color: #000; } .front-section { padding: 1.4rem 0; break-inside: avoid; } }
+  </style>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-toggle" type="button" class="icon-btn mobile-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <a href="../index.html" class="brand-link" aria-label="Agentic Scorecard — home"><svg role="img" aria-label="Agentic Scorecard Emblem" width="30" height="30" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-title">Agentic Scorecard</span></a>
+      </div>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../philosophy.html" class="nav-link">Philosophy</a><a href="../habits.html" class="nav-link">7 Habits</a><a href="../ways-to-use.html" class="nav-link">Ways to Use</a><a href="../rubrics.html" class="nav-link active" aria-current="page">Rubrics</a><a href="../agent-quickstart.html" class="nav-link">For Agents</a></nav>
+      <div class="header-right">
+        <a href="https://agent-habits.github.io/" target="_blank" rel="noopener" class="source-link">Agent Habits <span aria-hidden="true">&nearr;</span></a>
+        <a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener" class="source-link">GitHub <span aria-hidden="true">&nearr;</span></a>
+        <button id="theme-toggle-btn" type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle dark or light theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"><a href="../philosophy.html" class="mobile-nav-link">Philosophy</a><a href="../habits.html" class="mobile-nav-link">7 Habits</a><a href="../ways-to-use.html" class="mobile-nav-link">Ways to Use</a><a href="../rubrics.html" class="mobile-nav-link">Rubrics</a><a href="../agent-quickstart.html" class="mobile-nav-link">For Agents</a></nav>
+  </header>
+  <div class="alpha-banner" role="note" aria-label="Early Preview status">
+    <div class="alpha-banner-inner">
+      <strong class="alpha-tag">Early Preview &middot; Alpha v0.5.0-alpha.1</strong>
+      <span>Active early development &mdash; rubrics, CLI flags, schemas, and the local Governance Console are still evolving.</span>
+    </div>
+  </div>
+  <main id="main-content">
+    <section class="title-page subpage">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span class="crumb-sep" aria-hidden="true">/</span><a href="../rubrics.html">Rubrics</a></li><li><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Reliability, Observability &amp; Operational Safety</span></li></ol></nav>
+        <div class="title-main" style="max-width:60rem">
+          <span class="kicker">Core Discipline &middot; <code>reliability</code> &middot; 4 domains &middot; 12 criteria</span>
+          <h1 class="title" style="margin-top:0.5rem">Reliability, Observability &amp; Operational Safety</h1>
+          <hr class="rule-double title-rule" />
+          
+          <div class="rr-narrative"><p class="prose"><strong>Evaluates whether the system behaves safely under real-world faults, exposes actionable diagnostics, protects secrets and boundaries, and recovers cleanly from failures.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>A reliable system validates inputs, uses atomic writes and explicit timeouts, fails gracefully when dependencies go offline, and logs clear diagnostics explaining what broke and why. An unreliable system crashes silently, leaks credentials, corrupts state on interruption, or hangs indefinitely.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Downtime, data corruption, and secret leaks carry asymmetric cost: one bad failure can erase weeks of feature work and user trust. Clear telemetry and recovery paths also cut mean time to recovery (MTTR) when incidents inevitably happen.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Correctness on the happy path hides fragile assumptions until production load, network blips, or bad config hit. Reliability governance surfaces those latent failure modes while they are cheap to fix.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Draws from the Google SRE Workbook, the OWASP Application Security Verification Standard (ASVS), and the Twelve-Factor App principles on disposability, config, and logs.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Start with atomic saves, timeouts, secret scanning, and structured error messages before investing in multi-region failover or heavy enterprise SIEM pipelines.</span></div><div class="persp-card"><strong>When to relax</strong><span>Local read-only CLI tools with no persistent state or external network calls need minimal recovery machinery compared to stateful multi-tenant services.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener"><strong>Site Reliability Engineering</strong> &nearr;</a> <span class="tag-mono">Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Murphy &middot; book &middot; Embracing Risk &amp; Effective Troubleshooting</span><p class="ref-why"><em>Why read:</em> Establishes practical engineering habits for SLOs, error budgets, observability, and calm incident recovery.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Look for atomic state updates, bounded timeouts, health checks, and actionable diagnostic error payloads.</p></details></li><li class="ref-item"><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener"><strong>OWASP ASVS</strong> &nearr;</a> <span class="tag-mono">OWASP Foundation &middot; standard &middot; Configuration, Secrets &amp; Validation</span><p class="ref-why"><em>Why read:</em> Provides concrete, verifiable security controls aligned to repository risk tiers.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Audit input validation, credential handling, subprocess safety, and boundary trust assumptions.</p></details></li></ul></div></div>
+          
+          <p style="font-size:0.9rem;color:var(--ink-3)"><strong>Chair Persona:</strong> Principal Site Reliability &amp; Governance Safety Engineer &mdash; Cautious, observability-driven, focused on preventing silent regressions, unmeasured execution, and security leaks.</p>
+          <div class="crit-actions"><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/discipline.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:1.5rem 0 0">
+      <div class="container">
+        <div class="filter-strip">
+          <div class="filter-bar">
+            <input id="disc-crit-filter" class="search-input" type="search" placeholder="Filter criteria in this discipline..." aria-label="Filter criteria" oninput="filterDisciplineCriteria()" />
+            <button type="button" class="btn btn-secondary btn-sm" onclick="clearDisciplineFilter()">Clear</button>
+            <div class="station-pills-bar" role="group" aria-label="Filter criteria by tier or mode">
+              <button type="button" class="station-tab-btn btn-filter active" data-filter="ALL" onclick="setDisciplineFilter('ALL', this)">All</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="lite" onclick="setDisciplineFilter('lite', this)">Lite</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="standard" onclick="setDisciplineFilter('standard', this)">Standard</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="comprehensive" onclick="setDisciplineFilter('comprehensive', this)">Comprehensive</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="nollm" onclick="setDisciplineFilter('nollm', this)">No-LLM ($0)</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="gatekeeper" onclick="setDisciplineFilter('gatekeeper', this)">Gatekeepers</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="EXT" onclick="setDisciplineFilter('EXT', this)">External Ops</button>
+            </div>
+          </div>
+          <div class="catalog-meta">
+            <span id="disc-crit-count" class="kicker muted">Showing 12 of 12 criteria</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAllCriteria(this)">Expand All</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="front-section" id="rel.observability-and-trends" data-domain-sec="1" aria-labelledby="dom-rel.observability-and-trends">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 1</span>
+          <span class="kicker">rel.observability-and-trends &middot; 4 criteria</span>
+          <h2 id="dom-rel.observability-and-trends">Observability, Logging &amp; Regression Monitoring</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Checks whether runs record clear diagnostics, timing/coverage telemetry, longitudinal trends, and enterprise-ready structured audit exports (SIEM).</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Operators should see how long each phase took, how much of the repo was actually scanned, and how posture changed since the previous run.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Turns black-box scores into trustworthy evidence that catches silent coverage gaps, slowdowns, and slow quality decay.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Without telemetry and actionable diagnostics, a single score hides whether 100% or 20% of the repository was actually checked.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Built on OpenTelemetry observability signals (logs, metrics, traces) and Google SRE troubleshooting guidelines.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Start with structured JSON run summaries, phase timings, and clear evidence citations before integrating external SIEM collectors.</span></div><div class="persp-card"><strong>When to relax</strong><span>Offline one-shot local runs need readable local summaries more than live external log shipping.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener"><strong>Google SRE: Monitoring Distributed Systems</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; book &middot; Golden Signals &amp; Actionability</span><p class="ref-why"><em>Why read:</em> Distinguishes actionable diagnostics from noisy vanity alerts.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify outputs include explicit detractors, timing telemetry, and coverage ratios.</p></details></li><li class="ref-item"><a href="https://opentelemetry.io/docs/concepts/" target="_blank" rel="noopener"><strong>OpenTelemetry Documentation</strong> &nearr;</a> <span class="tag-mono">CNCF / OpenTelemetry &middot; standard &middot; Observability Concepts</span><p class="ref-why"><em>Why read:</em> Standardizes structured logs, metrics, and traces across ecosystems.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check support for machine-readable audit events and trend comparisons.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="rel.obs.longitudinal-trend-tracking" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="rel.obs.longitudinal-trend-tracking longitudinal score history ledger &amp; regression detection evaluates longitudinal score history ledger &amp; regression detection within observability, logging &amp; regression monitoring (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: historical scores are saved to a json ledger for comparison and regression checking. weak posture looks like: ephemeral console output with no historical record or delta comparison. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Longitudinal Score History Ledger &amp; Regression Detection</span>
+                <div class="crit-sum-tags">
+                  <code>rel.obs.longitudinal-trend-tracking</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates longitudinal score history ledger &amp; regression detection within Observability, Logging &amp; Regression Monitoring (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Historical scores are saved to a JSON ledger for comparison and regression checking. Weak posture looks like: Ephemeral console output with no historical record or delta comparison.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens observability, logging &amp; regression monitoring outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because longitudinal score history ledger &amp; regression detection represents a distinct, verifiable capability inside Reliability, Observability &amp; Operational Safety that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Google SRE Service Level Objectives (SLOs), DORA Metrics Longitudinal Tracking.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Persist score snapshots to reports/*.history.json, compute discipline deltas, and run scheduled periodic workflows.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Avoid duplicate consecutive snapshots when scores are unchanged.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener"><strong>Site Reliability Engineering</strong> &nearr;</a> <span class="tag-mono">Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Murphy &middot; book &middot; Embracing Risk &amp; Effective Troubleshooting</span><p class="ref-why"><em>Why read:</em> Establishes practical engineering habits for SLOs, error budgets, observability, and calm incident recovery.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>rel.obs.longitudinal-trend-tracking</code> (internal-repo) against: Historical scores are saved to a JSON ledger for comparison and regression checking.</p></details></li><li class="ref-item"><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener"><strong>OWASP ASVS</strong> &nearr;</a> <span class="tag-mono">OWASP Foundation &middot; standard &middot; Configuration, Secrets &amp; Validation</span><p class="ref-why"><em>Why read:</em> Provides concrete, verifiable security controls aligned to repository risk tiers.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Audit input validation, credential handling, subprocess safety, and boundary trust assumptions.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Persist deduplicated score snapshots with commit SHAs in history JSON/SQLite</li><li>Step 2: Diff every PR score against the `main` baseline per discipline</li><li>Step 3: Schedule nightly cron runs to detect silent governance drift</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.obs.longitudinal-trend-tracking">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.longitudinal-trend-tracking.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="rel.obs.actionable-diagnostics" data-tiers="standard,comprehensive" data-ext="0" data-gk="1" data-nollm="0" data-search="rel.obs.actionable-diagnostics actionable error diagnostics &amp; structured logging requires every finding, error, and score check to include clear plain-english explanation, verifiable evidence, detractors, and concrete next steps. good: 'found 0/5 guardrail signals in `repo`; add a concise root `agents.md` defining test commands.' bad: 'check failed: exit code 1' or opaque numeric codes with no remediation hint. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Actionable Error Diagnostics &amp; Structured Logging</span>
+                <div class="crit-sum-tags">
+                  <code>rel.obs.actionable-diagnostics</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  <span class="tag-mono seal">Floor 8</span>
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Requires every finding, error, and score check to include clear plain-English explanation, verifiable evidence, detractors, and concrete next steps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Good: 'Found 0/5 guardrail signals in <code>repo</code>; add a concise root <code>AGENTS.md</code> defining test commands.' Bad: 'Check failed: exit code 1' or opaque numeric codes with no remediation hint.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Slashes debugging time and prevents users from dismissing governance alerts they do not understand.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Diagnostics that cannot be understood or acted upon create alert fatigue and erode trust in scoring.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Aligned with Google SRE actionable alerting and NN/g constructive error-message heuristics.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Always pair what failed, exact file/line evidence, why it matters, and the simplest next action.</span></div><div class="persp-card"><strong>When to relax</strong><span>Low-level machine logs may stay compact as long as human-facing surfaces translate them cleanly.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://sre.google/sre-book/practical-alerting/" target="_blank" rel="noopener"><strong>Google SRE — Practical Alerting</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; book &middot; Actionability</span><p class="ref-why"><em>Why read:</em> Explains why every alert must point to real user impact and next steps.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Audit error payloads and findings for plain-English context and citations.</p></details></li><li class="ref-item"><a href="https://www.nngroup.com/articles/error-message-guidelines/" target="_blank" rel="noopener"><strong>NN/g: Error-Message Guidelines</strong> &nearr;</a> <span class="tag-mono">Jakob Nielsen &middot; article &middot; Constructive Recovery</span><p class="ref-why"><em>Why read:</em> Practical rules for clear, blame-free, actionable diagnostics.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check whether outputs avoid cryptic internal jargon and suggest safe fixes.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> Yes (floor 8)</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Replace bare exceptions and generic error strings with specific error messages and context</li><li>Step 2: Adopt structured logging (JSON or key-value fields) across runtime and CLI entrypoints</li><li>Step 3: Document common failure modes and recovery steps in README or troubleshooting docs</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.obs.actionable-diagnostics">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.actionable-diagnostics.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="rel.obs.sre-latency-and-coverage-telemetry" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="rel.obs.sre-latency-and-coverage-telemetry sre scan observability, throughput &amp; repo coverage accounting evaluates sre scan observability, throughput &amp; repo coverage accounting within observability, logging &amp; regression monitoring (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: per-phase latency and directory coverage breakdown are exported to json and markdown reports. weak posture looks like: tool prints &quot;done: 9.8/10&quot; in 50ms with zero visibility into what files were scanned or skipped. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">SRE Scan Observability, Throughput &amp; Repo Coverage Accounting</span>
+                <div class="crit-sum-tags">
+                  <code>rel.obs.sre-latency-and-coverage-telemetry</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates sre scan observability, throughput &amp; repo coverage accounting within Observability, Logging &amp; Regression Monitoring (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Per-phase latency and directory coverage breakdown are exported to JSON and Markdown reports. Weak posture looks like: Tool prints &quot;Done: 9.8/10&quot; in 50ms with zero visibility into what files were scanned or skipped.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens observability, logging &amp; regression monitoring outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because sre scan observability, throughput &amp; repo coverage accounting represents a distinct, verifiable capability inside Reliability, Observability &amp; Operational Safety that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Google SRE Golden Signals (Latency, Coverage, Errors, Saturation), OpenTelemetry Tracing Spans.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Explain why static runs finish in milliseconds (<code>ms/file</code>) and list exact scanned files and directories.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Directly counters skepticism when fast runs finish too quickly to inspect anything.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener"><strong>Site Reliability Engineering</strong> &nearr;</a> <span class="tag-mono">Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Murphy &middot; book &middot; Embracing Risk &amp; Effective Troubleshooting</span><p class="ref-why"><em>Why read:</em> Establishes practical engineering habits for SLOs, error budgets, observability, and calm incident recovery.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>rel.obs.sre-latency-and-coverage-telemetry</code> (internal-repo) against: Per-phase latency and directory coverage breakdown are exported to JSON and Markdown reports.</p></details></li><li class="ref-item"><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener"><strong>OWASP ASVS</strong> &nearr;</a> <span class="tag-mono">OWASP Foundation &middot; standard &middot; Configuration, Secrets &amp; Validation</span><p class="ref-why"><em>Why read:</em> Provides concrete, verifiable security controls aligned to repository risk tiers.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Audit input validation, credential handling, subprocess safety, and boundary trust assumptions.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 0.9</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Record millisecond latency and file counts per pipeline stage</li><li>Step 2: Break down scanned vs skipped authored files by top-level directory</li><li>Step 3: Publish coverage anomalies so no blind-spot directory escapes review</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.obs.sre-latency-and-coverage-telemetry">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.sre-latency-and-coverage-telemetry.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="rel.obs.enterprise-supportability-and-siem" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="1" data-search="rel.obs.enterprise-supportability-and-siem enterprise supportability, audit traceability &amp; siem readiness evaluates structured audit logging, correlation ids, diagnostic exports, and siem-ready integration hooks for enterprise supportability. good: emits structured json audit events with timestamps, actor/scope, and optional webhook/siem export configs. bad: unstructured print statements with no audit trail or redaction. comprehensive no-llm ($0)">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Enterprise Supportability, Audit Traceability &amp; SIEM Readiness</span>
+                <div class="crit-sum-tags">
+                  <code>rel.obs.enterprise-supportability-and-siem</code>
+                  <span class="tag-mono">No-LLM ($0)</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates structured audit logging, correlation IDs, diagnostic exports, and SIEM-ready integration hooks for enterprise supportability.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Good: emits structured JSON audit events with timestamps, actor/scope, and optional webhook/SIEM export configs. Bad: unstructured print statements with no audit trail or redaction.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Allows security and platform teams to monitor governance centrally, investigate incidents quickly, and satisfy compliance reviews.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Enterprise adopters cannot deploy governance tools into regulated environments without structured, redactable audit trails.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Grounded in OpenTelemetry Logs, OWASP Logging Cheat Sheet, and enterprise SIEM integration patterns.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Emit clean structured local JSON events with secret redaction first; keep external SIEM forwarding opt-in and configurable.</span></div><div class="persp-card"><strong>When to relax</strong><span>Solo local tools need clean structured diagnostics without running live Splunk or Datadog collectors.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" target="_blank" rel="noopener"><strong>OWASP Logging Cheat Sheet</strong> &nearr;</a> <span class="tag-mono">OWASP Foundation &middot; guide &middot; Structured Audit Events &amp; Redaction</span><p class="ref-why"><em>Why read:</em> Details what security events to log and what sensitive fields to redact.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check integration configs, structured JSON schemas, and secret redaction.</p></details></li><li class="ref-item"><a href="https://opentelemetry.io/docs/specs/otel/logs/" target="_blank" rel="noopener"><strong>OpenTelemetry Logs Data Model</strong> &nearr;</a> <span class="tag-mono">OpenTelemetry &middot; standard &middot; Structured Records</span><p class="ref-why"><em>Why read:</em> Standardizes interoperable structured event envelopes for SIEM pipelines.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect audit export hooks, correlation IDs, and support bundle generation.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> No-LLM ($0)</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 0.9</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              <div style="margin-top:1rem"><span class="kicker muted">1&ndash;10 Enablement Guide</span><div class="table-wrap"><table class="rank-table"><thead><tr><th>Rank</th><th>Expectation</th><th>Evidence</th><th>How To Progress</th></tr></thead><tbody><tr><td>1</td><td>Failures vanish into silent catches or unstructured prints with no support or security contact path.</td><td>No SECURITY.md, support doc, or structured logging.</td><td>Add a short SECURITY.md and replace silent catches with clear contextual errors.</td></tr><tr><td>2</td><td>Basic text logs exist locally, though diagnosing incidents requires reading source code.</td><td>Plain text logs without timestamps, IDs, or troubleshooting notes.</td><td>Include timestamps, severity, and entity IDs on key operational events.</td></tr><tr><td>3</td><td>Troubleshooting FAQ covers common errors, yet sensitive actions leave no audit trail.</td><td>Partial docs without structured audit event emission.</td><td>Record actor, action, target, and timestamp for policy or state mutations.</td></tr><tr><td>4</td><td>Health/diagnostic output exists alongside SECURITY.md and basic audit history.</td><td>Diagnostic command or /health endpoint plus SECURITY.md.</td><td>Standardize audit records as newline-delimited JSON (JSONL) for easy piping.</td></tr><tr><td>5</td><td>Clear error logs, SECURITY.md or troubleshooting guide, and basic action history exist.</td><td>Structured local audit log and documented support procedures.</td><td>Mask tokens/keys automatically before writing any log or export payload.</td></tr><tr><td>6</td><td>Sensitive actions emit consistent structured events ready for external log collectors.</td><td>Redacted event schema covering auth, policy, and approval decisions.</td><td>Add an automated check confirming secrets never appear in exported logs.</td></tr><tr><td>7</td><td>Structured JSONL/webhook audit events, health diagnostics, and secret-masked SIEM integration readiness.</td><td>Pluggable SIEM formats (JSONL, webhook, Splunk/Datadog/CEF) with secret masking.</td><td>Test event formatting against sample queries or dry-run collectors.</td></tr><tr><td>8</td><td>End-to-end correlation from trigger to outcome with documented runbooks and pluggable SIEM drivers.</td><td>Correlated run/approval/scan IDs traceable from UI through audit stream.</td><td>Verify support engineers can diagnose a simulated incident in minutes using only logs.</td></tr><tr><td>9</td><td>Retention policies, alert hygiene, and compliance exports streamline enterprise audits cleanly.</td><td>Documented retention/redaction controls and verified external SIEM delivery.</td><td>Review noisy event types quarterly to keep signal high and storage cost lean.</td></tr><tr><td>10</td><td>Enterprise-ready supportability with verified SIEM ingestion, tamper-evident audit lineage, and zero secret leaks.</td><td>Audited live SIEM feed health, provenance verification, and clean incident MTTR trends.</td><td>Publish anonymized event schemas and alert playbooks for downstream operators.</td></tr></tbody></table></div></div>
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Add SECURITY.md, troubleshooting docs, and a secret-free /health diagnostic view</li><li>Step 2: Emit structured JSONL audit events for policy, scan, and approval actions</li><li>Step 3: Support pluggable SIEM forwarding (webhook/Splunk/Datadog/CEF) with secret masking</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.obs.enterprise-supportability-and-siem">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.enterprise-supportability-and-siem.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <section class="front-section" id="rel.security-and-constraints" data-domain-sec="1" aria-labelledby="dom-rel.security-and-constraints">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 2</span>
+          <span class="kicker">rel.security-and-constraints &middot; 2 criteria</span>
+          <h2 id="dom-rel.security-and-constraints">Security Hygiene, Permission Boundaries &amp; Safe Execution</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Evaluates protection of secrets, input/path boundaries, subprocess execution safety, and supply-chain dependency hygiene.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Secure code never commits API keys, blocks path traversal, avoids shell-injection/eval patterns, and flags risky or unpinned dependencies.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>A single leaked token or unsafe deserialization can compromise an entire org far faster than any functional bug.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Security defects are easy to miss during routine feature reviews and carry severe asymmetric impact.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Grounded in OWASP Top 10, OWASP ASVS, and SLSA supply-chain integrity guidelines.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Enforce <code>.gitignore</code>/secret hygiene, strict path normalization, parameterized subprocess calls, and minimal dependency surfaces.</span></div><div class="persp-card"><strong>When to relax</strong><span>Pure local documentation repos still need secret hygiene checks on commits even without runtime attack surfaces.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener"><strong>OWASP Top 10</strong> &nearr;</a> <span class="tag-mono">OWASP Foundation &middot; standard &middot; Risk Categories</span><p class="ref-why"><em>Why read:</em> Canonical taxonomy of web and application security risks.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Scan for hardcoded secrets, unsafe eval/shell=True, and unvalidated paths.</p></details></li><li class="ref-item"><a href="https://slsa.dev/" target="_blank" rel="noopener"><strong>SLSA Framework</strong> &nearr;</a> <span class="tag-mono">OpenSSF / SLSA &middot; standard &middot; Supply-Chain Integrity</span><p class="ref-why"><em>Why read:</em> Frames build provenance and dependency risk reduction across tiers.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check lockfiles, CI permissions, and pinned action/package versions.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="rel.sec.boundary-and-secret-hygiene" data-tiers="lite,standard,comprehensive" data-ext="0" data-gk="1" data-nollm="0" data-search="rel.sec.boundary-and-secret-hygiene secret hygiene, permission boundaries &amp; safe defaults protects repository secrets, prevents path traversal and unsafe eval/shell execution, and validates untrusted external inputs strictly. good: `.env` is git-ignored, subprocess calls avoid `shell=true`, paths resolve inside allowed roots, and zero tokens appear in source. bad: committed api keys or raw user strings passed to `os.system`. lite standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Secret Hygiene, Permission Boundaries &amp; Safe Defaults</span>
+                <div class="crit-sum-tags">
+                  <code>rel.sec.boundary-and-secret-hygiene</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  <span class="tag-mono seal">Floor 8.5</span>
+                  <span class="tag-mono">lite / standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Protects repository secrets, prevents path traversal and unsafe eval/shell execution, and validates untrusted external inputs strictly.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Good: <code>.env</code> is git-ignored, subprocess calls avoid <code>shell=True</code>, paths resolve inside allowed roots, and zero tokens appear in source. Bad: committed API keys or raw user strings passed to <code>os.system</code>.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Prevents catastrophic credential leaks and arbitrary code execution vulnerabilities.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Static secret and boundary checks are cheap, deterministic, and block the highest-impact security failures before commit.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Based on OWASP ASVS (Access Control, Validation, Configuration) and CWE-22/CWE-78/CWE-798.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Keep <code>.env.example</code> placeholder-only, resolve paths canonically, and scan diffs automatically before push.</span></div><div class="persp-card"><strong>When to relax</strong><span>Never relax secret hygiene; even local throwaway prototypes should keep real API keys out of git history.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener"><strong>OWASP ASVS</strong> &nearr;</a> <span class="tag-mono">OWASP Foundation &middot; standard &middot; V5 Validation &amp; V14 Config</span><p class="ref-why"><em>Why read:</em> Concrete verification checklist for input boundaries and secret safety.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Scan for credentials, unsafe eval/exec/shell calls, and unvalidated path joins.</p></details></li><li class="ref-item"><a href="https://cwe.mitre.org/data/definitions/78.html" target="_blank" rel="noopener"><strong>CWE-78: OS Command Injection</strong> &nearr;</a> <span class="tag-mono">MITRE &middot; standard &middot; Mitigations</span><p class="ref-why"><em>Why read:</em> Explains why argument lists and strict allowlists beat shell string interpolation.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect subprocess invocations and path handling across CLI and server routes.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> Yes (floor 8.5)</span>
+                <span><strong>Tiers:</strong> lite, standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Prohibit shell execution of target repo build src/scripts inside static probes</li><li>Step 2: Ban `eval`, `exec`, and bare `except:` across analysis code</li><li>Step 3: Validate dotenv loaders and configs against committed secret patterns in unit tests</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.sec.boundary-and-secret-hygiene">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.boundary-and-secret-hygiene.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="rel.sec.supply-chain-and-secret-scanning" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="rel.sec.supply-chain-and-secret-scanning automated secret scanning, sast &amp; supply-chain attestation evaluates automated secret scanning, sast &amp; supply-chain attestation within security hygiene, permission boundaries &amp; safe execution (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: ast lint + `.env` separation paired with automated pr ci workflow checks. weak posture looks like: no secret scanning, stale lockfiles, and unpinned third-party github action shas. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Automated Secret Scanning, SAST &amp; Supply-Chain Attestation</span>
+                <div class="crit-sum-tags">
+                  <code>rel.sec.supply-chain-and-secret-scanning</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates automated secret scanning, sast &amp; supply-chain attestation within Security Hygiene, Permission Boundaries &amp; Safe Execution (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: AST lint + <code>.env</code> separation paired with automated PR CI workflow checks. Weak posture looks like: No secret scanning, stale lockfiles, and unpinned third-party GitHub Action SHAs.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens security hygiene, permission boundaries &amp; safe execution outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because automated secret scanning, sast &amp; supply-chain attestation represents a distinct, verifiable capability inside Reliability, Observability &amp; Operational Safety that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in NIST SSDF (SP 800-218), SLSA Build Provenance.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Automate secret scanning, SAST, and dependency update policies on every PR to main.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Surfacing missing CI secret scanners honestly prevents false S-Tier security confidence.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener"><strong>Site Reliability Engineering</strong> &nearr;</a> <span class="tag-mono">Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Murphy &middot; book &middot; Embracing Risk &amp; Effective Troubleshooting</span><p class="ref-why"><em>Why read:</em> Establishes practical engineering habits for SLOs, error budgets, observability, and calm incident recovery.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>rel.sec.supply-chain-and-secret-scanning</code> (internal-repo) against: AST lint + <code>.env</code> separation paired with automated PR CI workflow checks.</p></details></li><li class="ref-item"><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener"><strong>OWASP ASVS</strong> &nearr;</a> <span class="tag-mono">OWASP Foundation &middot; standard &middot; Configuration, Secrets &amp; Validation</span><p class="ref-why"><em>Why read:</em> Provides concrete, verifiable security controls aligned to repository risk tiers.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Audit input validation, credential handling, subprocess safety, and boundary trust assumptions.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 0.9</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Enable automated secret scanning (Gitleaks/TruffleHog) on every PR workflow</li><li>Step 2: Add CycloneDX SBOM export for public release workflows</li><li>Step 3: Pin third-party GitHub Actions to commit SHAs and enable Dependabot</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.sec.supply-chain-and-secret-scanning">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.supply-chain-and-secret-scanning.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <section class="front-section" id="rel.persistence-and-recovery" data-domain-sec="1" aria-labelledby="dom-rel.persistence-and-recovery">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 3</span>
+          <span class="kicker">rel.persistence-and-recovery &middot; 4 criteria</span>
+          <h2 id="dom-rel.persistence-and-recovery">Schema Migration, Snapshots &amp; Plan-Locks</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Verifies atomic state writes, versioned schema migrations, plan locks, backup/restore guidance, and resilient recovery from corrupted inputs.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>If a scan or save is killed mid-write, temporary files + atomic rename ensure the previous good state stays intact.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Prevents silent data loss, broken historical comparisons, and unrecoverable workspace state during upgrades.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>State bugs rarely show up in short unit tests; they appear weeks later during upgrades, restarts, or power loss.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Derived from database ACID principles, Twelve-Factor disposability, and Well-Architected Reliability Pillar.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Use temp-file + <code>os.replace</code>, explicit schema versions, and documented backup/restore steps sized to deployment tier.</span></div><div class="persp-card"><strong>When to relax</strong><span>Stateless libraries with zero disk persistence only need versioned contract locks rather than backup playbooks.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html" target="_blank" rel="noopener"><strong>AWS Well-Architected Reliability Pillar</strong> &nearr;</a> <span class="tag-mono">AWS &middot; guide &middot; Recovery &amp; Change Management</span><p class="ref-why"><em>Why read:</em> Practical principles for fault isolation, backups, and predictable recovery.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect persistence helpers for atomic writes, migrations, and lock verification.</p></details></li><li class="ref-item"><a href="https://www.sqlite.org/atomiccommit.html" target="_blank" rel="noopener"><strong>SQLite Atomic Commit</strong> &nearr;</a> <span class="tag-mono">SQLite &middot; documentation &middot; Crash Recovery</span><p class="ref-why"><em>Why read:</em> Clear engineering explanation of durable writes across crashes.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify DB/JSON state survives restart and malformed input gracefully.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="rel.persist.schema-migration-and-plan-locks" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="rel.persist.schema-migration-and-plan-locks backward-compatible schema migration &amp; auditable plan-locks evaluates backward-compatible schema migration &amp; auditable plan-locks within schema migration, snapshots &amp; plan-locks (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: version fingerprinting and legacy migration engine are tested across schema versions. weak posture looks like: breaking schema change silently crashes old user configs with no provenance fingerprint or lock. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Backward-Compatible Schema Migration &amp; Auditable Plan-Locks</span>
+                <div class="crit-sum-tags">
+                  <code>rel.persist.schema-migration-and-plan-locks</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates backward-compatible schema migration &amp; auditable plan-locks within Schema Migration, Snapshots &amp; Plan-Locks (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Version fingerprinting and legacy migration engine are tested across schema versions. Weak posture looks like: Breaking schema change silently crashes old user configs with no provenance fingerprint or lock.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens schema migration, snapshots &amp; plan-locks outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because backward-compatible schema migration &amp; auditable plan-locks represents a distinct, verifiable capability inside Reliability, Observability &amp; Operational Safety that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Flyway / Alembic Forward Schema Migration, Hash-Verified Immutable Run Locks.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Hash every source rubric doc and extension file into an auditable lock before scoring and migrate legacy configs safely.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Guarantees reproducible audits months after an evaluation ran.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener"><strong>Site Reliability Engineering</strong> &nearr;</a> <span class="tag-mono">Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Murphy &middot; book &middot; Embracing Risk &amp; Effective Troubleshooting</span><p class="ref-why"><em>Why read:</em> Establishes practical engineering habits for SLOs, error budgets, observability, and calm incident recovery.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>rel.persist.schema-migration-and-plan-locks</code> (internal-repo) against: Version fingerprinting and legacy migration engine are tested across schema versions.</p></details></li><li class="ref-item"><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener"><strong>OWASP ASVS</strong> &nearr;</a> <span class="tag-mono">OWASP Foundation &middot; standard &middot; Configuration, Secrets &amp; Validation</span><p class="ref-why"><em>Why read:</em> Provides concrete, verifiable security controls aligned to repository risk tiers.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Audit input validation, credential handling, subprocess safety, and boundary trust assumptions.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Tag every rubric pack and report with explicit `schemaVersion` &amp; `rubricVersion`</li><li>Step 2: Provide idempotent `--migrate` transforms for legacy reports</li><li>Step 3: Lock compiled rubric fingerprints before live scoring and audit before finalizing</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.persist.schema-migration-and-plan-locks">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.schema-migration-and-plan-locks.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="rel.persist.backup-and-idempotent-recovery" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="rel.persist.backup-and-idempotent-recovery idempotent storage &amp; safe recovery evaluates idempotent storage &amp; safe recovery within schema migration, snapshots &amp; plan-locks (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: atomic writes, sqlite wal/transactions, and clean re-run recovery tested. weak posture looks like: partial writes corrupt history databases or config files on crash. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Idempotent Storage &amp; Safe Recovery</span>
+                <div class="crit-sum-tags">
+                  <code>rel.persist.backup-and-idempotent-recovery</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates idempotent storage &amp; safe recovery within Schema Migration, Snapshots &amp; Plan-Locks (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Atomic writes, SQLite WAL/transactions, and clean re-run recovery tested. Weak posture looks like: Partial writes corrupt history databases or config files on crash.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens schema migration, snapshots &amp; plan-locks outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because idempotent storage &amp; safe recovery represents a distinct, verifiable capability inside Reliability, Observability &amp; Operational Safety that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in ACID Persistence, Idempotent Operations.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Atomic writes, SQLite WAL/transactions, and clean re-run recovery tested.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Verify concrete evidence for idempotent storage &amp; safe recovery rather than aspirational prose.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener"><strong>Site Reliability Engineering</strong> &nearr;</a> <span class="tag-mono">Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Murphy &middot; book &middot; Embracing Risk &amp; Effective Troubleshooting</span><p class="ref-why"><em>Why read:</em> Establishes practical engineering habits for SLOs, error budgets, observability, and calm incident recovery.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>rel.persist.backup-and-idempotent-recovery</code> (internal-repo) against: Atomic writes, SQLite WAL/transactions, and clean re-run recovery tested.</p></details></li><li class="ref-item"><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener"><strong>OWASP ASVS</strong> &nearr;</a> <span class="tag-mono">OWASP Foundation &middot; standard &middot; Configuration, Secrets &amp; Validation</span><p class="ref-why"><em>Why read:</em> Provides concrete, verifiable security controls aligned to repository risk tiers.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Audit input validation, credential handling, subprocess safety, and boundary trust assumptions.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Use SQLite transactions and atomic file replacement</li><li>Step 2: Add re-run idempotency test</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.persist.backup-and-idempotent-recovery">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.backup-and-idempotent-recovery.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="rel.persist.scalability-robustness-and-dr" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="1" data-search="rel.persist.scalability-robustness-and-dr scalability, robustness &amp; disaster recovery readiness checks atomic writes, explicit timeouts, bounded queues/pagination, health checks, and practical backup/restore readiness scaled to deployment tier. good: json/db updates use temp-file + atomic rename, http calls specify timeouts, lists paginate cleanly, and recovery steps are documented. bad: raw overwrites, hanging sockets, and no restore plan. standard comprehensive no-llm ($0)">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Scalability, Robustness &amp; Disaster Recovery Readiness</span>
+                <div class="crit-sum-tags">
+                  <code>rel.persist.scalability-robustness-and-dr</code>
+                  <span class="tag-mono">No-LLM ($0)</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Checks atomic writes, explicit timeouts, bounded queues/pagination, health checks, and practical backup/restore readiness scaled to deployment tier.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Good: JSON/DB updates use temp-file + atomic rename, HTTP calls specify timeouts, lists paginate cleanly, and recovery steps are documented. Bad: raw overwrites, hanging sockets, and no restore plan.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Prevents silent state corruption, runaway memory usage, and painful recovery delays when failures hit.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Scalability and recovery flaws stay invisible on tiny test fixtures until real workspaces or interruptions trigger them.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Draws from Google SRE reliability practices, AWS Well-Architected Reliability Pillar, and Twelve-Factor disposability.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Match readiness proportionally: local CLIs need atomic writes and timeouts; multi-user SaaS adds backups, HA, and RPO/RTO drills.</span></div><div class="persp-card"><strong>When to relax</strong><span>Pure stateless libraries with zero persistence or network calls only need safe bounded memory handling.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html" target="_blank" rel="noopener"><strong>AWS Well-Architected Reliability Pillar</strong> &nearr;</a> <span class="tag-mono">AWS &middot; guide &middot; Fault Isolation &amp; Recovery</span><p class="ref-why"><em>Why read:</em> Structured framework for proportional resilience and recovery testing.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check atomic save helpers, timeouts, pagination bounds, and restore docs.</p></details></li><li class="ref-item"><a href="https://12factor.net/disposability" target="_blank" rel="noopener"><strong>Twelve-Factor App: Disposability</strong> &nearr;</a> <span class="tag-mono">Adam Wiggins &middot; guide &middot; Graceful Shutdown</span><p class="ref-why"><em>Why read:</em> Explains keeping processes crash-safe and fast to recover.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Look for health endpoints, interrupt safety, and backup/restore tests.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> No-LLM ($0)</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              <div style="margin-top:1rem"><span class="kicker muted">1&ndash;10 Enablement Guide</span><div class="table-wrap"><table class="rank-table"><thead><tr><th>Rank</th><th>Expectation</th><th>Evidence</th><th>How To Progress</th></tr></thead><tbody><tr><td>1</td><td>Failures silently corrupt data or hang indefinitely; no backup or recovery path exists.</td><td>Non-atomic overwrites and missing request/process timeouts.</td><td>Add explicit timeouts to network/subprocess calls and fail with clear messages.</td></tr><tr><td>2</td><td>Basic error handling catches crashes, though state recovery requires manual guesswork.</td><td>Ad-hoc try/except blocks with no documented restore steps.</td><td>Switch critical JSON/config saves to temp-file plus atomic rename.</td></tr><tr><td>3</td><td>Most happy-path operations succeed, but queues, caches, or responses grow unbounded.</td><td>Missing pagination limits or cache eviction caps.</td><td>Add sensible default bounds (page size, LRU limit, max log lines).</td></tr><tr><td>4</td><td>Timeouts and atomic persistence protect primary state files on single-node runs.</td><td>Atomic write helpers and explicit HTTP/subprocess timeouts.</td><td>Expose a lightweight /health endpoint or CLI self-check for readiness.</td></tr><tr><td>5</td><td>Core I/O uses timeouts and atomic writes; basic restart and backup instructions exist.</td><td>Safe persistence, restart resilience, and brief backup guidance.</td><td>Add one automated test verifying state survives restart and malformed input.</td></tr><tr><td>6</td><td>Graceful degradation handles offline dependencies cleanly without crashing workflows.</td><td>Fallback paths verified when optional external services are unreachable.</td><td>Test failure modes adversarially (offline API, full disk, corrupt config).</td></tr><tr><td>7</td><td>Bounded queues/pagination, healthchecks, containerized runtime option, and tested backup/restore flows.</td><td>Healthchecks, Compose/deployment profiles, and restore/migration tests.</td><td>Document target RPO/RTO expectations appropriate to your deployment tier.</td></tr><tr><td>8</td><td>Predictable degradation under load or failure with repeatable rollback and documented recovery objectives.</td><td>Benchmark/load baselines plus verified rollback and restore playbooks.</td><td>Run periodic restore checks from real exported backups/snapshots.</td></tr><tr><td>9</td><td>Automated recovery checks and scaling guardrails alert early before saturation hits users.</td><td>Operational latency/memory trends with tested failover procedures.</td><td>Rehearse incident recovery scenarios as a brief tabletop or game-day.</td></tr><tr><td>10</td><td>Enterprise-grade resilience with rehearsed DR drills, multi-tier scaling, and verified zero-data-loss recovery.</td><td>Audited DR drills, multi-instance scaling verification, and continuous reliability SLAs.</td><td>Publish post-drill learnings to continuously simplify recovery runbooks.</td></tr></tbody></table></div></div>
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Protect state writes atomically and add timeouts plus bounded queues/pagination</li><li>Step 2: Expose healthchecks and verify graceful degradation when dependencies go offline</li><li>Step 3: Document and test backup, restore, and rollback procedures regularly</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.persist.scalability-robustness-and-dr">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.scalability-robustness-and-dr.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="rel.cs.distributed-consensus-and-storage-migrations" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="rel.cs.distributed-consensus-and-storage-migrations storage indexing, idempotent migrations &amp; fault tolerance evaluates whether persistent stores define explicit indexes, versioned idempotent migrations, and clean retry/conflict semantics across restarts and partial failures. schema changes run forward safely without destructive drops, queries stay indexed as history grows, and multi-step writes avoid leaving half-applied state behind. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Storage Indexing, Idempotent Migrations &amp; Fault Tolerance</span>
+                <div class="crit-sum-tags">
+                  <code>rel.cs.distributed-consensus-and-storage-migrations</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates whether persistent stores define explicit indexes, versioned idempotent migrations, and clean retry/conflict semantics across restarts and partial failures.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Schema changes run forward safely without destructive drops, queries stay indexed as history grows, and multi-step writes avoid leaving half-applied state behind.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Unindexed tables slow down silently over months, while non-idempotent migrations turn routine upgrades into painful recovery incidents.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Derived from CMU 15-445 Database Systems and MIT 6.824 Distributed Systems: durability, idempotency, and explicit consistency boundaries keep stored state trustworthy across crashes.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Evolution safety</strong><span>Prefer additive expand-then-contract migrations with version checks over destructive in-place rewrites.</span></div><div class="persp-card"><strong>Proportional complexity</strong><span>Single-node SQLite or JSON stores do not need Raft consensus—atomic transactions and clear version headers suffice.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://pdos.csail.mit.edu/6.824/" target="_blank" rel="noopener"><strong>MIT 6.824: Distributed Systems</strong> &nearr;</a> <span class="tag-mono">MIT PDOS &middot; course &middot; Fault Tolerance, Idempotency &amp; Crash Recovery</span><p class="ref-why"><em>Why read:</em> Explains why duplicate requests and partial crashes require idempotent state transitions.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect write paths for retry safety, transaction boundaries, and duplicate-key handling.</p></details></li><li class="ref-item"><a href="https://15445.courses.cs.cmu.edu/" target="_blank" rel="noopener"><strong>CMU 15-445: Database Systems</strong> &nearr;</a> <span class="tag-mono">Andy Pavlo, CMU &middot; course &middot; Storage, Indexing &amp; Transactions</span><p class="ref-why"><em>Why read:</em> Covers query indexing, write-ahead logging, and transactional isolation guarantees.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check SQL schemas for primary keys, indexes on filter columns, and versioned migrations.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              <div style="margin-top:1rem"><span class="kicker muted">1&ndash;10 Enablement Guide</span><div class="table-wrap"><table class="rank-table"><thead><tr><th>Rank</th><th>Expectation</th><th>Evidence</th><th>How To Progress</th></tr></thead><tbody><tr><td>1</td><td>Ad-hoc mutable storage with no version tracking or transaction safety.</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>3</td><td>Basic table creation exists, though upgrades risk partial writes or missing indexes.</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>5</td><td>Versioned schema migrations run idempotently with transactional writes.</td><td>Migration tests re-running cleanly on existing databases.</td><td>Add indexes for hot lookup paths and document backup steps.</td></tr><tr><td>7</td><td>Expand-contract migrations, indexes, and conflict-safe retries are verified in tests.</td><td>Forward migration tests from legacy schema fixtures.</td><td>Verify query performance on larger synthetic datasets.</td></tr><tr><td>9</td><td>Crash-recovery tests and documented rollback procedures protect all durable state.</td><td>Automated partial-failure simulation tests.</td><td>Document RPO/RTO targets and verify periodic restore drills.</td></tr><tr><td>10</td><td>Exemplary durable storage design with proven idempotency, indexing, and zero-loss recovery.</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
+              <div style="margin-top:1rem"><span class="kicker muted">Configurable Parameters &amp; &ldquo;Why This Number?&rdquo;</span><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>Range</th><th>Why This Number?</th></tr></thead><tbody><tr><td><strong>Required idempotent migration replay count</strong><br><code>migrationIdempotencyRuns</code></td><td>2 runs</td><td>[2&ndash;5]</td><td>Running every schema migration at least twice verifies safe recovery after partial failure or repeated deploy restarts.</td></tr></tbody></table></div></div>
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Add schema version tracking and make every migration safe to re-run cleanly.</li><li>Step 2: Index frequently filtered and sorted columns inside persistent databases.</li><li>Step 3: Wrap multi-step mutations in transactions or atomic temp-file swaps and add restart tests.</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.cs.distributed-consensus-and-storage-migrations">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.cs.distributed-consensus-and-storage-migrations.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <section class="front-section last" id="rel.incident-and-resilience" data-domain-sec="1" aria-labelledby="dom-rel.incident-and-resilience">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 4</span>
+          <span class="kicker">rel.incident-and-resilience &middot; 2 criteria</span>
+          <h2 id="dom-rel.incident-and-resilience">External CI Stability &amp; Operational SLAs</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Assesses graceful degradation when external dependencies fail, explicit timeout bounds, and operational CI/SLA stability evidence.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>If Ollama or GitHub API is offline, a resilient tool reports clearly and continues deterministic scoring instead of crashing or hanging forever.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Keeps everyday developer workflows reliable despite flaky networks, rate limits, or temporarily unavailable AI endpoints.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>External dependencies always fail eventually; resilience determines whether that failure is a minor note or a hard outage.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Rooted in Michael Nygard's Release It! stability patterns (timeouts, circuit breakers, graceful fallbacks).</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Put explicit timeouts on every network/subprocess call and provide clean offline fallback behavior.</span></div><div class="persp-card"><strong>When to relax</strong><span>Internal pure-computation modules with zero external I/O do not need circuit-breaker machinery.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://sre.google/workbook/table-of-contents/" target="_blank" rel="noopener"><strong>Google SRE Workbook — Managing Incidents</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; book &middot; Degradation &amp; Recovery</span><p class="ref-why"><em>Why read:</em> Operational playbook for staying calm and resilient under dependency failures.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check timeout parameters and offline/rate-limit fallback handling.</p></details></li><li class="ref-item"><a href="https://12factor.net/disposability" target="_blank" rel="noopener"><strong>Twelve-Factor App: Disposability</strong> &nearr;</a> <span class="tag-mono">Adam Wiggins &middot; guide &middot; IX. Disposability</span><p class="ref-why"><em>Why read:</em> Covers fast startup, graceful shutdown, and crash safety.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify background jobs cancel cleanly and external CI tracks stability.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="rel.ops.external-ci-stability-and-slas" data-tiers="comprehensive" data-ext="1" data-gk="0" data-nollm="0" data-search="rel.ops.external-ci-stability-and-slas external ci workflow pass rate, flake history &amp; incident recovery slas evaluates external ci workflow pass rate, flake history &amp; incident recovery slas within external ci stability &amp; operational slas (external-operational) to ensure teams move reliably beyond baseline gaps. strong posture looks like: structured ci telemetry json payload records pass rate and flake metrics. weak posture looks like: flaky ci tests ignored with blind re-runs and zero visibility into workflow failure trends. comprehensive external ops">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">External CI Workflow Pass Rate, Flake History &amp; Incident Recovery SLAs</span>
+                <div class="crit-sum-tags">
+                  <code>rel.ops.external-ci-stability-and-slas</code>
+                  <span class="tag-mono">External Ops</span>
+                  <span class="tag-mono seal">External Ops</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates external ci workflow pass rate, flake history &amp; incident recovery slas within External CI Stability &amp; Operational SLAs (external-operational) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Structured CI telemetry JSON payload records pass rate and flake metrics. Weak posture looks like: Flaky CI tests ignored with blind re-runs and zero visibility into workflow failure trends.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens external ci stability &amp; operational slas outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because external ci workflow pass rate, flake history &amp; incident recovery slas represents a distinct, verifiable capability inside Reliability, Observability &amp; Operational Safety that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Google SRE Reliability Engineering, GitHub Actions Check-Run Telemetry.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Poll or ingest verified CI workflow success rates and flake ratios across main and PR branches.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Logically separated as <code>external-operational</code> so offline static runs stay clean.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener"><strong>Site Reliability Engineering</strong> &nearr;</a> <span class="tag-mono">Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Murphy &middot; book &middot; Embracing Risk &amp; Effective Troubleshooting</span><p class="ref-why"><em>Why read:</em> Establishes practical engineering habits for SLOs, error budgets, observability, and calm incident recovery.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>rel.ops.external-ci-stability-and-slas</code> (external-operational) against: Structured CI telemetry JSON payload records pass rate and flake metrics.</p></details></li><li class="ref-item"><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener"><strong>OWASP ASVS</strong> &nearr;</a> <span class="tag-mono">OWASP Foundation &middot; standard &middot; Configuration, Secrets &amp; Validation</span><p class="ref-why"><em>Why read:</em> Provides concrete, verifiable security controls aligned to repository risk tiers.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Audit input validation, credential handling, subprocess safety, and boundary trust assumptions.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> External Ops</span>
+                <span><strong>Track:</strong> External / Operational</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Keep external CI/operational connectors strictly separate from static offline probes</li><li>Step 2: Ingest real workflow pass rate and flake statistics via `/v1/operational` or CLI flags</li><li>Step 3: Reinforce composite reliability confidence only from signed CI evidence</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.ops.external-ci-stability-and-slas">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.ops.external-ci-stability-and-slas.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="rel.resil.graceful-degradation-and-timeouts" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="rel.resil.graceful-degradation-and-timeouts bounded timeouts &amp; graceful degradation evaluates bounded timeouts &amp; graceful degradation within external ci stability &amp; operational slas (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: offline fallbacks keep core scoring functional when llm or github apis are down. weak posture looks like: missing timeouts freeze ci or cli runs when an upstream server is offline. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Bounded Timeouts &amp; Graceful Degradation</span>
+                <div class="crit-sum-tags">
+                  <code>rel.resil.graceful-degradation-and-timeouts</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates bounded timeouts &amp; graceful degradation within External CI Stability &amp; Operational SLAs (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Offline fallbacks keep core scoring functional when LLM or GitHub APIs are down. Weak posture looks like: Missing timeouts freeze CI or CLI runs when an upstream server is offline.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens external ci stability &amp; operational slas outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because bounded timeouts &amp; graceful degradation represents a distinct, verifiable capability inside Reliability, Observability &amp; Operational Safety that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Release It! Stability Patterns, Google SRE Handbook.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Offline fallbacks keep core scoring functional when LLM or GitHub APIs are down.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Verify concrete evidence for bounded timeouts &amp; graceful degradation rather than aspirational prose.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener"><strong>Site Reliability Engineering</strong> &nearr;</a> <span class="tag-mono">Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Murphy &middot; book &middot; Embracing Risk &amp; Effective Troubleshooting</span><p class="ref-why"><em>Why read:</em> Establishes practical engineering habits for SLOs, error budgets, observability, and calm incident recovery.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>rel.resil.graceful-degradation-and-timeouts</code> (internal-repo) against: Offline fallbacks keep core scoring functional when LLM or GitHub APIs are down.</p></details></li><li class="ref-item"><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener"><strong>OWASP ASVS</strong> &nearr;</a> <span class="tag-mono">OWASP Foundation &middot; standard &middot; Configuration, Secrets &amp; Validation</span><p class="ref-why"><em>Why read:</em> Provides concrete, verifiable security controls aligned to repository risk tiers.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Audit input validation, credential handling, subprocess safety, and boundary trust assumptions.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Enforce explicit timeout on all HTTP clients</li><li>Step 2: Test unreachable-endpoint fallback behavior</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/reliability.html#rel.resil.graceful-degradation-and-timeouts">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.resil.graceful-degradation-and-timeouts.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <div class="container" style="padding-bottom:3.5rem"><nav class="manual-pagination" aria-label="Page navigation"><a href="quality.html" class="page-nav"><span class="nav-direction">&larr; Back</span><span class="nav-title">Quality, Testing &amp; Verification</span></a><a href="user-experience.html" class="page-nav"><span class="nav-direction">Next &rarr;</span><span class="nav-title">User Experience (UX), Visualization &amp; Developer Ergonomics (DX)</span></a></nav></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-line"><svg role="img" aria-label="Agentic Scorecard Emblem" width="26" height="26" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-name">Agentic Scorecard</span></div>
+          <p class="brand-tagline">Human-Above-the-Loop governance and evidence-backed posture scoring for agentic repositories.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="link-col"><span class="col-title">Documentation</span><a href="../philosophy.html">Philosophy</a><a href="../habits.html">The 7 Habits</a><a href="../ways-to-use.html">Ways to Use</a><a href="../rubrics.html">Rubrics</a><a href="../agent-quickstart.html">Agent Quickstart</a></div>
+          <div class="link-col"><span class="col-title">Agent Habits</span><a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Framework Home &nearr;</a><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener">The 7 Habits &nearr;</a><a href="https://agent-habits.github.io/badge/" target="_blank" rel="noopener">Adopt the Badge &nearr;</a><a href="https://agent-habits.github.io/resources/" target="_blank" rel="noopener">Resources &nearr;</a></div>
+          <div class="link-col"><span class="col-title">Project</span><a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener">GitHub Repository &nearr;</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a><a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose &nearr;</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v0.5.0-alpha.1 (Early Preview / Alpha) &middot; MIT License</p>
+        <a href="#top" class="kicker">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+  <span id="copy-live-region" class="sr-only" aria-live="polite"></span>
+  <script>
+    (function () {
+      var PLATES = [];
+      var STAGES = [];
+      var SHOT_BASE = '../../assets/screenshots/';
+      var activePlate = 0;
+
+      function announce(msg) {
+        var live = document.getElementById('copy-live-region');
+        if (!live) return;
+        live.textContent = '';
+        setTimeout(function () { live.textContent = msg; }, 20);
+      }
+
+      function copyText(text, btn, doneLabel) {
+        var orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        function ok() {
+          btn.textContent = doneLabel || 'Copied';
+          announce('Copied to clipboard');
+          setTimeout(function () { btn.textContent = orig; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(function () { fallbackCopy(text, ok); });
+        } else {
+          fallbackCopy(text, ok);
+        }
+      }
+      function fallbackCopy(text, done) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      window.selectPipelineStage = function (idx) {
+        if (!STAGES.length) return;
+        var st = STAGES[Math.max(0, Math.min(idx, STAGES.length - 1))];
+        document.querySelectorAll('[data-stage-btn]').forEach(function (btn) {
+          var isOn = Number(btn.getAttribute('data-stage-btn')) === idx;
+          btn.classList.toggle('active', isOn);
+          btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+        });
+        document.querySelectorAll('g[data-stage]').forEach(function (g) {
+          g.classList.toggle('is-active', Number(g.getAttribute('data-stage')) === idx);
+        });
+        var lbl = document.getElementById('pipeline-stage-label');
+        var txt = document.getElementById('pipeline-stage-text');
+        if (lbl) lbl.textContent = 'Stage ' + st.num + ' · ' + st.label;
+        if (txt) txt.textContent = st.note;
+      };
+
+      var dlg = document.getElementById('plate-lightbox');
+      function renderPlate(idx) {
+        if (!PLATES.length || !dlg) return;
+        activePlate = (idx + PLATES.length) % PLATES.length;
+        var p = PLATES[activePlate];
+        var src = SHOT_BASE + p.file;
+        document.getElementById('lb-img').src = src;
+        document.getElementById('lb-img').alt = p.alt;
+        document.getElementById('lb-fig').textContent = p.fig + ' (' + (activePlate + 1) + ' / ' + PLATES.length + ') — ' + p.alt;
+        document.getElementById('lb-caption').textContent = p.caption;
+        document.getElementById('lb-raw').href = src;
+      }
+      window.openLightbox = function (idx) {
+        if (!dlg || typeof dlg.showModal !== 'function') return true;
+        renderPlate(idx);
+        dlg.showModal();
+        return false;
+      };
+      window.stepLightbox = function (delta) { renderPlate(activePlate + delta); };
+      window.closeLightbox = function () { if (dlg && dlg.open) dlg.close(); };
+      if (dlg) {
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!dlg.open) return;
+          if (e.key === 'ArrowRight') renderPlate(activePlate + 1);
+          if (e.key === 'ArrowLeft') renderPlate(activePlate - 1);
+        });
+      }
+
+      var mobBtn = document.getElementById('mobile-menu-toggle');
+      var mobNav = document.getElementById('mobile-nav');
+      function closeMob() {
+        if (mobNav && mobBtn) { mobNav.classList.remove('open'); mobBtn.setAttribute('aria-expanded', 'false'); }
+      }
+      if (mobBtn && mobNav) {
+        mobBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = mobNav.classList.toggle('open');
+          mobBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        mobNav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMob); });
+        document.addEventListener('click', function (e) { if (mobNav.classList.contains('open') && !mobNav.contains(e.target) && e.target !== mobBtn) closeMob(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMob(); });
+      }
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var explicit = btn.getAttribute('data-copy-text');
+          if (explicit) { copyText(explicit, btn, 'Copied Link'); return; }
+          var codeEl = btn.closest('.code-copy-box')?.querySelector('code');
+          if (codeEl) copyText(codeEl.textContent || '', btn, 'Copied');
+        });
+      });
+
+      var activeCritFilter = 'ALL';
+      function applyCritFilter() {
+        var q = (document.getElementById('disc-crit-filter')?.value || '').toLowerCase().trim();
+        var cards = document.querySelectorAll('details.crit-card');
+        var shown = 0;
+        cards.forEach(function (el) {
+          var tiers = (el.getAttribute('data-tiers') || '').split(',');
+          var isExt = el.getAttribute('data-ext') === '1';
+          var isGk = el.getAttribute('data-gk') === '1';
+          var isNoLlm = el.getAttribute('data-nollm') === '1';
+          var txt = (el.getAttribute('data-search') || el.textContent || '').toLowerCase();
+          var fOk = activeCritFilter === 'ALL'
+            || (activeCritFilter === 'EXT' ? isExt
+              : activeCritFilter === 'gatekeeper' ? isGk
+              : activeCritFilter === 'nollm' ? isNoLlm
+              : tiers.indexOf(activeCritFilter) !== -1);
+          var vis = fOk && (!q || txt.indexOf(q) !== -1);
+          el.style.display = vis ? '' : 'none';
+          if (vis) shown += 1;
+        });
+        document.querySelectorAll('section[data-domain-sec]').forEach(function (sec) {
+          var anyVis = Array.from(sec.querySelectorAll('details.crit-card')).some(function (c) { return c.style.display !== 'none'; });
+          sec.style.display = anyVis ? '' : 'none';
+        });
+        var cnt = document.getElementById('disc-crit-count');
+        if (cnt) cnt.textContent = 'Showing ' + shown + ' of ' + cards.length + ' criteria';
+      }
+      window.filterDisciplineCriteria = applyCritFilter;
+      window.setDisciplineFilter = function (f, btn) {
+        activeCritFilter = f || 'ALL';
+        document.querySelectorAll('.filter-bar .btn-filter').forEach(function (b) { b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+        applyCritFilter();
+      };
+      window.clearDisciplineFilter = function () {
+        var inp = document.getElementById('disc-crit-filter');
+        if (inp) inp.value = '';
+        activeCritFilter = 'ALL';
+        document.querySelectorAll('.filter-bar .btn-filter').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === 'ALL'); });
+        applyCritFilter();
+      };
+      window.toggleAllCriteria = function (btn) {
+        var dets = Array.from(document.querySelectorAll('details.crit-card')).filter(function (d) { return d.style.display !== 'none'; });
+        var openAny = dets.some(function (d) { return !d.open; });
+        dets.forEach(function (d) { d.open = openAny; });
+        if (btn) btn.textContent = openAny ? 'Collapse All' : 'Expand All';
+      };
+      function openHashCriterion() {
+        var h = (location.hash || '').replace(/^#/, '');
+        if (!h) return;
+        var el = document.getElementById(h);
+        if (el && el.tagName === 'DETAILS') {
+          el.style.display = '';
+          el.open = true;
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      openHashCriterion();
+      window.addEventListener('hashchange', openHashCriterion);
+    })();
+  </script>
+</body>
+</html>

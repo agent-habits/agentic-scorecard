@@ -114,8 +114,8 @@ class TestAiGuardrailsAndBlindReplay(unittest.TestCase):
         self.assertEqual(lint["summary"]["totalViolations"], 0)
         self.assertGreaterEqual(lint["summary"]["criteria"], 173)
         base = ROOT / "rubrics" / "disciplines" / "ai-agent-development" / "domains" / "ai.agent-management-and-governance" / "criteria"
-        self.assertTrue((base / "ai.gov.blind-replay-and-atomic-change-clarity.yaml").is_file())
-        self.assertTrue((base / "ai.gov.developer-guardrails-and-review-process.yaml").is_file())
+        self.assertTrue((base / "ai.gov.blind-replay-and-atomic-change-clarity.md").is_file() or (base / "ai.gov.blind-replay-and-atomic-change-clarity.yaml").is_file())
+        self.assertTrue((base / "ai.gov.developer-guardrails-and-review-process.md").is_file() or (base / "ai.gov.developer-guardrails-and-review-process.yaml").is_file())
 
 
 if __name__ == "__main__":

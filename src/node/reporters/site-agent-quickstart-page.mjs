@@ -1,27 +1,36 @@
 /**
  * Dedicated "For Agents" Implementation Quickstart Sub-Page (`docs/site/agent-quickstart.html`).
- * Users can paste this URL directly into a coding agent and say "Please implement this."
- * Mirrors https://agent-habits.github.io/ ("The Standard") editorial visual system.
+ * Updated for commented `scorecard.yaml`, `--config explain`, `--scaffold-criterion`,
+ * and MCP pointers while preserving explicit human-opt-in CI disclosure.
  */
 
 import { renderSiteInteractiveScript } from './site-interactive-script.mjs';
-import { REPO_URL, SITE_URL, renderPageHead, renderSiteFooter, renderSiteHeader } from './site-layout-helper.mjs';
-import { PIPELINE_STAGES, PORTAL_PLATES } from './site-rubric-explorer-helper.mjs';
+import {
+  REPO_BLOB_URL,
+  REPO_URL,
+  SITE_URL,
+  escapeHtml,
+  renderBreadcrumbs,
+  renderCodeBlock,
+  renderPageHead,
+  renderPagination,
+  renderSiteFooter,
+  renderSiteHeader
+} from './site-layout-helper.mjs';
 
-function renderCodeBlock(label, code, esc, wrap = false) {
-  return `<span class="qs-label">${esc(label)}</span><div class="code-copy-box${wrap ? ' wrap-copy' : ''}"><pre><code>${esc(code)}</code></pre><button type="button" class="copy-btn">Copy</button></div>`;
-}
-
-export function renderAgentQuickstartPage({ styles, esc }) {
+export function renderAgentQuickstartPage({ styles }) {
+  const esc = escapeHtml;
   const promptText = `Read ${SITE_URL}agent-quickstart.html and implement Agentic Scorecard in this repository following its step-by-step instructions and safety constraints.`;
-  const starterConfig = `{
-  "extends": "standard",
-  "projectName": "your-repo-name",
-  "minimumPassScore": 6.5,
-  "blockOnRegression": false,
-  "ignoreDirs": [],
-  "excludePaths": [".repo-scoring/**"]
-}`;
+  const starterYaml = `# Save as scorecard.yaml in the target repo root (<= 15 lines).
+# Existing agentic-scorecard.config.json remains supported indefinitely.
+preset: team-production     # prototype-solo | team-production | enterprise-governed | observe-only
+projectName: your-repo-name
+enforcementMode: advisory   # observe | advisory | enforced
+evaluationDepth: standard   # lite | standard | comprehensive
+targetReferenceScore: 6.5
+blockOnRegression: false
+excludePaths:
+  - .repo-scoring/**`;
   const ciWorkflow = `# OPTIONAL — add only after explicit human controller opt-in.
 # Runs deterministic static checks only ($0 LLM tokens).
 # GitHub-hosted runners have NO LLM out of the box; live AI review requires
@@ -47,19 +56,14 @@ jobs:
 
   return `<!doctype html>
 <html lang="en">
-${renderPageHead({ title: 'Agent Quickstart — Agentic Scorecard', description: desc, canonical: `${SITE_URL}agent-quickstart.html`, styles, esc })}
+${renderPageHead({ title: 'Agent Quickstart — Agentic Scorecard', description: desc, canonical: `${SITE_URL}agent-quickstart.html`, styles, depth: 0, esc })}
 <body id="top">
   <a href="#main-content" class="skip-link">Skip to content</a>
-  ${renderSiteHeader('agents')}
+  ${renderSiteHeader('agents', 0)}
   <main id="main-content">
     <section class="title-page subpage">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Agent Implementation Guide</span></li>
-          </ol>
-        </nav>
+        ${renderBreadcrumbs([{ label: 'Home', href: 'index.html' }, { label: 'Agent Quickstart' }])}
         <div class="title-main">
           <span class="kicker">For AI Coding Agents</span>
           <h1 class="title" style="margin-top:0.5rem">Agent <em>Quickstart</em></h1>
@@ -69,7 +73,7 @@ ${renderPageHead({ title: 'Agent Quickstart — Agentic Scorecard', description:
           </p>
         </div>
         <div style="margin-top:2rem;max-width:52rem">
-          ${renderCodeBlock('Copy-Paste Prompt for Your Agent', promptText, esc, true)}
+          ${renderCodeBlock('Copy-Paste Prompt for Your Agent', promptText, true)}
         </div>
       </div>
     </section>
@@ -100,21 +104,21 @@ ${renderPageHead({ title: 'Agent Quickstart — Agentic Scorecard', description:
           <span class="kicker">Implementation Steps</span>
           <h2 id="playbook-heading">Six-Step Setup Playbook</h2>
           <p>
-            Execute steps 1&ndash;3 in order. Steps 4 and 5 are strictly optional &mdash; ask your human controller to opt in before adding GitHub Actions workflows or launching services.
+            Execute steps 1&ndash;3 in order. Steps 4 and 5 are optional &mdash; ask your human controller to opt in before adding GitHub Actions workflows or launching services.
           </p>
         </header>
         <div>
-          ${renderCodeBlock('Step 1 — Verify Runtime & Fetch Agentic Scorecard', `python3 --version   # Python >= 3.9 (zero external packages required)\ngit clone --depth 1 ${REPO_URL}.git /tmp/agentic-scorecard`, esc)}
-          ${renderCodeBlock('Step 2 — Run a Read-Only Baseline Scan (Human or Machine-Readable)', `python /tmp/agentic-scorecard/scorecard.py --target . --feedback-report\n\n# Machine-readable outputs for coding agents, CI, or analytics:\npython /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format json -o report.json\npython /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format yaml -o report.yaml\npython /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format scores-csv -o scores.csv\npython /tmp/agentic-scorecard/scorecard.py --target . --export-agent-report brief.yaml`, esc)}
-          ${renderCodeBlock('Step 3 — Add agentic-scorecard.config.json & Ignore Workspace', `# Save as agentic-scorecard.config.json in the target repo root:\n${starterConfig}\n\n# Ensure .gitignore contains:\n.repo-scoring/`, esc)}
+          ${renderCodeBlock('Step 1 — Verify Runtime & Fetch Agentic Scorecard', `python3 --version   # Python >= 3.9 (zero external packages required)\ngit clone --depth 1 ${REPO_URL}.git /tmp/agentic-scorecard`)}
+          ${renderCodeBlock('Step 2 — Run a Read-Only Baseline Scan (Human or Machine-Readable)', `python /tmp/agentic-scorecard/scorecard.py --target . --feedback-report\n\n# Machine-readable outputs for coding agents, CI, or analytics:\npython /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format json -o report.json\npython /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format yaml -o report.yaml\npython /tmp/agentic-scorecard/scorecard.py --target . --profile standard --format scores-csv -o scores.csv\npython /tmp/agentic-scorecard/scorecard.py --target . --export-agent-report brief.yaml`)}
+          ${renderCodeBlock('Step 3 — Add scorecard.yaml & Inspect Config Provenance', `${starterYaml}\n\n# Verify effective preset + inherited values, or export from existing JSON:\npython /tmp/agentic-scorecard/scorecard.py --target . --config explain\npython /tmp/agentic-scorecard/scorecard.py --target . --config export-yaml\n\n# Optional: scaffold a new Markdown rubric criterion:\npython /tmp/agentic-scorecard/scorecard.py --scaffold-criterion custom.rule.id --title "Rule Title"\n\n# Ensure .gitignore contains:\n.repo-scoring/`)}
           <div class="callout" style="margin:0 0 1.15rem">
             <div class="callout-title">Step 4 (Optional &mdash; Ask Human Controller First) &mdash; GitHub Actions CI</div>
             <p>
               Do <strong>not</strong> create <code>.github/workflows/agentic-scorecard.yml</code> automatically. Ask your human controller to opt in first and disclose: <strong>(1) CI cost &amp; minutes</strong> (PR workflows consume GitHub Actions minutes and can incur charges on private repos or org quotas), <strong>(2) No LLM out of the box</strong> (GitHub-hosted runners lack local Ollama or LLM API keys, so default CI is deterministic <code>--static-only</code> and live AI review requires separate human-configured secrets/runners and recurring token cost), and <strong>(3) Observational vs. blocking</strong> (human chooses advisory output vs. failing PR builds with <code>--check</code>).
             </p>
           </div>
-          ${renderCodeBlock('Optional Reference Workflow (.github/workflows/agentic-scorecard.yml — Only After Human Opt-In)', ciWorkflow, esc)}
-          ${renderCodeBlock('Step 5 (Optional) — Launch Local Portal or Docker Stack', `# Interactive browser dashboard on localhost (Windows, macOS, Linux):\npython /tmp/agentic-scorecard/scorecard.py --serve-portal . --port 8765\n\n# Or self-hosted Docker Compose (byo-host or bundled-llm):\npython /tmp/agentic-scorecard/scorecard.py docker --target . --mode byo-host`, esc)}
+          ${renderCodeBlock('Optional Reference Workflow (.github/workflows/agentic-scorecard.yml — Only After Human Opt-In)', ciWorkflow)}
+          ${renderCodeBlock('Step 5 (Optional) — Launch Local Governance Console, MCP or Docker Stack', `# Interactive Governance Console (includes /help/* OpenAPI 3.1 & MCP setup):\npython /tmp/agentic-scorecard/scorecard.py --serve-portal . --port 8765\n\n# Or self-hosted Docker Compose (byo-host or bundled-llm):\npython /tmp/agentic-scorecard/scorecard.py docker --target . --mode byo-host`)}
           <div class="callout">
             <div class="callout-title">Step 6 &mdash; Hand-Off Checklist for Human Review</div>
             <p>
@@ -129,10 +133,10 @@ ${renderPageHead({ title: 'Agent Quickstart — Agentic Scorecard', description:
       <div class="container section-grid">
         <header class="section-head">
           <span class="section-mark">&sect; 3</span>
-          <span class="kicker">Direct Downloads</span>
+          <span class="kicker">Direct Downloads &amp; Specs</span>
           <h2 id="bundles-heading">Machine-Readable Bundles</h2>
           <p>
-            For offline or restricted environments, download a single instruction file or bootstrap script directly.
+            For offline or restricted environments, download a single instruction bundle or jump to the Markdown rubric specification.
           </p>
         </header>
         <ul class="dl-list">
@@ -140,25 +144,16 @@ ${renderPageHead({ title: 'Agent Quickstart — Agentic Scorecard', description:
           <li><a href="downloads/agentic-scorecard-instructions-bundle.json" download>Agent Instructions Bundle (.json)</a><span class="tag-mono">JSON</span></li>
           <li><a href="downloads/install-agentic-scorecard.sh" download>POSIX Bootstrap Script (.sh)</a><span class="tag-mono">Shell</span></li>
           <li><a href="downloads/install-agentic-scorecard.ps1" download>Windows PowerShell Bootstrap Script (.ps1)</a><span class="tag-mono">PowerShell</span></li>
+          <li><a href="${REPO_BLOB_URL}/rubrics/source/RUBRIC_FORMAT_SPEC.md" target="_blank" rel="noopener">Markdown Rubric Authoring Spec &nearr;</a><span class="tag-mono">Spec</span></li>
+          <li><a href="${REPO_BLOB_URL}/docs/MACHINE_READABLE_REPORT_FORMATS.md" target="_blank" rel="noopener">Machine-Readable Report Formats &nearr;</a><span class="tag-mono">Spec</span></li>
         </ul>
       </div>
     </section>
 
-    <div class="container" style="padding-bottom:4rem">
-      <nav class="manual-pagination" aria-label="Page navigation">
-        <a href="index.html" class="page-nav">
-          <span class="nav-direction">&larr; Back</span>
-          <span class="nav-title">Philosophy &amp; System Overview</span>
-        </a>
-        <a href="rubrics.html" class="page-nav">
-          <span class="nav-direction">Next &rarr;</span>
-          <span class="nav-title">Rubrics &amp; Evaluation Tiers</span>
-        </a>
-      </nav>
-    </div>
+    ${renderPagination({ href: 'ways-to-use.html', label: 'Ways to Use' }, { href: 'rubrics.html', label: 'Rubric Reading Rooms' })}
   </main>
-  ${renderSiteFooter('agents')}
-  <script>${renderSiteInteractiveScript(JSON.stringify(PORTAL_PLATES), JSON.stringify(PIPELINE_STAGES))}</script>
+  ${renderSiteFooter(0)}
+  <script>${renderSiteInteractiveScript({ depth: 0 })}</script>
 </body>
 </html>`;
 }

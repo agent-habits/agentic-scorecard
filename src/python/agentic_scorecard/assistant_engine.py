@@ -32,7 +32,7 @@ DEFAULT_SCOPES: Dict[str, bool] = {
     "topFindings": False,
     "governance": False,
 }
-ALLOWED_ACTIONS = ("start_scan", "run_gate", "scan_branch", "triage_finding", "update_org_policy")
+ALLOWED_ACTIONS = ("start_scan", "run_gate", "scan_branch", "triage_finding", "update_org_policy", "propose_policy_diff")
 ACCESS_ACTIONS = ("request_context_access",)
 MAX_CONTEXT_TOKENS = 8192
 DEFAULT_TIMEOUT_SEC = 180
@@ -106,7 +106,12 @@ def build_assistant_context(
         org = gov.get("org") or {}
         gh_st = router._gh_auth.inspect_status() if hasattr(router, "_gh_auth") else {}
         siem = router.integrations_store.get_config("siem") if hasattr(router, "integrations_store") else {}
-        blocks.append(("governance", f"## Governance & Ops\nOrg: {org.get('name')} | defaultBaseBranch={org.get('defaultBaseBranch')} | minScore={org.get('minimumPassScore')} | decisionPolicy={org.get('decisionPolicy')}\nGroups: {list((gov.get('groups') or {}).keys())}\nGitHub: connected={gh_st.get('connected')} login={gh_st.get('login')}\nSIEM: enabled={siem.get('enabled')} driver={siem.get('driver')}"))
+        extra_exp = ""
+        if active_repo and router.registry.get_path(active_repo):
+            from .config_presets import explain_effective_config
+            ex = explain_effective_config(router.registry.get_path(active_repo), gov_store=router.gov_store, repo_slug=active_repo)
+            extra_exp = f"\nActive Config ({active_repo}): preset={ex.get('preset')} file={ex.get('configPath')}"
+        blocks.append(("governance", f"## Governance & Ops\nOrg: {org.get('name')} | defaultBaseBranch={org.get('defaultBaseBranch')} | minScore={org.get('minimumPassScore')} | decisionPolicy={org.get('decisionPolicy')}\nGroups: {list((gov.get('groups') or {}).keys())}\nGitHub: connected={gh_st.get('connected')} login={gh_st.get('login')}\nSIEM: enabled={siem.get('enabled')} driver={siem.get('driver')}{extra_exp}"))
 
     scope_tokens: Dict[str, int] = {k: 0 for k in DEFAULT_SCOPES}
     used = 0
@@ -244,6 +249,15 @@ def chat_with_assistant(
     if on_stage: on_stage("finalizing", "Parsing response & checking approvals…")
     dur_ms = int((time.perf_counter() - t0) * 1000)
     clean_reply, proposed, access_reqs = _parse_proposed_actions(raw_reply, eff_allowed) if allow_actions else (raw_reply.strip(), [], [])
+    if proposed:
+        from .assistant_policy_coauthor import enrich_policy_diff_proposal
+        enriched: List[Dict[str, Any]] = []
+        for item in proposed:
+            if item.get("action") == "propose_policy_diff":
+                try: item["params"] = enrich_policy_diff_proposal(router, item["params"])
+                except ValueError: continue
+            enriched.append(item)
+        proposed = enriched
     if not clean_reply and (proposed or access_reqs):
         clean_reply = "I've submitted an approval request above — review and approve or deny it to continue."
     return {
@@ -283,6 +297,9 @@ def execute_assistant_action(router: Any, *, action: str, params: Dict[str, Any]
         if not r_root: raise ValueError(f"Unknown repository: {repo}")
         rec = apply_finding_triage(r_root, fid, str(params.get("status") or "accept_risk"), reason=str(params.get("reason") or "Approved via Governance Assistant"))
         out = {"ok": True, "action": act, "summary": f"Triaged {fid} on {repo} -> {rec['status']}.", "result": rec}
+    elif act == "propose_policy_diff":
+        from .assistant_policy_coauthor import apply_approved_policy_diff
+        out = apply_approved_policy_diff(router, params, approved=approved)
     else:
         org = router.gov_store.update_org(params)
         out = {"ok": True, "action": act, "summary": f"Updated organization policy ({org.get('name')}).", "result": org}

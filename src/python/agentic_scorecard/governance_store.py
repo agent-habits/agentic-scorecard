@@ -105,6 +105,7 @@ class GovernancePolicyStore:
         with self._lock:
             org = self._state["org"]
             if "name" in updates and str(updates["name"]).strip(): org["name"] = str(updates["name"]).strip()
+            if "preset" in updates: org["preset"] = str(updates["preset"] or "").strip() or None
             if "defaultBaseBranch" in updates and str(updates["defaultBaseBranch"] or "").strip(): org["defaultBaseBranch"] = str(updates["defaultBaseBranch"]).strip()
             if isinstance(updates.get("decisionPolicy"), dict): org["decisionPolicy"] = normalize_decision_policy({**(org.get("decisionPolicy") or {}), **updates["decisionPolicy"]})
             if "minimumPassScore" in updates and updates["minimumPassScore"] is not None: org["minimumPassScore"] = round(max(1.0, min(10.0, float(updates["minimumPassScore"]))), 2)
@@ -159,6 +160,7 @@ class GovernancePolicyStore:
                 entry["strictness"] = val if val in _VALID_STRICTNESS else None
             if "defaultBaseBranch" in updates:
                 entry["defaultBaseBranch"] = str(updates["defaultBaseBranch"] or "").strip() or None
+            if "preset" in updates: entry["preset"] = str(updates["preset"] or "").strip() or None
             if "groups" in updates and isinstance(updates["groups"], list):
                 target_grps = set(_dedupe(updates["groups"]))
                 for gid, grp in self._state["groups"].items():

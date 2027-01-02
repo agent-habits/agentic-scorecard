@@ -2,6 +2,7 @@ import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { assistantClient, type CopilotApproval, type CopilotConfig, type CopilotQueueTask, type CopilotSession, type CopilotSessionSummary, type CopilotStatusResponse } from '../api/assistant-client';
 import { PageHeader } from '../components/AppShell';
+import { CopilotApprovalsPanel } from '../components/CopilotApprovalsPanel';
 import { CopilotContextBar } from '../components/CopilotContextBar';
 import { CopilotSettingsPanel } from '../components/CopilotSettingsPanel';
 import { CopilotSideRail } from '../components/CopilotSideRail';
@@ -227,29 +228,7 @@ export function CopilotPage({ repoScope }: { repoScope?: string }): JSX.Element 
       {error && <ErrorPanel message={error} onRetry={() => loadAll()} />}
       {showSettings && <CopilotSettingsPanel onSaved={onConfigSaved} />}
 
-      {approvals.length > 0 && (
-        <section class="panel" aria-label="Pending approval requests" style={{ borderColor: 'var(--hold)', background: 'var(--hold-wash)', marginBottom: 0 }}>
-          <h2 class="panel-title" style={{ marginBottom: '8px', fontSize: '14px' }}>Pending approvals ({approvals.length})</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {approvals.map((apr) => (
-              <div key={apr.approvalId} style={{ padding: '10px 12px', background: 'var(--surface)', border: '1px solid var(--rule)', borderRadius: 'var(--r-sm)', display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div style={{ minWidth: '220px', flex: 1 }}>
-                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center', marginBottom: '3px' }}>
-                    <span class={`badge tone-${apr.kind === 'access' ? 'advisory' : 'hold'}`}>{apr.kind === 'access' ? 'Access request' : 'Action request'}</span>
-                    <strong style={{ fontSize: '13px' }}>{apr.label}</strong>
-                  </div>
-                  <div class="mono muted" style={{ fontSize: '11.5px' }}>{apr.action} {JSON.stringify(apr.params)}</div>
-                </div>
-                <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
-                  <input class="input" aria-label={`Decision note for ${apr.label}`} placeholder="Optional note…" value={decisionNotes[apr.approvalId] || ''} onInput={(e) => setDecisionNotes((p) => ({ ...p, [apr.approvalId]: (e.target as HTMLInputElement).value }))} style={{ width: '140px', fontSize: '12px', padding: '4px 8px' }} />
-                  <button type="button" class="btn sm primary" onClick={() => decide(apr, true)}>{apr.kind === 'access' ? 'Grant access' : 'Approve & run'}</button>
-                  <button type="button" class="btn sm ghost" onClick={() => decide(apr, false)}>Deny</button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      <CopilotApprovalsPanel approvals={approvals} decisionNotes={decisionNotes} onNoteChange={(id, val) => setDecisionNotes((p) => ({ ...p, [id]: val }))} onDecide={decide} />
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'start' }}>
         <div style={{ flex: '1 1 260px', minWidth: 0, maxWidth: '100%' }}>

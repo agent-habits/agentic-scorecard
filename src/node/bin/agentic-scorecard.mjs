@@ -25,6 +25,7 @@ import {
 } from '../index.mjs';
 import { writeSelfScoreArtifacts } from '../reporters/self-artifact-writer.mjs';
 import { emitNodeFormattedReport } from '../reporters/machine-readable-exporter.mjs';
+import { loadRepoConfigFile } from '../core/config-loader.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -113,10 +114,7 @@ function loadAndFilterRubric(args) {
     basePack.disciplines = buildAllDisciplines({ includeExtended: true });
   }
 
-  const ownerConfigPath = fs.existsSync(path.join(args.target, 'agentic-scorecard.config.json'))
-    ? path.join(args.target, 'agentic-scorecard.config.json')
-   : path.join(args.target, 'repo-score.config.json');
-  const ownerConfig = fs.existsSync(ownerConfigPath) ? JSON.parse(fs.readFileSync(ownerConfigPath, 'utf8')): {};
+  const ownerConfig = loadRepoConfigFile(args.target);
   basePack = applyRepoOwnerCustomizations(basePack, ownerConfig);
 
   return {

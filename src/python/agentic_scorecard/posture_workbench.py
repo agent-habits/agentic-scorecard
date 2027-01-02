@@ -26,27 +26,17 @@ def _resolve_config_path(root: Path) -> Path:
 
 
 def _read_raw_config(root: Path) -> Tuple[Path, Dict[str, Any]]:
+    from .config_presets import apply_preset_defaults, load_raw_repo_config_file
+
+    found, loaded = load_raw_repo_config_file(root)
+    if found is not None and loaded:
+        return found, apply_preset_defaults(loaded)
     cfg_path = _resolve_config_path(root)
-    if cfg_path.is_file():
-        try:
-            data = json.loads(cfg_path.read_text(encoding="utf-8-sig"))
-            if isinstance(data, dict):
-                return cfg_path, data
-        except json.JSONDecodeError:
-            pass
     prof = detect_repo_profile(root)
     return cfg_path, {
-        "extends": "comprehensive",
-        "projectName": root.name,
-        "primaryLanguage": prof.get("primaryLanguage") or "python",
-        "scoringStrictness": "enterprise-strict",
-        "planningHorizon": "next-step",
-        "minimumPassScore": 6.5,
-        "blockOnRegression": True,
-        "ignoreDirs": [],
-        "excludePaths": [".scorecard/**"],
-        "components": [],
-        "moduleScopes": [],
+        "extends": "comprehensive", "projectName": root.name, "primaryLanguage": prof.get("primaryLanguage") or "python",
+        "scoringStrictness": "enterprise-strict", "planningHorizon": "next-step", "minimumPassScore": 6.5,
+        "blockOnRegression": True, "ignoreDirs": [], "excludePaths": [".scorecard/**"], "components": [], "moduleScopes": [],
     }
 
 
@@ -199,8 +189,9 @@ def build_rubric_explorer_catalog(target_dir: str | Path) -> Dict[str, Any]:
     for disc in pack.get("disciplines") or []:
         did = disc["id"]
         scope = str(disc.get("scope") or "core")
-        auto_det = did in rec_ext
-        enabled = (did not in disabled_disc) and (scope == "core" or not auto_det or cfg["autoDetectedEnabled"])
+        maturity = str(disc.get("maturityStatus") or "mature")
+        auto_det = False if maturity == "stub" else (did in rec_ext)
+        enabled = (did not in disabled_disc) and (False if maturity == "stub" else (scope == "core" or not auto_det or cfg["autoDetectedEnabled"]))
         crit_rows: List[Dict[str, Any]] = []
         for dom in disc.get("domains") or []:
             for cat in dom.get("categories") or []:
@@ -223,6 +214,10 @@ def build_rubric_explorer_catalog(target_dir: str | Path) -> Dict[str, Any]:
             "id": did,
             "title": disc["title"],
             "scope": scope,
+            "maturityStatus": maturity,
+            "disclaimer": str(disc.get("disclaimer") or ""),
+            "enhancementUrl": str(disc.get("enhancementUrl") or ""),
+            "curriculumSources": list(disc.get("curriculumSources") or []),
             "weight": float(disc.get("weight", 1.0)),
             "autoDetected": auto_det,
             "enabled": enabled,

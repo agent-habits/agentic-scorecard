@@ -59,9 +59,9 @@ export function runStructuralDisciplineTests() {
     ...comprehensivePack,
     disciplines: buildAllDisciplines({ includeExtended: true })
   };
-  assert.equal(full20Pack.disciplines.length, 21, 'Expected 21 executable disciplines (9 core + 12 extended).');
+  assert.equal(full20Pack.disciplines.length, 30, 'Expected 30 executable disciplines (9 core + 21 extended/beta/stub).');
   const full20Validation = validateRubricPack(full20Pack);
-  assert.equal(full20Validation.valid, true, `21-discipline pack failed validation: ${full20Validation.errors.join('; ')}`);
+  assert.equal(full20Validation.valid, true, `30-discipline pack failed validation: ${full20Validation.errors.join('; ')}`);
 
   // Select custom game/creative subset at 'lite' depth vs 'comprehensive' depth
   const selectedIds = ['engineering-design', 'gameplay-mechanics', 'artistic-audiovisual', 'narrative-writing'];
