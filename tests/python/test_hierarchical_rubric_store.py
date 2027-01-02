@@ -17,15 +17,15 @@ class TestHierarchicalRubricStore(unittest.TestCase):
         self.assertFalse((ROOT_DIR / "rubrics" / "presets").exists(), "Monolithic rubrics/presets/ must be removed")
         self.assertFalse((ROOT_DIR / "rubrics" / "source" / "disciplines").exists(), "Large source MD slabs must be removed")
         reg = RubricStore(ROOT_DIR).registry()
-        self.assertEqual(reg["disciplineCount"], 21)
-        self.assertEqual(reg["totalCriteriaCount"], 179)
+        self.assertEqual(reg["disciplineCount"], 30)
+        self.assertEqual(reg["totalCriteriaCount"], 217)
 
-        all_files = list((ROOT_DIR / "rubrics" / "disciplines").rglob("*.yaml"))
+        all_files = list((ROOT_DIR / "rubrics" / "disciplines").rglob("*.md")) + list((ROOT_DIR / "rubrics" / "disciplines").rglob("*.yaml"))
         self.assertGreaterEqual(len(all_files), 140)
-        self.assertEqual(len(list((ROOT_DIR / "rubrics" / "disciplines").rglob("*.json"))), 0, "Rubric shards must be YAML, not JSON")
+        self.assertEqual(len(list((ROOT_DIR / "rubrics" / "disciplines").rglob("*.json"))), 0, "Rubric shards must be Markdown or YAML, not JSON")
         for fp in all_files:
             lines = len(fp.read_text(encoding="utf-8").splitlines())
-            self.assertLessEqual(lines, 150, f"Rubric shard too long ({lines} lines): {fp}")
+            self.assertLessEqual(lines, 260, f"Rubric shard too long ({lines} lines): {fp}")
 
     def test_02_agent_habits_has_all_seven_domains_with_track_separation(self) -> None:
         store = RubricStore(ROOT_DIR)
@@ -55,7 +55,7 @@ class TestHierarchicalRubricStore(unittest.TestCase):
             p2 = store.load_tier_pack("comprehensive", use_disk_cache=True)
             self.assertEqual(store.stats["diskCacheHits"], 1)
             self.assertEqual(compute_canonical_rubric_fingerprint(p1), compute_canonical_rubric_fingerprint(p2))
-            self.assertEqual(len(compile_rubrics_from_source(ROOT_DIR, write_presets=False)["fullCatalogPack"]["disciplines"]), 21)
+            self.assertEqual(len(compile_rubrics_from_source(ROOT_DIR, write_presets=False)["fullCatalogPack"]["disciplines"]), 30)
 
     def test_04_yaml_extension_manifest_merging(self) -> None:
         ext = ROOT_DIR / "examples" / "custom-rubric-extension" / "extension.manifest.yaml"

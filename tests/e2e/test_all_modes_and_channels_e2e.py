@@ -84,10 +84,10 @@ class AllModesAndChannelsE2ETests(unittest.TestCase):
             for tier in ("lite", "standard", "comprehensive", "full-catalog"):
                 res = agentic_scorecard.run_repo_score(repo, profile=tier, mode="once", evidence_track="combined", min_score=1.0, auto_discover=False)
                 counts[tier] = int(res["reportSummary"]["totalCriteria"])
-            self.assertEqual(counts, {"lite": 10, "standard": 58, "comprehensive": 97, "full-catalog": 179})
+            self.assertEqual(counts, {"lite": 10, "standard": 62, "comprehensive": 105, "full-catalog": 217})
             self.assertTrue(counts["lite"] < counts["standard"] < counts["comprehensive"] < counts["full-catalog"])
             disc_counts = {t: int(agentic_scorecard.run_repo_score(repo, profile=t, mode="once", evidence_track="combined", min_score=1.0)["reportSummary"]["totalCriteria"]) for t in ("lite", "standard", "comprehensive", "full-catalog")}
-            self.assertEqual(disc_counts["full-catalog"], 179)
+            self.assertEqual(disc_counts["full-catalog"], 217)
             self.assertTrue(disc_counts["lite"] < disc_counts["standard"] < disc_counts["comprehensive"] < disc_counts["full-catalog"])
 
     def test_02_all_4_modes_once_periodic_pr_diff_and_ticket_intent(self) -> None:
@@ -198,7 +198,7 @@ class AllModesAndChannelsE2ETests(unittest.TestCase):
                 self.assertIn("OFFLINE_QUICKSTART.md", names)
                 self.assertIn(".agents/skills/agentic-scorecard/SKILL.md", names)
                 self.assertFalse(any(n.startswith("private/") for n in names))
-                self.assertEqual(len([n for n in names if n.startswith("rubrics/disciplines/") and n.endswith("/discipline.yaml")]), 21)
+                self.assertEqual(len([n for n in names if n.startswith("rubrics/disciplines/") and n.endswith(("/discipline.md", "/discipline.yaml"))]), 30)
 
             filtered_zip = Path(tmp) / "filtered-kit.zip"
             res_f = _run_py("--export-zip", str(filtered_zip), "--zip-tier", "lite", "--zip-disciplines", "agent-habits", "--zip-no-agents", "--zip-no-docs")
@@ -208,7 +208,7 @@ class AllModesAndChannelsE2ETests(unittest.TestCase):
                 manifest_f = json.loads(zf.read("MANIFEST.json").decode("utf-8"))
                 self.assertEqual(manifest_f["bundleOptions"]["disciplines"], ["agent-habits"])
                 self.assertFalse(any(n.startswith(".agents/") for n in names_f))
-                self.assertEqual(len([n for n in names_f if n.startswith("rubrics/disciplines/") and n.endswith("/discipline.yaml")]), 1)
+                self.assertEqual(len([n for n in names_f if n.startswith("rubrics/disciplines/") and n.endswith(("/discipline.md", "/discipline.yaml"))]), 1)
 
 
 if __name__ == "__main__":

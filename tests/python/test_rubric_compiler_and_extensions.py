@@ -28,7 +28,7 @@ class TestRubricCompilerAndExtensions(unittest.TestCase):
         self.assertEqual(len(comp["disciplines"]), 9)
         self.assertEqual(len(std["disciplines"]), 9)
         self.assertEqual(len(lite["disciplines"]), 9)
-        self.assertEqual(len(full["disciplines"]), 21)
+        self.assertEqual(len(full["disciplines"]), 30)
 
         count_crits = lambda p: [c for d in p["disciplines"] for dom in d["domains"] for cat in dom["categories"] for c in cat["criteria"]]
         lite_c = count_crits(lite)

@@ -48,11 +48,16 @@ def check_markdown_text(text: str, rel: str = "file.md", raw_bytes: Optional[byt
         issues.append({"file": rel, "line": max(1, len(text.splitlines())), "rule": "MD047", "detail": "Missing trailing newline at EOF."})
 
     lines = text.splitlines()
+    fm_end = -1
+    if lines and lines[0].strip() == "---":
+        fm_end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), -1)
     in_fence, fence_ch, blank_run = False, "", 0
     for idx, line in enumerate(lines):
         lineno = idx + 1
         if line != line.rstrip(" \t"):
             issues.append({"file": rel, "line": lineno, "rule": "MD009", "detail": "Trailing whitespace."})
+        if idx <= fm_end:
+            continue
         fm = _FENCE_RE.match(line)
         if fm:
             marker = fm.group(2)

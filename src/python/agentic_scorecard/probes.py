@@ -22,9 +22,11 @@ from .probes_core_helpers import (
     walk_files as _walk_core,
 )
 from .probes_ai_guardrails import evaluate_ai_guardrails_probes
+from .probes_curriculum import evaluate_curriculum_probes
 from .probes_extended import run_extended_discipline_probes, run_extended_probes
 from .probes_generic import discover_external_static_analyzers, run_generic_external_probes
 from .probes_governance_growth import evaluate_governance_growth_probes
+from .probes_governance_ergonomics import evaluate_governance_ergonomics_probes
 from .probes_habits import evaluate_habit_readiness_probes
 from .repo_config import DEFAULT_IGNORE_DIRS, is_self_repo, load_repo_config
 from .repo_hygiene import build_repo_org_probe
@@ -80,6 +82,8 @@ def run_all_probes(target_dir: str | Path = ".", custom_hooks: Dict[str, Any] | 
         ext_base.update(evaluate_habit_readiness_probes(root))
         ext_base.update(evaluate_ai_guardrails_probes(root, cfg=cfg))
         ext_base.update(evaluate_governance_growth_probes(root, cfg=cfg))
+        ext_base.update(evaluate_governance_ergonomics_probes(root, cfg=cfg))
+        ext_base.update(evaluate_curriculum_probes(root, cfg=cfg))
         for cid, hook in (custom_hooks or {}).items():
             ext_base[cid] = hook(root) if callable(hook) else hook
         return ext_base
@@ -95,6 +99,8 @@ def run_all_probes(target_dir: str | Path = ".", custom_hooks: Dict[str, Any] | 
     base.update(evaluate_habit_readiness_probes(root))
     base.update(evaluate_ai_guardrails_probes(root, cfg=cfg))
     base.update(evaluate_governance_growth_probes(root, cfg=cfg))
+    base.update(evaluate_governance_ergonomics_probes(root, cfg=cfg))
+    base.update(evaluate_curriculum_probes(root, cfg=cfg))
     for cid, hook in (custom_hooks or {}).items():
         base[cid] = hook(root) if callable(hook) else hook
     return base

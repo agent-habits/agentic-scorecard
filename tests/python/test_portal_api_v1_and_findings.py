@@ -210,7 +210,7 @@ class TestPortalApiV1AndFindings(unittest.TestCase):
                 self.assertIn("prCommentMarkdown", gate)
 
                 st, cat = _http_json(f"{base}/api/v1/policy/catalog?tier=full-catalog")
-                self.assertEqual(st, 200); self.assertEqual(cat["disciplineCount"], 21); self.assertEqual(cat["totalCriteria"], 179)
+                self.assertEqual(st, 200); self.assertEqual(cat["disciplineCount"], 30); self.assertEqual(cat["totalCriteria"], 217)
 
                 st, hab = _http_json(f"{base}/api/v1/habits")
                 self.assertEqual(st, 200); self.assertEqual(len(hab["habits"]), 7)

@@ -12,16 +12,17 @@ import { ProvidersSettingsPanel } from '../components/ProvidersSettingsPanel';
 import { ErrorPanel, Skeleton } from '../components/Widgets';
 
 const SECTIONS = [
-  { key: 'providers', label: 'Providers & Models' },
-  { key: 'runtime', label: 'Runtime & Docker' },
-  { key: 'workspaces', label: 'Workspaces' },
-  { key: 'integrations', label: 'Integrations' },
-  { key: 'exports', label: 'Exports' },
-  { key: 'diagnostics', label: 'Diagnostics' },
-];
+  { key: 'providers', label: 'AI Models & Cost Throttle', hint: 'Choose local or cloud models, endpoints, and context limits.' },
+  { key: 'runtime', label: 'Scan Depth & Speed Throttle', hint: 'Control local/Docker execution containers and hardware usage.' },
+  { key: 'workspaces', label: 'Repositories', hint: 'Manage local repositories tracked by this Governance Console.' },
+  { key: 'integrations', label: 'Integrations', hint: 'Configure GitHub auth, SIEM exports, and operational feeds.' },
+  { key: 'exports', label: 'Backup & Export', hint: 'Download offline rubric kits, badges, and system diagnostics.' },
+] as const;
 
 export function SettingsPage({ section = 'providers' }: { section?: string }): JSX.Element {
-  const active = SECTIONS.some((s) => s.key === section) ? section : 'providers';
+  const showDiagDefault = section === 'diagnostics';
+  const active = showDiagDefault ? 'exports' : (SECTIONS.some((s) => s.key === section) ? section : 'providers');
+  const activeMeta = SECTIONS.find((s) => s.key === active) ?? SECTIONS[0];
   const [workspaces, setWorkspaces] = useState<Array<Record<string, unknown>> | null>(null);
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [zipTier, setZipTier] = useState('full-catalog');
@@ -31,15 +32,15 @@ export function SettingsPage({ section = 'providers' }: { section?: string }): J
     setError(null);
     if (active === 'workspaces') {
       apiClient.repos().then((res) => setWorkspaces(res.repos ?? [])).catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
-    } else if (active === 'diagnostics') {
-      apiClient.health().then(setHealth).catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
+    } else if (active === 'exports') {
+      apiClient.health().then(setHealth).catch(() => undefined);
     }
   }, [active]);
 
   return (
     <>
-      <PageHeader title="Settings" question="How are providers, Docker runtime, workspaces, and exports configured?" />
-      <nav class="tabs" role="tablist" aria-label="Settings sections">
+      <PageHeader title="Settings" question={activeMeta.hint} />
+      <nav class="tabs" role="tablist" aria-label="Settings task groups">
         {SECTIONS.map((s) => (
           <a key={s.key} href={`/settings/${s.key}`} role="tab" aria-selected={active === s.key} class={`tab-link${active === s.key ? ' active' : ''}`}>
             {s.label}
@@ -54,13 +55,13 @@ export function SettingsPage({ section = 'providers' }: { section?: string }): J
       {active === 'workspaces' && (
         <div class="panel">
           <div class="panel-hdr">
-            <h2 class="panel-title">Tracked workspaces</h2>
+            <h2 class="panel-title">Tracked repositories</h2>
             <a class="btn sm primary" href="/repos/new">Add repository</a>
           </div>
-          {!workspaces ? <Skeleton rows={3} /> : workspaces.length === 0 ? <p class="muted">No workspaces tracked.</p> : (
+          {!workspaces ? <Skeleton rows={3} /> : workspaces.length === 0 ? <p class="muted">No repositories tracked yet.</p> : (
             <div class="table-wrap">
               <table class="data-table">
-                <thead><tr><th>Name</th><th>Path</th><th>Storage</th><th>Action</th></tr></thead>
+                <thead><tr><th>Name</th><th>Path</th><th>Local storage</th><th>Action</th></tr></thead>
                 <tbody>
                   {workspaces.map((w) => {
                     const name = String(w.name ?? '');
@@ -88,32 +89,34 @@ export function SettingsPage({ section = 'providers' }: { section?: string }): J
       )}
 
       {active === 'exports' && (
-        <div class="panel" style={{ maxWidth: '680px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div>
-            <h2 class="panel-title" style={{ marginBottom: '6px' }}>Air-gapped offline kit (.zip)</h2>
-            <p class="sec-ink" style={{ margin: '0 0 10px', fontSize: '13px' }}>Single downloadable bundle containing YAML rubrics, agent skills, rules, and templates.</p>
-            <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '10px' }}>
-              <Select id="exp-tier" value={zipTier} onChange={setZipTier} options={[
-                { value: 'full-catalog', label: 'full-catalog' },
-                { value: 'comprehensive', label: 'comprehensive' },
-                { value: 'standard', label: 'standard' },
-                { value: 'lite', label: 'lite' },
-              ]} />
-              <a class="btn primary" href={`/api/v1/exports/offline-zip?tier=${encodeURIComponent(zipTier)}`}>Download ZIP</a>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div class="panel" style={{ maxWidth: '720px', display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: 0 }}>
+            <div>
+              <h2 class="panel-title" style={{ marginBottom: '6px' }}>Air-gapped offline kit (.zip)</h2>
+              <p class="sec-ink" style={{ margin: '0 0 10px', fontSize: '13px' }}>Portable bundle containing Markdown/YAML rubrics, agent skills, rules, and templates.</p>
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap' }}>
+                <Select id="exp-tier" ariaLabel="Select offline bundle tier" value={zipTier} onChange={setZipTier} options={[
+                  { value: 'full-catalog', label: 'full-catalog' },
+                  { value: 'comprehensive', label: 'comprehensive' },
+                  { value: 'standard', label: 'standard' },
+                  { value: 'lite', label: 'lite' },
+                ]} />
+                <a class="btn primary" href={`/api/v1/exports/offline-zip?tier=${encodeURIComponent(zipTier)}`}>Download ZIP</a>
+              </div>
+              <CopyCommand command={`python scorecard.py --export-zip --zip-tier ${zipTier}`} />
             </div>
-            <CopyCommand command={`python scorecard.py --export-zip --zip-tier ${zipTier}`} />
+            <div style={{ borderTop: '1px solid var(--rule)', paddingTop: '12px' }}>
+              <h2 class="panel-title" style={{ marginBottom: '6px' }}>Posture badge export</h2>
+              <CopyCommand command="python scorecard.py --target . --export-badge docs/assets/badges/scorecard.svg" />
+            </div>
           </div>
-          <div style={{ borderTop: '1px solid var(--rule)', paddingTop: '12px' }}>
-            <h2 class="panel-title" style={{ marginBottom: '6px' }}>Posture badge export</h2>
-            <CopyCommand command="python scorecard.py --target . --export-badge docs/assets/badges/scorecard.svg" />
-          </div>
-        </div>
-      )}
 
-      {active === 'diagnostics' && (
-        <div class="panel">
-          <h2 class="panel-title" style={{ marginBottom: '8px' }}>System diagnostics (`/api/v1/health`)</h2>
-          {!health ? <Skeleton rows={4} /> : <pre class="diff-view">{JSON.stringify(health, null, 2)}</pre>}
+          <details class="panel" open={showDiagDefault} style={{ marginBottom: 0, maxWidth: '720px' }}>
+            <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '13.5px' }}>System diagnostics (`/api/v1/health`)</summary>
+            <div style={{ marginTop: '10px' }}>
+              {!health ? <Skeleton rows={3} /> : <pre class="diff-view">{JSON.stringify(health, null, 2)}</pre>}
+            </div>
+          </details>
         </div>
       )}
     </>

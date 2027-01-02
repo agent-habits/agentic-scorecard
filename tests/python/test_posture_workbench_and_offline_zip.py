@@ -32,7 +32,7 @@ class TestPostureWorkbenchAndOfflineZip(unittest.TestCase):
             _make_repo(repo)
 
             cat = agentic_scorecard.build_rubric_explorer_catalog(repo)
-            self.assertEqual(cat["disciplineCount"], 21)
+            self.assertEqual(cat["disciplineCount"], 30)
             self.assertGreaterEqual(cat["totalCriteria"], 169)
             self.assertIn("--- ", cat["disciplines"][0]["criteria"][0]["suggestedDiff"])
 
@@ -79,7 +79,7 @@ class TestPostureWorkbenchAndOfflineZip(unittest.TestCase):
                 base = f"http://127.0.0.1:{port}"
                 with urllib.request.urlopen(f"{base}/api/rubric-catalog?repo={repo.name}", timeout=10) as r:
                     rc = json.loads(r.read().decode("utf-8"))
-                    self.assertEqual(rc["disciplineCount"], 21)
+                    self.assertEqual(rc["disciplineCount"], 30)
 
                 with urllib.request.urlopen(f"{base}/api/integrations?repo={repo.name}", timeout=10) as r:
                     ic = json.loads(r.read().decode("utf-8"))

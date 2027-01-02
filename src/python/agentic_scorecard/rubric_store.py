@@ -11,6 +11,7 @@ from typing import Any, Dict, Iterator, List, Optional
 
 from .criterion_params import explain_scoring_defaults, infer_criterion_parameters
 from .rank_guide import build_enablement_slots, infer_assessment_profile
+from .rubric_md import parse_rubric_markdown
 from .yaml_codec import dumps_yaml, loads_yaml
 
 _ALL_TIERS = ("lite", "standard", "comprehensive")
@@ -37,14 +38,20 @@ TIER_THRESHOLDS = [
 ]
 
 
-def _read_data(path: Path) -> Any:
+def _read_data(path: Path, source_path: Optional[str] = None) -> Any:
     raw = path.read_text(encoding="utf-8")
-    return json.loads(raw) if path.suffix.lower() == ".json" else loads_yaml(raw)
+    suf = path.suffix.lower()
+    if suf == ".md":
+        return parse_rubric_markdown(raw, source_path=source_path)
+    return json.loads(raw) if suf == ".json" else loads_yaml(raw)
 
 
 def _resolve_shard(base_no_ext: Path) -> Path:
-    yml = Path(f"{base_no_ext}.yaml")
-    return yml if yml.is_file() else Path(f"{base_no_ext}.json")
+    for ext in (".md", ".yaml", ".json"):
+        cand = Path(f"{base_no_ext}{ext}")
+        if cand.is_file():
+            return cand
+    return Path(f"{base_no_ext}.yaml")
 
 
 def build_slots(topic: str, msp: str, bench: str, aaa: str, low: str, high: str) -> List[Dict[str, Any]]:
@@ -161,12 +168,14 @@ class RubricStore:
             return copy.deepcopy(self._lru[key])
         self.stats["cacheMisses"] += 1
         ddir = self.root / "rubrics" / "disciplines" / disc_id
-        disc_meta = _read_data(_resolve_shard(ddir / "discipline"))
+        d_fp = _resolve_shard(ddir / "discipline")
+        disc_meta = _read_data(d_fp, source_path=str(d_fp.relative_to(self.root)).replace("\\", "/") if d_fp.is_file() else None)
         active_tier = "comprehensive" if tier == "full-catalog" else tier
         domains: List[Dict[str, Any]] = []
         for dom_id in disc_meta.get("domainIds") or []:
             dom_dir = ddir / "domains" / dom_id
-            dom_raw = _read_data(_resolve_shard(dom_dir / "domain"))
+            dm_fp = _resolve_shard(dom_dir / "domain")
+            dom_raw = _read_data(dm_fp, source_path=str(dm_fp.relative_to(self.root)).replace("\\", "/") if dm_fp.is_file() else None)
             if active_tier in _ALL_TIERS and active_tier not in (dom_raw.get("tiers") or _ALL_TIERS):
                 continue
             cats: List[Dict[str, Any]] = []
@@ -175,7 +184,8 @@ class RubricStore:
                     continue
                 crits: List[Dict[str, Any]] = []
                 for cid in cat_raw.get("criteriaIds") or []:
-                    cr_raw = _read_data(_resolve_shard(dom_dir / "criteria" / cid))
+                    cr_fp = _resolve_shard(dom_dir / "criteria" / cid)
+                    cr_raw = _read_data(cr_fp, source_path=str(cr_fp.relative_to(self.root)).replace("\\", "/") if cr_fp.is_file() else None)
                     if active_tier in _ALL_TIERS and active_tier not in (cr_raw.get("tiers") or _ALL_TIERS):
                         continue
                     crits.append(_hydrate_criterion_slots(cr_raw, build_slots) if hydrate_slots else cr_raw)
@@ -274,13 +284,14 @@ class RubricStore:
                         for dom in loaded["domains"]:
                             for cat in dom["categories"]:
                                 for cr in cat["criteria"]:
-                                    cpaths.append(f"rubrics/disciplines/{did}/domains/{dom['id']}/criteria/{cr['id']}.yaml")
+                                    cfp = _resolve_shard(self.root / "rubrics" / "disciplines" / did / "domains" / dom["id"] / "criteria" / cr["id"])
+                                    cpaths.append(str(cfp.relative_to(self.root)).replace("\\", "/"))
             tman = {
                 "id": f"agent-habits-{tier}", "name": f"Agent Habits {tier.title()} Governance Rubric", "profile": tier,
                 "schemaVersion": "1.2.0", "version": "1.0.0", "rubricFingerprint": fingerprint_fn({"disciplines": pack_discs}),
                 "disciplineIds": [d["id"] for d in pack_discs], "disciplineCount": len(pack_discs), "criteriaCount": len(cpaths), "criteriaPaths": cpaths,
             }
-            hdr = f"Tier Manifest: {tier}\nAuto-generated from rubrics/disciplines/**/*.yaml — run --compile-rubrics to refresh."
+            hdr = f"Tier Manifest: {tier}\nAuto-generated from rubrics/disciplines/**/*.md — run --compile-rubrics to refresh."
             (tiers_dir / f"{tier}.manifest.yaml").write_text(dumps_yaml(tman, header_comment=hdr), encoding="utf-8", newline="\n")
             out[tier] = tman
         return out

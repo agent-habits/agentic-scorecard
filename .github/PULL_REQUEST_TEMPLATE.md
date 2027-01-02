@@ -26,7 +26,8 @@
 - [ ] **Secrets & Hygiene**: No `.env`, API tokens, keys, or workstation-specific local paths committed.
 - [ ] **Verification Passed**:
   - [ ] `PYTHONPATH=src/python python -m agentic_scorecard --lint-structure --check`
-  - [ ] `PYTHONPATH=src/python python -m agentic_scorecard --lint-rubrics --check`
+  - [ ] `PYTHONPATH=src/python python -m agentic_scorecard --lint-rubrics --check` (required for new/expanded disciplines, stubs, and threshold changes)
+  - [ ] `PYTHONPATH=src/python python -m agentic_scorecard --human-readability` (if editing Markdown rubrics)
   - [ ] `PYTHONPATH=src/python python -m unittest discover -s tests/python -v`
   - [ ] `PYTHONPATH=src/python python -m agentic_scorecard --audit-plan rubrics/evaluation-plan.lock.yaml`
   - [ ] `npm test`

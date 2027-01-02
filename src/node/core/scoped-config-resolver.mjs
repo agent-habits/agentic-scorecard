@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseRubricMarkdown, mergeRubricExtensions } from './rubric-compiler.mjs';
+import { loadRepoConfigFile } from './config-loader.mjs';
 
 function round2(n) {
   return Math.round(n * 100) / 100;
@@ -125,15 +126,7 @@ export function applyRepoOwnerCustomizations(rubricPack, ownerConfig = {}, rootD
  */
 export function evaluateScopedModules(targetDir, ownerConfig = {}) {
   const root = path.resolve(targetDir);
-  const rootConfigPath = fs.existsSync(path.join(root, 'agentic-scorecard.config.json'))
-    ? path.join(root, 'agentic-scorecard.config.json')
-   : path.join(root, 'repo-score.config.json');
-  const loadedRootConfig =
-    Object.keys(ownerConfig).length > 0
-      ? ownerConfig
-     : fs.existsSync(rootConfigPath)
-      ? JSON.parse(fs.readFileSync(rootConfigPath, 'utf8'))
-     : {};
+  const loadedRootConfig = Object.keys(ownerConfig).length > 0 ? ownerConfig : loadRepoConfigFile(root);
 
   const configuredScopes = Array.isArray(loadedRootConfig.moduleScopes)
     ? loadedRootConfig.moduleScopes

@@ -10,7 +10,10 @@ import { PageHeader } from '../components/AppShell';
 import { formatDisciplineShort } from '../components/Charts';
 import { Select, Toggle } from '../components/Controls';
 import { CustomPolicyDetail } from '../components/CustomPolicyDetail';
+import { DisciplineReadingRoom } from '../components/DisciplineReadingRoom';
+import { DomainReadingRoom } from '../components/DomainReadingRoom';
 import { pushToast } from '../components/Overlays';
+import { PolicyControlStrip } from '../components/PolicyControlStrip';
 import { PolicyCriterionDetail } from '../components/PolicyCriterionDetail';
 import { PolicyManager, type PolicyScopeSelection } from '../components/PolicyManager';
 import { ErrorPanel, Skeleton } from '../components/Widgets';
@@ -23,7 +26,7 @@ function toggleInList(list: string[], id: string, shouldDisable: boolean): strin
   return Array.from(s);
 }
 
-export function PolicyPage({ criterionId, customPolicyId, repoScope }: { criterionId?: string; customPolicyId?: string; repoScope?: string }): JSX.Element {
+export function PolicyPage({ criterionId, customPolicyId, disciplineId, domainId, repoScope }: { criterionId?: string; customPolicyId?: string; disciplineId?: string; domainId?: string; repoScope?: string }): JSX.Element {
   const [tier, setTier] = useState('full-catalog');
   const [query, setQuery] = useState('');
   const [catalog, setCatalog] = useState<PolicyCatalogResponse | null>(null);
@@ -46,15 +49,17 @@ export function PolicyPage({ criterionId, customPolicyId, repoScope }: { criteri
   };
 
   useEffect(() => {
-    if (criterionId || customPolicyId) return;
+    if (criterionId || customPolicyId || disciplineId || domainId) return;
     setError(null);
     apiClient.policyCatalog(tier).then(setCatalog).catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
     apiClient.portfolio().then((pf) => setRepoNames(((pf.repos ?? []) as Array<{ repoName?: string }>).map((r) => String(r.repoName || '')).filter(Boolean))).catch(() => undefined);
-  }, [tier, criterionId, customPolicyId]);
+  }, [tier, criterionId, customPolicyId, disciplineId, domainId]);
 
-  useEffect(() => { if (!criterionId && !customPolicyId) loadGov(); }, [activeRepoSlug, scope.kind, scope.target, criterionId, customPolicyId]);
+  useEffect(() => { if (!criterionId && !customPolicyId && !disciplineId && !domainId) loadGov(); }, [activeRepoSlug, scope.kind, scope.target, criterionId, customPolicyId, disciplineId, domainId]);
 
   if (customPolicyId) return <CustomPolicyDetail policyId={customPolicyId} />;
+  if (disciplineId) return <DisciplineReadingRoom disciplineId={disciplineId} repoScope={repoScope} />;
+  if (domainId) return <DomainReadingRoom domainId={domainId} repoScope={repoScope} />;
   if (criterionId) return <PolicyCriterionDetail criterionId={criterionId} repoScope={repoScope} />;
 
   const allDiscs = (catalog?.registryDisciplines ?? []) as unknown as PolicyDisciplineItem[];
@@ -116,16 +121,19 @@ export function PolicyPage({ criterionId, customPolicyId, repoScope }: { criteri
     <>
       {error && <ErrorPanel message={error} />}
       {gov && (
-        <PolicyManager
-          repoScope={repoScope}
-          scope={scope}
-          onScopeChange={setScope}
-          gov={gov}
-          effective={effective}
-          repoNames={repoNames}
-          disciplineIds={disciplineIds}
-          onMutated={loadGov}
-        />
+        <>
+          <PolicyControlStrip gov={gov} scopeKind={repoScope ? 'repo' : scope.kind} scopeTarget={repoScope || scope.target} effective={effective} onMutated={loadGov} />
+          <PolicyManager
+            repoScope={repoScope}
+            scope={scope}
+            onScopeChange={setScope}
+            gov={gov}
+            effective={effective}
+            repoNames={repoNames}
+            disciplineIds={disciplineIds}
+            onMutated={loadGov}
+          />
+        </>
       )}
       <div class="panel" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', padding: '12px 14px' }}>
         <Select id="policy-tier" ariaLabel="Select evaluation tier" value={tier} onChange={setTier} options={[
@@ -133,6 +141,7 @@ export function PolicyPage({ criterionId, customPolicyId, repoScope }: { criteri
           { value: 'standard', label: 'Tier: standard' }, { value: 'lite', label: 'Tier: lite' },
         ]} />
         <input class="input" style={{ minWidth: '240px', flex: 1 }} type="search" value={query} aria-label="Search policy criteria" placeholder="Search discipline or criterion ID / title..." onInput={(e) => setQuery((e.target as HTMLInputElement).value)} />
+        <a class="btn ghost" style={{ fontSize: '12px' }} href="https://github.com/agent-habits/agentic-scorecard/issues/new?template=rubric_proposal.yml" target="_blank" rel="noopener">Request / Expand a Discipline ↗</a>
         {catalog && <span class="badge tone-neutral num">{catalog.disciplineCount} disciplines · {catalog.totalCriteria} criteria</span>}
       </div>
       {!catalog && !error ? <div class="panel"><Skeleton rows={6} /></div> : (
@@ -150,9 +159,14 @@ export function PolicyPage({ criterionId, customPolicyId, repoScope }: { criteri
                 >
                   <span aria-hidden="true" style={{ fontSize: '11px', color: 'var(--ink-3)', width: '12px' }}>{isOpen ? '▾' : '▸'}</span>
                   <span>{cleanDisplayTitle(d.title) || formatDisciplineShort(d.id)}</span>
+                  {d.maturityStatus === 'stub' && (
+                    <a class="badge tone-hold" style={{ textDecoration: 'none' }} href={d.enhancementUrl || 'https://github.com/agent-habits/agentic-scorecard/issues/new?template=rubric_proposal.yml'} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>Stub · Expand on GitHub ↗</a>
+                  )}
+                  {d.maturityStatus === 'beta' && <span class="badge tone-neutral">Beta</span>}
                   <span class={`badge tone-${dst.enabled ? 'neutral' : 'hold'}`}>{dst.source}</span>
                 </button>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+                  <a class="u-link" style={{ fontSize: '12px' }} href={repoScope ? `/repos/${encodeURIComponent(repoScope)}/policy/disciplines/${encodeURIComponent(d.id)}` : `/policy/disciplines/${encodeURIComponent(d.id)}`}>Read guide →</a>
                   <span class="badge tone-neutral num">{(d.criteria ?? []).length}</span>
                   <Toggle id={`tog-d-${d.id}`} label={dst.enabled ? 'On' : 'Off'} checked={dst.enabled} onChange={(v) => toggleRule('discipline', d.id, v)} />
                 </span>

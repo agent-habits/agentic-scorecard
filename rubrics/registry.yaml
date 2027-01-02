@@ -5,8 +5,8 @@
 registryVersion: 1.2.0
 frameworkVersion: 1.0.0
 calibrationPath: rubrics/calibration.yaml
-disciplineCount: 21
-totalCriteriaCount: 179
+disciplineCount: 30
+totalCriteriaCount: 217
 disciplines:
   - id: engineering-design
     title: "Engineering Design & Architecture"
@@ -17,13 +17,13 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/engineering-design/discipline.yaml
+    path: rubrics/disciplines/engineering-design/discipline.md
     domainIds:
       - eng.solid-principles
       - eng.contracts-and-schemas
       - eng.domain-driven-design
       - eng.performance-and-concurrency
-    criteriaCount: 14
+    criteriaCount: 16
   - id: quality
     title: "Quality, Testing & Verification"
     weight: 1.5
@@ -33,7 +33,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/quality/discipline.yaml
+    path: rubrics/disciplines/quality/discipline.md
     domainIds:
       - qual.automated-testing
       - qual.drift-and-synchronization
@@ -49,13 +49,13 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/reliability/discipline.yaml
+    path: rubrics/disciplines/reliability/discipline.md
     domainIds:
       - rel.observability-and-trends
       - rel.security-and-constraints
       - rel.persistence-and-recovery
       - rel.incident-and-resilience
-    criteriaCount: 11
+    criteriaCount: 12
   - id: user-experience
     title: "User Experience (UX), Visualization & Developer Ergonomics (DX)"
     weight: 1.2
@@ -65,13 +65,13 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/user-experience/discipline.yaml
+    path: rubrics/disciplines/user-experience/discipline.md
     domainIds:
       - ux.reporting-and-visualization
       - ux.accessibility-and-inclusivity
       - ux.information-architecture
       - ux.developer-ergonomics
-    criteriaCount: 12
+    criteriaCount: 14
   - id: product
     title: "Product Vision, Agent Habits & Lifecycle Governance"
     weight: 1.3
@@ -81,12 +81,12 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/product/discipline.yaml
+    path: rubrics/disciplines/product/discipline.md
     domainIds:
       - prod.vision-and-habits
       - prod.lifecycle-traceability
       - prod.prioritization-and-maturity
-    criteriaCount: 8
+    criteriaCount: 9
   - id: financial
     title: "Financial, Token & Computational Efficiency"
     weight: 1.0
@@ -96,7 +96,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/financial/discipline.yaml
+    path: rubrics/disciplines/financial/discipline.md
     domainIds:
       - fin.cost-and-tiering
       - fin.bundle-and-storage-efficiency
@@ -111,7 +111,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/customer-success/discipline.yaml
+    path: rubrics/disciplines/customer-success/discipline.md
     domainIds:
       - cs.onboarding-and-examples
       - cs.documentation-and-handbooks
@@ -126,12 +126,12 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/ai-agent-development/discipline.yaml
+    path: rubrics/disciplines/ai-agent-development/discipline.md
     domainIds:
       - ai.agent-management-and-governance
       - ai.evals-and-orchestration
       - ai.agent-observability-and-operations
-    criteriaCount: 8
+    criteriaCount: 10
   - id: agent-habits
     title: "Agentic Systems Habits & Governance (`agent-habits.github.io`)"
     weight: 1.5
@@ -141,7 +141,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/agent-habits/discipline.yaml
+    path: rubrics/disciplines/agent-habits/discipline.md
     domainIds:
       - habits.h1-clearly-bounded-role
       - habits.h2-embedded-in-workflows
@@ -160,7 +160,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/gameplay-mechanics/discipline.yaml
+    path: rubrics/disciplines/gameplay-mechanics/discipline.md
     domainIds:
       - game.balance-and-feel
       - game.spatial-and-level-architecture
@@ -175,12 +175,12 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/narrative-writing/discipline.yaml
+    path: rubrics/disciplines/narrative-writing/discipline.md
     domainIds:
       - writ.clarity-and-narrative
       - writ.editorial-and-typographic-rigor
       - writ.accessibility-and-localization
-    criteriaCount: 7
+    criteriaCount: 8
   - id: artistic-audiovisual
     title: "Artistic Direction, Visual Aesthetics & Sound Design"
     weight: 1.0
@@ -190,7 +190,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/artistic-audiovisual/discipline.yaml
+    path: rubrics/disciplines/artistic-audiovisual/discipline.md
     domainIds:
       - art.visual-and-acoustic
       - art.depth-and-acoustic-craft
@@ -205,7 +205,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/scientific-methodology/discipline.yaml
+    path: rubrics/disciplines/scientific-methodology/discipline.md
     domainIds:
       - sci.reproducibility-and-empiricism
       - sci.statistical-and-data-hygiene
@@ -220,12 +220,12 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/academic-scholarship/discipline.yaml
+    path: rubrics/disciplines/academic-scholarship/discipline.md
     domainIds:
       - acad.rigor-and-pedagogy
       - acad.pedagogical-and-threats
       - acad.open-artifacts-and-replication
-    criteriaCount: 6
+    criteriaCount: 7
   - id: security-compliance
     title: "Security, AppSec & Supply-Chain Governance"
     weight: 1.4
@@ -235,7 +235,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/security-compliance/discipline.yaml
+    path: rubrics/disciplines/security-compliance/discipline.md
     domainIds:
       - sec.application-security
       - sec.supply-chain
@@ -250,7 +250,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/saas-cloud-platform/discipline.yaml
+    path: rubrics/disciplines/saas-cloud-platform/discipline.md
     domainIds:
       - saas.cloud-architecture
       - saas.sre-and-operations
@@ -265,7 +265,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/developer-tools-sdk/discipline.yaml
+    path: rubrics/disciplines/developer-tools-sdk/discipline.md
     domainIds:
       - devtool.ergonomics-and-contracts
       - devtool.docs-adoption
@@ -280,7 +280,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/mobile-client-apps/discipline.yaml
+    path: rubrics/disciplines/mobile-client-apps/discipline.md
     domainIds:
       - mobile.performance-and-battery
       - mobile.offline-and-platform-safety
@@ -295,7 +295,7 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/music-audio-engineering/discipline.yaml
+    path: rubrics/disciplines/music-audio-engineering/discipline.md
     domainIds:
       - music.dsp-and-realtime-safety
       - music.mixing-and-mastering
@@ -310,12 +310,12 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/data-ml-engineering/discipline.yaml
+    path: rubrics/disciplines/data-ml-engineering/discipline.md
     domainIds:
       - dataml.data-contracts-and-lineage
       - dataml.model-evaluation-and-drift
       - dataml.governance-and-serving-safety
-    criteriaCount: 6
+    criteriaCount: 8
   - id: game-development
     title: "Game Development, Simulation, Editors & Asset Pipelines"
     weight: 1.2
@@ -325,10 +325,122 @@ disciplines:
       - lite
       - standard
       - comprehensive
-    path: rubrics/disciplines/game-development/discipline.yaml
+    path: rubrics/disciplines/game-development/discipline.md
     domainIds:
       - gamedev.state-and-simulation
       - gamedev.level-and-world-editors
       - gamedev.multiplayer-and-table-sync
       - gamedev.asset-and-modding-pipeline
     criteriaCount: 8
+  - id: mathematics-and-formal-methods
+    title: "Mathematics, Proofs & Formal Methods"
+    weight: 1.1
+    scope: extended
+    origin: extended
+    maturityStatus: beta
+    tiers:
+      - comprehensive
+    path: rubrics/disciplines/mathematics-and-formal-methods/discipline.md
+    domainIds:
+      - math.proofs-and-formal-specs
+      - math.numerical-and-probabilistic
+    criteriaCount: 4
+  - id: physics-and-numerical-simulation
+    title: "Physics & Numerical Simulation"
+    weight: 1.05
+    scope: extended
+    origin: extended
+    maturityStatus: beta
+    tiers:
+      - comprehensive
+    path: rubrics/disciplines/physics-and-numerical-simulation/discipline.md
+    domainIds:
+      - phys.dimensional-and-conservation
+      - phys.solvers-and-convergence
+    criteriaCount: 4
+  - id: graphic-design-and-typography
+    title: "Graphic Design, Grids & Typography"
+    weight: 1.0
+    scope: extended
+    origin: extended
+    maturityStatus: beta
+    tiers:
+      - comprehensive
+    path: rubrics/disciplines/graphic-design-and-typography/discipline.md
+    domainIds:
+      - gfx.grid-and-typography
+      - gfx.color-brand-and-production
+    criteriaCount: 4
+  - id: legal-licensing-and-regulatory
+    title: "OSS Licensing, IP & Privacy Compliance"
+    weight: 1.15
+    scope: extended
+    origin: extended
+    maturityStatus: beta
+    tiers:
+      - comprehensive
+    path: rubrics/disciplines/legal-licensing-and-regulatory/discipline.md
+    domainIds:
+      - legal.oss-licensing-and-attribution
+      - legal.privacy-and-data-compliance
+    criteriaCount: 4
+  - id: literature-and-literary-criticism
+    title: "Literature & Literary Criticism"
+    weight: 0.8
+    scope: extended
+    origin: extended
+    maturityStatus: stub
+    tiers:
+      - comprehensive
+    path: rubrics/disciplines/literature-and-literary-criticism/discipline.md
+    domainIds:
+      - lit.textual-and-critical-rigor
+    criteriaCount: 2
+  - id: medicine-and-clinical-informatics
+    title: "Medicine & Clinical Informatics"
+    weight: 0.9
+    scope: extended
+    origin: extended
+    maturityStatus: stub
+    tiers:
+      - comprehensive
+    path: rubrics/disciplines/medicine-and-clinical-informatics/discipline.md
+    domainIds:
+      - med.clinical-data-and-safety
+    criteriaCount: 2
+  - id: law-and-jurisprudence
+    title: "Law, Jurisprudence & Legal Reasoning"
+    weight: 0.9
+    scope: extended
+    origin: extended
+    maturityStatus: stub
+    tiers:
+      - comprehensive
+    path: rubrics/disciplines/law-and-jurisprudence/discipline.md
+    domainIds:
+      - law.reasoning-and-jurisdiction
+    criteriaCount: 2
+  - id: philosophy-and-applied-ethics
+    title: "Philosophy & Applied Ethics"
+    weight: 0.85
+    scope: extended
+    origin: extended
+    maturityStatus: stub
+    tiers:
+      - comprehensive
+    path: rubrics/disciplines/philosophy-and-applied-ethics/discipline.md
+    domainIds:
+      - phil.argument-and-ethics
+    criteriaCount: 2
+  - id: fine-art-and-art-history
+    title: "Fine Art, Provenance & Archival Curation"
+    weight: 0.8
+    scope: extended
+    origin: extended
+    maturityStatus: stub
+    tiers:
+      - comprehensive
+    path: rubrics/disciplines/fine-art-and-art-history/discipline.md
+    domainIds:
+      - fineart.provenance-and-archival
+    criteriaCount: 2

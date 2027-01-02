@@ -40,7 +40,14 @@ Because `Agentic Scorecard` grades itself against its own rubric, every Pull Req
 2. **Respect Zero-Dependency & SRP Line Ceilings**:
    * **Zero external runtime dependencies**: Python core (`src/python/agentic_scorecard/`) uses Python `>= 3.9` stdlib only; Node companion (`src/`) uses Node `>= 18` built-ins only.
    * **Core module line limit**: `<= 320` lines for `src/python/agentic_scorecard/*.py` and `src/node/core/*.mjs` (`<= 350` lines general modules).
-3. **Validate Single-Source Rubrics & Plan Locks**: If editing `rubrics/disciplines/`, recompile manifests and refresh the plan lock (`PYTHONPATH=src/python python -m agentic_scorecard --compile-rubrics`).
+3. **Validate Single-Source Markdown Rubrics & Plan Locks**: If editing `rubrics/disciplines/` (including adding criteria, expanding a `maturityStatus: stub` discipline, or tuning parameter defaults), validate readability and refresh manifests/locks:
+   ```bash
+   PYTHONPATH=src/python python -m agentic_scorecard --lint-rubrics --check
+   PYTHONPATH=src/python python -m agentic_scorecard --human-readability
+   PYTHONPATH=src/python python -m agentic_scorecard --compile-rubrics
+   PYTHONPATH=src/python python -m agentic_scorecard --lock-plan --profile comprehensive
+   ```
+
 4. **Run the Full Verification Suite**:
    ```bash
    PYTHONPATH=src/python python -m agentic_scorecard --lint-structure --check

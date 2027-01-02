@@ -6,18 +6,24 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { CALIBRATION_ANCHORS, TIER_THRESHOLDS, buildSlots } from '../presets/rubric-builders.mjs';
+import { parseRubricMarkdown } from './rubric-md.mjs';
 import { parseYaml, stringifyYaml } from './yaml-codec.mjs';
 
 const ALL_TIERS = ['lite', 'standard', 'comprehensive'];
 
-function readData(fp) {
+function readData(fp, sourcePath = null) {
   const raw = fs.readFileSync(fp, 'utf8');
-  return fp.toLowerCase().endsWith('.json') ? JSON.parse(raw): parseYaml(raw);
+  const lower = fp.toLowerCase();
+  if (lower.endsWith('.md')) return parseRubricMarkdown(raw, sourcePath);
+  return lower.endsWith('.json') ? JSON.parse(raw) : parseYaml(raw);
 }
 
 function resolveShard(baseNoExt) {
-  const yml = `${baseNoExt}.yaml`;
-  return fs.existsSync(yml) ? yml: `${baseNoExt}.json`;
+  for (const ext of ['.md', '.yaml', '.json']) {
+    const cand = `${baseNoExt}${ext}`;
+    if (fs.existsSync(cand)) return cand;
+  }
+  return `${baseNoExt}.yaml`;
 }
 
 function hydrateCriterionSlots(cr) {
@@ -127,20 +133,23 @@ export class RubricStore {
     }
     this.stats.cacheMisses++;
     const ddir = path.join(this.root, 'rubrics', 'disciplines', discId);
-    const discMeta = readData(resolveShard(path.join(ddir, 'discipline')));
+    const dFp = resolveShard(path.join(ddir, 'discipline'));
+    const discMeta = readData(dFp, fs.existsSync(dFp) ? path.relative(this.root, dFp).replace(/\\/g, '/') : null);
     const activeTier = tier === 'full-catalog' ? 'comprehensive': tier;
     const domains = [];
 
     for (const domId of discMeta.domainIds || []) {
       const domDir = path.join(ddir, 'domains', domId);
-      const domRaw = readData(resolveShard(path.join(domDir, 'domain')));
+      const dmFp = resolveShard(path.join(domDir, 'domain'));
+      const domRaw = readData(dmFp, fs.existsSync(dmFp) ? path.relative(this.root, dmFp).replace(/\\/g, '/') : null);
       if (ALL_TIERS.includes(activeTier) && !(domRaw.tiers || ALL_TIERS).includes(activeTier)) continue;
       const cats = [];
       for (const catRaw of domRaw.categories || []) {
         if (ALL_TIERS.includes(activeTier) && !(catRaw.tiers || ALL_TIERS).includes(activeTier)) continue;
         const crits = [];
         for (const cid of catRaw.criteriaIds || []) {
-          const crRaw = readData(resolveShard(path.join(domDir, 'criteria', cid)));
+          const crFp = resolveShard(path.join(domDir, 'criteria', cid));
+          const crRaw = readData(crFp, fs.existsSync(crFp) ? path.relative(this.root, crFp).replace(/\\/g, '/') : null);
           if (ALL_TIERS.includes(activeTier) && !(crRaw.tiers || ALL_TIERS).includes(activeTier)) continue;
           crits.push(hydrateSlots ? hydrateCriterionSlots(crRaw): crRaw);
         }
@@ -250,7 +259,8 @@ export class RubricStore {
             for (const dom of loaded.domains) {
               for (const cat of dom.categories) {
                 for (const cr of cat.criteria) {
-                  cpaths.push(`rubrics/disciplines/${did}/domains/${dom.id}/criteria/${cr.id}.yaml`);
+                  const cfp = resolveShard(path.join(this.root, 'rubrics', 'disciplines', did, 'domains', dom.id, 'criteria', cr.id));
+                  cpaths.push(path.relative(this.root, cfp).replace(/\\/g, '/'));
                 }
               }
             }

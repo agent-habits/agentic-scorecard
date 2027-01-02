@@ -137,6 +137,14 @@ def handle_platform_get(parts: List[str], router: Any, envelope_fn: Callable[...
         return _j(200, {"hardware": hw, "discovery": disc, "providers": _sanitized_providers(router), "pulls": _pull_mgr(router).list_pulls()}, envelope_fn)
     if parts == ["settings", "providers", "pulls"]:
         return _j(200, {"pulls": _pull_mgr(router).list_pulls()}, envelope_fn)
+    if len(parts) == 3 and parts[0] == "policy" and parts[1] == "disciplines":
+        from .policy_knowledge import build_discipline_knowledge_v1
+        det = build_discipline_knowledge_v1(parts[2], _all_entries(router.registry, router.load_entries), router.gov_store)
+        return _j(200, det, envelope_fn) if det else _j(404, {"error": f"Unknown discipline: {parts[2]}"}, envelope_fn)
+    if len(parts) == 3 and parts[0] == "policy" and parts[1] == "domains":
+        from .policy_knowledge import build_domain_knowledge_v1
+        det = build_domain_knowledge_v1(parts[2], _all_entries(router.registry, router.load_entries), router.gov_store)
+        return _j(200, det, envelope_fn) if det else _j(404, {"error": f"Unknown domain: {parts[2]}"}, envelope_fn)
     if parts == ["settings", "runtime"]:
         return _j(200, _runtime_snapshot(router, write_files=False), envelope_fn)
     if parts == ["settings", "integrations"]:
@@ -181,6 +189,9 @@ def handle_platform_post(parts: List[str], body: Dict[str, Any], router: Any, en
             return _j(200, {"collector": col, "membersUpdated": members_updated}, envelope_fn)
         except ValueError as exc:
             return _j(400, {"error": str(exc)}, envelope_fn)
+    if parts == ["policy", "simulate"]:
+        from .policy_knowledge import simulate_policy_change_v1
+        return _j(200, simulate_policy_change_v1(body, _all_entries(router.registry, router.load_entries), router.gov_store, router.registry), envelope_fn)
     if parts == ["settings", "providers", "pull"]:
         try:
             job = _pull_mgr(router).start_pull(str(body.get("baseUrl") or router._providers.get("baseUrl") or "http://127.0.0.1:11434"), str(body.get("model") or ""))
@@ -212,6 +223,14 @@ def handle_platform_put(parts: List[str], body: Dict[str, Any], router: Any, env
     """Handles PUT routes for `/settings/integrations/:id`."""
     if len(parts) == 3 and parts[0] == "findings" and parts[2] == "labels":
         return _handle_label_update(parts[1], body, router, envelope_fn)
+    if len(parts) == 3 and parts[0] == "policy" and parts[1] == "disciplines":
+        from .policy_knowledge import build_discipline_knowledge_v1
+        det = build_discipline_knowledge_v1(parts[2], _all_entries(router.registry, router.load_entries), router.gov_store)
+        return _j(200, det, envelope_fn) if det else _j(404, {"error": f"Unknown discipline: {parts[2]}"}, envelope_fn)
+    if len(parts) == 3 and parts[0] == "policy" and parts[1] == "domains":
+        from .policy_knowledge import build_domain_knowledge_v1
+        det = build_domain_knowledge_v1(parts[2], _all_entries(router.registry, router.load_entries), router.gov_store)
+        return _j(200, det, envelope_fn) if det else _j(404, {"error": f"Unknown domain: {parts[2]}"}, envelope_fn)
     if parts == ["settings", "runtime"]:
         raw = body.get("config") if isinstance(body.get("config"), dict) else body
         cfg = normalize_runtime_config(raw)

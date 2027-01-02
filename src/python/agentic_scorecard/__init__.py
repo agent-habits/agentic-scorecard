@@ -70,6 +70,8 @@ from .rubric_store import RubricStore
 from .report_formats import format_direct_score_report, render_pure_scores_csv, render_yaml_document, resolve_format
 from .yaml_codec import dumps_yaml, lint_yaml_text, loads_yaml
 from .rubric_linter import lint_rubric_corpus, score_rubric_corpus, validate_extension_manifest
+from .rubric_authoring import audit_rubric_human_readability, dump_rubric_markdown, migrate_yaml_to_markdown, scaffold_criterion_markdown
+from .config_presets import explain_effective_config, export_repo_config_yaml_with_diff, list_governance_presets, render_commented_scorecard_yaml
 from .operational_adapters import ingest_local_operational_feeds, write_operational_feed_template
 from .rubric_compiler import audit_evaluation_plan_lock, build_evaluation_plan_lock, compile_rubrics_from_source, compute_canonical_rubric_fingerprint, merge_rubric_extensions, parse_rubric_markdown
 from .telemetry_adapters import evaluate_telemetry_adapters, load_content_roster
@@ -77,7 +79,7 @@ from .verdicts import normalize_verdict, score_band
 from .finding_state import apply_finding_triage, load_finding_states
 from .findings import compute_finding_id, export_findings, normalize_repo_findings, query_findings
 
-__version__ = "0.4.0-alpha.2"
+__version__ = "0.5.0-alpha.1"
 FRAMEWORK_NAME = "@agent-habits/agentic-scorecard"
 PRIMARY_LANGUAGE = "python"
 AGENT_HABITS_FAMILY = "agent-habits"
@@ -221,8 +223,7 @@ def run_repo_score(
     """Executes the 100% Native Pure-Python 4-Level Scoring Engine against `target_dir`."""
     target = Path(target_dir).resolve()
     disc_ctx = resolve_or_run_discovery(target, explicit_disciplines=disciplines, explicit_domains=domains, auto_discover=auto_discover, rediscover=rediscover, persist_workspace=True, profile=profile)
-    cfg_file = next((target / n for n in ("agentic-scorecard.config.json", "repo-score.config.json", ".repo-scoring/config.json") if (target / n).is_file()), target / "agentic-scorecard.config.json")
-    cfg_data = json.loads(cfg_file.read_text(encoding="utf-8")) if cfg_file.exists() else {}
+    cfg_data = load_repo_config(target)
     cfg_exts, eff_strict = cfg_data.get("customRubricPaths", []), str(strictness or cfg_data.get("scoringStrictness") or "enterprise-strict")
     ext_list = [str(Path(target, p) if not Path(p).is_absolute() else p) for p in [*cfg_exts, *(extensions or [])]]
     need_full = bool(disciplines or profile == "full-catalog" or disc_ctx.get("extendedDisciplines"))
@@ -287,9 +288,9 @@ __all__ = [
     "run_sre_observed_evaluation", "render_sre_observability_markdown",
     "DEFAULT_ORCHESTRATION_KNOBS", "SUPPORTED_PROVIDERS", "plan_llm_context_batches", "build_provider_envelope",
     "run_unified_live_model_scoring", "render_live_ollama_report_markdown",
-    "parse_rubric_markdown", "merge_rubric_extensions", "compile_rubrics_from_source", "RubricStore", "dumps_yaml", "loads_yaml", "lint_yaml_text", "format_direct_score_report", "render_pure_scores_csv", "render_yaml_document", "resolve_format", "lint_rubric_corpus", "score_rubric_corpus", "validate_extension_manifest",
+    "parse_rubric_markdown", "merge_rubric_extensions", "compile_rubrics_from_source", "RubricStore", "dumps_yaml", "loads_yaml", "lint_yaml_text", "format_direct_score_report", "render_pure_scores_csv", "render_yaml_document", "resolve_format", "lint_rubric_corpus", "score_rubric_corpus", "validate_extension_manifest", "audit_rubric_human_readability", "dump_rubric_markdown", "migrate_yaml_to_markdown", "scaffold_criterion_markdown",
     "build_evaluation_plan_lock", "audit_evaluation_plan_lock", "compute_canonical_rubric_fingerprint",
-    "load_repo_config", "ensure_repo_scoring_workspace", "suggest_repo_config_and_integrations",
+    "load_repo_config", "ensure_repo_scoring_workspace", "suggest_repo_config_and_integrations", "explain_effective_config", "export_repo_config_yaml_with_diff", "list_governance_presets", "render_commented_scorecard_yaml",
     "discover_repository_setup", "filter_pack_by_discovery", "render_discovery_agent_playbook", "resolve_or_run_discovery", "summarize_discovery_ctx", "write_discovered_config",
     "generate_target_repo_feedback_report", "render_feedback_report_markdown", "write_feedback_report_bundle",
     "apply_local_rubric_overrides", "evaluate_declarative_probe_hooks", "enrich_improvement_items_with_playbooks", "scaffold_custom_rubric_stub",

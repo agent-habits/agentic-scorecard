@@ -127,7 +127,7 @@ def _collect_payload_files(
         for ddir in sorted(disc_root.iterdir()):
             if not ddir.is_dir() or (selected_set and ddir.name not in selected_set):
                 continue
-            for fp in sorted(ddir.rglob("*.yaml")):
+            for fp in sorted(list(ddir.rglob("*.md")) + list(ddir.rglob("*.yaml"))):
                 rel_p = str(fp.relative_to(root)).replace("\\", "/")
                 if allowed_crit_paths is not None and "/criteria/" in rel_p and rel_p not in allowed_crit_paths:
                     continue
@@ -213,7 +213,7 @@ def build_offline_markdown_zip(
         "zipPath": str(dest).replace("\\", "/"),
         "bytes": dest.stat().st_size,
         "filesCount": len(safe_keys) + 1,
-        "disciplineRubricsCount": sum(1 for k in safe_keys if k.startswith("rubrics/disciplines/") and k.endswith("/discipline.yaml")),
+        "disciplineRubricsCount": sum(1 for k in safe_keys if k.startswith("rubrics/disciplines/") and (k.endswith("/discipline.yaml") or k.endswith("/discipline.md"))),
         "rubricFingerprint": rubric_fp,
         "bundleOptions": options,
     }

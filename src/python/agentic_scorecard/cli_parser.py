@@ -79,6 +79,12 @@ def build_cli_parser(version: str) -> argparse.ArgumentParser:
     rub.add_argument("--audit-plan", metavar="LOCK_PATH", help="Verify zero drift between a saved plan lock and current Markdown rubric sources")
     rub.add_argument("--lint-structure", action="store_true", help="Run pure-Python repo structure, file-size, JSON, and AST lint audit")
     rub.add_argument("--lint-rubrics", action="store_true", help="Lint YAML rubric corpus formatting, schema, refs, and cleanliness")
+    rub.add_argument("--human-readability", action="store_true", help="Report L1/L2/L4 narrative completeness and readability score (standalone or with --lint-rubrics)")
+    rub.add_argument("--migrate-rubric-md", metavar="PATH_OR_ALL", help="Deterministically convert .yaml rubric shards to .md with round-trip verification ('--all' or path)")
+    rub.add_argument("--apply", action="store_true", help="Write changes to disk for --migrate-rubric-md (default is dry-run)")
+    rub.add_argument("--remove-yaml", action="store_true", help="Remove source .yaml files after verified --migrate-rubric-md --apply")
+    rub.add_argument("--scaffold-criterion", metavar="DISC/DOM/CRIT", help="Scaffold a human-first .md criterion template under rubrics/disciplines/")
+    rub.add_argument("--title", metavar="TITLE", help="Optional human title for --scaffold-criterion")
     rub.add_argument("--score-rubrics", action="store_true", help="Self-score the rubrics/ component across 6 quality dimensions")
     rub.add_argument("--score-components", action="store_true", help="Score discovered/declared subsystems independently with auto-tags and anomalies")
     rub.add_argument("--scaffold-rubric", metavar="DISCIPLINE_ID", help="Scaffold a starter custom discipline rubric in <target>/.repo-scoring/rubrics/")
@@ -140,5 +146,6 @@ def build_cli_parser(version: str) -> argparse.ArgumentParser:
     diag.add_argument("--print-proposals", action="store_true", help="Print ranked MVP Improvement Proposals as JSON")
     diag.add_argument("--audit-loop-only", action="store_true", help="Run pure-Python 8-stage collaborative loop audit")
     diag.add_argument("--print-integrations", action="store_true", help="Print CI, config, LLM & planned stub integrations as JSON")
+    diag.add_argument("--config", dest="config_action", choices=["explain", "export-yaml", "presets"], help="Inspect config provenance (`explain`), export compact commented `scorecard.yaml` (`export-yaml`), or list presets (`presets`)")
 
     return parser

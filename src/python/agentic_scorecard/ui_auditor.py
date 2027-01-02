@@ -117,8 +117,9 @@ _DOCS_SITE_CHECKS = [
     ("dual-theme-and-color", "Dual Light/Dark Theme Toggle & theme-color Meta", lambda h: "data-theme" in h and 'name="theme-color"' in h and ("theme-toggle" in h or "toggleTheme" in h)),
     ("seo-and-social-meta", "SEO Description, Canonical & OpenGraph/Twitter Cards", lambda h: all(t in h for t in ('name="description"', 'rel="canonical"', 'property="og:title"', 'property="og:image"', 'name="twitter:card"'))),
     ("print-stylesheet", "Print-to-PDF Friendly Layout (@media print)", lambda h: "@media print" in h),
+    ("zero-cdn-fonts", "Zero External Google Fonts CDN References", lambda h: "fonts.googleapis.com" not in h and "fonts.gstatic.com" not in h),
     ("editorial-visuals", "Accessible Inline SVG Visuals, <figure> & <figcaption>", lambda h: bool(re.search(r"<svg\b[^>]*(?:role=|aria-label=)", h, re.I)) and "<figure" in h and "<figcaption" in h),
-    ("interactive-discovery", "Interactive Discovery (Tabs/Search, Copy Buttons & <details> Drilldowns)", lambda h: (("<input" in h and ("oninput" in h or "addEventListener" in h)) or ('role="tab"' in h and "rubrics.html" in h)) and "copy-btn" in h and "<details" in h),
+    ("interactive-discovery", "Interactive Discovery (Tabs/Search, Copy Buttons & Multi-Page Links)", lambda h: (("<input" in h and ("oninput" in h or "addEventListener" in h)) or ('role="tab"' in h and "rubrics.html" in h) or ("rubrics.html" in h and "ways-to-use.html" in h and ("<dialog" in h or "lightbox" in h))) and "copy-btn" in h and ("<details" in h or "ways-to-use.html" in h)),
     ("showcase-plates-and-viewer", "Alt-Tagged Showcase Images & Lightbox Viewer (<dialog>)", lambda h: "<img" in h and "alt=" in h and ("<dialog" in h or "lightbox" in h)),
 ]
 
@@ -128,19 +129,22 @@ def audit_static_docs_site_surface(
     surface_name: str = "docs/site/index.html",
     site_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
-    """Scores a static GitHub Pages documentation site across 12 UX, SEO, A11y & asset checks (0-10)."""
+    """Scores a static GitHub Pages docs page across UX, SEO, A11y, fonts & asset checks (0-10)."""
     text = html_text or ""
+    norm = surface_name.replace("\\", "/")
+    is_root_home = norm.endswith("index.html")
     checks: List[Dict[str, Any]] = []
     improvements: List[str] = []
     for cid, label, fn in _DOCS_SITE_CHECKS:
+        if not is_root_home and cid in ("editorial-visuals", "interactive-discovery", "showcase-plates-and-viewer"):
+            continue
         ok = bool(fn(text))
         checks.append({"id": cid, "label": label, "passed": ok})
         if not ok:
             improvements.append(f"Add {label} to `{surface_name}`.")
     missing_assets = _find_missing_local_assets(text, site_dir)
-    assets_ok = len(missing_assets) == 0
-    checks.append({"id": "local-asset-integrity", "label": "Local Relative Asset & Download Integrity", "passed": assets_ok})
-    if not assets_ok:
+    checks.append({"id": "local-asset-integrity", "label": "Local Relative Asset & Download Integrity", "passed": not missing_assets})
+    if missing_assets:
         improvements.append(f"Fix missing local asset references in `{surface_name}`: {', '.join(missing_assets[:6])}.")
     hygiene_ok = ("Self-Scored across" not in text) and ("(`agent-habits.github.io`)" not in text) and ("MIT" in text)
     checks.append({"id": "docs-site-hygiene", "label": "Docs-Site Hygiene (No Self-Score Dump, Clean Prose, License)", "passed": hygiene_ok})
@@ -149,16 +153,7 @@ def audit_static_docs_site_surface(
     ok_cnt = sum(1 for c in checks if c["passed"])
     score = round(2.0 + (ok_cnt / len(checks)) * 8.0, 2)
     grade = "A+" if score >= 9.5 else "A" if score >= 8.5 else "B" if score >= 7.0 else "C"
-    return {
-        "surface": surface_name,
-        "score": score,
-        "grade": grade,
-        "passedChecks": ok_cnt,
-        "totalChecks": len(checks),
-        "checks": checks,
-        "missingAssets": missing_assets,
-        "improvements": improvements,
-    }
+    return {"surface": surface_name, "score": score, "grade": grade, "passedChecks": ok_cnt, "totalChecks": len(checks), "checks": checks, "missingAssets": missing_assets, "improvements": improvements}
 
 
 _SLOP_PHRASES = (

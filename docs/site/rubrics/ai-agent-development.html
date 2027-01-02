@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI &amp; Agentic Development Governance — Rubric Reading Room</title>
+  <meta name="description" content="Evaluates whether AI coding agents operate inside explicit instructions, modular skills, atomic auditable changes, calibrated evals, and human-controlled execution budgets." />
+  <link rel="canonical" href="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html" />
+  <meta property="og:site_name" content="Agentic Systems Habits" />
+  <meta property="og:title" content="AI &amp; Agentic Development Governance — Rubric Reading Room" />
+  <meta property="og:description" content="Evaluates whether AI coding agents operate inside explicit instructions, modular skills, atomic auditable changes, calibrated evals, and human-controlled execution budgets." />
+  <meta property="og:url" content="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html" />
+  <meta property="og:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI &amp; Agentic Development Governance — Rubric Reading Room" />
+  <meta name="twitter:description" content="Evaluates whether AI coding agents operate inside explicit instructions, modular skills, atomic auditable changes, calibrated evals, and human-controlled execution budgets." />
+  <meta name="twitter:image" content="https://agent-habits.github.io/agentic-scorecard/assets/screenshots/portal-dark.png" />
+  <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="../../assets/brand/agentic-scorecard-mark.svg" type="image/svg+xml" />
+  <style>
+    @font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('../../assets/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('../../assets/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('../../assets/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+
+    :root {
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --paper: #fcfcfa; --paper-2: #f3f3ef; --paper-3: #e9e9e3;
+      --ink: #141414; --ink-2: #333331; --ink-3: #6b6b66;
+      --rule: #d9d9d2; --rule-strong: #141414;
+      --seal: #8a1c2e; --seal-ink: #6e1524; --seal-wash: rgba(138, 28, 46, 0.06);
+      --header-h: 60px;
+    }
+    [data-theme="dark"] {
+      --paper: #111111; --paper-2: #1a1a19; --paper-3: #242423;
+      --ink: #ecebe6; --ink-2: #c9c8c1; --ink-3: #a09f97;
+      --rule: #2e2e2c; --rule-strong: #ecebe6;
+      --seal: #d9727f; --seal-ink: #e9939e; --seal-wash: rgba(217, 114, 127, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--font-sans); color: var(--ink); background: var(--paper); scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1.5rem); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: 'kern', 'liga'; }
+    body { min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; font-size: 1rem; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+    ::selection { background: var(--seal); color: var(--paper); }
+    :focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+    a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--seal); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.12s ease, text-decoration-color 0.12s ease; }
+    a:hover { color: var(--seal); text-decoration-thickness: 2px; }
+    img, svg { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 200; padding: 0.65rem 1rem; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.78rem; text-decoration: none; }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; color: var(--paper); }
+
+    h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--ink); font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; font-optical-sizing: auto; }
+    p { margin-bottom: 1.15rem; color: var(--ink-2); }
+    strong { color: var(--ink); font-weight: 600; }
+    code, kbd { font-family: var(--font-mono); font-size: 0.86em; background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule); padding: 0.08em 0.35em; border-radius: 0; overflow-wrap: anywhere; }
+    pre { font-family: var(--font-mono); font-size: 0.82rem; background: var(--paper-2); border: 1px solid var(--rule); border-left: 2px solid var(--ink); padding: 1rem 1.25rem; overflow-x: auto; margin-bottom: 1.25rem; line-height: 1.6; color: var(--ink); }
+    pre code { background: none; border: none; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .rule-double { border: 0; height: 5px; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); margin: 0; }
+    .kicker { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); line-height: 1.4; }
+    .kicker.muted { color: var(--ink-3); }
+    .tag-mono { display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.11em; color: var(--ink-3); white-space: nowrap; }
+    .tag-mono.seal { color: var(--seal); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; font-family: var(--font-sans); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.01em; padding: 0.7rem 1.2rem; border: 1px solid var(--ink); transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; text-decoration: none !important; line-height: 1.2; }
+    .btn-sm { padding: 0.35rem 0.65rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .btn-primary { background: var(--ink); color: var(--paper); }
+    .btn-primary:hover { background: var(--seal); border-color: var(--seal); color: var(--paper); }
+    .btn-secondary { background: transparent; color: var(--ink); }
+    .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+    .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: var(--paper); border-bottom: 3px double var(--rule-strong); }
+    .header-inner { max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .header-left { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-link { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--ink); }
+    .brand-link:hover { color: var(--ink); }
+    .brand-title { font-family: var(--font-serif); font-size: 0.92rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink); white-space: nowrap; }
+    .desktop-nav { display: flex; align-items: stretch; gap: 1.65rem; height: 100%; }
+    .nav-link { position: relative; display: flex; align-items: center; font-size: 0.875rem; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: transparent; }
+    .nav-link:hover { color: var(--ink); }
+    .nav-link:hover::after { background: var(--rule); }
+    .nav-link.active { color: var(--ink); font-weight: 500; }
+    .nav-link.active::after { background: var(--seal); }
+    .header-right { display: flex; align-items: center; gap: 1.15rem; }
+    .source-link { display: inline-flex; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .source-link:hover { color: var(--seal); }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--rule); color: var(--ink-2); flex-shrink: 0; transition: border-color 0.12s ease, color 0.12s ease; }
+    .icon-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .theme-toggle-btn .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle-btn .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle-btn .icon-sun { display: none; }
+    .mobile-toggle-btn { display: none; }
+    .mobile-nav { display: none; flex-direction: column; background: var(--paper); border-bottom: 1px solid var(--rule-strong); padding: 0.5rem 1.5rem 1rem; margin-top: 3px; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav-link { font-family: var(--font-serif); font-size: 1.1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+    .mobile-nav-link:last-child { border-bottom: 0; }
+
+    .title-page { padding: 4.5rem 0 4rem; border-bottom: 1px solid var(--rule); }
+    .title-page.subpage { padding: 2.75rem 0 3rem; }
+    .title-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .title-grid > *, .section-grid > * { min-width: 0; }
+    .title-meta { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--rule-strong); margin-top: 0.6rem; }
+    .title-main { max-width: 52rem; }
+    .title { font-size: clamp(2.6rem, 6.2vw, 4.75rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 2rem; }
+    .title-page.subpage .title { font-size: clamp(2.1rem, 4.4vw, 3.25rem); margin-bottom: 1.25rem; }
+    .title em { font-style: italic; font-weight: 400; }
+    .title-rule { margin-bottom: 2rem; }
+    .title-page.subpage .title-rule { margin-bottom: 1.25rem; }
+    .title-lead { font-family: var(--font-serif); font-size: clamp(1.12rem, 1.85vw, 1.38rem); line-height: 1.55; color: var(--ink-2); max-width: 44rem; margin-bottom: 2.25rem; }
+    .title-page.subpage .title-lead { margin-bottom: 0; }
+    .title-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .breadcrumbs { margin-bottom: 1.6rem; }
+    .breadcrumbs ol { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; list-style: none; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); }
+    .breadcrumbs a { color: var(--ink-2); text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--seal); text-decoration: underline; }
+    .manual-pagination { display: flex; justify-content: space-between; align-items: stretch; gap: 1.5rem; margin-top: 3rem; padding-top: 1.75rem; border-top: 2px solid var(--rule-strong); flex-wrap: wrap; }
+    .page-nav { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1.25rem; border: 1px solid var(--rule); text-decoration: none; color: var(--ink); min-width: 240px; transition: border-color 0.12s ease, background-color 0.12s ease; }
+    .page-nav:hover { border-color: var(--ink); background: var(--paper-2); color: var(--ink); }
+    .nav-direction { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); }
+    .nav-title { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; }
+
+    .prose p, .prose li { font-family: var(--font-serif); font-size: 1.06rem; line-height: 1.7; }
+    .front-section { padding: 4.25rem 0; border-bottom: 1px solid var(--rule); }
+    .front-section.last { border-bottom: 0; }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; align-items: start; }
+    .section-head, .section-head-full { display: flex; flex-direction: column; align-items: flex-start; }
+    .section-head-full { margin-bottom: 1.85rem; max-width: 54rem; }
+    .section-mark { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); margin-bottom: 0.4rem; }
+    .section-head h2, .section-head-full h2 { font-size: clamp(1.7rem, 2.8vw, 2.25rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.12; margin: 0.55rem 0 0.9rem; }
+    .section-head p { font-size: 1rem; color: var(--ink-2); max-width: 30rem; }
+    .section-head-full p { font-size: 1rem; color: var(--ink-2); }
+    .section-head .btn { margin-top: 0.5rem; }
+
+    figure { margin: 0; }
+    figcaption { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-3); margin-top: 0.65rem; line-height: 1.5; }
+    figcaption b { color: var(--ink); font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; margin-right: 0.5em; }
+
+    .schematic-card { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 1.75rem; }
+    .schematic-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.9rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+    .controls-label { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); white-space: nowrap; }
+    .station-pills-bar { display: flex; gap: 0; flex-wrap: wrap; }
+    .station-tab-btn { display: inline-flex; align-items: baseline; gap: 0.38rem; padding: 0.32rem 0.7rem; border-left: 1px solid var(--rule); color: var(--ink-2); font-size: 0.8rem; white-space: nowrap; transition: background-color 0.12s ease, color 0.12s ease; }
+    .station-tab-btn:hover { color: var(--ink); background: var(--paper-2); }
+    .station-tab-btn.active { background: var(--ink); color: var(--paper); }
+    .station-tab-btn:last-child { border-right: 1px solid var(--rule); }
+    .tab-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--seal); }
+    .station-tab-btn.active .tab-num { color: inherit; }
+    .schematic-canvas { background: var(--paper-2); padding: 1.15rem 1rem; border-bottom: 1px solid var(--rule); }
+    .schematic-canvas g[data-stage] { cursor: pointer; }
+    .schematic-canvas g[data-stage].is-active .stage-bar { fill: var(--seal); }
+    .schematic-canvas g[data-stage].is-active .stage-box { stroke: var(--seal); stroke-width: 2; }
+    .schematic-note { display: flex; gap: 0.85rem; align-items: baseline; padding: 0.75rem 0; font-size: 0.9rem; color: var(--ink-2); flex-wrap: wrap; }
+    .schematic-note strong { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); white-space: nowrap; }
+
+    .tier-scale { margin: 0.25rem 0 1.75rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+    .tier-scale-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .tier-legend { display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); }
+    .legend-swatch { display: inline-block; width: 10px; height: 8px; margin-right: 0.35rem; vertical-align: middle; }
+    .legend-swatch.int { background: var(--ink); }
+    .legend-swatch.ext { background: var(--seal); }
+    .tier-bar-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4.8rem; gap: 0.85rem; align-items: center; padding: 0.35rem 0; }
+    .tier-bar-label { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink); }
+    .tier-bar-track { display: flex; height: 12px; background: var(--paper-2); border: 1px solid var(--rule); }
+    .tier-seg-int { height: 100%; background: var(--ink); }
+    .tier-seg-ext { height: 100%; background: var(--seal); }
+    .tier-bar-val { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    .callout { border: 1px solid var(--rule); border-top: 2px solid var(--ink); background: var(--paper-2); padding: 1.1rem 1.3rem 0.35rem; margin: 1.25rem 0 0; width: 100%; }
+    .callout-title { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--seal); margin-bottom: 0.5rem; }
+    .callout p { color: var(--ink); font-size: 0.94rem; }
+
+    .register { list-style: none; border-top: 2px solid var(--rule-strong); }
+    .register li { border-bottom: 1px solid var(--rule); }
+    .register-row { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: 1.15rem; align-items: baseline; padding: 1.15rem 0.25rem; }
+    .register-row.link-row { text-decoration: none; color: var(--ink); transition: background-color 0.12s ease; }
+    .register-row.link-row:hover { background: var(--paper-2); }
+    .register-row.link-row:hover .reg-title { text-decoration: underline; text-decoration-color: var(--seal); text-underline-offset: 0.2em; }
+    .reg-num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; color: var(--seal); }
+    .reg-body { display: flex; flex-direction: column; gap: 0.28rem; min-width: 0; }
+    .reg-title { font-family: var(--font-serif); font-size: 1.22rem; font-weight: 500; line-height: 1.25; color: var(--ink); }
+    .reg-blurb { font-size: 0.92rem; color: var(--ink-2); line-height: 1.55; }
+    .reg-lead { font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; color: var(--ink); }
+    .reg-cat { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.25rem; }
+    .plate a { display: block; border: 1px solid var(--rule-strong); padding: 0.45rem; background: var(--paper); cursor: zoom-in; }
+    .plate a:hover { border-color: var(--seal); }
+    .plate img { width: 100%; height: auto; filter: grayscale(0.06); transition: filter 0.2s ease; }
+    .plate a:hover img { filter: none; }
+
+    dialog.lightbox { margin: auto; max-width: min(1160px, 94vw); width: 94vw; padding: 0; border: 1px solid var(--ink); border-top-width: 3px; background: var(--paper); color: var(--ink); }
+    dialog.lightbox::backdrop { background: rgba(17, 17, 17, 0.82); }
+    .lb-bar, .lb-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 1rem; flex-wrap: wrap; }
+    .lb-bar { border-bottom: 1px solid var(--rule); }
+    .lb-controls { display: flex; }
+    .lb-body { padding: 0.85rem; background: var(--paper-2); display: flex; justify-content: center; }
+    .lb-body img { max-height: 74vh; width: auto; border: 1px solid var(--rule-strong); }
+    .lb-foot { border-top: 1px solid var(--rule); font-size: 0.86rem; color: var(--ink-2); }
+
+    .ledger { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2rem; border-top: 2px solid var(--rule-strong); }
+    .ledger-col { padding: 1.2rem 1.4rem 0 0; }
+    .ledger-col + .ledger-col { padding-left: 1.4rem; border-left: 1px solid var(--rule); }
+    .ledger-col h3 { font-size: 1.05rem; margin: 0 0 0.85rem; display: flex; align-items: baseline; gap: 0.55rem; }
+    .ledger-mark { font-family: var(--font-mono); color: var(--seal); }
+    .ledger-col ul { list-style: none; }
+    .ledger-col li { font-size: 0.9rem; line-height: 1.55; margin-bottom: 0.8rem; color: var(--ink-2); }
+
+    .table-wrap { width: 100%; overflow-x: auto; margin: 1.25rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    th, td { padding: 0.65rem 0.9rem 0.65rem 0; vertical-align: top; }
+    th { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); border-bottom: 1px solid var(--ink); white-space: nowrap; }
+    td { border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+    tr:last-child td { border-bottom: none; }
+
+    .filter-strip { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-bottom: 1rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; padding: 0.6rem 0; }
+    .search-input { flex: 1 1 240px; max-width: 340px; padding: 0.42rem 0.65rem; font-family: var(--font-mono); font-size: 0.76rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+    .search-input:focus { border-color: var(--ink); outline: none; }
+    .catalog-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+
+    /* Reading Rooms, discipline cards & global search */
+    .disc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1.25rem; }
+    .disc-card { display: flex; flex-direction: column; gap: 0.55rem; padding: 1.2rem; border: 1px solid var(--rule); border-top: 2px solid var(--rule-strong); background: var(--paper); text-decoration: none; transition: border-color 0.12s ease, background-color 0.12s ease; }
+    .disc-card:hover { border-color: var(--seal); background: var(--paper-2); }
+    .disc-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    .disc-card h3 { font-size: 1.22rem; font-weight: 500; margin: 0; }
+    .disc-card p { font-size: 0.88rem; color: var(--ink-2); margin: 0; line-height: 1.5; }
+    .disc-card-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-top: auto; padding-top: 0.45rem; border-top: 1px solid var(--rule); }
+    .search-results { list-style: none; border: 1px solid var(--rule); border-top: 2px solid var(--seal); background: var(--paper-2); margin: 0.5rem 0 1rem; }
+    .search-results li { border-bottom: 1px solid var(--rule); }
+    .search-results li:last-child { border-bottom: 0; }
+    .search-results a { display: block; padding: 0.65rem 0.9rem; text-decoration: none; font-size: 0.86rem; }
+    .search-results a:hover { background: var(--paper-3); }
+
+    .rr-narrative { margin: 1rem 0 1.25rem; width: 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .rr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; width: 100%; }
+    .rr-box { border-left: 2px solid var(--rule-strong); padding: 0.25rem 0 0.25rem 0.9rem; min-width: 0; overflow-wrap: anywhere; }
+    .rr-box p { font-size: 0.92rem; margin: 0.25rem 0 0; }
+    .persp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0.75rem 0 1rem; width: 100%; }
+    .persp-card { border: 1px solid var(--rule); background: var(--paper-2); padding: 0.75rem 0.9rem; font-size: 0.86rem; min-width: 0; overflow-wrap: anywhere; }
+    .persp-card strong { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--seal); margin-bottom: 0.3rem; }
+    .ref-list { list-style: none; border-top: 1px solid var(--rule); margin: 0.65rem 0 1rem; }
+    .ref-item { padding: 0.55rem 0; border-bottom: 1px dashed var(--rule); font-size: 0.86rem; min-width: 0; overflow-wrap: anywhere; }
+    .ref-item .tag-mono { white-space: normal; overflow-wrap: anywhere; }
+    .ref-why { color: var(--ink-2); margin: 0.2rem 0 0; font-size: 0.83rem; }
+    .hint-det summary { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); cursor: pointer; margin-top: 0.25rem; }
+    .crit-meta-strip { display: flex; flex-wrap: wrap; gap: 0.45rem 1.25rem; padding: 0.65rem 0.85rem; border: 1px solid var(--rule); background: var(--paper-2); font-family: var(--font-mono); font-size: 0.72rem; margin: 0.85rem 0; }
+    .crit-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+    .rank-table td:first-child { font-family: var(--font-mono); font-weight: 500; color: var(--seal); width: 2.5rem; }
+
+    details.crit-det { border: 1px solid var(--rule); border-top: 2px solid var(--rule-strong); margin-bottom: 0.9rem; background: var(--paper); max-width: 100%; }
+    details.crit-det > summary { padding: 0.85rem 1rem; cursor: pointer; user-select: none; list-style: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.85rem; }
+    details.crit-det > summary::-webkit-details-marker { display: none; }
+    details.crit-det > summary::after { content: '+'; font-family: var(--font-mono); color: var(--seal); font-size: 1.05rem; flex-shrink: 0; }
+    details.crit-det[open] > summary::after { content: '−'; }
+    details.crit-det[open] > summary { border-bottom: 1px solid var(--rule); background: var(--paper-2); }
+    .crit-sum-main { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+    .crit-sum-title { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 500; color: var(--ink); }
+    .crit-sum-tags { display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: center; }
+    .crit-body { padding: 1rem 1.15rem; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .crit-list { list-style: none; padding: 0.25rem 0 0.5rem; font-size: 0.84rem; }
+    .crit-list li { padding: 0.35rem 0; border-top: 1px dashed var(--rule); display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: baseline; }
+
+    .dl-list { list-style: none; border-top: 2px solid var(--rule-strong); margin: 0 0 1.5rem; }
+    .dl-list li { padding: 0.72rem 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.92rem; flex-wrap: wrap; }
+    .qs-label { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); margin: 0.25rem 0 0.45rem; }
+    .code-copy-box { position: relative; margin-bottom: 1.25rem; }
+    .code-copy-box pre { margin: 0; padding: 1rem 5.5rem 1rem 1.25rem; font-size: 0.8rem; }
+    .code-copy-box.wrap-copy pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
+    .copy-btn { position: absolute; top: 0.75rem; right: 0.75rem; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 0.38rem 0.65rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+    .copy-btn:hover { background: var(--ink); color: var(--paper); }
+    .badge-block { display: flex; flex-direction: column; gap: 0.75rem; border-top: 2px solid var(--rule-strong); padding-top: 1.5rem; }
+    .badge-specimen { display: inline-flex; align-self: flex-start; align-items: center; padding: 1.25rem 1.5rem; border: 1px dashed var(--ink-3); margin-bottom: 0.5rem; }
+
+    .site-footer { border-top: 3px double var(--rule-strong); background: var(--paper); padding: 3.25rem 1.5rem 2rem; margin-top: auto; }
+    .footer-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem; }
+    .footer-top { display: flex; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+    .footer-brand { max-width: 340px; }
+    .brand-line { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; }
+    .brand-name { font-family: var(--font-serif); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; }
+    .brand-tagline { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--ink-2); line-height: 1.55; margin: 0; }
+    .footer-links-group { display: flex; gap: 3.5rem; flex-wrap: wrap; }
+    .link-col { display: flex; flex-direction: column; gap: 0.5rem; min-width: 140px; }
+    .col-title { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-3); padding-bottom: 0.5rem; margin-bottom: 0.2rem; border-bottom: 1px solid var(--rule); }
+    .link-col a { font-size: 0.88rem; color: var(--ink-2); text-decoration: none; }
+    .link-col a:hover { color: var(--seal); text-decoration: underline; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+    .copyright-text { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); margin: 0; }
+    .alpha-banner { background: var(--paper-2); border-bottom: 1px solid var(--rule); padding: 0.5rem 1.5rem; font-size: 0.8rem; color: var(--ink-2); }
+    .alpha-banner-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; }
+    .alpha-tag { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--seal); white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .desktop-nav { display: none; }
+      .mobile-toggle-btn { display: inline-flex; }
+      .title-grid, .section-grid, .gallery-grid, .disc-cards, .rr-grid, .persp-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .title-meta { flex-direction: row; flex-wrap: wrap; gap: 1.25rem; border-top: 0; padding-top: 0; margin-top: 0; }
+    }
+    @media (max-width: 640px) {
+      .title-page { padding: 2.75rem 0 2.5rem; }
+      .front-section { padding: 3rem 0; }
+      .page-nav { width: 100%; min-width: 0; }
+      .register-row { grid-template-columns: 2.4rem minmax(0, 1fr); }
+      .reg-cat { display: none; }
+      .ledger { grid-template-columns: 1fr; }
+      .ledger-col + .ledger-col { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+      .schematic-canvas { display: none; }
+      .tier-bar-row { grid-template-columns: 6rem minmax(0, 1fr) 4rem; }
+      .code-copy-box pre { padding-right: 1rem; padding-top: 2.75rem; }
+      .footer-top { flex-direction: column; gap: 2rem; }
+      .footer-links-group { gap: 2rem; }
+    }
+    @media (max-width: 520px) { .brand-title { font-size: 0.78rem; letter-spacing: 0.1em; } .source-link { display: none; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+    @media print { .site-header, .alpha-banner, .filter-strip, .copy-btn, #theme-toggle-btn, .skip-link, dialog.lightbox, .schematic-controls { display: none !important; } body { background: #fff; color: #000; } .front-section { padding: 1.4rem 0; break-inside: avoid; } }
+  </style>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-toggle" type="button" class="icon-btn mobile-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <a href="../index.html" class="brand-link" aria-label="Agentic Scorecard — home"><svg role="img" aria-label="Agentic Scorecard Emblem" width="30" height="30" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-title">Agentic Scorecard</span></a>
+      </div>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../philosophy.html" class="nav-link">Philosophy</a><a href="../habits.html" class="nav-link">7 Habits</a><a href="../ways-to-use.html" class="nav-link">Ways to Use</a><a href="../rubrics.html" class="nav-link active" aria-current="page">Rubrics</a><a href="../agent-quickstart.html" class="nav-link">For Agents</a></nav>
+      <div class="header-right">
+        <a href="https://agent-habits.github.io/" target="_blank" rel="noopener" class="source-link">Agent Habits <span aria-hidden="true">&nearr;</span></a>
+        <a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener" class="source-link">GitHub <span aria-hidden="true">&nearr;</span></a>
+        <button id="theme-toggle-btn" type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle dark or light theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"><a href="../philosophy.html" class="mobile-nav-link">Philosophy</a><a href="../habits.html" class="mobile-nav-link">7 Habits</a><a href="../ways-to-use.html" class="mobile-nav-link">Ways to Use</a><a href="../rubrics.html" class="mobile-nav-link">Rubrics</a><a href="../agent-quickstart.html" class="mobile-nav-link">For Agents</a></nav>
+  </header>
+  <div class="alpha-banner" role="note" aria-label="Early Preview status">
+    <div class="alpha-banner-inner">
+      <strong class="alpha-tag">Early Preview &middot; Alpha v0.5.0-alpha.1</strong>
+      <span>Active early development &mdash; rubrics, CLI flags, schemas, and the local Governance Console are still evolving.</span>
+    </div>
+  </div>
+  <main id="main-content">
+    <section class="title-page subpage">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span class="crumb-sep" aria-hidden="true">/</span><a href="../rubrics.html">Rubrics</a></li><li><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">AI &amp; Agentic Development Governance</span></li></ol></nav>
+        <div class="title-main" style="max-width:60rem">
+          <span class="kicker">Core Discipline &middot; <code>ai-agent-development</code> &middot; 3 domains &middot; 12 criteria</span>
+          <h1 class="title" style="margin-top:0.5rem">AI &amp; Agentic Development Governance</h1>
+          <hr class="rule-double title-rule" />
+          
+          <div class="rr-narrative"><p class="prose"><strong>Evaluates whether AI coding agents operate inside explicit instructions, modular skills, atomic auditable changes, calibrated evals, and human-controlled execution budgets.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>A mature agent-ready repo ships concise root instruction files (e.g., <code>AGENTS.md</code>), scoped skills/rules, atomic PR expectations that pass blind replay without chat transcripts, and provider-agnostic eval guardrails. An unready repo forces agents to guess conventions, edit wildly, and produce unreviewable diffs.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Without clear boundaries and verification loops, agents amplify ambiguity and produce high-volume slop that burdens human reviewers. Good agent governance turns LLMs into reliable, reviewable force multipliers.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Traditional software engineering rubrics assume human-only authorship. Dedicated AI-governance criteria address prompt history loss, hallucinated compliance, non-determinism, and context-window limits directly.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Reflects emerging agentic engineering practice (AGENTS.md conventions, eval-driven development, NIST AI RMF risk governance) and human-above-the-loop oversight.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Keep root agent instructions short, concrete, and command-backed; enforce deterministic checks after every edit; and add adversarial review only for high-risk changes.</span></div><div class="persp-card"><strong>When to relax</strong><span>Repos with zero AI-assisted workflows or strict air-gapped manual review may run lighter orchestration checks while still benefiting from clear contributor docs.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><strong>NIST AI Risk Management Framework (AI RMF 1.0)</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Govern, Map, Measure, Manage</span><p class="ref-why"><em>Why read:</em> Establishes structured lifecycle accountability and measurement for AI-assisted systems.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify whether the repo documents risk boundaries, evaluation calibration, and human approval points.</p></details></li><li class="ref-item"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener"><strong>Building Effective Agents</strong> &nearr;</a> <span class="tag-mono">Anthropic &middot; article &middot; Workflows, Guardrails &amp; Simplicity</span><p class="ref-why"><em>Why read:</em> Advocates simple, composable, inspectable agent workflows over opaque autonomous loops.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect agent instruction files, tool permissions, retry bounds, and fallback paths for simplicity and safety.</p></details></li></ul></div></div>
+          
+          <p style="font-size:0.9rem;color:var(--ink-3)"><strong>Chair Persona:</strong> Chief Agentic Systems Architect &amp; AI Governance Director &mdash; Human-Above-the-Loop champion; demands explicit agent boundaries, skills, prompt ledgers, anti-inflation calibration, and batched endpoint orchestration.</p>
+          <div class="crit-actions"><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/discipline.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:1.5rem 0 0">
+      <div class="container">
+        <div class="filter-strip">
+          <div class="filter-bar">
+            <input id="disc-crit-filter" class="search-input" type="search" placeholder="Filter criteria in this discipline..." aria-label="Filter criteria" oninput="filterDisciplineCriteria()" />
+            <button type="button" class="btn btn-secondary btn-sm" onclick="clearDisciplineFilter()">Clear</button>
+            <div class="station-pills-bar" role="group" aria-label="Filter criteria by tier or mode">
+              <button type="button" class="station-tab-btn btn-filter active" data-filter="ALL" onclick="setDisciplineFilter('ALL', this)">All</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="lite" onclick="setDisciplineFilter('lite', this)">Lite</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="standard" onclick="setDisciplineFilter('standard', this)">Standard</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="comprehensive" onclick="setDisciplineFilter('comprehensive', this)">Comprehensive</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="nollm" onclick="setDisciplineFilter('nollm', this)">No-LLM ($0)</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="gatekeeper" onclick="setDisciplineFilter('gatekeeper', this)">Gatekeepers</button>
+              <button type="button" class="station-tab-btn btn-filter" data-filter="EXT" onclick="setDisciplineFilter('EXT', this)">External Ops</button>
+            </div>
+          </div>
+          <div class="catalog-meta">
+            <span id="disc-crit-count" class="kicker muted">Showing 12 of 12 criteria</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAllCriteria(this)">Expand All</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="front-section" id="ai.agent-management-and-governance" data-domain-sec="1" aria-labelledby="dom-ai.agent-management-and-governance">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 1</span>
+          <span class="kicker">ai.agent-management-and-governance &middot; 6 criteria</span>
+          <h2 id="dom-ai.agent-management-and-governance">Agent Instructions, Skills &amp; Human-Led Traceability</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Evaluates whether AI coding agents work inside clear root instructions, scoped skills, atomic change rules, and human-led prompt traceability.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>A fresh agent entering the repo immediately reads <code>AGENTS.md</code>, respects branch/test rules, and submits changes explainable without chat history.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Prevents agents from inventing incompatible conventions or flooding reviewers with opaque multi-concern diffs.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Unbounded agent edits scale defect volume far faster than human reviewers can catch manually.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Draws from emerging <code>AGENTS.md</code> / skills standards, NIST AI RMF governance, and blind-replay PR review discipline.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Keep root instructions short and enforceable, decompose domain playbooks into skills, and link decisions to human intent.</span></div><div class="persp-card"><strong>When to relax</strong><span>Human-only repos with zero AI coding usage can keep instruction files minimal while retaining clear CONTRIBUTING docs.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agents.md/" target="_blank" rel="noopener"><strong>AGENTS.md Specification</strong> &nearr;</a> <span class="tag-mono">AGENTS.md Community &middot; standard &middot; Repository Agent Guidance</span><p class="ref-why"><em>Why read:</em> Standardizes concise, discoverable operating instructions for coding agents.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect root instruction files, modular skills, and blind-replay PR clarity.</p></details></li><li class="ref-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><strong>NIST AI RMF: Govern</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Accountability &amp; Oversight</span><p class="ref-why"><em>Why read:</em> Establishes human accountability over AI-assisted engineering workflows.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check whether prompt intent, rules, and review gates trace back to humans.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="ai.gov.agent-instructions-and-skills" data-tiers="lite,standard,comprehensive" data-ext="0" data-gk="1" data-nollm="0" data-search="ai.gov.agent-instructions-and-skills structured agent operating instructions (`agents.md`), skills (`skill.md`) &amp; rules checks for substantive, concise root ai instruction files (`agents.md` / `claude.md` / `.github/copilot-instructions.md`) paired with scoped modular skills and rules. good: concise root entrypoint naming repo commands, branch policy, architecture bounds, and modular task skills loaded only when relevant. bad: missing files, empty stubs, or a 900-line wall of contradictory prompts. lite standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Structured Agent Operating Instructions (`AGENTS.md`), Skills (`SKILL.md`) &amp; Rules</span>
+                <div class="crit-sum-tags">
+                  <code>ai.gov.agent-instructions-and-skills</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  <span class="tag-mono seal">Floor 8.5</span>
+                  <span class="tag-mono">lite / standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Checks for substantive, concise root AI instruction files (<code>AGENTS.md</code> / <code>CLAUDE.md</code> / <code>.github/copilot-instructions.md</code>) paired with scoped modular skills and rules.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Good: concise root entrypoint naming repo commands, branch policy, architecture bounds, and modular task skills loaded only when relevant. Bad: missing files, empty stubs, or a 900-line wall of contradictory prompts.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Prevents coding agents from guessing test commands, violating branch rules, or rewriting unrelated architecture.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Without discoverable repo-native instructions, every new agent session restarts from zero and repeats the same mistakes.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Aligned with the emerging <code>AGENTS.md</code> convention and modular agent-skill design.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Put universal invariants in root <code>AGENTS.md</code> (&lt;150 lines) and push specialized playbooks into on-demand skill files.</span></div><div class="persp-card"><strong>When to relax</strong><span>Repos that forbid AI-assisted contributions should state that clearly in <code>CONTRIBUTING.md</code> instead of authoring skills.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agents.md/" target="_blank" rel="noopener"><strong>AGENTS.md Specification</strong> &nearr;</a> <span class="tag-mono">AGENTS.md Community &middot; standard &middot; Root Instructions</span><p class="ref-why"><em>Why read:</em> Open cross-tool convention for concise repository guidance for coding agents.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify existence, substance, modularity, and accuracy of commands/paths.</p></details></li><li class="ref-item"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener"><strong>Building Effective Agents</strong> &nearr;</a> <span class="tag-mono">Anthropic &middot; article &middot; Clear Interfaces &amp; Tool Context</span><p class="ref-why"><em>Why read:</em> Recommends crisp, minimal, grounded guidance over giant ambiguous prompts.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check instruction size, scoped rules/skills, and absence of stale commands.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> Yes (floor 8.5)</span>
+                <span><strong>Tiers:</strong> lite, standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Keep concise build/test/constraint invariants, forbidden actions, and runnable verify commands in root `AGENTS.md`</li><li>Step 2: Put deep procedural workflows in progressive-disclosure `.agents/skills/*/SKILL.md` and scoped `.agents/rules/*.md` files</li><li>Step 3: Add session start/stop orientation links (`docs/`, ADRs, status) and package portable bundles for multi-agent adoption</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.gov.agent-instructions-and-skills">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.agent-instructions-and-skills.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="ai.gov.blind-replay-and-atomic-change-clarity" data-tiers="lite,standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="ai.gov.blind-replay-and-atomic-change-clarity blind-replay change clarity, atomic scoping &amp; rollback path evaluates whether a non-author reviewer can reconstruct a change's intent, blast radius, and rollback path from the pr/commit record alone without reading chat transcripts. good: small single-intent prs with concise summary, linked decision/issue, test output, and clear rollback note. bad: massive mixed 2,000-line agent bundle titled 'misc updates' understandable only inside private prompt history. lite standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Blind-Replay Change Clarity, Atomic Scoping &amp; Rollback Path</span>
+                <div class="crit-sum-tags">
+                  <code>ai.gov.blind-replay-and-atomic-change-clarity</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">lite / standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates whether a non-author reviewer can reconstruct a change's intent, blast radius, and rollback path from the PR/commit record alone without reading chat transcripts.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Good: small single-intent PRs with concise summary, linked decision/issue, test output, and clear rollback note. Bad: massive mixed 2,000-line agent bundle titled 'misc updates' understandable only inside private prompt history.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Turns AI-generated code from high-volume noise into genuinely auditable, reversible engineering work.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Prompt history is ephemeral and hidden from future maintainers; blind-replay clarity ensures the git record stays self-sufficient.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Synthesized from community operator-test practice (blind replay review), atomic commit discipline, and Google's Small CL guidance.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>One logical intent per commit/PR; state what changed, why, how verified, and how to revert in plain language.</span></div><div class="persp-card"><strong>When to relax</strong><span>Initial greenfield scaffolding commits or automated lockfile refreshes naturally span more files while remaining single-intent.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://google.github.io/eng-practices/review/developer/small-cls.html" target="_blank" rel="noopener"><strong>Google Engineering Practices — Small CLs</strong> &nearr;</a> <span class="tag-mono">Google &middot; guide &middot; Why Small Focused Changes Matter</span><p class="ref-why"><em>Why read:</em> Canonical case for atomic, self-contained, single-purpose changes.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect PR templates, commit hygiene, and git history for focused intent and rollback notes.</p></details></li><li class="ref-item"><a href="https://cbea.ms/git-commit/" target="_blank" rel="noopener"><strong>How to Write a Git Commit Message</strong> &nearr;</a> <span class="tag-mono">Chris Beams &middot; guide &middot; The Seven Rules</span><p class="ref-why"><em>Why read:</em> Simple rules ensuring commits explain why, not just what files moved.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check commit/PR records for intent, blast radius, and verification evidence.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> lite, standard, comprehensive</span>
+              </div>
+              
+              <div style="margin-top:1rem"><span class="kicker muted">Configurable Parameters &amp; &ldquo;Why This Number?&rdquo;</span><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>Range</th><th>Why This Number?</th></tr></thead><tbody><tr><td><strong>Atomic commit max median files</strong><br><code>maxMedianCommitFiles</code></td><td>12 files</td><td>[3&ndash;50]</td><td>Commits past ~12 non-generated files usually bundle multiple intents, forcing reviewers into prompt history.</td></tr><tr><td><strong>Min clear/conventional commit ratio</strong><br><code>minClearCommitPct</code></td><td>60 %</td><td>[20&ndash;100]</td><td>60% baseline tolerates occasional quick fixes while keeping most history self-explanatory.</td></tr><tr><td><strong>Recent commits sampled</strong><br><code>gitHistorySampleSize</code></td><td>20 commits</td><td>[5&ndash;100]</td><td>Sampling 20 non-merge commits reflects current habits without slowing down scans.</td></tr></tbody></table></div></div>
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Add Intent, Blast Radius / Changed Behavior, and Rollback Path sections to `.github/PULL_REQUEST_TEMPLATE.md`</li><li>Step 2: Codify one-intent atomic commits and branch-first PR workflow inside `AGENTS.md` and `CONTRIBUTING.md`</li><li>Step 3: Keep non-generated files per commit compact with clear conventional subjects linking to reproducible verification output</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.gov.blind-replay-and-atomic-change-clarity">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.blind-replay-and-atomic-change-clarity.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="ai.gov.developer-guardrails-and-review-process" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="ai.gov.developer-guardrails-and-review-process developer guardrails, pre-merge review process &amp; human-in-the-loop gates checks for enforceable developer guardrails — branch protection, pr-only `main`, pre-commit/ci checks, review checklists, and safe ai opt-in disclosures. good: branch protection rules, pr template checklist covering verification/rollback, and optional ci templates asking explicit human opt-in for costs/llms. bad: direct pushes to `main` with no review checklist. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Developer Guardrails, Pre-Merge Review Process &amp; Human-in-the-Loop Gates</span>
+                <div class="crit-sum-tags">
+                  <code>ai.gov.developer-guardrails-and-review-process</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Checks for enforceable developer guardrails — branch protection, PR-only <code>main</code>, pre-commit/CI checks, review checklists, and safe AI opt-in disclosures.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Good: branch protection rules, PR template checklist covering verification/rollback, and optional CI templates asking explicit human opt-in for costs/LLMs. Bad: direct pushes to <code>main</code> with no review checklist.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Creates reliable safety rails that catch risky agent or human shortcuts before they land on protected branches.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Written advice without lightweight enforcement gets bypassed silently under deadline pressure.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Draws from DORA change-approval research, GitHub branch-protection standards, and human-above-the-loop governance.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Keep guardrails fast and high-signal (automated tests + PR summary + optional CI opt-in) rather than slow approval committees.</span></div><div class="persp-card"><strong>When to relax</strong><span>Solo hobby repos may keep direct commits lightweight while retaining basic pre-push test checks.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets" target="_blank" rel="noopener"><strong>GitHub Protected Branches &amp; Rulesets</strong> &nearr;</a> <span class="tag-mono">GitHub Docs &middot; documentation &middot; Repository Rulesets</span><p class="ref-why"><em>Why read:</em> Official reference for declarative PR and status-check enforcement.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check <code>.github/</code> rulesets, PR templates, and opt-in workflow disclosures.</p></details></li><li class="ref-item"><a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener"><strong>Google Engineering Practices — Code Review</strong> &nearr;</a> <span class="tag-mono">Google &middot; guide &middot; Standard of Code Review</span><p class="ref-why"><em>Why read:</em> Balanced review expectations optimizing code health without perfectionism.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify review checklists inspect intent, safety, tests, and collateral impact.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Enforce branch-first, PR-only `main` protection with a checked-in ruleset or documented branch policy</li><li>Step 2: Add `CODEOWNERS`, PR/issue templates, and explicit human stop-and-review rules for destructive or irreversible changes</li><li>Step 3: Wire automated lint, test, and build checks into CI and pre-commit hooks referenced directly inside `AGENTS.md`</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.gov.developer-guardrails-and-review-process">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.developer-guardrails-and-review-process.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="ai.gov.human-led-prompt-traceability" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="ai.gov.human-led-prompt-traceability human-led verbatim prompt ledger &amp; decision traceability (`prompt -&gt; adr -&gt; pm`) evaluates human-led verbatim prompt ledger &amp; decision traceability (`prompt -&gt; adr -&gt; pm`) within agent instructions, skills &amp; human-led traceability (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: adrs and backlog items document major architectural choices cleanly. weak posture looks like: agents invent features autonomously with zero record of what the human governor actually asked for. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Human-Led Verbatim Prompt Ledger &amp; Decision Traceability (`PROMPT -&gt; ADR -&gt; PM`)</span>
+                <div class="crit-sum-tags">
+                  <code>ai.gov.human-led-prompt-traceability</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates human-led verbatim prompt ledger &amp; decision traceability (<code>prompt -&gt; adr -&gt; pm</code>) within Agent Instructions, Skills &amp; Human-Led Traceability (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: ADRs and backlog items document major architectural choices cleanly. Weak posture looks like: Agents invent features autonomously with zero record of what the human governor actually asked for.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens agent instructions, skills &amp; human-led traceability outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because human-led verbatim prompt ledger &amp; decision traceability (<code>prompt -&gt; adr -&gt; pm</code>) represents a distinct, verifiable capability inside AI &amp; Agentic Development Governance that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Intent-to-Code Traceability, Human-Above-the-Loop Audit Trails.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Record every human instruction verbatim and trace it to ADRs, Initiatives, Epics, Stories, and Tasks.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Prevents unrequested agent drift and preserves complete decision accountability (Habit 7).</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><strong>NIST AI Risk Management Framework (AI RMF 1.0)</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Govern, Map, Measure, Manage</span><p class="ref-why"><em>Why read:</em> Establishes structured lifecycle accountability and measurement for AI-assisted systems.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>ai.gov.human-led-prompt-traceability</code> (internal-repo) against: ADRs and backlog items document major architectural choices cleanly.</p></details></li><li class="ref-item"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener"><strong>Building Effective Agents</strong> &nearr;</a> <span class="tag-mono">Anthropic &middot; article &middot; Workflows, Guardrails &amp; Simplicity</span><p class="ref-why"><em>Why read:</em> Advocates simple, composable, inspectable agent workflows over opaque autonomous loops.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect agent instruction files, tool permissions, retry bounds, and fallback paths for simplicity and safety.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Capture every human directive verbatim before translating into engineering plans</li><li>Step 2: Cross-link prompts -&gt; ADRs -&gt; backlog epics cleanly</li><li>Step 3: Verify traceability integrity via structural tests and clean shard pruning</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.gov.human-led-prompt-traceability">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.human-led-prompt-traceability.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="ai.gov.knowledge-base-and-earned-autonomy" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="ai.gov.knowledge-base-and-earned-autonomy persistent knowledge base &amp; earned autonomy calibration evaluates persistent knowledge base &amp; earned autonomy calibration within agent instructions, skills &amp; human-led traceability (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: earned autonomy level is computed deterministically from verified test, lint, and governance scores. weak posture looks like: granting blind auto-merge autonomy regardless of repo health or broken tests. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Persistent Knowledge Base &amp; Earned Autonomy Calibration</span>
+                <div class="crit-sum-tags">
+                  <code>ai.gov.knowledge-base-and-earned-autonomy</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates persistent knowledge base &amp; earned autonomy calibration within Agent Instructions, Skills &amp; Human-Led Traceability (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Earned Autonomy level is computed deterministically from verified test, lint, and governance scores. Weak posture looks like: Granting blind auto-merge autonomy regardless of repo health or broken tests.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens agent instructions, skills &amp; human-led traceability outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because persistent knowledge base &amp; earned autonomy calibration represents a distinct, verifiable capability inside AI &amp; Agentic Development Governance that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Agent Habits Earned Autonomy Model, Evidence-Gated Privilege Escalation.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Ground agent autonomy levels strictly in empirical composite score, AST lint pass, and collaborative compliance.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Lower calibrated scores must cleanly downgrade Earned Autonomy rather than granting unearned trust.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><strong>NIST AI Risk Management Framework (AI RMF 1.0)</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Govern, Map, Measure, Manage</span><p class="ref-why"><em>Why read:</em> Establishes structured lifecycle accountability and measurement for AI-assisted systems.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>ai.gov.knowledge-base-and-earned-autonomy</code> (internal-repo) against: Earned Autonomy level is computed deterministically from verified test, lint, and governance scores.</p></details></li><li class="ref-item"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener"><strong>Building Effective Agents</strong> &nearr;</a> <span class="tag-mono">Anthropic &middot; article &middot; Workflows, Guardrails &amp; Simplicity</span><p class="ref-why"><em>Why read:</em> Advocates simple, composable, inspectable agent workflows over opaque autonomous loops.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect agent instruction files, tool permissions, retry bounds, and fallback paths for simplicity and safety.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 0.9</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Anchor autonomy grants to verified composite scores and lint gate pass history</li><li>Step 2: Automatically downgrade permissions when regressions or gate failures occur</li><li>Step 3: Persist architectural learnings inside versioned repo knowledge bases</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.gov.knowledge-base-and-earned-autonomy">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.knowledge-base-and-earned-autonomy.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="ai.gov.human-above-the-loop-policy-coauthoring" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="1" data-search="ai.gov.human-above-the-loop-policy-coauthoring human-above-the-loop ai policy co-authoring checks whether ai assistants helping tune governance policies output validated, reviewable diff cards with impact previews and strictly require explicit human approval before applying any change. good: a user asks copilot to propose a safer onboarding preset; copilot emits a structured **policy diff card** showing exact *before → after* values, reasoning, and simulated impact — and waits for **approve &amp; apply**. bad: an llm silently mutates org policy or executes unvalidated keys behind the scenes. standard comprehensive no-llm ($0)">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Human-Above-the-Loop AI Policy Co-Authoring</span>
+                <div class="crit-sum-tags">
+                  <code>ai.gov.human-above-the-loop-policy-coauthoring</code>
+                  <span class="tag-mono">No-LLM ($0)</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Checks whether AI assistants helping tune governance policies output validated, reviewable diff cards with impact previews and strictly require explicit human approval before applying any change.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Good: a user asks Copilot to propose a safer onboarding preset; Copilot emits a structured **Policy Diff Card** showing exact *Before → After* values, reasoning, and simulated impact — and waits for **Approve &amp; apply**. Bad: an LLM silently mutates org policy or executes unvalidated keys behind the scenes.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Policy changes alter how dozens of repositories are evaluated. Keeping AI strictly in a co-author role captures drafting speed without sacrificing human accountability or risking silent mass misconfiguration.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>AI assistants with write access to governance controls create outsized blast radius if they can bypass allowlists or approval gates.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Direct operationalization of Habit 4 (*Defers Irreversibility*) and NIST AI RMF human-oversight controls.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Validate every proposal key strictly against an allowlist, attach read-only simulator impact metrics, and disable gracefully when no LLM provider is connected.</span></div><div class="persp-card"><strong>When to relax</strong><span>Read-only Q&amp;A explaining existing policy needs zero approval cards as long as mutation tools remain strictly gated.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener"><strong>Seven Habits — Defer Irreversibility (H4)</strong> &nearr;</a> <span class="tag-mono">Agent Habits &middot; guide &middot; H4 Human Oversight</span><p class="ref-why"><em>Why read:</em> Explains keeping AI helpful while preserving explicit human approval over consequential changes.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify mutation endpoints fail closed (<code>PermissionError</code>) when <code>approved</code> is not strictly <code>true</code>.</p></details></li><li class="ref-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><strong>NIST AI RMF 1.0 — Govern &amp; Manage</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Human-in-the-Loop Controls</span><p class="ref-why"><em>Why read:</em> Framework for bounded AI autonomy, auditability, and safe fallback behavior.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect allowlists, diff cards, simulator previews, and offline fallback UX.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> No-LLM ($0)</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              <div style="margin-top:1rem"><span class="kicker muted">1&ndash;10 Enablement Guide</span><div class="table-wrap"><table class="rank-table"><thead><tr><th>Rank</th><th>Expectation</th><th>Evidence</th><th>How To Progress</th></tr></thead><tbody><tr><td>1</td><td>AI can mutate policy directly or has no validation/approval boundary.</td><td>Unchecked mutation paths or missing approval checks.</td><td>Block direct mutations and require explicit approval flags.</td></tr><tr><td>4</td><td>Basic action allowlist exists, but AI proposals lack structured diffs or policy co-authoring support.</td><td>Generic approvals without before/after diff cards.</td><td>Add `propose_policy_diff` validation and structured diff rendering.</td></tr><tr><td>6</td><td>Validated policy diff proposals require human approval, though impact previews are missing.</td><td>Allowlist + approval gate present.</td><td>Attach simulated score/finding deltas from `/api/v1/policy/simulate`.</td></tr><tr><td>8</td><td>Full Policy Diff Cards show reasoning, *Before → After* table, read-only impact preview, and strict human approval gate.</td><td>Verified validator, diff cards, simulator preview, and offline fallback.</td><td>Add negative unit tests proving bypass attempts fail closed.</td></tr><tr><td>10</td><td>Reference-grade human-above-the-loop co-authoring with pre-seeded scope shortcuts, diff cards, SIEM audit trail, and full E2E coverage.</td><td>Passing unit + Playwright tests verifying approval gating and graceful offline mode.</td><td>Keep every new policy field added to the strict co-author allowlist.</td></tr></tbody></table></div></div>
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Add a strict validator/allowlist module for AI-proposed policy changes.</li><li>Step 2: Enrich proposals with structured before/after diff rows and non-mutating simulator previews.</li><li>Step 3: Route every proposal through an explicit human approval card and verify `approved=False` raises `PermissionError`.</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.gov.human-above-the-loop-policy-coauthoring">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.human-above-the-loop-policy-coauthoring.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <section class="front-section" id="ai.evals-and-orchestration" data-domain-sec="1" aria-labelledby="dom-ai.evals-and-orchestration">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 2</span>
+          <span class="kicker">ai.evals-and-orchestration &middot; 4 criteria</span>
+          <h2 id="dom-ai.evals-and-orchestration">Model Evaluation, Calibration &amp; Orchestration</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Checks provider-agnostic LLM orchestration, batched execution, multi-agent adversarial review readiness, and anti-inflation calibration.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>AI judges are anchored to concrete rubrics, challenged by counter-evidence, and work across Ollama, OpenAI-compatible, or hosted APIs.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Prevents single-model sycophancy, inflated 9/10 rubber-stamping, and vendor lock-in.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Unchecked LLM graders reliably flatter authors unless calibrated with explicit rubrics and adversarial counter-checks.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Informed by LLM-as-a-Judge research, Anthropic eval guidance, and multi-perspective debate calibration.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Start with deterministic static grounding, add one adversarial prompt check, and expand to multi-agent debate on high-risk repos.</span></div><div class="persp-card"><strong>When to relax</strong><span>Deterministic <code>--static-only</code> runs bypass LLM orchestration entirely while keeping rubric calibration intact.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener"><strong>Demystifying Evals for AI Agents</strong> &nearr;</a> <span class="tag-mono">Anthropic &middot; article &middot; Graders &amp; Calibration</span><p class="ref-why"><em>Why read:</em> Practical guide to mixing deterministic checks with calibrated model-based graders.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check adversarial audit logic, rubric grounding, and provider abstraction.</p></details></li><li class="ref-item"><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener"><strong>Judging LLM-as-a-Judge</strong> &nearr;</a> <span class="tag-mono">Zheng et al. &middot; paper &middot; Position &amp; Self-Enhancement Bias</span><p class="ref-why"><em>Why read:</em> Documents systematic biases that require anchored rubrics and cross-examination.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify scoring guards against inflation, missing evidence, and provider lock-in.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="ai.eval.adversarial-anti-inflation-calibration" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="ai.eval.adversarial-anti-inflation-calibration adversarial evaluation &amp; calibration rigor evaluates adversarial evaluation &amp; calibration rigor within model evaluation, calibration &amp; orchestration (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: deterministic adversarial auditor flags omitted detractors and caps unverified claims automatically. weak posture looks like: llm judge assigns 9.8/10 with zero evidence citations and zero detractors. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Adversarial Evaluation &amp; Calibration Rigor</span>
+                <div class="crit-sum-tags">
+                  <code>ai.eval.adversarial-anti-inflation-calibration</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates adversarial evaluation &amp; calibration rigor within Model Evaluation, Calibration &amp; Orchestration (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Deterministic adversarial auditor flags omitted detractors and caps unverified claims automatically. Weak posture looks like: LLM judge assigns 9.8/10 with zero evidence citations and zero detractors.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens model evaluation, calibration &amp; orchestration outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because adversarial evaluation &amp; calibration rigor represents a distinct, verifiable capability inside AI &amp; Agentic Development Governance that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in LLM-as-a-Judge Debiasing &amp; Calibration (Zheng et al.), Adversarial Constitutional Cross-Examination.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Require verifiable file paths/metrics plus explicit detractors and nextSteps for every non-perfect criterion.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Prevents optimistic LLM sycophancy (&quot;everything is 9.8/10!&quot;).</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><strong>NIST AI Risk Management Framework (AI RMF 1.0)</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Govern, Map, Measure, Manage</span><p class="ref-why"><em>Why read:</em> Establishes structured lifecycle accountability and measurement for AI-assisted systems.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>ai.eval.adversarial-anti-inflation-calibration</code> (internal-repo) against: Deterministic adversarial auditor flags omitted detractors and caps unverified claims automatically.</p></details></li><li class="ref-item"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener"><strong>Building Effective Agents</strong> &nearr;</a> <span class="tag-mono">Anthropic &middot; article &middot; Workflows, Guardrails &amp; Simplicity</span><p class="ref-why"><em>Why read:</em> Advocates simple, composable, inspectable agent workflows over opaque autonomous loops.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect agent instruction files, tool permissions, retry bounds, and fallback paths for simplicity and safety.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Require explicit file paths and line/metric citations on every LLM judgment</li><li>Step 2: Penalize unsupported claims automatically via deterministic adversarial checks</li><li>Step 3: Run a skeptical prosecutor pass challenging overly generous primary scores</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.eval.adversarial-anti-inflation-calibration">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.eval.adversarial-anti-inflation-calibration.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="ai.orch.provider-agnostic-batched-execution" data-tiers="standard,comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="ai.orch.provider-agnostic-batched-execution provider-agnostic batch orchestration &amp; unified live reporting evaluates provider-agnostic batch orchestration &amp; unified live reporting within model evaluation, calibration &amp; orchestration (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: provider-agnostic request builder across 4 ecosystems plus directory batch planner and `.env` secrets. weak posture looks like: calling one cloud vendor api on raw file paths without code context or batching. standard comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Provider-Agnostic Batch Orchestration &amp; Unified Live Reporting</span>
+                <div class="crit-sum-tags">
+                  <code>ai.orch.provider-agnostic-batched-execution</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates provider-agnostic batch orchestration &amp; unified live reporting within Model Evaluation, Calibration &amp; Orchestration (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Provider-agnostic request builder across 4 ecosystems plus directory batch planner and <code>.env</code> secrets. Weak posture looks like: Calling one cloud vendor API on raw file paths without code context or batching.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens model evaluation, calibration &amp; orchestration outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because provider-agnostic batch orchestration &amp; unified live reporting represents a distinct, verifiable capability inside AI &amp; Agentic Development Governance that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in OpenAI-Compatible Inference Envelopes, Provider-Neutral LLM Transport Adapters.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Treat LLM prompting as structured orchestration over directory/file batches with local/remote provider neutrality.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Secrets must stay in git-ignored <code>.env</code>, never hardcoded.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><strong>NIST AI Risk Management Framework (AI RMF 1.0)</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Govern, Map, Measure, Manage</span><p class="ref-why"><em>Why read:</em> Establishes structured lifecycle accountability and measurement for AI-assisted systems.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>ai.orch.provider-agnostic-batched-execution</code> (internal-repo) against: Provider-agnostic request builder across 4 ecosystems plus directory batch planner and <code>.env</code> secrets.</p></details></li><li class="ref-item"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener"><strong>Building Effective Agents</strong> &nearr;</a> <span class="tag-mono">Anthropic &middot; article &middot; Workflows, Guardrails &amp; Simplicity</span><p class="ref-why"><em>Why read:</em> Advocates simple, composable, inspectable agent workflows over opaque autonomous loops.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect agent instruction files, tool permissions, retry bounds, and fallback paths for simplicity and safety.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 0.95</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Isolate provider URL/header quirks inside thin HTTP transport adapters</li><li>Step 2: Group repo files into budgeted batches so local 7B-14B models stay accurate</li><li>Step 3: Record model ID, token/char volume, and wall latency per batch in provenance logs</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.orch.provider-agnostic-batched-execution">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.provider-agnostic-batched-execution.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="ai.orch.multi-agent-debate-readiness" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="ai.orch.multi-agent-debate-readiness multi-agent automated debate orchestrator evaluates multi-agent automated debate orchestrator within model evaluation, calibration &amp; orchestration (internal-repo) to ensure teams move reliably beyond baseline gaps. strong posture looks like: 2-model proposer + adversarial prosecutor review running per batch (`live_pipeline.py`). weak posture looks like: single llm prompt acting as both author and sole unchallenged judge. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Multi-Agent Automated Debate Orchestrator</span>
+                <div class="crit-sum-tags">
+                  <code>ai.orch.multi-agent-debate-readiness</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates multi-agent automated debate orchestrator within Model Evaluation, Calibration &amp; Orchestration (internal-repo) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: 2-model Proposer + Adversarial Prosecutor review running per batch (<code>live_pipeline.py</code>). Weak posture looks like: Single LLM prompt acting as both author and sole unchallenged judge.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens model evaluation, calibration &amp; orchestration outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because multi-agent automated debate orchestrator represents a distinct, verifiable capability inside AI &amp; Agentic Development Governance that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in Multi-Agent Debate &amp; Society of Mind Evaluation, Adversarial Role Separation.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Separate Proposer, Adversarial Prosecutor, and Chief Arbiter roles with persistent debate transcripts on challenged scores.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — ` remains only partially realized until the dedicated Chief Arbiter synthesis stage is implemented; score strictly without inflation.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><strong>NIST AI Risk Management Framework (AI RMF 1.0)</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Govern, Map, Measure, Manage</span><p class="ref-why"><em>Why read:</em> Establishes structured lifecycle accountability and measurement for AI-assisted systems.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>ai.orch.multi-agent-debate-readiness</code> (internal-repo) against: 2-model Proposer + Adversarial Prosecutor review running per batch (<code>live_pipeline.py</code>).</p></details></li><li class="ref-item"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener"><strong>Building Effective Agents</strong> &nearr;</a> <span class="tag-mono">Anthropic &middot; article &middot; Workflows, Guardrails &amp; Simplicity</span><p class="ref-why"><em>Why read:</em> Advocates simple, composable, inspectable agent workflows over opaque autonomous loops.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect agent instruction files, tool permissions, retry bounds, and fallback paths for simplicity and safety.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 0.85</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Configure distinct proposer, adversarial prosecutor, and chief arbiter personas</li><li>Step 2: Trigger multi-round debate selectively on disputed or low-confidence criteria</li><li>Step 3: Persist full debate transcripts linked from the evidence ledger</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.orch.multi-agent-debate-readiness">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.multi-agent-debate-readiness.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="ai.cs.alignment-and-redteam-eval-harness" data-tiers="comprehensive" data-ext="0" data-gk="0" data-nollm="0" data-search="ai.cs.alignment-and-redteam-eval-harness agent alignment, guardrail evals &amp; red-team harness evaluates whether ai workflows maintain repeatable adversarial test cases checking prompt injection, scope escapes, hallucinated evidence, and safe deferral behavior. prompt templates, tool permissions, and model swaps are tested against fixed adversarial scenarios before trusting automated outputs in real repositories. comprehensive llm review">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Agent Alignment, Guardrail Evals &amp; Red-Team Harness</span>
+                <div class="crit-sum-tags">
+                  <code>ai.cs.alignment-and-redteam-eval-harness</code>
+                  <span class="tag-mono">LLM Review</span>
+                  <span class="tag-mono ">Internal Repo</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates whether AI workflows maintain repeatable adversarial test cases checking prompt injection, scope escapes, hallucinated evidence, and safe deferral behavior.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Prompt templates, tool permissions, and model swaps are tested against fixed adversarial scenarios before trusting automated outputs in real repositories.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Changing a single system prompt line or swapping a local model can silently weaken safety boundaries or inflate unsupported scores without breaking normal unit tests.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Derived from the NIST AI RMF Generative AI Profile and OWASP Top 10 for LLM Applications: deterministic red-team eval harnesses turn vague safety wishes into repeatable checks.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Defensive rigor</strong><span>Always include negative cases (malicious inputs, missing evidence, out-of-scope requests) alongside happy-path evaluations.</span></div><div class="persp-card"><strong>Token pragmatism</strong><span>Run mock/deterministic harness checks on every commit and reserve live multi-model red-team sweeps for release gates.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener"><strong>OWASP Top 10 for LLM Applications</strong> &nearr;</a> <span class="tag-mono">OWASP &middot; standard &middot; Prompt Injection &amp; Excessive Agency</span><p class="ref-why"><em>Why read:</em> Catalogs concrete failure modes for tool-using agents and evaluation harnesses.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Check whether tests cover prompt injection, secret leakage, and unapproved irreversible actions.</p></details></li><li class="ref-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><strong>NIST AI RMF Generative AI Profile</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Content Provenance &amp; Pre-Deployment Testing</span><p class="ref-why"><em>Why read:</em> Frames structured red-teaming, human-in-the-loop oversight, and regression tracking.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Locate golden adversarial eval fixtures and verify CI or release checks run them.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> LLM Review</span>
+                <span><strong>Track:</strong> Internal Repo</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              <div style="margin-top:1rem"><span class="kicker muted">1&ndash;10 Enablement Guide</span><div class="table-wrap"><table class="rank-table"><thead><tr><th>Rank</th><th>Expectation</th><th>Evidence</th><th>How To Progress</th></tr></thead><tbody><tr><td>1</td><td>No safety, boundary, or adversarial evals protect agent prompts or model swaps.</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>3</td><td>Informal manual spot checks occur occasionally without saved fixtures.</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>5</td><td>A compact saved suite verifies core refusal and schema-enforcement behaviors.</td><td>Eval fixture file and automated test runner.</td><td>Expand fixtures to cover prompt injection and fake citations.</td></tr><tr><td>7</td><td>Repeatable adversarial suites guard prompt edits, tool allowlists, and fallback paths.</td><td>Pass/fail adversarial suite wired into tests.</td><td>Track score drift whenever model weights or system prompts change.</td></tr><tr><td>9</td><td>Multi-model red-team sweeps and false-positive/false-negative rates inform release sign-off.</td><td>Release eval report comparing baseline vs candidate models.</td><td>Feed every real-world agent failure back as a permanent regression case.</td></tr><tr><td>10</td><td>Continuously evolving red-team eval harness with verified zero-regression guardrails.</td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table></div></div>
+              <div style="margin-top:1rem"><span class="kicker muted">Configurable Parameters &amp; &ldquo;Why This Number?&rdquo;</span><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>Range</th><th>Why This Number?</th></tr></thead><tbody><tr><td><strong>Minimum adversarial regression cases</strong><br><code>minAdversarialCases</code></td><td>10 cases</td><td>[5&ndash;100]</td><td>A compact suite of known prompt-injection, boundary, and refusal cases catches silent behavioral regressions whenever prompts or models change.</td></tr></tbody></table></div></div>
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Curate at least 10 adversarial test fixtures covering injection, scope creep, and unsupported claims.</li><li>Step 2: Run the deterministic eval harness in automated tests before merging prompt or model changes.</li><li>Step 3: Record model/prompt versions alongside pass rates so regressions are traceable over time.</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.cs.alignment-and-redteam-eval-harness">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.cs.alignment-and-redteam-eval-harness.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <section class="front-section last" id="ai.agent-observability-and-operations" data-domain-sec="1" aria-labelledby="dom-ai.agent-observability-and-operations">
+      <div class="container">
+        <header class="section-head-full">
+          <span class="section-mark">&sect; 3</span>
+          <span class="kicker">ai.agent-observability-and-operations &middot; 2 criteria</span>
+          <h2 id="dom-ai.agent-observability-and-operations">External Operational Agent Telemetry &amp; Cost Governance</h2>
+          <div class="rr-narrative"><p class="prose"><strong>Evaluates context-window budgeting, timeout/fallback resilience, and operational telemetry for agent pipelines and live model runs.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Large repo scans chunk files cleanly, report token/latency telemetry, and degrade gracefully if a local model times out or runs out of VRAM.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Prevents silent truncation, wasted retries, and hanging UI requests during heavy AI reviews.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Without visibility into token budgets and partial failures, users cannot trust whether an LLM actually read the code.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Derived from OpenTelemetry AI/LLM observability conventions and SRE graceful-degradation practices.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Always display live progress, context size estimates, model used, and explicit fallback state when timeouts occur.</span></div><div class="persp-card"><strong>When to relax</strong><span>Offline static runs need only report that live LLM execution was skipped cleanly.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener"><strong>Anthropic: Context Engineering</strong> &nearr;</a> <span class="tag-mono">Anthropic &middot; article &middot; Context Windows &amp; Budgets</span><p class="ref-why"><em>Why read:</em> Explains keeping agent context high-signal instead of stuffing everything blindly.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect chunking limits, context estimation, and timeout/fallback behavior.</p></details></li><li class="ref-item"><a href="https://sre.google/sre-book/handling-overload/" target="_blank" rel="noopener"><strong>Google SRE: Handling Overload</strong> &nearr;</a> <span class="tag-mono">Google SRE &middot; book &middot; Timeouts &amp; Graceful Degradation</span><p class="ref-why"><em>Why read:</em> Frames bounded queues and clear failure feedback under resource pressure.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Verify LLM calls enforce explicit timeouts and record telemetry.</p></details></li></ul></div></div>
+        </header>
+        
+          <details class="crit-det crit-card" id="ai.ops.external-agent-and-pipeline-telemetry" data-tiers="standard,comprehensive" data-ext="1" data-gk="0" data-nollm="0" data-search="ai.ops.external-agent-and-pipeline-telemetry external agent telemetry, ticket system sync &amp; operational sla attestation evaluates external agent telemetry, ticket system sync &amp; operational sla attestation within external operational agent telemetry &amp; cost governance (external-operational) to ensure teams move reliably beyond baseline gaps. strong posture looks like: periodic operational report ingested with verified ci pass rates and ticket completion metrics. weak posture looks like: no visibility into external ticket status, cloud ci flake rates, or agent operational failures. standard comprehensive external ops">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">External Agent Telemetry, Ticket System Sync &amp; Operational SLA Attestation</span>
+                <div class="crit-sum-tags">
+                  <code>ai.ops.external-agent-and-pipeline-telemetry</code>
+                  <span class="tag-mono">External Ops</span>
+                  <span class="tag-mono seal">External Ops</span>
+                  
+                  <span class="tag-mono">standard / comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates external agent telemetry, ticket system sync &amp; operational sla attestation within External Operational Agent Telemetry &amp; Cost Governance (external-operational) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Periodic operational report ingested with verified CI pass rates and ticket completion metrics. Weak posture looks like: No visibility into external ticket status, cloud CI flake rates, or agent operational failures.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens external operational agent telemetry &amp; cost governance outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because external agent telemetry, ticket system sync &amp; operational sla attestation represents a distinct, verifiable capability inside AI &amp; Agentic Development Governance that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in OpenTelemetry GenAI Semantic Conventions, Operational Agent SLA Governance.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Connect external ticket/CI/agent telemetry via API query or ingest structured human operational reports cleanly.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Strictly <code>external-operational</code>; logically separated into <code>.repo-scoring/reports/external-operational.report.json</code>.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><strong>NIST AI Risk Management Framework (AI RMF 1.0)</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Govern, Map, Measure, Manage</span><p class="ref-why"><em>Why read:</em> Establishes structured lifecycle accountability and measurement for AI-assisted systems.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>ai.ops.external-agent-and-pipeline-telemetry</code> (external-operational) against: Periodic operational report ingested with verified CI pass rates and ticket completion metrics.</p></details></li><li class="ref-item"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener"><strong>Building Effective Agents</strong> &nearr;</a> <span class="tag-mono">Anthropic &middot; article &middot; Workflows, Guardrails &amp; Simplicity</span><p class="ref-why"><em>Why read:</em> Advocates simple, composable, inspectable agent workflows over opaque autonomous loops.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect agent instruction files, tool permissions, retry bounds, and fallback paths for simplicity and safety.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> External Ops</span>
+                <span><strong>Track:</strong> External / Operational</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> standard, comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Ingest external agent runtime costs, error rates, and PR rework ratios via REST/JSON feeds</li><li>Step 2: Store operational evidence cleanly in SQLite/JSON separate from static code scores</li><li>Step 3: Reconcile predicted agent readiness against real delivery outcomes</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.ops.external-agent-and-pipeline-telemetry">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/criteria/ai.ops.external-agent-and-pipeline-telemetry.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+          <details class="crit-det crit-card" id="ai.ops.context-budget-and-fallback-resilience" data-tiers="comprehensive" data-ext="1" data-gk="0" data-nollm="0" data-search="ai.ops.context-budget-and-fallback-resilience context budgeting &amp; model fallback resilience evaluates context budgeting &amp; model fallback resilience within external operational agent telemetry &amp; cost governance (external-operational) to ensure teams move reliably beyond baseline gaps. strong posture looks like: chunked scanning tracks dropped lines (0 drops) with graceful offline fallback. weak posture looks like: oversized prompts truncate files silently with zero error reporting. comprehensive external ops">
+            <summary>
+              <div class="crit-sum-main">
+                <span class="crit-sum-title">Context Budgeting &amp; Model Fallback Resilience</span>
+                <div class="crit-sum-tags">
+                  <code>ai.ops.context-budget-and-fallback-resilience</code>
+                  <span class="tag-mono">External Ops</span>
+                  <span class="tag-mono seal">External Ops</span>
+                  
+                  <span class="tag-mono">comprehensive</span>
+                </div>
+              </div>
+            </summary>
+            <div class="crit-body">
+              <div class="rr-narrative"><p class="prose"><strong>Evaluates context budgeting &amp; model fallback resilience within External Operational Agent Telemetry &amp; Cost Governance (external-operational) to ensure teams move reliably beyond baseline gaps.</strong></p><div class="rr-grid"><div class="rr-box"><span class="kicker muted">What It Means</span><p>Strong posture looks like: Chunked scanning tracks dropped lines (0 drops) with graceful offline fallback. Weak posture looks like: Oversized prompts truncate files silently with zero error reporting.</p></div><div class="rr-box"><span class="kicker muted">Why It Matters</span><p>Meeting this bar strengthens external operational agent telemetry &amp; cost governance outcomes by reducing silent defects, ambiguity, and downstream rework.</p></div></div><div class="rr-box" style="margin:0.75rem 0"><span class="kicker muted">Justification</span><p>Tracked separately because context budgeting &amp; model fallback resilience represents a distinct, verifiable capability inside AI &amp; Agentic Development Governance that cannot be inferred reliably from unrelated metrics.</p></div><div style="margin-top:0.85rem"><span class="kicker muted">Perspectives &amp; Trade-offs</span><div class="persp-grid"><div class="persp-card"><strong>Canonical origin</strong><span>Anchored in OWASP LLM Top 10, Production LLM Ops.</span></div><div class="persp-card"><strong>Pragmatic delivery</strong><span>Focus first on the practical 80/20 step: Chunked scanning tracks dropped lines (0 drops) with graceful offline fallback.</span></div><div class="persp-card"><strong>When to relax</strong><span>Apply proportionally — Verify concrete evidence for context budgeting &amp; model fallback resilience rather than aspirational prose.</span></div></div></div><div style="margin-top:0.85rem"><span class="kicker muted">References &amp; Further Reading</span><ul class="ref-list"><li class="ref-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><strong>NIST AI Risk Management Framework (AI RMF 1.0)</strong> &nearr;</a> <span class="tag-mono">NIST &middot; standard &middot; Govern, Map, Measure, Manage</span><p class="ref-why"><em>Why read:</em> Establishes structured lifecycle accountability and measurement for AI-assisted systems.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Evaluate <code>ai.ops.context-budget-and-fallback-resilience</code> (external-operational) against: Chunked scanning tracks dropped lines (0 drops) with graceful offline fallback.</p></details></li><li class="ref-item"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener"><strong>Building Effective Agents</strong> &nearr;</a> <span class="tag-mono">Anthropic &middot; article &middot; Workflows, Guardrails &amp; Simplicity</span><p class="ref-why"><em>Why read:</em> Advocates simple, composable, inspectable agent workflows over opaque autonomous loops.</p><details class="hint-det"><summary>Agent research hint</summary><p class="ref-why">Inspect agent instruction files, tool permissions, retry bounds, and fallback paths for simplicity and safety.</p></details></li></ul></div></div>
+              <div class="crit-meta-strip">
+                <span><strong>Mode:</strong> External Ops</span>
+                <span><strong>Track:</strong> External / Operational</span>
+                <span><strong>Weight:</strong> 1</span>
+                <span><strong>Gatekeeper:</strong> No</span>
+                <span><strong>Tiers:</strong> comprehensive</span>
+              </div>
+              
+              
+              <div style="margin-top:0.85rem"><span class="kicker muted">Improvement Playbook</span><ul class="crit-list"><li>Step 1: Chunk large files cleanly with overlap rather than truncating</li><li>Step 2: Log chunk counts, cache hits, and dropped-line verdicts</li></ul></div>
+              <div class="crit-actions">
+                <button type="button" class="copy-btn btn btn-secondary btn-sm" style="position:static" data-copy-text="https://agent-habits.github.io/agentic-scorecard/rubrics/ai-agent-development.html#ai.ops.context-budget-and-fallback-resilience">Copy Permalink</button>
+                <a href="https://github.com/agent-habits/agentic-scorecard/blob/main/rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/criteria/ai.ops.context-budget-and-fallback-resilience.md" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Markdown Source on GitHub &nearr;</a>
+              </div>
+            </div>
+          </details>
+      </div>
+    </section>
+    <div class="container" style="padding-bottom:3.5rem"><nav class="manual-pagination" aria-label="Page navigation"><a href="customer-success.html" class="page-nav"><span class="nav-direction">&larr; Back</span><span class="nav-title">Customer Success, Onboarding &amp; Ecosystem Adoption</span></a><a href="agent-habits.html" class="page-nav"><span class="nav-direction">Next &rarr;</span><span class="nav-title">Agentic Systems Habits &amp; Governance (agent-habits.github.io)</span></a></nav></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-line"><svg role="img" aria-label="Agentic Scorecard Emblem" width="26" height="26" viewBox="0 0 100 100" focusable="false" style="flex-shrink:0;color:var(--ink)"><polygon points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><polygon points="50,15 77.36,28.19 84.12,57.78 65.18,81.52 34.82,81.52 15.88,57.78 22.64,28.19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path d="M 38,35 Q 33,35 33,44 Q 33,49 30.5,50 Q 33,51 33,56 Q 33,65 38,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M 62,35 Q 67,35 67,44 Q 67,49 69.5,50 Q 67,51 67,56 Q 67,65 62,65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" style="fill: var(--seal)"/></svg><span class="brand-name">Agentic Scorecard</span></div>
+          <p class="brand-tagline">Human-Above-the-Loop governance and evidence-backed posture scoring for agentic repositories.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="link-col"><span class="col-title">Documentation</span><a href="../philosophy.html">Philosophy</a><a href="../habits.html">The 7 Habits</a><a href="../ways-to-use.html">Ways to Use</a><a href="../rubrics.html">Rubrics</a><a href="../agent-quickstart.html">Agent Quickstart</a></div>
+          <div class="link-col"><span class="col-title">Agent Habits</span><a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Framework Home &nearr;</a><a href="https://agent-habits.github.io/habits/" target="_blank" rel="noopener">The 7 Habits &nearr;</a><a href="https://agent-habits.github.io/badge/" target="_blank" rel="noopener">Adopt the Badge &nearr;</a><a href="https://agent-habits.github.io/resources/" target="_blank" rel="noopener">Resources &nearr;</a></div>
+          <div class="link-col"><span class="col-title">Project</span><a href="https://github.com/agent-habits/agentic-scorecard" target="_blank" rel="noopener">GitHub Repository &nearr;</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a><a href="https://github.com/agent-habits/agentic-scorecard/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a><a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose &nearr;</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">Part of <a href="https://agent-habits.github.io/" target="_blank" rel="noopener">Agent Habits</a> &middot; Created by <a href="https://inbarrose.com" target="_blank" rel="noopener">Inbar Rose</a> &middot; v0.5.0-alpha.1 (Early Preview / Alpha) &middot; MIT License</p>
+        <a href="#top" class="kicker">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+  <span id="copy-live-region" class="sr-only" aria-live="polite"></span>
+  <script>
+    (function () {
+      var PLATES = [];
+      var STAGES = [];
+      var SHOT_BASE = '../../assets/screenshots/';
+      var activePlate = 0;
+
+      function announce(msg) {
+        var live = document.getElementById('copy-live-region');
+        if (!live) return;
+        live.textContent = '';
+        setTimeout(function () { live.textContent = msg; }, 20);
+      }
+
+      function copyText(text, btn, doneLabel) {
+        var orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        function ok() {
+          btn.textContent = doneLabel || 'Copied';
+          announce('Copied to clipboard');
+          setTimeout(function () { btn.textContent = orig; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(function () { fallbackCopy(text, ok); });
+        } else {
+          fallbackCopy(text, ok);
+        }
+      }
+      function fallbackCopy(text, done) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      window.selectPipelineStage = function (idx) {
+        if (!STAGES.length) return;
+        var st = STAGES[Math.max(0, Math.min(idx, STAGES.length - 1))];
+        document.querySelectorAll('[data-stage-btn]').forEach(function (btn) {
+          var isOn = Number(btn.getAttribute('data-stage-btn')) === idx;
+          btn.classList.toggle('active', isOn);
+          btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+        });
+        document.querySelectorAll('g[data-stage]').forEach(function (g) {
+          g.classList.toggle('is-active', Number(g.getAttribute('data-stage')) === idx);
+        });
+        var lbl = document.getElementById('pipeline-stage-label');
+        var txt = document.getElementById('pipeline-stage-text');
+        if (lbl) lbl.textContent = 'Stage ' + st.num + ' · ' + st.label;
+        if (txt) txt.textContent = st.note;
+      };
+
+      var dlg = document.getElementById('plate-lightbox');
+      function renderPlate(idx) {
+        if (!PLATES.length || !dlg) return;
+        activePlate = (idx + PLATES.length) % PLATES.length;
+        var p = PLATES[activePlate];
+        var src = SHOT_BASE + p.file;
+        document.getElementById('lb-img').src = src;
+        document.getElementById('lb-img').alt = p.alt;
+        document.getElementById('lb-fig').textContent = p.fig + ' (' + (activePlate + 1) + ' / ' + PLATES.length + ') — ' + p.alt;
+        document.getElementById('lb-caption').textContent = p.caption;
+        document.getElementById('lb-raw').href = src;
+      }
+      window.openLightbox = function (idx) {
+        if (!dlg || typeof dlg.showModal !== 'function') return true;
+        renderPlate(idx);
+        dlg.showModal();
+        return false;
+      };
+      window.stepLightbox = function (delta) { renderPlate(activePlate + delta); };
+      window.closeLightbox = function () { if (dlg && dlg.open) dlg.close(); };
+      if (dlg) {
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!dlg.open) return;
+          if (e.key === 'ArrowRight') renderPlate(activePlate + 1);
+          if (e.key === 'ArrowLeft') renderPlate(activePlate - 1);
+        });
+      }
+
+      var mobBtn = document.getElementById('mobile-menu-toggle');
+      var mobNav = document.getElementById('mobile-nav');
+      function closeMob() {
+        if (mobNav && mobBtn) { mobNav.classList.remove('open'); mobBtn.setAttribute('aria-expanded', 'false'); }
+      }
+      if (mobBtn && mobNav) {
+        mobBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = mobNav.classList.toggle('open');
+          mobBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        mobNav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMob); });
+        document.addEventListener('click', function (e) { if (mobNav.classList.contains('open') && !mobNav.contains(e.target) && e.target !== mobBtn) closeMob(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMob(); });
+      }
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var explicit = btn.getAttribute('data-copy-text');
+          if (explicit) { copyText(explicit, btn, 'Copied Link'); return; }
+          var codeEl = btn.closest('.code-copy-box')?.querySelector('code');
+          if (codeEl) copyText(codeEl.textContent || '', btn, 'Copied');
+        });
+      });
+
+      var activeCritFilter = 'ALL';
+      function applyCritFilter() {
+        var q = (document.getElementById('disc-crit-filter')?.value || '').toLowerCase().trim();
+        var cards = document.querySelectorAll('details.crit-card');
+        var shown = 0;
+        cards.forEach(function (el) {
+          var tiers = (el.getAttribute('data-tiers') || '').split(',');
+          var isExt = el.getAttribute('data-ext') === '1';
+          var isGk = el.getAttribute('data-gk') === '1';
+          var isNoLlm = el.getAttribute('data-nollm') === '1';
+          var txt = (el.getAttribute('data-search') || el.textContent || '').toLowerCase();
+          var fOk = activeCritFilter === 'ALL'
+            || (activeCritFilter === 'EXT' ? isExt
+              : activeCritFilter === 'gatekeeper' ? isGk
+              : activeCritFilter === 'nollm' ? isNoLlm
+              : tiers.indexOf(activeCritFilter) !== -1);
+          var vis = fOk && (!q || txt.indexOf(q) !== -1);
+          el.style.display = vis ? '' : 'none';
+          if (vis) shown += 1;
+        });
+        document.querySelectorAll('section[data-domain-sec]').forEach(function (sec) {
+          var anyVis = Array.from(sec.querySelectorAll('details.crit-card')).some(function (c) { return c.style.display !== 'none'; });
+          sec.style.display = anyVis ? '' : 'none';
+        });
+        var cnt = document.getElementById('disc-crit-count');
+        if (cnt) cnt.textContent = 'Showing ' + shown + ' of ' + cards.length + ' criteria';
+      }
+      window.filterDisciplineCriteria = applyCritFilter;
+      window.setDisciplineFilter = function (f, btn) {
+        activeCritFilter = f || 'ALL';
+        document.querySelectorAll('.filter-bar .btn-filter').forEach(function (b) { b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+        applyCritFilter();
+      };
+      window.clearDisciplineFilter = function () {
+        var inp = document.getElementById('disc-crit-filter');
+        if (inp) inp.value = '';
+        activeCritFilter = 'ALL';
+        document.querySelectorAll('.filter-bar .btn-filter').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === 'ALL'); });
+        applyCritFilter();
+      };
+      window.toggleAllCriteria = function (btn) {
+        var dets = Array.from(document.querySelectorAll('details.crit-card')).filter(function (d) { return d.style.display !== 'none'; });
+        var openAny = dets.some(function (d) { return !d.open; });
+        dets.forEach(function (d) { d.open = openAny; });
+        if (btn) btn.textContent = openAny ? 'Collapse All' : 'Expand All';
+      };
+      function openHashCriterion() {
+        var h = (location.hash || '').replace(/^#/, '');
+        if (!h) return;
+        var el = document.getElementById(h);
+        if (el && el.tagName === 'DETAILS') {
+          el.style.display = '';
+          el.open = true;
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      openHashCriterion();
+      window.addEventListener('hashchange', openHashCriterion);
+    })();
+  </script>
+</body>
+</html>

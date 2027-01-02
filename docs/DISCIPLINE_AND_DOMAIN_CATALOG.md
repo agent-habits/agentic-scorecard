@@ -203,21 +203,23 @@ Academic structure maps naturally onto the 4-level hierarchy: **Degree / Departm
 
 ### Curriculum-Derived Discipline Matrix
 
-| Degree / Field | Discipline ID (Active or Planned) | Reference Syllabi & Standards | Target Depth | Status |
+| Degree / Field | Discipline ID | Reference Syllabi & Standards | Target Depth | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Computer Science & Systems | `engineering-design`, `quality`, `reliability` *(optional `computer-science-foundations`)* | MIT OCW 6.006/6.046, 6.1810, 6.824; CMU 15-445; Stanford CS143/CS144; ACM/IEEE CS2023 | Full Depth | Active · Deepening Planned |
-| Machine Learning & AI | `data-ml-engineering`, `ai-agent-development` | Stanford CS229/CS224N/CS231N; Sutton & Barto RL; NIST AI RMF | Full Depth | Active · Deepening Planned |
-| Graphic Design & Typography | `graphic-design-and-typography` *(extending `artistic-audiovisual` & `user-experience`)* | Bauhaus / Swiss Grid; RISD Graphic Design foundations | Moderate–Full | Planned (Moderate) |
-| Writing & Rhetoric | `narrative-writing`, `academic-scholarship` | Diátaxis technical documentation; classical rhetoric & editorial standards | Full Depth | Active · Deepening Planned |
-| Mathematics & Formal Methods | `mathematics-and-formal-methods` | MIT OCW 18.06/18.05/6.042; Lean/Coq/TLA+ formal specification | Moderate (2–3 domains) | Planned (Moderate) |
-| Physics & Numerical Simulation | `physics-and-numerical-simulation` | MIT OCW 8.01–8.04; computational physics & verification practices | Moderate (2–3 domains) | Planned (Moderate) |
-| Legal, Licensing & Regulatory | `legal-licensing-and-regulatory` *(from `legal-and-ip-governance`)* | SPDX/OSI OSS licensing; GDPR/privacy & regulatory engineering guides | Moderate (2–3 domains) | Planned (Moderate) |
-| Literature & Literary Criticism | `literature-and-literary-criticism` | Harvard / Yale Open Courses *Theory of Literature* | Lightweight Stub (opt-in) | Planned (Lightweight Stub) |
-| Medicine & Clinical Informatics | `medicine-and-clinical-informatics` | AAMC; Stanford Biomedical Informatics; HL7/FHIR; biostatistics *(non-diagnostic disclaimer)* | Lightweight Stub (opt-in) | Planned (Lightweight Stub) |
-| Law & Jurisprudence | `law-and-jurisprudence` | ABA / IRAC legal methodology; Bluebook citation rigor *(non-legal-advice disclaimer)* | Lightweight Stub (opt-in) | Planned (Lightweight Stub) |
-| Philosophy & Applied Ethics | `philosophy-and-applied-ethics` | MIT 24.00; Oxford PPE; Stanford Encyclopedia of Philosophy | Lightweight Stub (opt-in) | Planned (Lightweight Stub) |
-| Fine Art & Art History | `fine-art-and-art-history` | Studio art critique, provenance metadata & archival standards | Lightweight Stub (opt-in) | Planned (Lightweight Stub) |
+| Computer Science & Systems | `engineering-design`, `quality`, `reliability` | MIT OCW 6.006/6.046, 6.1810, 6.824; CMU 15-445; Stanford CS143/CS144; ACM/IEEE CS2023 | Full Depth | Active (`mature`) |
+| Machine Learning & AI | `data-ml-engineering`, `ai-agent-development` | Stanford CS229/CS224N/CS231N; NeurIPS Reproducibility; NIST AI RMF | Full Depth | Active (`mature`) |
+| Graphic Design & Typography | `graphic-design-and-typography` | Bauhaus / Swiss Grid; RISD Graphic Design; WCAG 2.2 Contrast | Moderate (2 domains) | Active (`beta`) |
+| Writing & Rhetoric | `narrative-writing`, `academic-scholarship` | Diátaxis technical documentation; classical rhetoric & editorial standards | Full Depth | Active (`mature`) |
+| Mathematics & Formal Methods | `mathematics-and-formal-methods` | MIT OCW 18.06/18.05/6.042; Lean/Coq/TLA+ formal specification | Moderate (2 domains) | Active (`beta`) |
+| Physics & Numerical Simulation | `physics-and-numerical-simulation` | MIT OCW 8.01–8.04; BIPM SI; computational physics verification | Moderate (2 domains) | Active (`beta`) |
+| Legal, Licensing & Regulatory | `legal-licensing-and-regulatory` | SPDX/OpenChain ISO/IEC 5230; GDPR privacy-by-design *(non-legal-advice disclaimer)* | Moderate (2 domains) | Active (`beta`) |
+| Literature & Literary Criticism | `literature-and-literary-criticism` | Harvard / Yale Open Courses *Theory of Literature*; MLA | Lightweight Stub (opt-in) | Active (`stub`) |
+| Medicine & Clinical Informatics | `medicine-and-clinical-informatics` | AAMC; Stanford Biomedical Informatics; HL7/FHIR; HIPAA Safe Harbor *(non-diagnostic disclaimer)* | Lightweight Stub (opt-in) | Active (`stub`) |
+| Law & Jurisprudence | `law-and-jurisprudence` | ABA / IRAC legal methodology; Bluebook citation rigor *(non-legal-advice disclaimer)* | Lightweight Stub (opt-in) | Active (`stub`) |
+| Philosophy & Applied Ethics | `philosophy-and-applied-ethics` | MIT 24.00; Oxford PPE; Stanford Encyclopedia of Philosophy | Lightweight Stub (opt-in) | Active (`stub`) |
+| Fine Art & Art History | `fine-art-and-art-history` | Studio art critique, Dublin Core & IIIF archival standards | Lightweight Stub (opt-in) | Active (`stub`) |
 
+> **Active Corpus Total:** **30 Disciplines** (`9` Core · `12` Mature Extended · `4` Beta Extended · `5` Opt-In Stubs) · **85 Domains** · **217 Criteria**.
+>
 > **Community Watchlist (Future Stub Requests):** Economics & Policy, History & Archival Studies, Education & Pedagogy, Biology & Bioinformatics, and Hardware / Electrical / Mechanical Engineering.
 
 ### Propose a Discipline or Expand a Stub

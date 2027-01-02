@@ -7,6 +7,7 @@ from typing import Any, Dict, List
 
 from .criterion_params import validate_criterion_parameters
 from .rank_guide import validate_assessment_fields, validate_rank_guide
+from .rubric_md import lint_rubric_markdown, parse_rubric_markdown, validate_narrative_fields
 from .yaml_codec import lint_yaml_text, loads_yaml
 
 _REQ_CRIT_FIELDS = ("id", "title", "weight", "tiers", "evidenceSource", "slotAnchors", "improvementPlaybook", "industryStandards")
@@ -14,14 +15,37 @@ _REQ_ANCHORS = ("msp", "benchmark", "aaa", "low", "high")
 _LOCAL_PATH_RE = re.compile(r"(?i)\b[a-z]:[/\\](?:dev|users)[/\\][A-Za-z0-9._-]+|/Users/[A-Za-z0-9._-]+/")
 _FORBIDDEN_PRIVATE_RE = re.compile(r"(?i)\bprivate/|docs/adr/00|HUMAN_PROMPT_LEDGER|PROJECT_MANAGEMENT\.md|docs/BACKLOG\.md|docs/plans/|docs/reports/|SCORING_REGISTER\.md")
 _VALID_EVIDENCE = {"internal-repo", "external-operational"}
+_VALID_MATURITY = {"mature", "beta", "stub"}
+
+
+def _validate_discipline_maturity(data: Dict[str, Any], rel: str, schema_issues: List[Dict[str, Any]]) -> str:
+    mat = str(data.get("maturityStatus") or "mature").strip().lower()
+    if mat not in _VALID_MATURITY:
+        schema_issues.append({"file": rel, "rule": "discipline-invalid-maturity-status", "detail": f"Invalid maturityStatus `{mat}` (expected mature, beta, or stub)."})
+        mat = "mature"
+    if "curriculumSources" in data and data["curriculumSources"] is not None:
+        srcs = data["curriculumSources"]
+        if not isinstance(srcs, list) or not srcs or not all(bool(str(s).strip()) for s in srcs):
+            schema_issues.append({"file": rel, "rule": "discipline-invalid-curriculum-sources", "detail": "curriculumSources must be a non-empty list."})
+    enh_url = str(data.get("enhancementUrl") or "").strip()
+    if enh_url and not enh_url.startswith("https://"):
+        schema_issues.append({"file": rel, "rule": "discipline-invalid-enhancement-url", "detail": "enhancementUrl must start with https://."})
+    return mat
 
 
 def _grade(score: float) -> str:
     return "S" if score >= 9.0 else "A" if score >= 8.0 else "B" if score >= 7.0 else "C" if score >= 5.5 else "D"
 
 
-def _load_yaml_file(fp: Path, rel: str, violations: List[Dict[str, Any]]) -> Any:
+def _load_rubric_file(fp: Path, rel: str, violations: List[Dict[str, Any]]) -> Any:
     raw = fp.read_text(encoding="utf-8", errors="ignore")
+    if fp.suffix.lower() == ".md":
+        errs = lint_rubric_markdown(raw, rel)
+        violations.extend(errs)
+        try:
+            return parse_rubric_markdown(raw, source_path=rel)
+        except ValueError:
+            return None
     for iss in lint_yaml_text(raw, rel):
         violations.append(iss)
     try:
@@ -63,36 +87,52 @@ def lint_rubric_corpus(root_dir: str | Path) -> Dict[str, Any]:
     root = Path(root_dir).resolve()
     rub_dir = root / "rubrics"
     yaml_files: List[Path] = sorted(rub_dir.rglob("*.yaml")) + sorted(rub_dir.rglob("*.yml")) if rub_dir.is_dir() else []
+    disc_dir = rub_dir / "disciplines"
+    md_files: List[Path] = sorted(disc_dir.rglob("*.md")) if disc_dir.is_dir() else []
     ext_dir = root / "examples" / "custom-rubric-extension"
     if ext_dir.is_dir():
         yaml_files.extend(sorted(ext_dir.rglob("*.yaml")) + sorted(ext_dir.rglob("*.yml")))
+        md_files.extend(sorted(
+            p for p in ext_dir.rglob("*.md")
+            if p.name.lower() != "readme.md" and (p.name in ("discipline.md", "domain.md") or "/criteria/" in str(p).replace("\\", "/") or p.read_text(encoding="utf-8", errors="ignore").lstrip().startswith("---"))
+        ))
+    all_files = yaml_files + md_files
 
     yaml_issues: List[Dict[str, Any]] = []
     schema_issues: List[Dict[str, Any]] = []
     doc_issues: List[Dict[str, Any]] = []
     clean_issues: List[Dict[str, Any]] = []
-    stats = {"yamlFiles": len(yaml_files), "disciplines": 0, "domains": 0, "criteria": 0, "internalCriteria": 0, "externalCriteria": 0, "singleDomainDisciplines": 0, "singleCritDomains": 0, "missingAnchors": 0, "thinPlaybooks": 0, "thinStandards": 0}
+    stub_discs: set[str] = set()
+    domain_records: List[tuple[str, str, int]] = []
+    stats = {"yamlFiles": len(yaml_files), "markdownFiles": len(md_files), "disciplines": 0, "domains": 0, "criteria": 0, "internalCriteria": 0, "externalCriteria": 0, "singleDomainDisciplines": 0, "singleCritDomains": 0, "missingAnchors": 0, "thinPlaybooks": 0, "thinStandards": 0}
 
-    for fp in yaml_files:
+    for fp in all_files:
         rel = str(fp.relative_to(root)).replace("\\", "/")
         raw = fp.read_text(encoding="utf-8", errors="ignore")
         _check_clean_text(raw, rel, clean_issues)
-        data = _load_yaml_file(fp, rel, yaml_issues)
+        data = _load_rubric_file(fp, rel, yaml_issues)
         if not isinstance(data, dict):
             continue
-        if fp.name.endswith("extension.manifest.yaml") or data.get("manifestKind") == "rubric-extension":
+        if fp.name.endswith(("extension.manifest.yaml", "extension.manifest.md")) or data.get("manifestKind") == "rubric-extension":
             schema_issues.extend(validate_extension_manifest(data, rel))
             continue
-        if fp.name == "discipline.yaml":
+        if fp.name in ("discipline.yaml", "discipline.md"):
             stats["disciplines"] += 1
-            if len(data.get("domainIds") or []) < 2:
+            mat = _validate_discipline_maturity(data, rel, schema_issues)
+            did = str(data.get("id") or fp.parent.name)
+            if mat == "stub":
+                stub_discs.add(did)
+            elif len(data.get("domainIds") or []) < 2:
                 stats["singleDomainDisciplines"] += 1
+            schema_issues.extend(validate_narrative_fields(data, rel))
             _validate_docs_refs(data, root, rel, doc_issues)
-        elif fp.name == "domain.yaml":
+        elif fp.name in ("domain.yaml", "domain.md"):
             stats["domains"] += 1
             crit_ids = [cid for cat in (data.get("categories") or []) for cid in (cat.get("criteriaIds") or [])]
-            if len(crit_ids) < 2:
-                stats["singleCritDomains"] += 1
+            parts = rel.split("/")
+            parent_disc = parts[parts.index("disciplines") + 1] if "disciplines" in parts and parts.index("disciplines") + 1 < len(parts) else ""
+            domain_records.append((parent_disc, rel, len(crit_ids)))
+            schema_issues.extend(validate_narrative_fields(data, rel))
             _validate_docs_refs(data, root, rel, doc_issues)
         elif "/criteria/" in rel:
             stats["criteria"] += 1
@@ -115,17 +155,34 @@ def lint_rubric_corpus(root_dir: str | Path) -> Dict[str, Any]:
             if len(data.get("industryStandards") or []) < 2:
                 stats["thinStandards"] += 1
             schema_issues.extend(validate_assessment_fields(data, rel))
+            schema_issues.extend(validate_narrative_fields(data, rel))
             if "parameters" in data and data["parameters"] is not None:
                 schema_issues.extend(validate_criterion_parameters(data["parameters"], rel))
             if "rankGuide" in data and data["rankGuide"] is not None:
                 schema_issues.extend(validate_rank_guide(data["rankGuide"], rel))
             _validate_docs_refs(data, root, rel, doc_issues)
 
+    for parent_disc, _rel, c_count in domain_records:
+        if parent_disc not in stub_discs and c_count < 2:
+            stats["singleCritDomains"] += 1
+
+    readability_score = None
+    if disc_dir.is_dir() and stats["markdownFiles"] >= 200:
+        from .rubric_authoring import audit_rubric_human_readability
+        hr = audit_rubric_human_readability(root)
+        readability_score = hr["readabilityScore"]
+        if hr["readabilityScore"] < 8.5:
+            schema_issues.append({"file": "rubrics/disciplines", "rule": "rubric-readability-below-floor", "detail": f"Human readability score {hr['readabilityScore']}/10 < required 8.5/10."})
+        for mi in hr["missingItems"]:
+            core_miss = [f for f in ("summary", "whatItMeans", "whyItMatters") if f in mi["missing"]]
+            if core_miss:
+                schema_issues.append({"file": mi["file"], "rule": "rubric-missing-core-narrative", "detail": f"Missing required narrative fields: {', '.join(core_miss)}"})
+
     total_violations = len(yaml_issues) + len(schema_issues) + len(doc_issues) + len(clean_issues)
     return {
         "auditId": "rubric-yaml-corpus-lint",
         "passed": total_violations == 0,
-        "summary": {**stats, "yamlIssues": len(yaml_issues), "schemaIssues": len(schema_issues), "docIssues": len(doc_issues), "cleanIssues": len(clean_issues), "totalViolations": total_violations},
+        "summary": {**stats, **({"readabilityScore": readability_score} if readability_score is not None else {}), "yamlIssues": len(yaml_issues), "schemaIssues": len(schema_issues), "docIssues": len(doc_issues), "cleanIssues": len(clean_issues), "totalViolations": total_violations},
         "violations": {"yaml": yaml_issues, "schema": schema_issues, "docs": doc_issues, "cleanliness": clean_issues},
     }
 

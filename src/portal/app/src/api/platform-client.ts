@@ -1,5 +1,9 @@
 import type { ApiEnvelope, FindingGuidance } from './types';
-import type { CustomPolicyDetailResponse, PolicyCriterionDetailResponse } from './policy-types';
+import type {
+  ConfigExplainResponse, ConfigExportYamlResponse, CustomPolicyDetailResponse,
+  DisciplineKnowledgeResponse, DomainKnowledgeResponse, GovernancePresetItem,
+  PolicyCriterionDetailResponse, PolicySimulateRequest, PolicySimulateResponse,
+} from './policy-types';
 
 async function reqJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
@@ -272,6 +276,18 @@ export const platformClient = {
     }),
   policyCriterionDetail: (criterionId: string, repo?: string) =>
     reqJson<PolicyCriterionDetailResponse>(`/api/v1/policy/criteria/${enc(criterionId)}${repo ? `?repo=${enc(repo)}` : ''}`),
+  policyDiscipline: (id: string) =>
+    reqJson<DisciplineKnowledgeResponse>(`/api/v1/policy/disciplines/${enc(id)}`),
+  policyDomain: (id: string) =>
+    reqJson<DomainKnowledgeResponse>(`/api/v1/policy/domains/${enc(id)}`),
+  policyPresets: () =>
+    reqJson<ApiEnvelope & { presets: GovernancePresetItem[] }>('/api/v1/policy/presets'),
+  simulatePolicy: (body: PolicySimulateRequest) =>
+    reqJson<PolicySimulateResponse>('/api/v1/policy/simulate', { method: 'POST', body: JSON.stringify(body) }),
+  repoConfigExplain: (repo: string) =>
+    reqJson<ConfigExplainResponse>(`/api/v1/repos/${enc(repo)}/config/explain`),
+  repoConfigExportYaml: (repo: string) =>
+    reqJson<ConfigExportYamlResponse>(`/api/v1/repos/${enc(repo)}/config/export-yaml`),
   customPolicyDetail: (policyId: string) =>
     reqJson<CustomPolicyDetailResponse>(`/api/v1/policy/custom/${enc(policyId)}`),
   exportRepoReport: (repo: string, opts?: { format?: string; hideTrivial?: boolean; maxActions?: number }) => {

@@ -115,17 +115,12 @@ def ensure_repo_scoring_workspace(
 
 
 def load_repo_config(target_dir: str | Path = ".") -> Dict[str, Any]:
-    """Loads `agentic-scorecard.config.json`, `repo-score.config.json`, `.repo-score.json`, or `.repo-scoring/config.json`."""
-    root = Path(target_dir).resolve()
-    cands = ("agentic-scorecard.config.json", "repo-score.config.json", ".repo-score.json", ".repo-scoring/config.json")
-    cfg_path = next((root / name for name in cands if (root / name).is_file()), None)
-    raw: Dict[str, Any] = {}
-    if cfg_path:
-        try:
-            raw = json.loads(cfg_path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            raw = {}
+    """Loads commented `scorecard.yaml` / `agentic-scorecard.config.yaml` or legacy JSON config with presets."""
+    from .config_presets import apply_preset_defaults, load_raw_repo_config_file
 
+    root = Path(target_dir).resolve()
+    cfg_path, loaded = load_raw_repo_config_file(root)
+    raw = apply_preset_defaults(loaded) if loaded else {}
     std = {**DEFAULT_REPO_STANDARDS, **(raw.get("standards") or {})}
     ignore_dirs = set(DEFAULT_IGNORE_DIRS) | set(raw.get("ignoreDirs") or [])
     exclude_paths = list(raw["excludePaths"]) if "excludePaths" in raw else list(DEFAULT_EXCLUDE_GLOBS)
@@ -134,6 +129,8 @@ def load_repo_config(target_dir: str | Path = ".") -> Dict[str, Any]:
         "configFound": cfg_path is not None,
         "configPath": str(cfg_path.relative_to(root)).replace("\\", "/") if cfg_path else None,
         "isSelfRepo": is_self_repo(root),
+        "preset": raw.get("preset"),
+        "enforcement": raw.get("enforcement"),
         "standards": std,
         "sourceDirs": list(raw.get("sourceDirs") or []),
         "ignoreDirs": sorted(ignore_dirs),

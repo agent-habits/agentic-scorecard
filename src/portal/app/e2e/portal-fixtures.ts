@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { handlePolicyFixtureRoute } from './policy-fixtures';
 
 const nowIso = new Date().toISOString();
 const staleIso = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000).toISOString();
@@ -152,7 +153,7 @@ export async function installApiFixtures(page: Page): Promise<void> {
     const url = new URL(route.request().url());
     const p = url.pathname;
     if (p === '/api/v1/health') {
-      return route.fulfill({ json: { status: 'ok', portalMode: 'next', version: '0.4.0-alpha.2', workspaces: 5 } });
+      return route.fulfill({ json: { status: 'ok', portalMode: 'next', version: '0.5.0-alpha.1', workspaces: 5 } });
     }
     if (p === '/api/v1/portfolio') return route.fulfill({ json: FIXTURE_PORTFOLIO });
     if (p === '/api/v1/repos') return route.fulfill({ json: { schemaVersion: '1.0.0', repos: REPOS } });
@@ -171,7 +172,7 @@ export async function installApiFixtures(page: Page): Promise<void> {
           apiVersion: '1.0', generatedAt: nowIso, source: 'saved-run',
           criterionId: cid, disciplineId: 'engineering-design', disciplineTitle: 'Engineering Design',
           domainId: 'eng.solid-principles', domainTitle: 'SOLID Principles', categoryId: 'eng.solid.cat',
-          definition: { id: cid, title: 'SRP File Cohesion', evidenceSource: 'internal-repo', tiers: ['standard', 'comprehensive'], weight: 1.5, minRequiredScore: 6.5, isGatekeeper: true, slotAnchors: { '2': 'Monolithic files', '6': 'Reasonable modules', '9': 'Focused single-responsibility modules' }, improvementPlaybook: ['Split oversized files into focused helpers.'], industryStandards: ['SOLID SRP'] },
+          definition: { id: cid, title: 'SRP File Cohesion', evidenceSource: 'internal-repo', tiers: ['standard', 'comprehensive'], weight: 1.5, minRequiredScore: 6.5, isGatekeeper: true, summary: 'Keeps executable source files focused on one responsibility.', whatItMeans: 'Small cohesive files fit comfortably in review.', whyItMatters: 'Lowers regression risk and speeds up edits.', justification: 'Line count is a fast proxy for mixed concerns.', perspectives: [{ lens: 'Canonical origin', summary: 'Robert C. Martin SOLID SRP.' }, { lens: 'When to relax', summary: 'Declarative data tables and generated SDKs.' }], references: [{ title: 'The Single Responsibility Principle', author: 'Robert C. Martin', kind: 'article', section: 'SRP', url: 'https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html', whyRead: 'Explains actor cohesion.', agentResearchHint: 'Inspect large files for mixed concerns.' }], slotAnchors: { '2': 'Monolithic files', '6': 'Reasonable modules', '9': 'Focused single-responsibility modules' }, improvementPlaybook: ['Split oversized files into focused helpers.'], industryStandards: ['SOLID SRP'] },
           actionSpace: { actionGroupId: 'action:architecture', actionGroupTitle: 'Architecture & Reliability', actionSubId: 'action:architecture/split-oversized-modules', actionSubTitle: 'Split oversized modules & SRP bounds', actionSummary: 'Decompose oversized files.' },
           policyConfig: { defaults: { weight: 1.5, minRequiredScore: 6.5, isGatekeeper: true, evidenceSource: 'internal-repo', tiers: ['standard', 'comprehensive'] }, org: { enabled: true, override: {} }, groups: [], repos: { 'alpha-service': { enabled: true, source: 'inherited', override: {}, effectiveWeight: 1.5, effectiveMinRequiredScore: 6.5, effectiveIsGatekeeper: true, effectiveSeverity: null } } },
           usageByRepo: [{ repo: 'alpha-service', enabled: true, source: 'inherited', status: 'passing', score: 8.2, effectiveWeight: 1.5, effectiveMinRequiredScore: 6.5, effectiveIsGatekeeper: true, effectiveSeverity: null, deltaToThreshold: 1.7, openViolations: 0, evidenceCount: 2, detractorsCount: 0, topDetractor: '', lastScannedAt: nowIso }],
@@ -191,6 +192,7 @@ export async function installApiFixtures(page: Page): Promise<void> {
         },
       });
     }
+    if (await handlePolicyFixtureRoute(p, route, nowIso)) return;
     if (p === '/api/v1/governance') {
       return route.fulfill({ json: { apiVersion: '1.0', generatedAt: nowIso, source: 'live', org: { name: 'Fixture Org', minimumPassScore: 6.5, strictness: 'enterprise-strict', disabledDisciplines: [], disabledCriteria: [], criterionOverrides: {}, customPolicies: [] }, groups: {}, repos: {}, statePath: null, persisted: false } });
     }
@@ -256,9 +258,6 @@ export async function installApiFixtures(page: Page): Promise<void> {
     }
     if (p === '/api/v1/assistant/queue') {
       return route.fulfill({ json: { apiVersion: '1.0', generatedAt: nowIso, source: 'live', tasks: [{ queueId: 'tsk-1', sessionId: 'ses-1', title: 'Finding: Missing secret scan', prompt: 'Analyze finding', itemKind: 'finding', itemRef: { findingId: 'fnd-1' }, activeRepo: 'alpha-service', status: 'awaiting_approval', createdAt: nowIso, approvalIds: ['apr-1'] }] } });
-    }
-    if (p === '/api/v1/assistant/approvals') {
-      return route.fulfill({ json: { apiVersion: '1.0', generatedAt: nowIso, source: 'live', approvals: [{ approvalId: 'apr-1', sessionId: 'ses-1', queueId: 'tsk-1', kind: 'access', action: 'request_context_access', label: 'Unlock Top Findings context', params: { scopes: ['topFindings'] }, status: 'pending', createdAt: nowIso }] } });
     }
     if (p === '/api/v1/settings/providers/discover') {
       return route.fulfill({

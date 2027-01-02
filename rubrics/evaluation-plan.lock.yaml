@@ -4,8 +4,8 @@
 lockId: agentic-scorecard-evaluation-plan-lock
 tier: comprehensive
 evidenceTrack: internal
-rubricFingerprint: 8bc63cb645a9b1f761ae2471173cc3c92283430b9acf234eb3ba600618d4f8fc
-includedCount: 91
+rubricFingerprint: 70ba2e7345e0dcfbe05da6b584d82532b9ba314f73718fa684669ce0f43dfcab
+includedCount: 99
 excludedCount: 6
 includedCriteria:
   - id: eng.solid.srp.file-cohesion
@@ -106,6 +106,16 @@ includedCriteria:
       - standard
       - comprehensive
     activeTierEvaluation: Verifies zero third-party runtime font/script/stylesheet CDN dependencies, local asset vendoring, and strict offline execution guarantees.
+  - id: eng.cs.parser-and-boundary-grammar-safety
+    disciplineId: engineering-design
+    domainId: eng.contracts-and-schemas
+    categoryId: eng.schemas.validation-and-purity
+    probeId: "probe:eng.cs.parser-and-boundary-grammar-safety"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits Parser Discipline & Boundary Grammar Safety against verifiable repository artifacts, syllabus standards, and calibrated rank-guide expectations."
   - id: eng.ddd.bounded-contexts-and-language
     disciplineId: engineering-design
     domainId: eng.domain-driven-design
@@ -157,6 +167,16 @@ includedCriteria:
     tiers:
       - comprehensive
     activeTierEvaluation: Verifies deduplicated history snapshots, capped byte sizes on batch/report payloads, and zero timestamp noise inside deterministic digest calculations.
+  - id: eng.cs.concurrency-and-resource-safety
+    disciplineId: engineering-design
+    domainId: eng.performance-and-concurrency
+    categoryId: eng.perf.latency-and-memory
+    probeId: "probe:eng.cs.concurrency-and-resource-safety"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits Concurrency, Lock Ordering & Resource Safety against verifiable repository artifacts, syllabus standards, and calibrated rank-guide expectations."
   - id: qual.testing.suite-completeness
     disciplineId: quality
     domainId: qual.automated-testing
@@ -373,6 +393,16 @@ includedCriteria:
       - standard
       - comprehensive
     activeTierEvaluation: Verify recovery playbooks, backup/restore tests, and predictable scaling behavior.
+  - id: rel.cs.distributed-consensus-and-storage-migrations
+    disciplineId: reliability
+    domainId: rel.persistence-and-recovery
+    categoryId: rel.persist.migration-and-locks
+    probeId: "probe:rel.cs.distributed-consensus-and-storage-migrations"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits Storage Indexing, Idempotent Migrations & Fault Tolerance against verifiable repository artifacts, syllabus standards, and calibrated rank-guide expectations."
   - id: rel.resil.graceful-degradation-and-timeouts
     disciplineId: reliability
     domainId: rel.incident-and-resilience
@@ -510,6 +540,28 @@ includedCriteria:
       - standard
       - comprehensive
     activeTierEvaluation: Verify new contributors can run, extend, and safely contribute without tribal help.
+  - id: ux.gov.human-readable-policy-and-config
+    disciplineId: user-experience
+    domainId: ux.developer-ergonomics
+    categoryId: ux.dx.cli-and-prompts
+    probeId: "probe:gov-ergo-human-readable-policy-config"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: "Verify provenance explanation (`--config explain`), inline rationale on magic numbers, and compact starter configs (`<= 15` lines)."
+  - id: ux.gov.control-plane-discoverability-and-safe-tuning
+    disciplineId: user-experience
+    domainId: ux.developer-ergonomics
+    categoryId: ux.dx.cli-and-prompts
+    probeId: "probe:gov-ergo-control-plane-safe-tuning"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Verify visual scope cascade with 1-click reset to inherited, reading rooms, and task-grouped settings.
   - id: prod.habits.vision-and-seven-habits
     disciplineId: product
     domainId: prod.vision-and-habits
@@ -576,6 +628,17 @@ includedCriteria:
       - standard
       - comprehensive
     activeTierEvaluation: Confirm unbroken decision-to-code traceability and up-to-date living guides.
+  - id: prod.gov.criterion-justification-and-multi-perspective
+    disciplineId: product
+    domainId: prod.lifecycle-traceability
+    categoryId: prod.trace.adrs-and-backlog
+    probeId: "probe:gov-ergo-criterion-justification"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Verify multi-perspective trade-offs (including when to relax), annotated research hints, and automated readability linting.
   - id: prod.prio.sdlc-maturity-and-risk-ranking
     disciplineId: product
     domainId: prod.prioritization-and-maturity
@@ -803,6 +866,17 @@ includedCriteria:
     tiers:
       - comprehensive
     activeTierEvaluation: "Verifies structured Knowledge & Proposal Triage Ledger (`knowledge.py`, `docs/KNOWLEDGE_AND_PROPOSALS_REGISTER.md`) computing Earned Agent Autonomy tier strictly from verified repo health without inflation."
+  - id: ai.gov.human-above-the-loop-policy-coauthoring
+    disciplineId: ai-agent-development
+    domainId: ai.agent-management-and-governance
+    categoryId: ai.gov.instructions-skills-and-traceability
+    probeId: "probe:gov-ergo-human-policy-coauthoring"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - standard
+      - comprehensive
+    activeTierEvaluation: Confirm structured before/after diff cards, read-only impact previews, and graceful offline/disabled behavior.
   - id: ai.eval.adversarial-anti-inflation-calibration
     disciplineId: ai-agent-development
     domainId: ai.evals-and-orchestration
@@ -835,6 +909,16 @@ includedCriteria:
     tiers:
       - comprehensive
     activeTierEvaluation: "Checks whether an automated 3-agent debate loop (Proposer Chair -> Adversarial Prosecutor -> Chief Arbiter synthesizing disputed criteria) is implemented beyond 2-pass batch review."
+  - id: ai.cs.alignment-and-redteam-eval-harness
+    disciplineId: ai-agent-development
+    domainId: ai.evals-and-orchestration
+    categoryId: ai.eval.calibration-and-orchestration
+    probeId: "probe:ai.cs.alignment-and-redteam-eval-harness"
+    evidenceSource: internal-repo
+    isGatekeeper: false
+    tiers:
+      - comprehensive
+    activeTierEvaluation: "Audits Agent Alignment, Guardrail Evals & Red-Team Harness against verifiable repository artifacts, syllabus standards, and calibrated rank-guide expectations."
   - id: habits.cfg.bounded-role-and-explicit-constraints
     disciplineId: agent-habits
     domainId: habits.h1-clearly-bounded-role
@@ -993,732 +1077,884 @@ excludedByTierOrScopeIds:
   - habits.ops.runtime-decision-auditability
 sourceManifest:
   - path: rubrics/registry.yaml
-    sha256: a507f4f469464db9a42227e75c94d49ad876b001e7507476cba5b6d7154cf863
-    bytes: 9457
+    sha256: bb5e839d30906fc8afdb09bbbd571f1f0569710c8075678b9ee9b32d0e9da15f
+    bytes: 12717
     origin: core
   - path: rubrics/calibration.yaml
     sha256: 2d8afb3be59c911b71a41a7d727a7eaf292b9ab5026571e18db0bc2f89f3c621
     bytes: 1932
     origin: core
   - path: rubrics/tiers/full-catalog.manifest.yaml
-    sha256: 5604d59f0c2bc964d1f96c5d6e40767916e1985f8b5371b18dfd9903251fdf2b
-    bytes: 24850
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.yaml
-    sha256: 728c3f88ae5ac1787958a07a4e44cd3074599517a2773f701ffd275d4642c9ae
-    bytes: 6723
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.yaml
-    sha256: 01980e3228ce2446b02333801bf0bad1c57f82404fbf25edc5a771fffc463372
-    bytes: 2701
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.lsp-isp-dip.interface-decoupling.yaml
-    sha256: 56ab0fe8795b83398cc9a162c54b005eb8a26f13b75cfde8809efc4ea639f961
-    bytes: 2698
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.org.repo-organization-and-hygiene.yaml
-    sha256: c284066dbb88f57d5d297298bc1bf1c53b93dbc815c2e4a789ea86e769700ced
-    bytes: 3016
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.minimal-footprint-and-parsimony.yaml
-    sha256: b33a88fb92e2d79fc24c3bdf51411ba22fa44edbdba14a10a2018b8344f2d7fa
-    bytes: 6526
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.contract-integrity.yaml
-    sha256: e3b71977cedde5a1e7e9298b537ec86d0ae9ac6e1b63be4f36543c3f42861f8e
-    bytes: 2433
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-dependency-purity.yaml
-    sha256: 790443b4cd58895e3ac565e6613780d5d9f3218c4ce2eaeb276c1bb737deeff5
-    bytes: 2465
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.fail-safe-error-contracts.yaml
-    sha256: 13fb3984abc8713075aa5fc130e9705f423cf11f3e9b845645016cf92a22c115
-    bytes: 1982
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-cdn-offline-purity.yaml
-    sha256: 2a08c4da52af7b800faed94754389c48e9ce056291b1ac962b13831eb2ba2b40
-    bytes: 2701
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.bounded-contexts-and-language.yaml
-    sha256: 68dfbb12de39c3eb256886459ca738a8313c9d16987c61f495fc343ab8e3a2d6
-    bytes: 2674
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.pure-core-vs-io-isolation.yaml
-    sha256: a90fd607bcdd885f0ed0a80d2d18760fda830ebdb4a2517fdaacdf551a267658
-    bytes: 2468
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.modularity-and-layering.yaml
-    sha256: 839cac990bb9ba93acd8cd4f9312046504a438fbcdc4be14fcf0ff41f0d74182
-    bytes: 1915
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.performance-and-concurrency/criteria/eng.perf.complexity-and-latency-budgets.yaml
-    sha256: 307bc216e29afd8556160f61a678d8bffdf4fc02e7af5547ccc121173ee99be4
-    bytes: 2495
-    origin: core
-  - path: rubrics/disciplines/engineering-design/domains/eng.performance-and-concurrency/criteria/eng.perf.deterministic-state-and-memory.yaml
-    sha256: 422a83e19bc61a67148e72f5c901bca5772b1472cf656ac53b1075f6f349e5a3
-    bytes: 2454
-    origin: core
-  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.suite-completeness.yaml
-    sha256: f79000fc85f74e0f825f250f950e3d7598a8216fd734534443204968172d5af1
-    bytes: 2476
-    origin: core
-  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.rollup-math-invariants.yaml
-    sha256: 81326445474b04d638559048609375a6203d868b37a4e9b48ff0504b0bbda586
-    bytes: 2476
-    origin: core
-  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.negative-and-boundary-density.yaml
-    sha256: 85830bd401991eb7f2cbe40a2703fa1c0d7dceb5159bc24173ab10b94b3890c5
-    bytes: 2629
-    origin: core
-  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.e2e-and-integration-coverage.yaml
-    sha256: 1d344e4faf54c19f8f06e8acda1d0f7e103fc379d0f5c35a8f8bdabaf5d84b53
-    bytes: 1960
-    origin: core
-  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.behavioral-vs-ephemeral-tests.yaml
-    sha256: 48b5423a608b67cd7fba37c597a1622790e82d13eb1033a3241fb55508830de3
-    bytes: 6066
-    origin: core
-  - path: rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.version-and-artifact-sync.yaml
-    sha256: 8c1b798b682330611e4d01d7fb506adddd60cab0fff9cbc1d721f98861a64553
-    bytes: 2439
-    origin: core
-  - path: rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.docs-and-link-integrity.yaml
-    sha256: 165e057c58b3522c5a7ea64dad30f0027f2e4b394f40a113efa07d123ecb7136
-    bytes: 1918
-    origin: core
-  - path: rubrics/disciplines/quality/domains/qual.simulation-and-chaos/criteria/qual.chaos.seeded-property-fuzzing.yaml
-    sha256: 4f4f2afac9f34775212ecb2e9b758b61186efe964a3a81d5fe62229b4ab26126
-    bytes: 2316
-    origin: core
-  - path: rubrics/disciplines/quality/domains/qual.simulation-and-chaos/criteria/qual.chaos.regression-and-tier-differentiation.yaml
-    sha256: e1a5c5e9e2b64b10fc1b003f4f35c443d50baf0a719421b73d366e4c39e7402e
-    bytes: 2475
-    origin: core
-  - path: rubrics/disciplines/quality/domains/qual.static-analysis-and-types/criteria/qual.static.analyzer-adoption-and-outcomes.yaml
-    sha256: 3f4bcd1bad7a36ca2fdff30a40e9d07b63e569aaf8716d7cb85d8fcce23bbc72
-    bytes: 2689
-    origin: core
-  - path: rubrics/disciplines/quality/domains/qual.static-analysis-and-types/criteria/qual.static.ast-complexity-and-cycles.yaml
-    sha256: ccf126c511d61ed9748189b8f377485c7a0c1f11e3c51d6dc22975304f8f15ea
-    bytes: 2578
-    origin: core
-  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.longitudinal-trend-tracking.yaml
-    sha256: 8f52ea47d90e2f7bf11b2ac58ba169b8a6e096db9e5fc4d33221ffe9e6ff775a
-    bytes: 2504
-    origin: core
-  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.actionable-diagnostics.yaml
-    sha256: b6b233601795090735553fc3842569db47d3a2bc47d04a185b6084bdf02cddde
-    bytes: 2690
-    origin: core
-  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.sre-latency-and-coverage-telemetry.yaml
-    sha256: 72f542938fe857190058059d5654f25077601d6794f1cca05d082a3c2af4a31a
-    bytes: 2725
-    origin: core
-  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.enterprise-supportability-and-siem.yaml
-    sha256: affdc615445fa1c27d6e9644dc3d7f3117538648f18c366985d55f2f8bdbcade
-    bytes: 5524
-    origin: core
-  - path: rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.boundary-and-secret-hygiene.yaml
-    sha256: 4300977babb0cbe9d97e3970e224f2e998df9fa087570f150838de7512217d0d
-    bytes: 2718
-    origin: core
-  - path: rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.supply-chain-and-secret-scanning.yaml
-    sha256: d95d4bf5638fe24435285116912ac4f651b3427da3cba9d5c1575d39386de600
-    bytes: 2382
-    origin: core
-  - path: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.schema-migration-and-plan-locks.yaml
-    sha256: d360b0057933e3fe84e0a17f98b5a3dc2f8c36c034c878d718ef6a9296d4bca8
-    bytes: 2562
-    origin: core
-  - path: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.backup-and-idempotent-recovery.yaml
-    sha256: cd5aeb4a4ab808227da2d4832995fa420873b1e5acc9615b2f567df19f327a20
-    bytes: 1950
-    origin: core
-  - path: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.scalability-robustness-and-dr.yaml
-    sha256: baee10fa253b715a19385dd5abf04feb932dd3846b7c57e1f1643bc435401e38
-    bytes: 5567
-    origin: core
-  - path: rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.ops.external-ci-stability-and-slas.yaml
-    sha256: 1bd72393a3de2eac436c9279bb29d495394e18a0450ec29c1857aa110b1ca458
-    bytes: 2648
-    origin: core
-  - path: rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.resil.graceful-degradation-and-timeouts.yaml
-    sha256: 15a2e56f16f00e99a7193c9efb49d75e660ded849900b041b84b21aedb2475b1
-    bytes: 2005
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.interactive-governance-dashboard.yaml
-    sha256: 9c9fae70e67f38a572142593d2830b872ffe7fc3e7a01cda634fab84811a503b
-    bytes: 2781
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.responsive-and-print-fidelity.yaml
-    sha256: 269d073e2ea1bbe63f7cabd92c8764780c6cbe198ca9d78a73caeb26e6ab1e94
-    bytes: 1971
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.public-docs-site-and-brand-fidelity.yaml
-    sha256: 15fbf4d45ce60f520f14128bb4c558e4cf3ef0f2de76b26425bae7b5526953ff
-    bytes: 3012
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.wcag-semantics-and-contrast.yaml
-    sha256: 874614e0249a68e11e219b9c0b4360e0d62c22302790990c228c27cac1b0ad21
-    bytes: 2723
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.keyboard-and-aria-semantics.yaml
-    sha256: e34ed51392d1eddb33ea8f7072baef10d2f0e7c7a1b42bc8e6e54e25098c7d8f
-    bytes: 1930
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.input.multi-input-and-hotkey-safety.yaml
-    sha256: 33e42d7ca78c9c556c513f8a32222027447629d000ffb05b1cbe9a181340ee7e
-    bytes: 2910
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.progressive-disclosure-and-evidence-clarity.yaml
-    sha256: 673c9eee832272c97ca3ed037e4625c509da24ce99a95d06e59bbac646ba9edf
-    bytes: 2577
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.empty-error-and-loading-states.yaml
-    sha256: a98b5f759cf98009ae49e1bfe1624a2412c1067243bcebcd28697c46d6d26259
-    bytes: 1945
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cli-workflow-ergonomics.yaml
-    sha256: 1eef7278f2dc3a35816c8257b598fd4189e70c75d6e9ef9196f5109dd86682bc
-    bytes: 2683
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.config-dials-and-discoverability.yaml
-    sha256: 30047893227a4c6406bedbe268ea83f0b021fe3dcf0b1981a3e95cd7e6745f74
-    bytes: 2692
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cross-platform-and-error-recovery.yaml
-    sha256: 482bfd0f5f5286fa8c9e6d3e44182a884c87725bef608c04819e7fa59a3bfcbb
-    bytes: 2531
-    origin: core
-  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.collaboration-and-extensibility-readiness.yaml
-    sha256: c9e67359d83aacaf59e7b84d88112a9aa533a339eed68602db3dc55b9a5fe992
-    bytes: 5421
-    origin: core
-  - path: rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.vision-and-seven-habits.yaml
-    sha256: 259281ecb8e3c5cb33676b1862497aef5db1b7861093257df7bab9000e080dbe
-    bytes: 2752
-    origin: core
-  - path: rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.self-scoring-dogfooding.yaml
-    sha256: 9c43d366dc87bbce8ae86b475dfe2bf325917f9b0aef7beb0dc382a0f745be3e
-    bytes: 2618
-    origin: core
-  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.adr-and-backlog-completeness.yaml
-    sha256: 333ce10f91ee29e76bcce6a2bee6e51b411c2d0b44b46650f928a91640f6ba24
-    bytes: 2397
-    origin: core
-  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.record-first-plan-persistence.yaml
-    sha256: 64b2245301b7e07e25f1b6a915dd4728fa682dd6d20a7bafc992c8c529f68c7b
-    bytes: 2542
-    origin: core
-  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.release-notes-and-changelog-hygiene.yaml
-    sha256: ce9f48d6370d252f32621dda316defc59c09f7172f2dece96039fbe088c56cd6
-    bytes: 1942
-    origin: core
-  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.adr-guides-and-dev-playbook.yaml
-    sha256: 9e3248091c917e2b2b59922be2d34e66bb8078d3e5acdf13af40da360f024524
-    bytes: 5532
-    origin: core
-  - path: rubrics/disciplines/product/domains/prod.prioritization-and-maturity/criteria/prod.prio.sdlc-maturity-and-risk-ranking.yaml
-    sha256: 99ae0810a6e68260fbce3790f10fec87f4309ab7513d8263cae8475149a91784
-    bytes: 2510
-    origin: core
-  - path: rubrics/disciplines/product/domains/prod.prioritization-and-maturity/criteria/prod.gov.proposal-triage-and-scope-fidelity.yaml
-    sha256: abfe74c2e1a1bec518362b8f1860c0f23e958031ae5f5fb9a6d1bb44bbe8df39
-    bytes: 2665
-    origin: core
-  - path: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.lightweight-profile-availability.yaml
-    sha256: 30175d85bc3dcd8fab6855f1b606e3649e4b33c620a479b8bd14c8364ccbf8a1
-    bytes: 2640
-    origin: core
-  - path: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.llm-token-budget-and-batching.yaml
-    sha256: d0b9328f463da7336b67b0318a44de7a20cda8173a74f9c3ea1007266919b963
-    bytes: 2734
-    origin: core
-  - path: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.ci-compute-and-fast-feedback.yaml
-    sha256: 9353333924ac0b3f89905cf992514eab9e0fda7d355a9c4a5742f3e8bf981960
-    bytes: 2391
-    origin: core
-  - path: rubrics/disciplines/financial/domains/fin.bundle-and-storage-efficiency/criteria/fin.econ.artifact-and-bundle-footprint.yaml
-    sha256: b51b7fdfe87a3d722ca62af9d44a0c1ab204dd213cc04797a53e1972993fa0b0
-    bytes: 2524
-    origin: core
-  - path: rubrics/disciplines/financial/domains/fin.bundle-and-storage-efficiency/criteria/fin.econ.binary-asset-and-cache-hygiene.yaml
-    sha256: 4de4adc9ef7fe0fa91d88a2407254564b6504820655afc3c141ebfa780d31681
-    bytes: 1973
-    origin: core
-  - path: rubrics/disciplines/financial/domains/fin.roi-and-maintenance-cost/criteria/fin.roi.zero-bloat-maintenance-ratio.yaml
-    sha256: fbb1bef6a1fafc75c530db4125fb32407a219f4878e9965befdce6da3dcad27b
-    bytes: 2527
-    origin: core
-  - path: rubrics/disciplines/financial/domains/fin.roi-and-maintenance-cost/criteria/fin.roi.dependency-and-dead-code-control.yaml
-    sha256: 10f97fad859652b4dafe3e51d61a8854dd25fd5540157837686d4388951d60b3
-    bytes: 1979
-    origin: core
-  - path: rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.pioneer-case-studies.yaml
-    sha256: 700ec1a690faba55bb40f496eff684d636db6b8ac2e6729ff15b53ae752d66c5
-    bytes: 2571
-    origin: core
-  - path: rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.community-and-ci-templates.yaml
-    sha256: 296539784c9e0afd8fefde205e20469a576d61b9c5ba26df1518efd561db6adf
-    bytes: 2522
-    origin: core
-  - path: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.troubleshooting-and-wiki-completeness.yaml
-    sha256: 2c4b52d99447fe62eebef272a8f13d3b484d6b94bb93482ead54606ef992063b
-    bytes: 2583
-    origin: core
-  - path: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.cli-and-api-reference-accuracy.yaml
-    sha256: 44975f957cc2329e468bfee3aa70e87a76c850293d7b21ae6f010bf82189cb89
-    bytes: 1999
-    origin: core
-  - path: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.copywriting-and-anti-slop-clarity.yaml
-    sha256: a7687f2e45d6412f66bb46f796dcf1e52266e1154a166e45570fbd0a9c5a2fec
-    bytes: 3038
-    origin: core
-  - path: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.polyglot-packaging-and-plugin-kit.yaml
-    sha256: a14fa5d206e1051d37ad0b0c8f9ff3c866fe51d33e9fdf14c2c35e91b416484f
-    bytes: 2607
-    origin: core
-  - path: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.extensible-user-rubric-hooks.yaml
-    sha256: 68f0b2e47138cfa16882d21f963272df6f7ff8addd742147373a7a148d35aced
-    bytes: 2756
-    origin: core
-  - path: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.ops.external-adoption-and-issue-velocity.yaml
-    sha256: 7f6253de0f9550ea94eb7044e07ff6d4a4ff4d65a9eb3eb19dce21d501afeb36
-    bytes: 2623
-    origin: core
-  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.agent-instructions-and-skills.yaml
-    sha256: a788e609ee0c56d8500b1a870904c62dffedf91327c813664d6c9c66fd604bf9
-    bytes: 3772
-    origin: core
-  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.blind-replay-and-atomic-change-clarity.yaml
-    sha256: 962c6e015a7fbc4741b1ed64d257c8c1a66c30f0a18fd4941975c7baa8aad3ad
-    bytes: 4514
-    origin: core
-  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.developer-guardrails-and-review-process.yaml
-    sha256: 6bf6afdc89e44cf904757b6f4e6ae5d421b0c452e0cff34d66e7e06bc57e025a
+    sha256: 059c725ee8212f9b29f62edb15c58da464ceca5dfbfe798ccf6df443c519d89b
+    bytes: 30285
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.srp.file-cohesion.md
+    sha256: 59b90c022710f04ae3d07aba52ce4609e1d2e7a7ba46d924b9c16b215f0ebc60
+    bytes: 8379
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.ocp.declarative-extensibility.md
+    sha256: e68cb60aaaa4ff60312d8f2cb1f739883b854df46b719b6181ce02526e161a76
+    bytes: 4149
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.lsp-isp-dip.interface-decoupling.md
+    sha256: 1f75ff082d329f6808117965b1c03124e660c59783174ecf853b15f74401d980
+    bytes: 4572
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.org.repo-organization-and-hygiene.md
+    sha256: be5f55ed2f9cea93d2012a4fdd5521abc645649138070f0ab35a9bf3a846d7ba
+    bytes: 4940
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.solid-principles/criteria/eng.solid.minimal-footprint-and-parsimony.md
+    sha256: e5f193701884f5be7cbdaadef729f10e670c71cf069e91e0e1c60494478a6b1d
+    bytes: 7925
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.contract-integrity.md
+    sha256: 0b88ac18c1fa6af83689ee3ab81803a248ad66e96823030c020ca22ef8b76faf
+    bytes: 3770
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-dependency-purity.md
+    sha256: 2b7d3328ba34daf02bb8a18581b520b6ddc93029d45323afc4507c4c9ef43a87
+    bytes: 3899
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.fail-safe-error-contracts.md
+    sha256: a8bef8d97483a08d35c502e6ebc6face0cd5da2a1bf6fa22ad339720646e9a8a
+    bytes: 3729
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.schemas.zero-cdn-offline-purity.md
+    sha256: 5e6e5349a30846f5281c50cd84afc905a2d30174203b793b555e7231e0624210
+    bytes: 4478
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.contracts-and-schemas/criteria/eng.cs.parser-and-boundary-grammar-safety.md
+    sha256: d4f9e1e7b302f34d57b7974c16265073cf7d6c536931dbf38e06da0e172dcbc5
+    bytes: 4810
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.bounded-contexts-and-language.md
+    sha256: 329ef7f6cc0ce5959d377f09c7fcb05188e350ff15ed64620066a22b9692fc61
+    bytes: 4389
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.pure-core-vs-io-isolation.md
+    sha256: 8c4a6b43aedf27b4d9698f4ff7b502729ff359142f58c06824e8ed5319f5ec68
+    bytes: 4155
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.domain-driven-design/criteria/eng.ddd.modularity-and-layering.md
+    sha256: 159f39d89cc48af87aa2cc64219f58453ce79bb325a7a1341293b0e85228a1b1
+    bytes: 3657
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.performance-and-concurrency/criteria/eng.perf.complexity-and-latency-budgets.md
+    sha256: 17e3723c7f21114cb248c26bfb7d9116112a27b308fd1f058d0058a8c1d2e088
+    bytes: 4206
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.performance-and-concurrency/criteria/eng.perf.deterministic-state-and-memory.md
+    sha256: 0b8161630e8362b1845aea3f69d7313ea97f6cde59d0999d07226cb059922bca
+    bytes: 4179
+    origin: core
+  - path: rubrics/disciplines/engineering-design/domains/eng.performance-and-concurrency/criteria/eng.cs.concurrency-and-resource-safety.md
+    sha256: d1a773abcc75a03e80fe64f385d72dfba505ab734301b08946ff3a3c82a9b208
+    bytes: 4783
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.suite-completeness.md
+    sha256: 1e0e05a882cea95156d01155a80144c1b50733c4d6beec855c5b47cfcf64e314
+    bytes: 3895
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.rollup-math-invariants.md
+    sha256: 197a18a334a5e13b64ac2668b2552b3a4bca8b5d1c1769239a59652c7f49eb0b
+    bytes: 4229
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.negative-and-boundary-density.md
+    sha256: d278b34dfa5744ddf4247160fb52ee9de5bee8430626dbc99a044b2f33909976
+    bytes: 4446
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.e2e-and-integration-coverage.md
+    sha256: ed825d5b8cbc758f41bc4976c0ac7fb35de8d6496b1457f02f054336666a4606
+    bytes: 3717
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.automated-testing/criteria/qual.testing.behavioral-vs-ephemeral-tests.md
+    sha256: 80964ca9727c23e374e73085a6cfe07ec80c13c4358221420fd89d7cbb68e639
+    bytes: 7564
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.version-and-artifact-sync.md
+    sha256: f47fad1f8c7391e35711fd155da0e02ac63b1354428db535a6c913c8ba71340d
+    bytes: 3766
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.drift-and-synchronization/criteria/qual.drift.docs-and-link-integrity.md
+    sha256: 0b2f127554fcab890346e7e31799508b9047a4399c17c4f2a08c6a3380e02229
+    bytes: 3715
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.simulation-and-chaos/criteria/qual.chaos.seeded-property-fuzzing.md
+    sha256: 5ee984e324c2b2ba8cd81d29423218e2ab6d1bd8419590f90acd9e8672b0c65c
+    bytes: 4060
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.simulation-and-chaos/criteria/qual.chaos.regression-and-tier-differentiation.md
+    sha256: 5b461f253b257198664717660295e3adaa84ba3b46167143d76b59844834df3a
+    bytes: 4220
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.static-analysis-and-types/criteria/qual.static.analyzer-adoption-and-outcomes.md
+    sha256: 2c90988748e2022069c957433decdb99b848c11e5469d514f8682615f9cd3058
+    bytes: 3998
+    origin: core
+  - path: rubrics/disciplines/quality/domains/qual.static-analysis-and-types/criteria/qual.static.ast-complexity-and-cycles.md
+    sha256: fb454dc3f2d8d02d783b47fde57296ebd67cc4f0ec5aaf801fd97de15311756f
+    bytes: 4353
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.longitudinal-trend-tracking.md
+    sha256: 265e876c6e1bcef25e8b094a524eca5191b55ccc1e071d2267b0992b7a5817e1
+    bytes: 4284
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.actionable-diagnostics.md
+    sha256: f8f0dee36ca70efd507cae14213d623c5d2119ac329668483f3fb57f0abec75e
+    bytes: 4082
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.sre-latency-and-coverage-telemetry.md
+    sha256: 6ad7892c46092aaeb4c5f0298fa715ac9f15bfd225ab3f00a238ed61bc981d8f
+    bytes: 4565
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.observability-and-trends/criteria/rel.obs.enterprise-supportability-and-siem.md
+    sha256: fa3008482b93154ae03122caad7192f9803f21c8aab721e33a845612caa5288d
+    bytes: 6962
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.boundary-and-secret-hygiene.md
+    sha256: f4723a0bda7e46fa6cd8985e84ac813847d190a75004da372fbc1a24c14c9cb2
+    bytes: 4148
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.security-and-constraints/criteria/rel.sec.supply-chain-and-secret-scanning.md
+    sha256: c41a408a04a89d87fb04a4786daf9a6902d4cfbce6b0da1b18374bab6ee098c6
+    bytes: 4161
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.schema-migration-and-plan-locks.md
+    sha256: 2c5502a44153ccae57e8d35bd7fc7f452cac116cdec0bd3bcd92b9d50a02499d
+    bytes: 4368
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.backup-and-idempotent-recovery.md
+    sha256: c10e1f8045ecbb919ba7bb49dd576a6768e6de1f146d24b3aaa3e21198cfcb8b
+    bytes: 3700
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.persist.scalability-robustness-and-dr.md
+    sha256: 880953686b7386b6457b5367d6147fa570c467d1bf30e39d4b8d8fd5b67c9cc8
+    bytes: 7000
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.persistence-and-recovery/criteria/rel.cs.distributed-consensus-and-storage-migrations.md
+    sha256: cd003154cc4c49599ddcd1b5ab2b1b1db10d631c8ebafb4d48785d4804213e6e
+    bytes: 4761
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.ops.external-ci-stability-and-slas.md
+    sha256: 09a02e8f46f3f737ad833ead821aec5926bd3298571d9787d24d95ee2934a4c4
+    bytes: 4452
+    origin: core
+  - path: rubrics/disciplines/reliability/domains/rel.incident-and-resilience/criteria/rel.resil.graceful-degradation-and-timeouts.md
+    sha256: 5d69c273ce5fc8f00b5cea1918fd1a8cf387cf8905d3a60d65257ab64a00d0cc
+    bytes: 3797
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.interactive-governance-dashboard.md
+    sha256: f4d7ebd911add63d154feb6c84447ffbbbc8a773c246952bb8dcc1a3b1c276e4
+    bytes: 4172
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.responsive-and-print-fidelity.md
+    sha256: 93fc0a85699da9f9b11c8b872fd0620f00667047d8602968ac080ecaa3863e5d
+    bytes: 3818
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.reporting-and-visualization/criteria/ux.vis.public-docs-site-and-brand-fidelity.md
+    sha256: 4daed7ab4b7ccf5903e4b0d76a5dac265c99f8617c5cd60296581031f370510a
+    bytes: 5109
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.wcag-semantics-and-contrast.md
+    sha256: 3b81de90eb4dd17124a5d24089dbaa6b3c3a58f428e557d9098bd120afffbb2c
+    bytes: 4168
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.a11y.keyboard-and-aria-semantics.md
+    sha256: d17bd6c90cb7cab82e78abe132f829a2077f9723fcbf3bf226afaf56d9f0c0a2
+    bytes: 3759
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.accessibility-and-inclusivity/criteria/ux.input.multi-input-and-hotkey-safety.md
+    sha256: 8b5c3a89d8515cb685808d76097a2b042e71d1c9020b0bbfa725520a54e8c6a1
+    bytes: 4868
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.progressive-disclosure-and-evidence-clarity.md
+    sha256: d4c5cd4d675e1820cab430bc3fe6f866274fa1adb06ffe4408324e9f597ecb72
+    bytes: 4411
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.information-architecture/criteria/ux.ia.empty-error-and-loading-states.md
+    sha256: 08004ed9b98d03679faa30075ff5856212b0e527075bb59c405e0781ebea6ef6
+    bytes: 3750
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cli-workflow-ergonomics.md
+    sha256: 4b68d0a2afd82e5405b795fbbc1057366efd22d0835f4b7f28bc1185d67d7bf9
+    bytes: 4124
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.config-dials-and-discoverability.md
+    sha256: 0ab74402d7f225aede1d0dc5634087eb125632c6339b662eb67e546915321761
+    bytes: 4176
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.cross-platform-and-error-recovery.md
+    sha256: 976aafd7898fcae3487c57e67fda7f1984ded0f908ba287dcb116eba9c27c8a5
+    bytes: 4423
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.dx.collaboration-and-extensibility-readiness.md
+    sha256: 4b2010ce95b826d5a1a7cac381fb6c121fd8c5855a362fb93a3336d10c68c77c
+    bytes: 6721
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.gov.human-readable-policy-and-config.md
+    sha256: c46f5fad1d0b66bc5073e740c044405d4a6cdcb363fd63ae14c4f102d213789a
+    bytes: 5152
+    origin: core
+  - path: rubrics/disciplines/user-experience/domains/ux.developer-ergonomics/criteria/ux.gov.control-plane-discoverability-and-safe-tuning.md
+    sha256: 241c0a87dd6ccba634949575db88a9a1c5f4b35d6d025b38e6eac63c715ac4b7
+    bytes: 5208
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.vision-and-seven-habits.md
+    sha256: 91093787ca875fe1a04fad02a75a4aa76d5d05db3e33baf358f141f26c3abff5
+    bytes: 4193
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.vision-and-habits/criteria/prod.habits.self-scoring-dogfooding.md
+    sha256: a62bc82fdf3747494403b53d61dfac699b62463bbefab214a1150433867090aa
+    bytes: 3976
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.adr-and-backlog-completeness.md
+    sha256: 7343c8a04f22f9291054d85d7fa6f45c6024305477b088640205fd35c1d9b69b
+    bytes: 4068
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.record-first-plan-persistence.md
+    sha256: 73ae34f7ccaa31cfeb7c75e7c6de2addb2e76b5475b808129388cdfb5e604898
+    bytes: 4315
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.release-notes-and-changelog-hygiene.md
+    sha256: 7fa0a8439d2eab14da5099a93c0fdbf82e8e30173e7964c1b44c7cd7e569b153
+    bytes: 3702
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.trace.adr-guides-and-dev-playbook.md
+    sha256: 91efc075e6828a4c9cbc599b9a1b8d52d1d24157d1fbbb9eb31e4c29d1cf80f1
+    bytes: 6907
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.lifecycle-traceability/criteria/prod.gov.criterion-justification-and-multi-perspective.md
+    sha256: 8e647f4dfdc96de6e92b80b920c9ae0898f92d703c9b71004b35950a7633be3c
+    bytes: 5470
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.prioritization-and-maturity/criteria/prod.prio.sdlc-maturity-and-risk-ranking.md
+    sha256: a16c30fa48ec1bfc5fc4a11b24f2727be80f3e09ca845cc8c42a921ba1c143ee
+    bytes: 4220
+    origin: core
+  - path: rubrics/disciplines/product/domains/prod.prioritization-and-maturity/criteria/prod.gov.proposal-triage-and-scope-fidelity.md
+    sha256: 76514fac1788f759dcadc2db8ce6b39bfaeaddcae741ce0fe3c93155aadba4b9
+    bytes: 4454
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.lightweight-profile-availability.md
+    sha256: 9186e6afb556a852c5b35e49cf7cf75a9050143d47333d1a5e1cab933e977182
+    bytes: 3937
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.llm-token-budget-and-batching.md
+    sha256: 7b0440d07c427ec4fa50d2baf113851314d0d187f6afa44d476ac6443212a2ef
+    bytes: 4134
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.cost-and-tiering/criteria/fin.econ.ci-compute-and-fast-feedback.md
+    sha256: 246c7a3018e73c288ce5d12c286ae75225d01e35040f510d7a0e6c5e51de0324
+    bytes: 4152
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.bundle-and-storage-efficiency/criteria/fin.econ.artifact-and-bundle-footprint.md
+    sha256: cf7a4497bdca74c571c906a01ea52678f6e5f904d904637f096c350af6d2180b
+    bytes: 4236
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.bundle-and-storage-efficiency/criteria/fin.econ.binary-asset-and-cache-hygiene.md
+    sha256: 3ef761bc5ac5a797ea23a54743a69128568357efb13947e6534d9fa9d9aaee2c
+    bytes: 3671
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.roi-and-maintenance-cost/criteria/fin.roi.zero-bloat-maintenance-ratio.md
+    sha256: 579e27f9d734a43fbd4f8df9d4b5c5367557121de1bd08b452c5759b510c5d3e
+    bytes: 4256
+    origin: core
+  - path: rubrics/disciplines/financial/domains/fin.roi-and-maintenance-cost/criteria/fin.roi.dependency-and-dead-code-control.md
+    sha256: df5847764b43cb3baebc0a4166741fba707fae86a501b72e3ba06e202c2bc345
+    bytes: 3690
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.pioneer-case-studies.md
+    sha256: 6ee3cea85c2ed7874e5ae8c38344101e930314a55794007e7a1b1c5bcbdcbae2
+    bytes: 3864
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.onboarding-and-examples/criteria/cs.examples.community-and-ci-templates.md
+    sha256: bf369e5ff105f9db248b97f264b1395ba7809b7426073db4cedb4af44d833ee3
+    bytes: 4268
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.troubleshooting-and-wiki-completeness.md
+    sha256: 55d0f3a6d2ff42987dc3aff28d0800876d95f6be7a884d6b694ec2dc9465d1ee
+    bytes: 4300
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.cli-and-api-reference-accuracy.md
+    sha256: 4c5a889c11c3ea9a5642328bdb1263aceba7ffdde662599b414f2d6947adcdae
+    bytes: 3664
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.documentation-and-handbooks/criteria/cs.docs.copywriting-and-anti-slop-clarity.md
+    sha256: 24c055db4c88109d4aa044264906587fa85c232f4078fe07aa79bc45c18796fd
+    bytes: 4422
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.polyglot-packaging-and-plugin-kit.md
+    sha256: fa56eff2d6b74c50d00fc0a19f37cda77408fc5e18fa86e46c8eafcc5f3f84f0
+    bytes: 4360
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.adopt.extensible-user-rubric-hooks.md
+    sha256: 512a978e9a943f0529e0031ee1719f718f0c9139b9315214ff66383465994b57
+    bytes: 4638
+    origin: core
+  - path: rubrics/disciplines/customer-success/domains/cs.adoption-and-release-channels/criteria/cs.ops.external-adoption-and-issue-velocity.md
+    sha256: 4e6d0bde8276bb86e5aafacc34d9050e84b80302ba508c719c6dc7dadb42bf96
+    bytes: 4351
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.agent-instructions-and-skills.md
+    sha256: 61c68edda6aed4e80285bd53f7b33d2ac0a8e65cbb4251050a68f0fa082d3589
+    bytes: 5241
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.blind-replay-and-atomic-change-clarity.md
+    sha256: cbfe64373540b5beffee12fafe0aeae4d0a66adabca478a72295c72a4998ed58
+    bytes: 6051
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.developer-guardrails-and-review-process.md
+    sha256: 07636e8b08f5d967fc47629c64f942a0736d8ef71f5cb0ace404ed2bcfec0b33
+    bytes: 5069
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.human-led-prompt-traceability.md
+    sha256: 3816d26fb60bdd2d59b28b7ecf43abc383a5bb74142335915f5b2506112750b2
+    bytes: 4365
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.knowledge-base-and-earned-autonomy.md
+    sha256: 3295b632d4bb09310d1a55b0821f666252a3144ee48b9e17b9eceea67d4a43e2
+    bytes: 4413
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.human-above-the-loop-policy-coauthoring.md
+    sha256: d1db2926321162dd0c19c2cc0c4a6a67b8dd5348d912a2045d380d2b10f234e8
+    bytes: 5391
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.eval.adversarial-anti-inflation-calibration.md
+    sha256: 3f44ba4dd7522fe7800b2580ee6fd07f175fb679da6a83efb780b9cb88817f33
+    bytes: 4505
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.provider-agnostic-batched-execution.md
+    sha256: 9b7d17c47f20be2c594a6c3ed6a54d2bbd5fa7f9cc715908998944e51f443eb9
+    bytes: 4555
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.multi-agent-debate-readiness.md
+    sha256: 75cd9f1af805b6d1e46a0fd3c9c69acbd64bd21d53dfca629e049483c10c098e
+    bytes: 4334
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.cs.alignment-and-redteam-eval-harness.md
+    sha256: 52fd977996a4b14281a3cadba5f8dd80cbb413f8ebbb5465fea3f673828661eb
+    bytes: 4884
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/criteria/ai.ops.external-agent-and-pipeline-telemetry.md
+    sha256: ae750c4bca9bbb42d5a5f0e69d6dd897d687804e96c3762894a42b1f6702e478
+    bytes: 4808
+    origin: core
+  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/criteria/ai.ops.context-budget-and-fallback-resilience.md
+    sha256: af94897fa2191cfc7afcdf3de918e3e1b908c81821e05a726342d1871de053c1
+    bytes: 3985
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.cfg.bounded-role-and-explicit-constraints.md
+    sha256: 671908d030b0c9bcbaac31bbf8d9e658b4d4b10fdf7bafac90705d777c80440c
+    bytes: 4359
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.h1.blast-radius-isolation.md
+    sha256: fc61843fb54941f69d3341f5c25a6868f056d07ee87f2e8b1cc69915519bfe17
+    bytes: 3860
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/criteria/habits.code.workflow-embedded-and-structured-progress.md
+    sha256: 81bcfeabfbaae2147b80996076b420b50c34596a71a28a27e6729901b85983c6
+    bytes: 4072
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/criteria/habits.h2.ci-workflow-signal-integration.md
+    sha256: 8c02299fd296261eb4abc2beb7d1f5532e81ec4fcfdc29c09dae3214af9a71ea
+    bytes: 3819
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.explicit-permission-boundaries.md
+    sha256: 159f38b027d3834c4a386a450c0d896d51a3335ee853d0961fae3f477f8298fb
+    bytes: 4575
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.escalation-path-enforcement.md
+    sha256: 1b5cf12cc8021beb0bd73571385dac0647d61f27de334f206ff39b39c491b42a
+    bytes: 3722
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.gov.irreversibility-deferral-gates.md
+    sha256: 303d4536752e85605b70f93f6b760ff005cb50c07e6f9eecbf598821cb840f4d
+    bytes: 4457
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.h4.reversible-dry-run-defaults.md
+    sha256: 8f187a7bdf24d6ead38a38972bafc48fbe23c45db84c08fb20f9b3dd8b9f640b
+    bytes: 3851
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.ops.system-outcomes-and-deferral-telemetry.md
+    sha256: be62e77aae751d0a09bc770adb25d33c9f67573da4700c80722270fbd348e070
+    bytes: 4800
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.h5.system-health-and-handoff-clarity.md
+    sha256: d1e27c6808a5b95d0641cda43807cd949089509f3f5cbc3a4287d698e4280374
+    bytes: 3826
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.h5.outcome-config-and-planning.md
+    sha256: 77f3011e72a934eedbda7cfd4ae832d5a3da9d2b48848b452816d42797823ed6
+    bytes: 4755
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.gov.progress-through-structure-escalation.md
+    sha256: 6be7ce918b0d8cf838ae6860bc0006ddae9bd0a8f9165af0d26e4466e24f06b8
+    bytes: 4552
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.h6.schema-enforced-playbooks.md
+    sha256: c994ecc3b06857b73f1c057647743c958b43584a75b2c6e04748bf38feab4e06
+    bytes: 3766
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.gov.visible-accountability-and-provenance.md
+    sha256: f3c3dae07e888326c94cd4be4a0b06eec5c90034a785081e94deed86ed8e12a0
+    bytes: 4358
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.ops.runtime-decision-auditability.md
+    sha256: 479516bfb1193fcb10c0d81b061f193be279bfa0a6460974ab4e01f356185994
+    bytes: 4670
+    origin: core
+  - path: rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.h7.accountability-config-and-planning.md
+    sha256: 179a499c2b4000f617b9a7e3fb9d425eeb6c92e214f523750f5a7e8f336d593f
+    bytes: 4900
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.sys.balance-and-agency.md
+    sha256: 1dade7070a790e1b247ad97152d763be3a7a34c92891ae60064116c7be1d3705
+    bytes: 4181
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.feel.tactile-juice-and-audio-feedback.md
+    sha256: 2e548ed1220f9aa89774fbe2f5cacabcf390ea2a289d83a2b7b59240ca93231b
+    bytes: 4034
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.design.emergent-synergy-and-deduction.md
+    sha256: e255bca727eb4ea6d2fff5abeef437cddf757ffe1eb5d53a42b1642c7bbdb966
+    bytes: 4390
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.balance.tension-and-hazard-rhythm.md
+    sha256: 6cd4ae7cd6aa7b9ddfec10d6271856fe522e75447b5997b562205a3168625578
+    bytes: 4370
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.kishotenketsu-and-zero-bypass.md
+    sha256: 353236674126b9ab6e87479543fb3d44dafbe42fd2b158d3e4f833d662f4d2ea
+    bytes: 4151
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.readability-and-navigation.md
+    sha256: e3b9e6c9fb7a9d357f9484358de69db7688acd2d1da36fa55b126df32f02b2b6
+    bytes: 3623
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.spatial.topology-and-flow.md
+    sha256: 6e2d05f2fea608cc5f6fdc64cd5fd3b7443ebe5d37403f8ddf79ec1f686b8dd8
+    bytes: 4485
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.spatial.verticality-and-sightlines.md
+    sha256: 48013b5f3253a669e1d88dc0848a48142beafafcfb8519dba263cfbf3f78582d
+    bytes: 4397
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.design.secrets-and-discovery.md
+    sha256: 4c5e2840a3d3117ab9e72a6edfa655e37eb7b85d1f2ffbf1e8f628bacb6bf2f5
+    bytes: 4427
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.save.deterministic-state-and-recovery.md
+    sha256: ac8b472727a1334aa95dd330b096f7101f7724308443a54a4652833374bfc310
+    bytes: 3555
+    origin: core
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.prog.onboarding-and-difficulty-curve.md
+    sha256: c68f7020f93a2f6a523a898fae0c1d9895659751feabb6395c24cd74bff33c34
     bytes: 3544
     origin: core
-  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.human-led-prompt-traceability.yaml
-    sha256: 4441ff21cb2c31429619db3c99526df266839372a73854b3fd9a451f1a9430ae
-    bytes: 2586
-    origin: core
-  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-management-and-governance/criteria/ai.gov.knowledge-base-and-earned-autonomy.yaml
-    sha256: 3770fdcd4eec51da6fdea6ca417f2f30a5c27f880c70dfc8f35e84415fbcb7a6
-    bytes: 2632
-    origin: core
-  - path: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.eval.adversarial-anti-inflation-calibration.yaml
-    sha256: 1adf62478abec9c2a7e3a151085e75d6692d354b95a99edb327d0e91074a2735
-    bytes: 2796
-    origin: core
-  - path: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.provider-agnostic-batched-execution.yaml
-    sha256: 866dd494906238afe977e6c203e98757250fe46a56e695000f48d6d52c2c8b8f
-    bytes: 2793
-    origin: core
-  - path: rubrics/disciplines/ai-agent-development/domains/ai.evals-and-orchestration/criteria/ai.orch.multi-agent-debate-readiness.yaml
-    sha256: 53ef76cfaef490a570b23b7728eb3e9a7f074c0e9107694d0770373da978f389
-    bytes: 2565
-    origin: core
-  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/criteria/ai.ops.external-agent-and-pipeline-telemetry.yaml
-    sha256: a439befc59aea03f78739e3b0bfbf4adec8eceb393427e42209734affcb27ca9
-    bytes: 2951
-    origin: core
-  - path: rubrics/disciplines/ai-agent-development/domains/ai.agent-observability-and-operations/criteria/ai.ops.context-budget-and-fallback-resilience.yaml
-    sha256: 9668a2501a5a93c2c1403aadd093cd3f4fcd1b333675c9dd7c01fdfc97445887
-    bytes: 2215
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.cfg.bounded-role-and-explicit-constraints.yaml
-    sha256: 6fc2abbc46d53b45799a4ae2b1c5ef2a65256f9947e22dda06d19b87f3ba4ef3
-    bytes: 2924
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h1-clearly-bounded-role/criteria/habits.h1.blast-radius-isolation.yaml
-    sha256: a9009a2eb460e44668ebd2fec933f032316877ee013765e6917c162cb02d67b8
-    bytes: 2057
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/criteria/habits.code.workflow-embedded-and-structured-progress.yaml
-    sha256: 55c8816f7ebf1316b805af38780cc1887c68a66ab20b8861f0c559cab135340c
-    bytes: 2701
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h2-embedded-in-workflows/criteria/habits.h2.ci-workflow-signal-integration.yaml
-    sha256: 158e93d271790685770b246a6b676a773e58b352e8267578f513eb62acca156c
-    bytes: 2055
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.explicit-permission-boundaries.yaml
-    sha256: f7fccdb04a32465801300590d7a908f9061bdd4bf96599618c0621f6e67bb381
-    bytes: 2813
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h3-explicit-constraints/criteria/habits.h3.escalation-path-enforcement.yaml
-    sha256: 6c9cb95a654161a89831d7ac4a0a06e171faa8ac0b15c089d7055473eb81949d
-    bytes: 1976
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.gov.irreversibility-deferral-gates.yaml
-    sha256: 55066ef7f11db4547e6c4204c80c69b4cb59ae712bc1850b981398c6fa177fef
-    bytes: 2673
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h4-defers-irreversibility/criteria/habits.h4.reversible-dry-run-defaults.yaml
-    sha256: 58f4afc09a459538eab356965ee7a3c16f65a1f99f62903f3b836371ba5af3d3
-    bytes: 2039
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.ops.system-outcomes-and-deferral-telemetry.yaml
-    sha256: 8f740a47d59218d12bddb5fb917adea57626fc42eede17d717c84b405114dad5
-    bytes: 2975
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.h5.system-health-and-handoff-clarity.yaml
-    sha256: 35d164e29946da7ccb0f527f32ddff2024dd833d266ddfa735163b99f87f7cef
-    bytes: 2032
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h5-optimizes-for-system-outcomes/criteria/habits.h5.outcome-config-and-planning.yaml
-    sha256: 90fe59652b951dea7e0a4acce272160ce5d38382cf48d0eecba1529946dcedf3
-    bytes: 2780
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.gov.progress-through-structure-escalation.yaml
-    sha256: 8b1c5efc9ca425eb811aa86fdb4ea01798d8b2a5c36368c0afadaea6d468ff91
-    bytes: 2700
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h6-progress-through-structure/criteria/habits.h6.schema-enforced-playbooks.yaml
-    sha256: afd574b7e3d18b0375f83785ba6f57b5f152f2bf0683955026297bf7004ed258
-    bytes: 1983
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.gov.visible-accountability-and-provenance.yaml
-    sha256: 8e7f7d5eaa3fd93f41133c94d44284e94c3d379e523c70d6a25448e90ab1927f
-    bytes: 2616
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.ops.runtime-decision-auditability.yaml
-    sha256: 3202e161c18f7a21efbab63d335deefbed918de2abc1d2102239430a008bcde9
-    bytes: 2855
-    origin: core
-  - path: rubrics/disciplines/agent-habits/domains/habits.h7-visible-accountability/criteria/habits.h7.accountability-config-and-planning.yaml
-    sha256: 7d11f9e60b48f92c20b7cd4fb1a947c461b6ca1ee1697032c825a7f52a2b5e0f
-    bytes: 2926
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.sys.balance-and-agency.yaml
-    sha256: e7804207f8a51fe2beccc33488852e8da76981465d9b2c362f80f328b385743f
-    bytes: 2539
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.feel.tactile-juice-and-audio-feedback.yaml
-    sha256: 1551232856f3707d19ad26052aefaf75eefa4ed807afb996d1d324c04c1ca734
-    bytes: 2414
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.design.emergent-synergy-and-deduction.yaml
-    sha256: 79e3021849c7138898872141a9535e59621de1c22f37afea4b6aeeb8cb5b806f
-    bytes: 2673
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.balance-and-feel/criteria/game.balance.tension-and-hazard-rhythm.yaml
-    sha256: f547375583e008daf5a5434220b13011b1acffb7485394a97ab2869af6eb99c7
-    bytes: 2640
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.kishotenketsu-and-zero-bypass.yaml
-    sha256: ca033d1e08ded632933c011b7597bb12368c25e82fad604b7d872e292e9a6484
-    bytes: 2522
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.level.readability-and-navigation.yaml
-    sha256: 91cd56a6815602ce79d287ff0c0ac6df5ad033c6c04a4bb9f7185d60cc4e9b32
-    bytes: 1959
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.spatial.topology-and-flow.yaml
-    sha256: 37512f500b7eca3f7fd7556d53f3a3a11e2371f290934eb0ab6a7bcabd4754c2
-    bytes: 2735
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.spatial.verticality-and-sightlines.yaml
-    sha256: 783c9435148c97b9e1859426c922bccdc9d37cbd1cdf7bba1a204b1d3cb17760
-    bytes: 2656
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.spatial-and-level-architecture/criteria/game.design.secrets-and-discovery.yaml
-    sha256: 1765ee1dfcf0ef0b4de3e1736648cdc1d3fa5e633dad6a3e79151a2b4893004c
-    bytes: 2663
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.save.deterministic-state-and-recovery.yaml
-    sha256: 03f61d65d5123838b3a64a7c3c69539ce193b914d7febf8846bf89017a3b36e5
-    bytes: 1939
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.prog.onboarding-and-difficulty-curve.yaml
-    sha256: 569feda8445d1a9f9044ca2978a7a39e5354ae9e338b9ecd6b2fa1fc2fd6629f
-    bytes: 1939
-    origin: core
-  - path: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.prog.mastery-rewards-and-replayability.yaml
-    sha256: 742e3b75f16d0cf9db2e4219b4c225f36014d08b63188e995b590c2afde6e841
-    bytes: 2680
-    origin: core
-  - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.craft.prose-and-narrative-cohesion.yaml
-    sha256: e06beebab0f2ac980ec61cad22c8458d93706360e6b86b1df8f1f7dff3934f65
-    bytes: 2535
-    origin: core
-  - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.world.diegetic-lore-and-consistency.yaml
-    sha256: 656eef10cd35c8a46d8e8111ad640651cc94a9a3229b782efd1c2b27ce537710
-    bytes: 2379
-    origin: core
-  - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.craft.voice-charm-and-personality.yaml
-    sha256: 3ff5be219f19560d78b5a33d70b48a8b29dabb7f65d2f483f7e840d4e75f8c4d
-    bytes: 2670
-    origin: core
-  - path: rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/criteria/writ.edit.typographic-and-terminology-rigor.yaml
-    sha256: 6cb071379e7a766c7a12104b791935538f0ef165fd6c98c9236c74b87ed94b95
-    bytes: 2339
-    origin: core
-  - path: rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/criteria/writ.edit.style-guide-and-glossary-consistency.yaml
-    sha256: 65ff12963e48fc874fb0c42e9ff93f4936d42a43ea314eaf54b0d78026d31e36
-    bytes: 1995
-    origin: core
-  - path: rubrics/disciplines/narrative-writing/domains/writ.accessibility-and-localization/criteria/writ.l10n.i18n-and-string-externalization.yaml
-    sha256: 01311a00aec051c9ac33692ab84987ebf320bd58d058a16eccd0c7b7fa054ac1
-    bytes: 1942
-    origin: core
-  - path: rubrics/disciplines/narrative-writing/domains/writ.accessibility-and-localization/criteria/writ.a11y.reading-level-and-inclusive-tone.yaml
-    sha256: 94d639cd218d015bdbc1cb16bd31c7e9969c9d92a64efc3ef948b6822df3c17e
-    bytes: 1977
-    origin: core
-  - path: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.visual-and-acoustic-harmony.yaml
-    sha256: 9c77d038aaf9c3897b22186acde72e498ee4c97847f9892859b6fe5bea7305fb
-    bytes: 2476
-    origin: core
-  - path: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.typography-and-color-contrast.yaml
-    sha256: 7a22fb6244846ccec7efbf04136ab130bcb4df18c0ed39fa8da9c6cc1d9776e8
-    bytes: 1954
-    origin: core
-  - path: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.signifier-clarity-and-noise-restraint.yaml
-    sha256: 26ab327d3ea7cdba6e77af9517299e9cf875888897c652682f7efdd4e85b2e9f
-    bytes: 2676
-    origin: core
-  - path: rubrics/disciplines/artistic-audiovisual/domains/art.depth-and-acoustic-craft/criteria/art.depth.lighting-and-shader-craft.yaml
-    sha256: a5e675dc8b325aff62db1dced5096df6866aed37f0923e49f5c518f795cc7afb
-    bytes: 2403
-    origin: core
-  - path: rubrics/disciplines/artistic-audiovisual/domains/art.depth-and-acoustic-craft/criteria/art.audio.procedural-soundscape-hygiene.yaml
-    sha256: f2e0f2641307915cb27d85aebeba4cb70a847ab920f813977eb570fdd7e946e8
-    bytes: 2407
-    origin: core
-  - path: rubrics/disciplines/artistic-audiovisual/domains/art.asset-pipeline-and-motion/criteria/art.pipe.asset-budget-and-optimization.yaml
-    sha256: afbf997261c8189352eea760244b998049cb28029bdce77bf7cf7bf8fca3eca8
-    bytes: 1915
-    origin: core
-  - path: rubrics/disciplines/artistic-audiovisual/domains/art.asset-pipeline-and-motion/criteria/art.motion.animation-clarity-and-reduced-motion.yaml
-    sha256: 95baff8a406040d59e47817c3d0c5d875ef56b966c9adb1dabf8321578fe2e7d
-    bytes: 1950
-    origin: core
-  - path: rubrics/disciplines/scientific-methodology/domains/sci.reproducibility-and-empiricism/criteria/sci.repro.empirical-reproducibility.yaml
-    sha256: 50fc4992de49396eddec8dac782800b7866aaa78e0bb023be24e06555b0d41b8
-    bytes: 2507
-    origin: core
-  - path: rubrics/disciplines/scientific-methodology/domains/sci.reproducibility-and-empiricism/criteria/sci.repro.environment-pinning-and-seed-control.yaml
-    sha256: a9232f04f1a6008cd97b30d3cf4961eda048dd373d5c9c34bc98824e8b41abe2
-    bytes: 2026
-    origin: core
-  - path: rubrics/disciplines/scientific-methodology/domains/sci.statistical-and-data-hygiene/criteria/sci.stat.hypothesis-and-ablation-rigor.yaml
-    sha256: 155d4ab3624eba35cf329b2e563c03efb8e252e6505ce87592748dd889c38505
-    bytes: 2539
-    origin: core
-  - path: rubrics/disciplines/scientific-methodology/domains/sci.statistical-and-data-hygiene/criteria/sci.data.provenance-and-checksum-hygiene.yaml
-    sha256: 22ca0c54a66750dd001ad703e92e91a5c44091e644277fd223099d3ccfc938f5
-    bytes: 2442
-    origin: core
-  - path: rubrics/disciplines/scientific-methodology/domains/sci.ethics-and-verification/criteria/sci.peer.independent-verification-and-limitations.yaml
-    sha256: 32e35156e46f8b6305f489954296e4dda9177121e185a3426de6ea024550f0c3
-    bytes: 1981
-    origin: core
-  - path: rubrics/disciplines/scientific-methodology/domains/sci.ethics-and-verification/criteria/sci.ethics.data-governance-and-bias-disclosure.yaml
-    sha256: 90193379f26cab9715b7d1c5eed6ec47027f802535460b79207cf2dad1e6a6e1
-    bytes: 1966
-    origin: core
-  - path: rubrics/disciplines/academic-scholarship/domains/acad.rigor-and-pedagogy/criteria/acad.schol.lineage-and-formal-rigor.yaml
-    sha256: d23a33cc4a4296b44af8085d5056f10d62b389863b2a6467dd7f0b4c3ca695b0
-    bytes: 2680
-    origin: core
-  - path: rubrics/disciplines/academic-scholarship/domains/acad.rigor-and-pedagogy/criteria/acad.cite.primary-source-verification.yaml
-    sha256: e46361ba5c5d0b2781027165160da186bf85ec2b3ff43d4d0a0b84d1caf307ac
-    bytes: 2557
-    origin: core
-  - path: rubrics/disciplines/academic-scholarship/domains/acad.pedagogical-and-threats/criteria/acad.ped.diagrams-and-threats-to-validity.yaml
-    sha256: 1dd5cf50de1bb1cebc558b95e3e23e6e2bcce73497740745efd18448080a4681
-    bytes: 2478
-    origin: core
-  - path: rubrics/disciplines/academic-scholarship/domains/acad.pedagogical-and-threats/criteria/acad.ped.worked-examples-and-notation-clarity.yaml
-    sha256: 0b4a4ab20de6420ac34d8787b64c92bd50ce9e6bd560f078673e24422d6cf31c
-    bytes: 1990
-    origin: core
-  - path: rubrics/disciplines/academic-scholarship/domains/acad.open-artifacts-and-replication/criteria/acad.open.replication-package-and-licensing.yaml
-    sha256: bea2eb37acf6a72bfed0ad92926d0daea15ec66eb861fa361d273c7df772b8be
-    bytes: 1968
-    origin: core
-  - path: rubrics/disciplines/academic-scholarship/domains/acad.open-artifacts-and-replication/criteria/acad.open.versioned-citations-and-doi-hygiene.yaml
-    sha256: fc4140294e0c35f84af2030e3f8f1fa3273584f1629c094775458bd57338d6f7
-    bytes: 1979
-    origin: core
-  - path: rubrics/disciplines/security-compliance/domains/sec.application-security/criteria/sec.appsec.owasp-asvs-and-input-validation.yaml
-    sha256: e839f504c78372e75a63b629978d4402c2848d79c6cd2c9da81a6ac955e552c9
-    bytes: 2296
-    origin: core
-  - path: rubrics/disciplines/security-compliance/domains/sec.application-security/criteria/sec.authz.least-privilege-and-policy-gates.yaml
-    sha256: c9d0492f209224ad0cd0d969bd6c81e5119675eb492ae2ffeb4a69a69adbd3e3
-    bytes: 2264
-    origin: core
-  - path: rubrics/disciplines/security-compliance/domains/sec.supply-chain/criteria/sec.supply.slsa-sbom-and-secret-hygiene.yaml
-    sha256: 3f8d05a73e92cea7fcbd4031865527612e2374c2ccb1fbe4dfd905eab074cb2f
-    bytes: 2203
-    origin: core
-  - path: rubrics/disciplines/security-compliance/domains/sec.supply-chain/criteria/sec.supply.dependency-pinning-and-vuln-triage.yaml
-    sha256: 57dd233a9976fd229cea651499816b12970620626bd323fb1f94c6af13e8a325
-    bytes: 1947
-    origin: core
-  - path: rubrics/disciplines/security-compliance/domains/sec.cryptography-and-privacy/criteria/sec.crypto.modern-algorithms-and-key-management.yaml
-    sha256: 075444209eb0122422d9807301e8a7c6df58389244fdcf1f431c99b683392cec
-    bytes: 1945
-    origin: core
-  - path: rubrics/disciplines/security-compliance/domains/sec.cryptography-and-privacy/criteria/sec.priv.pii-minimization-and-audit-logging.yaml
-    sha256: b1d8c3ee0d274dcd6f002f5ddcba3cc060596023904cf76a177f3918817e8fd5
-    bytes: 1985
-    origin: core
-  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.cloud-architecture/criteria/saas.arch.tenant-isolation-and-statelessness.yaml
-    sha256: 53962b3fc802d4ea16cdf3080e1b0fb2db5a1dfa65cc989e79f2e9ed939aee6e
-    bytes: 2504
-    origin: core
-  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.cloud-architecture/criteria/saas.api.contract-versioning-and-idempotency.yaml
-    sha256: 3f22e633bae9dac35113832539de718021e7ad25802edec85b45155caac764a1
-    bytes: 2208
-    origin: core
-  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.sre-and-operations/criteria/saas.ops.slo-error-budgets-and-finops.yaml
-    sha256: 2c2ae9cdabb8fcd9327b1058e418585d4c6404312a177fca7ff9e88518b3e2db
-    bytes: 2301
-    origin: core
-  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.sre-and-operations/criteria/saas.ops.runbooks-and-alert-hygiene.yaml
-    sha256: bbfe50aa047a343570b34d95a0c10be9a511be9de8b072257976d5f232c2fbaa
-    bytes: 2052
-    origin: core
-  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.release-and-resilience/criteria/saas.rel.zero-downtime-rollouts-and-feature-flags.yaml
-    sha256: 8ecfe8e8e4881ae1b3e9c08d9d45b923219c38cfb63940f367bd9718f714553d
-    bytes: 2010
-    origin: core
-  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.release-and-resilience/criteria/saas.resil.multi-az-failover-and-rate-limiting.yaml
-    sha256: 30c59132e29c223cad96ba7253a04d25bfc9b1298c9291f055dd96c02e150a83
-    bytes: 2013
-    origin: core
-  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.ergonomics-and-contracts/criteria/devtool.cli.ergonomics-help-and-exit-codes.yaml
-    sha256: 60976b6ecbb98053d16d3ed079aa17158e06d2a5e49a6c4c28796ac9cddea089
-    bytes: 2457
-    origin: core
-  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.ergonomics-and-contracts/criteria/devtool.sdk.semver-and-plugin-extensibility.yaml
-    sha256: 6ea091d0d86e5bfaa2d30baeaccb591433092bb1fec835a4b8bf32f5c8a0c816
-    bytes: 2381
-    origin: core
-  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.docs-adoption/criteria/devtool.docs.diataxis-quickstart-and-recipes.yaml
-    sha256: 9f6a3bf56cdb6c6f06bbeec0493887e67d518394d09b51e8ad92accba6366efb
-    bytes: 2327
-    origin: core
-  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.docs-adoption/criteria/devtool.docs.runnable-examples-and-changelog.yaml
-    sha256: fb042f8e978f2f85c61a8a550fbf042bd2d6ba2df2ffa17bd9cb212e6f44654d
-    bytes: 1966
-    origin: core
-  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.diagnostics-and-lifecycle/criteria/devtool.diag.actionable-errors-and-debug-traces.yaml
-    sha256: 3cba3f9384eceb17c2218e49fe2549e2b4f69d110c96fcd48530aa41113c87a4
-    bytes: 1969
-    origin: core
-  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.diagnostics-and-lifecycle/criteria/devtool.life.deprecation-and-migration-guides.yaml
-    sha256: e53e024aeeb1af323eaff0577b57a102a1cb1af68467337f5dadd81c5803d6cc
-    bytes: 1982
-    origin: core
-  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.performance-and-battery/criteria/mobile.perf.core-web-vitals-and-memory.yaml
-    sha256: 30d90676f4c3043aca703d43021cd82b1da435ad503bf2e89230ecffa13da670
-    bytes: 2242
-    origin: core
-  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.performance-and-battery/criteria/mobile.perf.battery-and-cold-start-budget.yaml
-    sha256: 16e295f95db258f0dfa53f2258b9eb6ed68f9c9821121273e50fd864b09420bb
-    bytes: 1922
-    origin: core
-  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.offline-and-platform-safety/criteria/mobile.resil.offline-first-and-graceful-sync.yaml
-    sha256: f303ed519b8dd25771f30ff3d9a6e2d6de25b805b06b397ad7e54d807e6ff01d
-    bytes: 2337
-    origin: core
-  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.offline-and-platform-safety/criteria/mobile.sec.permissions-and-secure-storage.yaml
-    sha256: bf502d0ae478ca8297abc494651f51460de2a97920d658cba41b245f7ad2e93a
-    bytes: 1922
-    origin: core
-  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.ux-and-accessibility/criteria/mobile.ux.responsive-touch-and-hig-parity.yaml
-    sha256: cb7529f45470d6d18ec507abca5e39363c8a7ed7f6bdd05ef8ac2dd25e88fd35
-    bytes: 2458
-    origin: core
-  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.ux-and-accessibility/criteria/mobile.a11y.dynamic-type-and-screen-reader.yaml
-    sha256: 89502e13088fb15263ef34107d07ce6558579b3fa3b0762f9a6a5c4d3ac33aa3
-    bytes: 1988
-    origin: core
-  - path: rubrics/disciplines/music-audio-engineering/domains/music.dsp-and-realtime-safety/criteria/music.dsp.realtime-audio-safety-and-latency.yaml
-    sha256: 93534b2325061c1d8dfd6a5444ab0d12d731b4be1b2d66ecab1a21214af20044
-    bytes: 2397
-    origin: core
-  - path: rubrics/disciplines/music-audio-engineering/domains/music.dsp-and-realtime-safety/criteria/music.dsp.denormal-and-sample-rate-resilience.yaml
-    sha256: 79f152055931b8f7e8e3a21729b3f86f0a7e022275bab59f259173e9327a4c81
-    bytes: 2003
-    origin: core
-  - path: rubrics/disciplines/music-audio-engineering/domains/music.mixing-and-mastering/criteria/music.mix.loudness-lufs-and-headroom.yaml
-    sha256: 6f710a11ace5ca6e8be0eadb090ee311860351b420ed961453dd86c89135379f
-    bytes: 2427
-    origin: core
-  - path: rubrics/disciplines/music-audio-engineering/domains/music.mixing-and-mastering/criteria/music.mix.phase-coherence-and-mono-compatibility.yaml
-    sha256: 116f052c68d3180f1592d7611d4031cb62d8caa4deefb613358b8dd0069d824b
-    bytes: 1926
-    origin: core
-  - path: rubrics/disciplines/music-audio-engineering/domains/music.session-and-asset-pipeline/criteria/music.prod.stem-organization-and-reproducibility.yaml
-    sha256: 814774a001705a076c03be27d04919e40adff6431d0eeee2ad7481f9f36624ba
-    bytes: 2383
-    origin: core
-  - path: rubrics/disciplines/music-audio-engineering/domains/music.session-and-asset-pipeline/criteria/music.prod.sample-licensing-and-metadata-tags.yaml
-    sha256: 5e1713c516aac8cf00f5085a7dda8dc67a3bd2b96906cb51ec94a1d756132bba
-    bytes: 1974
-    origin: core
-  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/criteria/dataml.pipe.data-contracts-and-lineage.yaml
-    sha256: 45788080c128247762cd3a362db2237ef1c7cce6270b05a6919a89f67586a1fb
-    bytes: 2411
-    origin: core
-  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/criteria/dataml.pipe.schema-evolution-and-backfills.yaml
-    sha256: b13c744f1d2ab31e8d3baa1f8d5f57521dcebda2c213a3434668726e54ad572b
-    bytes: 1958
-    origin: core
-  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.golden-eval-harness-and-drift.yaml
-    sha256: e294a70ff4f668385fb23614cfaf8bcb1e20252f79c9153c1ea64d58130594a2
-    bytes: 2343
-    origin: core
-  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.slice-fairness-and-calibration.yaml
-    sha256: 76a1682ad6caa532793b7493a3a1e683755a2c8fe0f0859a9497749e532dce8b
-    bytes: 1929
-    origin: core
-  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.gov.model-cards-and-reproducible-seeds.yaml
-    sha256: 8413b708d0ec7a42eb7c3512e99bffa366f3d8859342dbca2d0f7102447742a9
-    bytes: 2306
-    origin: core
-  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.serve.latency-slas-and-shadow-rollouts.yaml
-    sha256: 0860a00bffcddd0731e81c08f7e0921dd4f9d6a62ca8991e4eb5e5bbf0e6f9c5
-    bytes: 1979
-    origin: core
-  - path: rubrics/disciplines/game-development/domains/gamedev.state-and-simulation/criteria/gamedev.sim.deterministic-fsm-and-prng-replay.yaml
-    sha256: d0a8fa019f9832a280e8e42e4e4482585d3a93cb2713f3196a3b563d04671be5
-    bytes: 2302
-    origin: core
-  - path: rubrics/disciplines/game-development/domains/gamedev.state-and-simulation/criteria/gamedev.sim.collision-and-frame-loop-isolation.yaml
-    sha256: e59f92f4c81c0413921d4ec9d76d10a8030a0ada37b0f5c7abe1a20f7c7acd7c
-    bytes: 2315
-    origin: core
-  - path: rubrics/disciplines/game-development/domains/gamedev.level-and-world-editors/criteria/gamedev.editor.in-engine-authoring-and-validators.yaml
-    sha256: bcaa248519bb9c21c18d36ff6ccd72c8f20346b698794a67b75ab7ce9ee7eb02
-    bytes: 2336
-    origin: core
-  - path: rubrics/disciplines/game-development/domains/gamedev.level-and-world-editors/criteria/gamedev.editor.autofix-and-serialization-integrity.yaml
-    sha256: 2a1b32372492546d9c4b9de33ed269a3e74ea742c2878769c10255535821e697
-    bytes: 2318
-    origin: core
-  - path: rubrics/disciplines/game-development/domains/gamedev.multiplayer-and-table-sync/criteria/gamedev.sync.state-replication-and-conflict-resolution.yaml
-    sha256: 8f288ec4057e035ff281d384f44c637f247b75e8734fce4d11808a95c87b52c2
-    bytes: 2338
-    origin: core
-  - path: rubrics/disciplines/game-development/domains/gamedev.multiplayer-and-table-sync/criteria/gamedev.sync.turn-handoff-and-reconnect-resilience.yaml
-    sha256: 25143316349648301d5ddefb0d7c9590f597d2db95675ee64dc703f7851e7416
-    bytes: 2314
-    origin: core
-  - path: rubrics/disciplines/game-development/domains/gamedev.asset-and-modding-pipeline/criteria/gamedev.pipe.compiled-bundles-and-hash-manifests.yaml
-    sha256: ffe649367a757156e453c847c726604c0c38bc36121711dabacc97a8602d2be3
-    bytes: 2308
-    origin: core
-  - path: rubrics/disciplines/game-development/domains/gamedev.asset-and-modding-pipeline/criteria/gamedev.pipe.modding-schemas-and-graphic-fallbacks.yaml
-    sha256: 6a55183889ff9d59aa5103a4014dce7d1c7a2ec100bda023ba31ff8ca4fc5660
-    bytes: 2344
+  - path: rubrics/disciplines/gameplay-mechanics/domains/game.progression-and-persistence/criteria/game.prog.mastery-rewards-and-replayability.md
+    sha256: b5212251820811504d47f5d392c3197c1d4f34271f058903a8d9e16681f3e413
+    bytes: 4389
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.craft.prose-and-narrative-cohesion.md
+    sha256: 052518c0b170f5a1ba0828bb4f0792e719f42e7024a38ce0814d87af80d91ee2
+    bytes: 4160
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.world.diegetic-lore-and-consistency.md
+    sha256: b5b4c214bd1c826a2bc3d6240fa992cde1c35e5f3e5596bae5e7de071ad85a50
+    bytes: 3975
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.craft.voice-charm-and-personality.md
+    sha256: b433a3b1301e43cff1652a2422b6ba6fd485dd917bbf10d032c0030eb668d34e
+    bytes: 4399
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.clarity-and-narrative/criteria/writ.rhetoric.diataxis-and-argument-structure.md
+    sha256: 1da93f14955490fb11d75a8ac1a7e3539a64336dc48470a9a87d1aa8af82a348
+    bytes: 3648
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/criteria/writ.edit.typographic-and-terminology-rigor.md
+    sha256: e281f8a874dc609be31dbcc3b1d372e8c78311ad70a266055db3298b1618bf1e
+    bytes: 3922
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.editorial-and-typographic-rigor/criteria/writ.edit.style-guide-and-glossary-consistency.md
+    sha256: 322515db0ad4eedd8e5afc6b6b7035f13cff1d8e340c64ff1c271b4e0726dcb9
+    bytes: 3602
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.accessibility-and-localization/criteria/writ.l10n.i18n-and-string-externalization.md
+    sha256: a3779feb8c73ca71a5a54213f84637e719ac72a104432663ca822a5e6b55ebf8
+    bytes: 3584
+    origin: core
+  - path: rubrics/disciplines/narrative-writing/domains/writ.accessibility-and-localization/criteria/writ.a11y.reading-level-and-inclusive-tone.md
+    sha256: d5b4a6d0254e8176b002de9803d26a888b90c1369a3edd45f3ed07ac3d7b043f
+    bytes: 3599
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.visual-and-acoustic-harmony.md
+    sha256: f8203689f6ab2548da481d8e168b7ce1106d03793699166f8e7b342e7523ed5e
+    bytes: 4047
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.typography-and-color-contrast.md
+    sha256: 8125c5492960aae2cb9bc534c5eba31288e68d8e524831148310473efe184638
+    bytes: 3580
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.visual-and-acoustic/criteria/art.aesth.signifier-clarity-and-noise-restraint.md
+    sha256: 5f81808575aef4cf93728fe17b3b2362062a7668074c08f3da2c3287fd17bc39
+    bytes: 4362
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.depth-and-acoustic-craft/criteria/art.depth.lighting-and-shader-craft.md
+    sha256: 715ebaa9830495bb45b065d7c89df7b0fce0966034379b266be8cc11d71d589e
+    bytes: 3967
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.depth-and-acoustic-craft/criteria/art.audio.procedural-soundscape-hygiene.md
+    sha256: f026af051f2c572fb6147effae053380aa53e4d206f716fad0137e3e1f718848
+    bytes: 3958
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.asset-pipeline-and-motion/criteria/art.pipe.asset-budget-and-optimization.md
+    sha256: 5e6a15c2270b42c9b0065895947a3bc368b9dfa4ccc1456bad5cb09f1d9d6ee4
+    bytes: 3520
+    origin: core
+  - path: rubrics/disciplines/artistic-audiovisual/domains/art.asset-pipeline-and-motion/criteria/art.motion.animation-clarity-and-reduced-motion.md
+    sha256: 0af9ca6a788679dd8065c9e5734a683fafd175d0ba598617e6ea02c753c5441a
+    bytes: 3513
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.reproducibility-and-empiricism/criteria/sci.repro.empirical-reproducibility.md
+    sha256: b6ff670299766437ab1a2ae4cf889206267b4d34dd99b51eaed5f2d83576618f
+    bytes: 4134
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.reproducibility-and-empiricism/criteria/sci.repro.environment-pinning-and-seed-control.md
+    sha256: 1c38f0d2f4d91e3ea28545dc74b2a6232e4bfecf59becc85cdaf3cfbeec9e2e7
+    bytes: 3666
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.statistical-and-data-hygiene/criteria/sci.stat.hypothesis-and-ablation-rigor.md
+    sha256: aa86dbbad1a6a11efa5f5b5eeef1577a1c23c10d39ba878b9d02d3b01c140b6c
+    bytes: 4177
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.statistical-and-data-hygiene/criteria/sci.data.provenance-and-checksum-hygiene.md
+    sha256: 08f091021c09740054200c642364fe53cc3bb518f0646c4966b47f5dc40d0a6e
+    bytes: 4066
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.ethics-and-verification/criteria/sci.peer.independent-verification-and-limitations.md
+    sha256: d5c584fd6e734fb73b037c1a5d977746f2fb86533d55f23ffe212ab3f36741f4
+    bytes: 3610
+    origin: core
+  - path: rubrics/disciplines/scientific-methodology/domains/sci.ethics-and-verification/criteria/sci.ethics.data-governance-and-bias-disclosure.md
+    sha256: 6a2483f70ea956004311813613cd1c9bca14503ae3582f5bd653f6e391af012a
+    bytes: 3591
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.rigor-and-pedagogy/criteria/acad.schol.lineage-and-formal-rigor.md
+    sha256: b7a0e2ff48b43713c6de16e04b5a9d1a9fbc0145741ccbfe100a2626ca8fcddd
+    bytes: 4388
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.rigor-and-pedagogy/criteria/acad.cite.primary-source-verification.md
+    sha256: 4be8b7fcf6a99ab6248f6092dad269d02f53dc574a71c3101d8967c9e666aaad
+    bytes: 4262
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.rigor-and-pedagogy/criteria/acad.rhetoric.thesis-evidence-and-counterarguments.md
+    sha256: 8aabaec0b05b1393a515f1422773c8152a8d8fcd76155d8b57a02a78a869720b
+    bytes: 3760
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.pedagogical-and-threats/criteria/acad.ped.diagrams-and-threats-to-validity.md
+    sha256: f063b2ae5c54d0909ddb13804e20ccf640755e64474bee35f9b1be0460c31571
+    bytes: 4130
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.pedagogical-and-threats/criteria/acad.ped.worked-examples-and-notation-clarity.md
+    sha256: 56d48335208111d70f8ca5ffe2982db9a2a7c26e0c5d5df214f2992907d89da0
+    bytes: 3645
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.open-artifacts-and-replication/criteria/acad.open.replication-package-and-licensing.md
+    sha256: 4ac9643e8ed2c815c4988bebcceb2b2dc35969b652bd81152bd9910eefabefa6
+    bytes: 3599
+    origin: core
+  - path: rubrics/disciplines/academic-scholarship/domains/acad.open-artifacts-and-replication/criteria/acad.open.versioned-citations-and-doi-hygiene.md
+    sha256: afcf0f70b0b65a14008a360c59147b9299b401359e3fcbb09d11118775617062
+    bytes: 3601
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.application-security/criteria/sec.appsec.owasp-asvs-and-input-validation.md
+    sha256: cad51be33a00a9b0a5a36fbd2af2d14f7b9136e30443aa80241581048d5a004d
+    bytes: 3914
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.application-security/criteria/sec.authz.least-privilege-and-policy-gates.md
+    sha256: c576da935e5ed408bb3aa96ca39a88c18ee6179ad30423c9dae7473ca2afd4d0
+    bytes: 3841
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.supply-chain/criteria/sec.supply.slsa-sbom-and-secret-hygiene.md
+    sha256: 094da14353f99956a071e55e0957c9ae4860f3cac1d9bad22fbd6dda8c22cce2
+    bytes: 3821
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.supply-chain/criteria/sec.supply.dependency-pinning-and-vuln-triage.md
+    sha256: 599f987e1fd76894556ff5722acfaff2825aa312bc32f3e42f0c0edd8561f975
+    bytes: 3596
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.cryptography-and-privacy/criteria/sec.crypto.modern-algorithms-and-key-management.md
+    sha256: c53dede89fd45596a6c2e8ba3c482d920c526e25d6c9ca8de31227302760f55b
+    bytes: 3544
+    origin: core
+  - path: rubrics/disciplines/security-compliance/domains/sec.cryptography-and-privacy/criteria/sec.priv.pii-minimization-and-audit-logging.md
+    sha256: a907fc9fa90e1f84ac8bda2f1249cc2c6f9ea32e9e3be01914f68c2217ef497c
+    bytes: 3605
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.cloud-architecture/criteria/saas.arch.tenant-isolation-and-statelessness.md
+    sha256: e700f16cdbe62d4114de8bef5145b7366004ea5b1c8931e903e52085f83e81ce
+    bytes: 4066
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.cloud-architecture/criteria/saas.api.contract-versioning-and-idempotency.md
+    sha256: 7e6552699d1f094320179efef70022b327ca7aba38103ec78909f405c983b418
+    bytes: 3700
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.sre-and-operations/criteria/saas.ops.slo-error-budgets-and-finops.md
+    sha256: 8275ee2c8d65453d5d375c12f15eb16c83baabbc58942ddfc1366a0246ec67d2
+    bytes: 3815
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.sre-and-operations/criteria/saas.ops.runbooks-and-alert-hygiene.md
+    sha256: e8bbabacb636ad798fbf3c0c9c44501b8b268606190951fbabe10c640c8b518f
+    bytes: 3600
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.release-and-resilience/criteria/saas.rel.zero-downtime-rollouts-and-feature-flags.md
+    sha256: a741619bafb84b80fbdceafd4898a3b41e89d316c051b98d5b9a6e655d17b9a3
+    bytes: 3519
+    origin: core
+  - path: rubrics/disciplines/saas-cloud-platform/domains/saas.release-and-resilience/criteria/saas.resil.multi-az-failover-and-rate-limiting.md
+    sha256: 692c88d104acadb607458c6099e7c7ec6970870ef6c5d2a8f407df6fb1534518
+    bytes: 3550
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.ergonomics-and-contracts/criteria/devtool.cli.ergonomics-help-and-exit-codes.md
+    sha256: cf087b5a8125b2a261256c33bf9abd9b67cb521eda51401dfdf680e65b6f1317
+    bytes: 3980
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.ergonomics-and-contracts/criteria/devtool.sdk.semver-and-plugin-extensibility.md
+    sha256: 63145655d51b08bf75d3b555cba334bdc426ced571485941879a8e15f7216767
+    bytes: 3870
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.docs-adoption/criteria/devtool.docs.diataxis-quickstart-and-recipes.md
+    sha256: ce68f3e8a0aaf4a24889c0a10ea89c77453e0cbb983c76572be71fca2f243b27
+    bytes: 3842
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.docs-adoption/criteria/devtool.docs.runnable-examples-and-changelog.md
+    sha256: 1f75fe217b80598d60879c193d095d9cdb55b7b61b38dccadc4123f345f29bc0
+    bytes: 3501
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.diagnostics-and-lifecycle/criteria/devtool.diag.actionable-errors-and-debug-traces.md
+    sha256: 4d47927f0cda017138eeb1a61b57ebffc1751780d3c35ed75a750d14b4616f77
+    bytes: 3466
+    origin: core
+  - path: rubrics/disciplines/developer-tools-sdk/domains/devtool.diagnostics-and-lifecycle/criteria/devtool.life.deprecation-and-migration-guides.md
+    sha256: 919835c43b787a24a0c84278668151f437fda42c4fb4a453ce8d300d439ec9bc
+    bytes: 3511
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.performance-and-battery/criteria/mobile.perf.core-web-vitals-and-memory.md
+    sha256: d16f88cbead7dd8710523fed903ff0f11a104cac1a4d3b2ad31522e048e098db
+    bytes: 3772
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.performance-and-battery/criteria/mobile.perf.battery-and-cold-start-budget.md
+    sha256: 50e2041fa2286a8e71c076004fc2d95a751a0138027949fd68a0ea234fa74f6d
+    bytes: 3482
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.offline-and-platform-safety/criteria/mobile.resil.offline-first-and-graceful-sync.md
+    sha256: c6c2b298558af6a4c1f6efa74d060bf917d0658ce3159a47bf65fce899ae6e64
+    bytes: 3950
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.offline-and-platform-safety/criteria/mobile.sec.permissions-and-secure-storage.md
+    sha256: 0d4347918a8dc22ba685b6799f62565cc6677802d4983dd75c1209560b08b9eb
+    bytes: 3479
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.ux-and-accessibility/criteria/mobile.ux.responsive-touch-and-hig-parity.md
+    sha256: 2cc45d2e1524a17fc372c3a275e8f73cf1b2fb08d317c85ff28af80e5eb9f6d0
+    bytes: 4078
+    origin: core
+  - path: rubrics/disciplines/mobile-client-apps/domains/mobile.ux-and-accessibility/criteria/mobile.a11y.dynamic-type-and-screen-reader.md
+    sha256: 117a19da78d80e9457d48fb66097eb8846279a184f847cbf466809f2e5552878
+    bytes: 3555
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.dsp-and-realtime-safety/criteria/music.dsp.realtime-audio-safety-and-latency.md
+    sha256: e846fe12294da49ffd53501e6ce641ed44f8ec375a449171df1dddaa8d96a6da
+    bytes: 4090
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.dsp-and-realtime-safety/criteria/music.dsp.denormal-and-sample-rate-resilience.md
+    sha256: a4e4b57ef16609b504a820070a9839c9edbeae5d9e4c84a6ba42c1082d99e079
+    bytes: 3573
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.mixing-and-mastering/criteria/music.mix.loudness-lufs-and-headroom.md
+    sha256: a1283307654267c45061845c4272780c76ce25e6fe2ebb9529631aa3ec5d21c7
+    bytes: 4102
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.mixing-and-mastering/criteria/music.mix.phase-coherence-and-mono-compatibility.md
+    sha256: 995c5b9664b070b62d90203c465ff99d2808d6fadf0778a60c8aa7575b35bce9
+    bytes: 3471
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.session-and-asset-pipeline/criteria/music.prod.stem-organization-and-reproducibility.md
+    sha256: d0d4f7adaa40ac14b903b99d105048f1e7b910e6a9352d0d6927ea78864e0bf2
+    bytes: 3997
+    origin: core
+  - path: rubrics/disciplines/music-audio-engineering/domains/music.session-and-asset-pipeline/criteria/music.prod.sample-licensing-and-metadata-tags.md
+    sha256: 9f2d3904addbbdf31daa24a592e1b716ce154c76d795b8581374268c4ad087a2
+    bytes: 3532
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/criteria/dataml.pipe.data-contracts-and-lineage.md
+    sha256: 0894cb3d3e20b9356c4dc88e7abe978246cdb1e71a3bfcee82efcdfe112e3ba2
+    bytes: 4057
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/criteria/dataml.pipe.schema-evolution-and-backfills.md
+    sha256: 2b5bcaab8a54cc2a71247fee28d319e530b58cc2a7290717c8f033fda865b3e2
+    bytes: 3597
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.data-contracts-and-lineage/criteria/dataml.cs.training-reproducibility-and-lineage.md
+    sha256: c6b4e9e158d31a57d66400484f9e656fee996c9e0cbc5e68ff2509f2c50b5180
+    bytes: 4823
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.golden-eval-harness-and-drift.md
+    sha256: 1e2dbe196e347199b29a597871792646f1cf8a052ae8195dd21e3db6ec3e147e
+    bytes: 4026
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.eval.slice-fairness-and-calibration.md
+    sha256: 64178121a19af4ee7448b9647ecb6454202962fda280d4a58f60411ea2376e34
+    bytes: 3557
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.model-evaluation-and-drift/criteria/dataml.cs.statistical-rigor-and-interpretability.md
+    sha256: 79e7bd747f5857559384cb7c0dfe741405a8505c7f5f488ab3f940e06daaf430
+    bytes: 4766
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.gov.model-cards-and-reproducible-seeds.md
+    sha256: bd899050cbc03921b82265610740b6d64d423167ae313ac43f89ef3dac284909
+    bytes: 3926
+    origin: core
+  - path: rubrics/disciplines/data-ml-engineering/domains/dataml.governance-and-serving-safety/criteria/dataml.serve.latency-slas-and-shadow-rollouts.md
+    sha256: 3873396c8f6fc68e7480d8b5d5b2e408204ce3cb49615f7ad259cd82373358db
+    bytes: 3597
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.state-and-simulation/criteria/gamedev.sim.deterministic-fsm-and-prng-replay.md
+    sha256: 4a966f0a2b81b6da7324e27d68cd4339507b29b78c1a19d22a25f69e7950c1b6
+    bytes: 3972
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.state-and-simulation/criteria/gamedev.sim.collision-and-frame-loop-isolation.md
+    sha256: c8363d2d622d7d1648f3b6acf6465a1e47d30e3ea6890d4e00dbf66c748d2a4a
+    bytes: 3967
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.level-and-world-editors/criteria/gamedev.editor.in-engine-authoring-and-validators.md
+    sha256: 1ce7d2f45dda92658f4e98e8b07cf35bcf21280bd98dba7e0d8101b5762641df
+    bytes: 3971
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.level-and-world-editors/criteria/gamedev.editor.autofix-and-serialization-integrity.md
+    sha256: d96f76a9dfecd8a5cbf53b7d6982dafc4f48440cf218cc3d6ed9fbe1c46f2569
+    bytes: 3932
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.multiplayer-and-table-sync/criteria/gamedev.sync.state-replication-and-conflict-resolution.md
+    sha256: 80c88b857adaa219741c03f1042b87ae2841762081af925197ea77ff16ccf4c3
+    bytes: 3986
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.multiplayer-and-table-sync/criteria/gamedev.sync.turn-handoff-and-reconnect-resilience.md
+    sha256: 9b3138273f832fa89cf63390f307efbcf6c49c5164720396ff4ebb838c815aae
+    bytes: 3941
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.asset-and-modding-pipeline/criteria/gamedev.pipe.compiled-bundles-and-hash-manifests.md
+    sha256: 51381f65be4d30f4f628899b6ce5e414edb8fea07b9ce82ada259d5c8de122fe
+    bytes: 3935
+    origin: core
+  - path: rubrics/disciplines/game-development/domains/gamedev.asset-and-modding-pipeline/criteria/gamedev.pipe.modding-schemas-and-graphic-fallbacks.md
+    sha256: db0cdf8cfa7557d08b1e99260f13b70f96d63d6a6a10ba532a7dd71dd6b6b40d
+    bytes: 3970
+    origin: core
+  - path: rubrics/disciplines/mathematics-and-formal-methods/domains/math.proofs-and-formal-specs/criteria/math.formal.invariants-and-specifications.md
+    sha256: 8170d23916233543f709f66b572cac505af65d50d85be8dd4b8a062de9067f66
+    bytes: 3457
+    origin: core
+  - path: rubrics/disciplines/mathematics-and-formal-methods/domains/math.proofs-and-formal-specs/criteria/math.formal.proof-and-property-verification.md
+    sha256: f7faf52283763cb6c2558ea10605fdcb7a9fb18f24a399cbb66f27943ba8eed1
+    bytes: 3524
+    origin: core
+  - path: rubrics/disciplines/mathematics-and-formal-methods/domains/math.numerical-and-probabilistic/criteria/math.num.numerical-stability-and-precision.md
+    sha256: 5682fb265688c69594edb8729a599680d53557c19b759094664f12ecea55eb59
+    bytes: 3914
+    origin: core
+  - path: rubrics/disciplines/mathematics-and-formal-methods/domains/math.numerical-and-probabilistic/criteria/math.prob.statistical-assumptions-and-bounds.md
+    sha256: 680d4ec4b301ff6944c78b17db030a71dbe553ad414514975b12f44fcf377bfb
+    bytes: 3609
+    origin: core
+  - path: rubrics/disciplines/physics-and-numerical-simulation/domains/phys.dimensional-and-conservation/criteria/phys.dim.units-and-dimensional-consistency.md
+    sha256: fa3542d2a7fc273546827589fda0b95d55d8b54ee3bd04c484cd3227c1ccf11e
+    bytes: 3382
+    origin: core
+  - path: rubrics/disciplines/physics-and-numerical-simulation/domains/phys.dimensional-and-conservation/criteria/phys.cons.conservation-and-symmetry-invariants.md
+    sha256: 7eee9d4d6980df08c3fb8752a2bf31c1343b12a8ee1caaf1c3a2759e4ef09716
+    bytes: 3511
+    origin: core
+  - path: rubrics/disciplines/physics-and-numerical-simulation/domains/phys.solvers-and-convergence/criteria/phys.num.convergence-and-error-bounds.md
+    sha256: fb11943be867cd311d2ba3854f211ab6d83c4baa942696a1e7742345b41668a8
+    bytes: 3357
+    origin: core
+  - path: rubrics/disciplines/physics-and-numerical-simulation/domains/phys.solvers-and-convergence/criteria/phys.sim.reproducible-simulation-configs.md
+    sha256: 6350d6431a71ac85a5eb62747a276966902b516badf831d4bcf080443bfc14aa
+    bytes: 3530
+    origin: core
+  - path: rubrics/disciplines/graphic-design-and-typography/domains/gfx.grid-and-typography/criteria/gfx.layout.grid-hierarchy-and-spacing.md
+    sha256: 25b7294de43c7920282179f4269fe972aae73e01c4420ad7006623edcba90090
+    bytes: 3369
+    origin: core
+  - path: rubrics/disciplines/graphic-design-and-typography/domains/gfx.grid-and-typography/criteria/gfx.type.typographic-scale-and-legibility.md
+    sha256: 70b552848cb76878844f5b6a6d8f6bf616c4d803a43d95dd84ae372abcdd110a
+    bytes: 3525
+    origin: core
+  - path: rubrics/disciplines/graphic-design-and-typography/domains/gfx.color-brand-and-production/criteria/gfx.color.token-systems-and-contrast.md
+    sha256: 7892a17d04a88038000b2ccedab515a97dd93a15c359f6c69e698b9d79eee9e1
+    bytes: 3493
+    origin: core
+  - path: rubrics/disciplines/graphic-design-and-typography/domains/gfx.color-brand-and-production/criteria/gfx.asset.vector-and-print-hygiene.md
+    sha256: 697019904a1db7d70dbc9869be86eb95164b22489cffa16851e85e80b700f877
+    bytes: 3504
+    origin: core
+  - path: rubrics/disciplines/legal-licensing-and-regulatory/domains/legal.oss-licensing-and-attribution/criteria/legal.oss.license-compatibility-and-spdx.md
+    sha256: 976d29775bfa8e62d809521dc50aeec17374212c0fcec9c74a670acd600b5c5b
+    bytes: 3339
+    origin: core
+  - path: rubrics/disciplines/legal-licensing-and-regulatory/domains/legal.oss-licensing-and-attribution/criteria/legal.oss.third-party-notices-and-sbom.md
+    sha256: 475389da9831e9a4e8b1cef5467d33d34ad0ed94328b2bfa10390e33b98fa0b8
+    bytes: 3420
+    origin: core
+  - path: rubrics/disciplines/legal-licensing-and-regulatory/domains/legal.privacy-and-data-compliance/criteria/legal.priv.data-minimization-and-retention.md
+    sha256: 8200bf2cabe833b4e6e40a7484c63b2b0015d4aecd957cbf7937937093f9f67c
+    bytes: 3476
+    origin: core
+  - path: rubrics/disciplines/legal-licensing-and-regulatory/domains/legal.privacy-and-data-compliance/criteria/legal.priv.consent-and-pii-handling.md
+    sha256: f3414d30e01bf5f294295ab73cf4b1ba887e0a169de913e81564e76572f8ca52
+    bytes: 3557
+    origin: core
+  - path: rubrics/disciplines/literature-and-literary-criticism/domains/lit.textual-and-critical-rigor/criteria/lit.text.primary-source-and-edition-provenance.md
+    sha256: 7bf73965d2eb57ea1a0bd0bd81a8449963947bf6b72cc64a1ea218244c92bbbd
+    bytes: 3416
+    origin: core
+  - path: rubrics/disciplines/literature-and-literary-criticism/domains/lit.textual-and-critical-rigor/criteria/lit.crit.theoretical-framework-and-close-reading.md
+    sha256: 8a95bad865946f72461cbbba71e7edafd57b0f7dc1c4204dd151674cdb80a86e
+    bytes: 3541
+    origin: core
+  - path: rubrics/disciplines/medicine-and-clinical-informatics/domains/med.clinical-data-and-safety/criteria/med.phi.deidentification-and-clinical-privacy.md
+    sha256: f746e9d28dd04f5f6e0486e666419ea5444d4b88bb6341f8c84b00d2f977742c
+    bytes: 3637
+    origin: core
+  - path: rubrics/disciplines/medicine-and-clinical-informatics/domains/med.clinical-data-and-safety/criteria/med.inter.fhir-standards-and-biostatistics.md
+    sha256: 6d91c35c1e16aee8f883c1cd011fb13fddb949027379dccb5c9f34369577b9df
+    bytes: 3514
+    origin: core
+  - path: rubrics/disciplines/law-and-jurisprudence/domains/law.reasoning-and-jurisdiction/criteria/law.irac.structured-legal-reasoning.md
+    sha256: 74553076745723002de6a39ff1c5431d006ee2ab5a024af62c124a7840bbcbf4
+    bytes: 3450
+    origin: core
+  - path: rubrics/disciplines/law-and-jurisprudence/domains/law.reasoning-and-jurisdiction/criteria/law.cite.citation-rigor-and-jurisdictional-scope.md
+    sha256: 541ad0ca1b8cc9e48886a03792383a069bc5a96bcc1ee3322f04ed10dd1eb91c
+    bytes: 3478
+    origin: core
+  - path: rubrics/disciplines/philosophy-and-applied-ethics/domains/phil.argument-and-ethics/criteria/phil.arg.validity-and-counterexample-handling.md
+    sha256: d8173e4550563689bb32a73d0e5e603d3f260673eb21c2df09c80b91375e5816
+    bytes: 3466
+    origin: core
+  - path: rubrics/disciplines/philosophy-and-applied-ethics/domains/phil.argument-and-ethics/criteria/phil.ethics.value-alignment-and-impact-framing.md
+    sha256: 8325b027ab15b390e68faca1d47b0adfb5d65a00e12e0344f8d3e56743924fae
+    bytes: 3559
+    origin: core
+  - path: rubrics/disciplines/fine-art-and-art-history/domains/fineart.provenance-and-archival/criteria/fineart.prov.provenance-and-curatorial-context.md
+    sha256: 614c8bf1f3067aa3197d311295db102c9058eb4daa02911eee1eee0362b438ca
+    bytes: 3531
+    origin: core
+  - path: rubrics/disciplines/fine-art-and-art-history/domains/fineart.provenance-and-archival/criteria/fineart.arch.archival-resolution-and-preservation.md
+    sha256: 3f48c9690e0a2c3297bceeb2be9ba48d4bf8e30557049ab49606c30e1cb4d8b4
+    bytes: 3515
     origin: core
 customExtensionsApplied: []
 customComponents: []

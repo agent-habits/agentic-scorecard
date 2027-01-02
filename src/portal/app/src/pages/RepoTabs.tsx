@@ -91,14 +91,17 @@ export function RepoScorecardTab({ repo, initialDiscipline = '', threshold = 6.5
       {filtered.map((d) => (
         <details key={d.id} class="tree-group" open={Boolean(discFilter) || belowOnly}>
           <summary>
-            <span>{cleanDisplayTitle(d.title) || formatDisciplineShort(d.id)}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span>{cleanDisplayTitle(d.title) || formatDisciplineShort(d.id)}</span>
+              <a class="u-link" style={{ fontSize: '12px', fontWeight: 400 }} href={`/repos/${encodeURIComponent(repo)}/policy/disciplines/${encodeURIComponent(d.id)}`} onClick={(e) => e.stopPropagation()}>Read guide</a>
+            </span>
             <ScoreMeter score={d.score ?? null} threshold={threshold} size="sm" />
           </summary>
           <div class="tree-body">
             {(d.domains ?? []).map((dom) => (
               <div key={dom.id} style={{ paddingTop: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', fontWeight: 500, marginBottom: '6px' }}>
-                  <span>{dom.title || dom.id}</span>
+                  <a class="u-link" href={`/repos/${encodeURIComponent(repo)}/policy/domains/${encodeURIComponent(dom.id)}`}>{dom.title || dom.id}</a>
                   <span class="num muted">{formatScore(dom.score ?? null)}</span>
                 </div>
                 {(dom.categories ?? []).map((cat) => (
